@@ -255,7 +255,7 @@ function ensureMapObserver(){const svg=document.querySelector(".map svg");if(!sv
 function addPressureMode(){const map=document.querySelector(".map");if(!map)return;const section=document.createElement("section");section.id="pressureMode";section.setAttribute("aria-label","Kerrostumispaineen yleiskuva");map.before(section);renderPressureMode()}
 function renderPressureMode(){const el=document.getElementById("pressureMode");if(!el)return;const repairs=diagData.filter(r=>r.repair_signal).length,locks=diagData.filter(r=>roleOf(r)==="toimeenpanolukko").length,high=diagData.filter(r=>(r.layering_risk||0)>=65).length,trackData=diagData.filter(r=>r.layering_risk!==null||r.pressure_signal_count>0);const years=diagData.map(r=>r.year_start).filter(Boolean),min=Math.min(...years),max=Math.max(...years),range=Math.max(1,max-min);const ticks=[min,1900,1950,2000,max].filter((v,i,a)=>v>=min&&v<=max&&a.indexOf(v)===i);el.innerHTML=`<div class="pressure-head"><div><div class="pressure-kicker">Painekartta · Supabase × Lakikartta</div><h2>Missä verkosto alkaa korjata itseään?</h2><p>Solmun koko ja korkeus kuvaavat kerrostumisriskiä, väri rakenteellista roolia. Valinta avaa myös murrosrelaatioista muodostuvan todellisen korjausketjun.</p></div><div class="pressure-summary"><div class="pressure-stat"><b>${diagData.length}</b><span>murrossolmua</span></div><div class="pressure-stat"><b>${diagEdges.length}</b><span>todennettua relaatiota</span></div><div class="pressure-stat"><b>${repairs+locks+high}</b><span>tutkittavaa kohtaa</span></div></div></div><div class="pressure-controls">${[["all","Kaikki"],["korjaava kerros","Korjaavat kerrokset"],["kantava solmu","Kantavat solmut"],["toimeenpanolukko","Toimeenpanolukot"]].map(([v,l])=>`<button class="pressure-filter" data-filter="${v}" aria-pressed="${filter===v}">${l}</button>`).join("")}<div class="pressure-legend">${Object.entries(ROLE).map(([k,m])=>`<span><i style="--rc:${m.c}"></i>${m.label}</span>`).join("")}</div></div><div class="pressure-track-wrap"><div class="pressure-track">${ticks.map(y=>`<span class="pressure-year" style="left:${((y-min)/range)*100}%">${y}</span>`).join("")}${trackData.map(r=>{const meta=roleMeta(r),x=((r.year_start-min)/range)*100,risk=clamp(r.layering_risk??r.pressure_signal_count*14),dim=!matchesFilter(r);return`<button class="pressure-dot ${dim?"is-dim":""}" data-id="${esc(r.item_id)}" aria-label="${esc(r.item_title)}, kerrostumisriski ${fmt(r.layering_risk)}" aria-current="${r.item_id===selectedId}" style="left:${x}%;bottom:${18+risk*1.08}px;--risk:${risk};--role:${meta.c}"><span>${esc(r.item_title)}</span></button>`}).join("")}</div></div>`;el.querySelectorAll(".pressure-filter").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;renderPressureMode();renderDiagList();applyMapPressure()});el.querySelectorAll(".pressure-dot:not(.is-dim)").forEach(b=>b.onclick=()=>selectItem(b.dataset.id,true))}
 function injectDiagUI(){watchSubvariableControl();const style=document.createElement("style");style.id="diagIntegratedStyle";style.textContent=DIAG_CSS;document.head.appendChild(style);const toggle=document.createElement("button");toggle.id="diagToggle";toggle.type="button";toggle.textContent="Avaa painediagnoosi";const drawer=document.createElement("aside");drawer.id="diagDrawer";drawer.dataset.open="false";drawer.setAttribute("aria-label","Verkoston korjausketjun diagnoosi");drawer.innerHTML=`<div class="diag-head"><div><div class="diag-kicker">Atlas × Lakikartta</div><h2>Korjausketjun diagnoosi</h2><p>Valitse solmu paineen aikajanalta, Murroskartasta tai luettelosta.</p></div><button class="diag-close" type="button" aria-label="Sulje diagnoosi">×</button></div><div class="diag-tabs">${[["all","Kaikki"],["korjaava kerros","Korjaavat"],["kantava solmu","Kantavat"],["toimeenpanolukko","Lukot"]].map(([v,l])=>`<button class="diag-tab" data-filter="${v}" aria-pressed="${filter===v}">${l}</button>`).join("")}</div><div class="diag-content"><div class="diag-list" id="diagList"></div><div class="diag-detail" id="diagDetail"></div></div>`;document.body.append(toggle,drawer);toggle.onclick=()=>drawer.dataset.open=drawer.dataset.open==="true"?"false":"true";drawer.querySelector(".diag-close").onclick=()=>drawer.dataset.open="false";drawer.querySelectorAll(".diag-tab").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;drawer.querySelectorAll(".diag-tab").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDiagList();renderPressureMode();applyMapPressure()});document.addEventListener("keydown",e=>{if(e.key==="Escape")drawer.dataset.open="false"});document.addEventListener("click",e=>{const node=e.target.closest?.(".node");if(!node||node.closest("#diagDrawer"))return;const id=nodeId(node);if(id)syncFromAtlas(id)},true);const observer=new MutationObserver(records=>{if(records.some(r=>(r.type==="attributes"&&r.attributeName==="aria-pressed"&&(r.target.matches?.(".chip[data-chain-id]")||r.target.id==="analysisToggle"))||(r.type==="childList"&&(r.target.id==="pressureMode"&&!document.getElementById("lensReading")||r.target.closest?.("#analysisToggle"))))){activeIndicatorKey=null;activeIndicatorIndex=0;invalidatePerspectiveCache();clearConstellation(false);scheduleLensSync();setTimeout(syncSubvariableControl,0)}});observer.observe(document.body,{subtree:true,attributes:true,childList:true,attributeFilter:["aria-pressed"]});addPressureMode();installPerspectiveFocus();renderLensReading();renderDiagList();setTimeout(()=>{renderLensReading();applyMapPressure()},160)}
-function findRecord(id){return diagData.find(r=>r.item_id===id)||diagData.find(r=>r.item_id?.includes(id)||id.includes?.(r.item_id)||r.statute_id===id)}
+function findRecord(id){if(!id)return null;return diagData.find(r=>r.item_id===id)||diagData.find(r=>r.item_id?.includes(id)||id.includes?.(r.item_id)||r.statute_id===id)}
 function syncFromAtlas(id){const r=findRecord(id);if(r)selectItem(r.item_id,true)}
 function selectItem(id,open){selectedId=id;renderPressureMode();renderDiagList();applyMapPressure();if(open)document.getElementById("diagDrawer").dataset.open="true"}
 function chainEdges(id){return relationIndex.get(id)||[]}
@@ -287,9 +287,61 @@ function stabilizePerspectiveControl(){
   setTimeout(ensurePerspectiveControl,250);
 }
 async function executeScripts(scripts){for(const old of scripts){const s=document.createElement("script");[...old.attributes].forEach(a=>s.setAttribute(a.name,a.value));if(old.src){await new Promise((resolve,reject)=>{s.onload=resolve;s.onerror=reject;document.body.appendChild(s)}).catch(err=>console.warn("Murroskartan skriptin lataus epäonnistui",old.src,err))}else{s.textContent=old.textContent;document.body.appendChild(s)}}}
-async function apiFetch(url){const r=await fetch(url,{headers:{apikey:SUPABASE_KEY}});if(!r.ok)throw new Error(`Supabase Data API: ${r.status}`);return r.json()}
-async function apiFetchAll(url,schema="public",pageSize=700){const rows=[];for(let from=0;;from+=pageSize){const r=await fetch(url,{headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,"Accept-Profile":schema,Range:`${from}-${from+pageSize-1}`}});if(!r.ok)throw new Error(`Supabase Data API: ${r.status}`);const part=await r.json();rows.push(...part);if(part.length<pageSize)break}return rows}
-async function boot(){document.documentElement.classList.add("diag-loading");try{const[htmlResp,nodes,edges,series,aggregateRows,baselineRows]=await Promise.all([fetch(BASE_HTML),apiFetch(NODES_API),apiFetch(EDGES_API),apiFetch(INDICATOR_SERIES_API).catch(err=>{console.warn("Indikaattorirekisteri ei latautunut; kartta jatkaa ilman indikaattorikerrosta",err);return[]}),apiFetchAll(AGGREGATE_API,"arviointi").catch(err=>{console.warn("Arviointikoonti ei latautunut painekartan evidenssikerrokseen",err);return[]}),apiFetchAll(BASELINES_API,"arviointi").catch(err=>{console.warn("Arviointien lähtötaso ei latautunut painekartan evidenssikerrokseen",err);return[]})]);if(!htmlResp.ok)throw new Error(`arviointikartta.html: ${htmlResp.status}`);const source=await htmlResp.text();diagData=normalize(nodes);diagEdges=Array.isArray(edges)?edges:[];buildRelationIndex();indicatorSeries=Array.isArray(series)?series:[];assessmentAggregate=new Map(aggregateRows.map(x=>[assessmentKey(x.phenomenon_id,x.lens_id),x]));assessmentBaselines=new Map(baselineRows.map(x=>[assessmentKey(x.phenomenon_id,x.lens_id),x]));localOverrides=readLocalOverrides();const doc=new DOMParser().parseFromString(source,"text/html");document.title="Murroskartta 1800–2050 · painekartta";doc.head.querySelectorAll('style,link[rel="stylesheet"]').forEach(n=>document.head.appendChild(n.cloneNode(true)));const scripts=[...doc.querySelectorAll("script")];doc.querySelectorAll("script").forEach(s=>s.remove());document.body.innerHTML=doc.body.innerHTML;await executeScripts(scripts);document.dispatchEvent(new Event("DOMContentLoaded",{bubbles:true}));stabilizePerspectiveControl();injectDiagUI();document.documentElement.classList.remove("diag-loading")}catch(err){console.error(err);document.getElementById("diagBootstrap").innerHTML=`<div class="box"><strong>Painekartan lataus epäonnistui</strong><span>${esc(err.message)}</span></div>`}}
+async function apiFetch(url){const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined,headers:{apikey:SUPABASE_KEY}});if(!r.ok)throw new Error(`Supabase Data API: ${r.status}`);return r.json()}
+async function apiFetchAll(url,schema="public",pageSize=700){const rows=[];for(let from=0;;from+=pageSize){const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined,headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,"Accept-Profile":schema,Range:`${from}-${from+pageSize-1}`}});if(!r.ok)throw new Error(`Supabase Data API: ${r.status}`);const part=await r.json();rows.push(...part);if(part.length<pageSize)break}return rows}
+function showPressureNotice(message, retry=false){
+  const notice=document.createElement("div");
+  notice.id="pressureLoadNotice";
+  notice.setAttribute("role","status");
+  notice.style.cssText="padding:12px 20px;background:#fff5df;color:#754b16;border-bottom:1px solid #d6b985;font:14px/1.5 system-ui,sans-serif";
+  notice.textContent=message+" ";
+  if(retry){const button=document.createElement("button");button.type="button";button.textContent="Yritä uudelleen";button.onclick=()=>location.reload();notice.append(button)}
+  const map=document.querySelector(".map");
+  if(map)map.before(notice);else document.body.prepend(notice);
+}
+async function optionalRows(label,load,failures){
+  try{const rows=await load();return rows}
+  catch(err){failures.push(label);console.warn(label+" ei latautunut",err);return null}
+}
+async function boot(){
+  document.documentElement.classList.add("diag-loading");
+  const failures=[];
+  try{
+    const [htmlResp,nodes,edges,series,aggregateRows,baselineRows]=await Promise.all([
+      fetch(BASE_HTML),
+      optionalRows("Painesolmut",()=>apiFetch(NODES_API),failures),
+      optionalRows("Painerelaatiot",()=>apiFetch(EDGES_API),failures),
+      optionalRows("Indikaattorirekisteri",()=>apiFetch(INDICATOR_SERIES_API),failures),
+      optionalRows("Arviointikoonti",()=>apiFetchAll(AGGREGATE_API,"arviointi"),failures),
+      optionalRows("Arviointien lähtötaso",()=>apiFetchAll(BASELINES_API,"arviointi"),failures)
+    ]);
+    if(!htmlResp.ok)throw new Error(`arviointikartta.html: ${htmlResp.status}`);
+    const source=await htmlResp.text();
+    diagData=normalize(nodes);diagEdges=Array.isArray(edges)?edges:[];buildRelationIndex();
+    indicatorSeries=Array.isArray(series)?series:[];
+    assessmentAggregate=new Map((aggregateRows||[]).map(x=>[assessmentKey(x.phenomenon_id,x.lens_id),x]));
+    assessmentBaselines=new Map((baselineRows||[]).map(x=>[assessmentKey(x.phenomenon_id,x.lens_id),x]));
+    localOverrides=readLocalOverrides();
+    const doc=new DOMParser().parseFromString(source,"text/html");
+    document.title="Murroskartta 1800–2050 · painekartta";
+    doc.head.querySelectorAll('style,link[rel="stylesheet"]').forEach(n=>document.head.appendChild(n.cloneNode(true)));
+    const scripts=[...doc.querySelectorAll("script")];doc.querySelectorAll("script").forEach(s=>s.remove());
+    document.body.innerHTML=doc.body.innerHTML;
+    await executeScripts(scripts);
+    document.dispatchEvent(new Event("DOMContentLoaded",{bubbles:true}));
+    if(!diagData.length||!Array.isArray(edges)){
+      showPressureNotice("Paineaineisto ei ole tällä hetkellä käytettävissä. Murroskartta toimii GitHubin JSON-aineistolla; paine- ja relaatiodiagnoosia ei näytetä ilman lähdeaineistoa.",true);
+      return;
+    }
+    stabilizePerspectiveControl();injectDiagUI();
+    if(failures.length)showPressureNotice("Osa täydentävistä aineistoista ei latautunut: "+failures.join(", ")+". Puuttuvat tiedot eivät tarkoita, että ilmiötä ei olisi.",true);
+  }catch(err){
+    console.error(err);
+    const host=document.getElementById("diagBootstrap");
+    if(host)host.innerHTML=`<div class="box"><strong>Painekartan lataus epäonnistui</strong><span>${esc(err.message)}</span><p><a href="./arviointikartta.html">Avaa Murroskartta</a></p></div>`;
+    else showPressureNotice("Painekartan lisäkerroksen käynnistys epäonnistui: "+err.message,true);
+  }finally{document.documentElement.classList.remove("diag-loading")}
+}
 boot();
 })();
 </script>
