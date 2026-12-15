@@ -4,7 +4,7 @@
 <!-- Pohjoismainen peili 3 – visuaalinen versio. Laskenta ja aineisto ovat samat kuin tiedostossa pohjoismainen-peili-3.html (Murrosmatriisin koonti); tämä tiedosto vaihtaa vain esitystavan. -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pohjoismainen peili · Suomi ja verrokit 1850–2024</title>
+<title>Suomi peilissä · Pohjoismainen peili</title>
 <meta name="description" content="Suomen ero Ruotsiin, Tanskaan ja Norjaan 1850–2024: teemakäyrät, erojen lämpökartta, kriisit, päätökset, lait ja hallitukset samalla aika-akselilla." />
 <meta name="theme-color" content="#060a14" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,6 +44,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mirror{font-family:var(--display);font-weight:300;font-size:clamp(46px,9vw,138px);line-height:.92;letter-spacing:-.02em;transform:scaleY(-1);opacity:.16;margin-top:2px;
   -webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.9),transparent 55%);mask-image:linear-gradient(0deg,rgba(0,0,0,.9),transparent 55%);filter:blur(1.2px);user-select:none;pointer-events:none;height:.55em;overflow:hidden}
 .mirror em{font-style:italic}
+.top{position:relative;padding:34px 3vw 6px;max-width:1720px;margin:0 auto;isolation:isolate}
+.top::before{content:"";position:absolute;inset:-60px -10vw auto;height:320px;z-index:-1;pointer-events:none;background:
+  radial-gradient(600px 220px at 18% 30%,rgba(34,211,238,.22),transparent 70%),
+  radial-gradient(520px 200px at 52% 10%,rgba(139,92,246,.22),transparent 70%),
+  radial-gradient(460px 180px at 85% 40%,rgba(16,185,129,.14),transparent 70%);filter:blur(8px)}
+.top .title{font-size:clamp(38px,5.2vw,76px)}
+.top .lede{font-size:15.5px;color:var(--muted);max-width:760px}
+.fnote{font-size:12px;color:var(--muted);margin:0 2px 12px;line-height:1.45}
+.fnote b{color:#fff}
 .lede{max-width:640px;font-size:clamp(16px,1.6vw,20px);color:#c6d1ee;font-weight:300;margin:10px 0 0}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:38px;max-width:1100px}
 .kpi{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:16px;padding:16px 18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -56,7 +65,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ---------- SECTIONS ---------- */
-section.block{padding:40px 3vw 30px;max-width:1720px;margin:0 auto}
+section.block{padding:18px 3vw 30px;max-width:1720px;margin:0 auto}
 .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 0 18px}
 .shead h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em}
 .shead h2 small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--up2);margin-bottom:10px;font-weight:600}
@@ -212,22 +221,12 @@ footer.site a{color:var(--muted)}
 </style>
 </head>
 <body>
-<header class="hero" id="top">
-  <canvas id="aurora" aria-hidden="true"></canvas>
-  <svg id="heroLine" aria-hidden="true" preserveAspectRatio="none"></svg>
-  <div class="eyebrow">Suomi · Ruotsi · Tanska · Norja &nbsp;1850–2024</div>
-  <h1 class="title">Pohjoismainen <em>peili</em></h1>
-  <div class="mirror" aria-hidden="true">Pohjoismainen <em>peili</em></div>
-  <p class="lede">Missä Suomi on kulkenut naapureidensa rinnalla – ja missä se on erkaantunut? <span id="ledeN">Kymmeniä teemoja ja satakunta tilastosarjaa</span> sekä kriisit, päätökset, lait ja hallitukset samalla aika-akselilla.</p>
-  <div class="kpis" id="kpis"></div>
-  <a class="scrollcue" href="#peili">Tutki<i></i></a>
+<header class="top">
+  <div class="eyebrow">Pohjoismainen peili · Suomi · Ruotsi · Tanska · Norja</div>
+  <h1 class="title">Suomi <em>peilissä</em></h1>
+  <p class="lede">Nolla on verrokkien taso. Ylhäällä Suomen luvut ovat suurempia, alhaalla pienempiä – ei parempia tai huonompia. Vedä kuvaa tai paina ▶ ja katso, miten erot elävät.</p>
 </header>
-
 <section class="block" id="peili">
-  <div class="shead">
-    <h2><small>01 · Erokäyrät ja tapahtumat</small>Suomi peilissä</h2>
-    <p>Nolla on verrokkien taso. Ylhäällä Suomen luvut ovat suurempia, alhaalla pienempiä – ei parempia tai huonompia. Vedä kuvaa tai paina ▶ ja katso, miten erot elävät.</p>
-  </div>
   <div class="controls glass" id="controls"></div>
   <div class="dash">
     <aside class="side glass" id="side" aria-label="Käyrät"></aside>
@@ -237,24 +236,6 @@ footer.site a{color:var(--muted)}
     </div>
     <aside class="detail glass" id="detail" aria-live="polite"></aside>
   </div>
-</section>
-
-<section class="block" id="kudos">
-  <div class="shead">
-    <h2><small>02 · Erojen kudos</small>Kaikki teemat, jokainen vuosi</h2>
-    <p>Jokainen ruutu on yhden teeman ero verrokkeihin yhtenä vuonna. Sininen: Suomi ylempänä, oranssi: alempana. Napauta ruutua valitaksesi teeman ja vuoden.</p>
-  </div>
-  <div class="heat glass"><canvas id="heat"></canvas>
-    <div class="heatlegend"><span>−1 Suomi alempana</span><span class="bar"></span><span>+1 Suomi ylempänä</span><span style="margin-left:auto" id="heatnote"></span></div>
-  </div>
-</section>
-
-<section class="block" id="vuosi">
-  <div class="shead">
-    <h2><small>03 · Vuoden peili</small><span id="mbTitle">Vuosi</span></h2>
-    <p>Kaikkien teemojen ero samana vuonna. Palkit liikkuvat, kun vaihdat vuotta yllä tai toistat aikajanaa.</p>
-  </div>
-  <div class="mirrorbars glass" id="mbars"></div>
 </section>
 
 <footer class="site">Pohjoismainen peili 3 · visuaalinen versio. Sama aineisto ja laskenta kuin <a href="pohjoismainen-peili-3.html">perusversiossa</a>. Samanaikaisuus, ei vaikutusarvio.</footer>
@@ -273,7 +254,7 @@ const P = window.__PP;
 const {f:F0, p:P1, ce, le, se, ue, T, je, Oe, Ae, Me, Ie, Ve, xe, be, fe, Ne, Ue, ze, He, Te, ot, Le, Se, We, Ke, tt} = P;
 const $ = s => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
-const ALUT = [1850, 1900, 1950, 1990];
+const ALUT = [1850, 1900, 1950, 1980, 2000], ALKU0 = 1980, TOL = 5, OLETUS = 'Tulonjako';
 const fmt = (e, t = 1) => (Math.abs(e) < .5 * 10 ** -t ? 0 : e).toLocaleString('fi-FI', {minimumFractionDigits: 0, maximumFractionDigits: t}).replace('-', '−');
 const sfmt = (e, t = 1) => (e > 0 && fmt(e, t) !== '0' ? '+' : '') + fmt(e, t);
 const fix = (v, d = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d).replace('.', ',');
@@ -288,7 +269,7 @@ function readURL() {
   const q = new URLSearchParams(location.search), a = Number(q.get('alku')), v = Number(q.get('vuosi')), r = q.get('valitut') ?? '';
   return {
     maat: q.get('verrokit') === 'se-dk-no' ? ['FIN', 'SWE', 'DNK', 'NOR'] : ['FIN', 'SWE', 'DNK'],
-    erikseen: q.get('erikseen') === '1', alku: ALUT.includes(a) ? a : 1950,
+    erikseen: q.get('erikseen') === '1', alku: ALUT.includes(a) ? a : ALKU0,
     kayrat: q.get('kayrat') === 'ryhmat' ? 'ryhmat' : 'teemat', tasoitus: q.get('tasoitus') !== '0',
     valitut: r === '' ? null : r === '-' ? [] : r.split('|'), vuosi: Number.isFinite(v) && v > 0 ? v : null,
   };
@@ -299,7 +280,7 @@ function writeURL(e) {
   urlT = setTimeout(() => {
     const q = new URLSearchParams();
     e.maat.length === 4 && q.set('verrokit', 'se-dk-no'); e.erikseen && q.set('erikseen', '1');
-    e.alku !== 1950 && q.set('alku', String(e.alku)); e.kayrat !== 'teemat' && q.set('kayrat', e.kayrat);
+    e.alku !== ALKU0 && q.set('alku', String(e.alku)); e.kayrat !== 'teemat' && q.set('kayrat', e.kayrat);
     e.tasoitus || q.set('tasoitus', '0');
     e.valitut !== null && q.set('valitut', e.valitut.length ? e.valitut.join('|') : '-');
     e.vuosi !== null && q.set('vuosi', String(e.vuosi));
@@ -324,88 +305,25 @@ function derive() {
   const d = erikseen ? (D.sep[sepKey] ??= ze(others)) : [];
   const m = a => tasoitus ? se(a) : a;
   const col = id => colorOf(u.findIndex(t => t.id === id));
-  const g = [...u].sort((a, b) => Math.abs(ue(b.arvot)?.v ?? 0) - Math.abs(ue(a.arvot)?.v ?? 0));
+  const start = t => { const i = t.arvot.findIndex(v => v != null); return i < 0 ? null : F0 + i; };
+  const vis = u.filter(t => { const s0 = start(t); return s0 != null && s0 <= alku + TOL; });
+  const g = [...vis].sort((a, b) => Math.abs(ue(b.arvot)?.v ?? 0) - Math.abs(ue(a.arvot)?.v ?? 0));
   const first = g[0]?.id;
-  const v = (S.valitut ?? []).filter(id => u.some(t => t.id === id));
+  const v = (S.valitut ?? []).filter(id => vis.some(t => t.id === id));
   const dflt = S.valitut === null || (S.valitut.length > 0 && v.length === 0);
-  const sel = dflt ? (S.valitut === null && !D.touched ? T(u) : (first ? [first] : [])) : v;
+  const sel = dflt ? (S.valitut === null && !D.touched ? (kayrat === 'teemat' && vis.some(t => t.id === OLETUS) ? [OLETUS] : T(vis)) : (first ? [first] : [])) : v;
   if (dflt || v.length !== (S.valitut ?? []).length) S.valitut = sel;
-  const selK = u.filter(t => sel.includes(t.id));
-  const C = Math.max(alku, ...u.map(t => ue(t.arvot)?.vuosi ?? alku));
+  const selK = vis.filter(t => sel.includes(t.id));
+  const C = Math.max(alku, ...vis.map(t => ue(t.arvot)?.vuosi ?? alku));
   const clampY = y => Math.min(C, Math.max(alku, y));
   const peaks = je(selK, alku);
   const big = peaks.reduce((a, t) => !a || Math.abs(t.d) > Math.abs(a.d) ? t : a, null);
   const w = clampY(S.vuosi ?? big?.vuosi ?? C);
   let far = null;
-  for (const t of u) { const l = ue(t.arvot); l && (!far || Math.abs(l.v) > Math.abs(far.v)) && (far = {k: t, ...l}); }
-  return {u, d, m, col, g, sel, selK, C, clampY, peaks, w, erikseen, far, others};
+  for (const t of vis) { const l = ue(t.arvot); l && (!far || Math.abs(l.v) > Math.abs(far.v)) && (far = {k: t, ...l}); }
+  return {u, vis, d, m, col, g, sel, selK, C, clampY, peaks, w, erikseen, far, others};
 }
 const at = (arr, y) => arr[y - F0] ?? null;
-
-/* ---------------- hero ---------------- */
-function aurora() {
-  const c = $('#aurora'), x = c.getContext('2d');
-  let W, H, t0 = performance.now();
-  const blobs = [
-    {c: [34, 211, 238], r: .55, sx: .13, sy: .09, ox: .2, oy: .25},
-    {c: [139, 92, 246], r: .6, sx: .07, sy: .11, ox: .75, oy: .2},
-    {c: [16, 185, 129], r: .45, sx: .1, sy: .06, ox: .5, oy: .5},
-    {c: [255, 155, 66], r: .35, sx: .05, sy: .08, ox: .85, oy: .7},
-  ];
-  const rs = () => { W = c.width = c.offsetWidth * .5; H = c.height = c.offsetHeight * .5; };
-  rs(); addEventListener('resize', rs);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fr(now) {
-    const t = (now - t0) / 1000;
-    x.fillStyle = '#060a14'; x.fillRect(0, 0, W, H);
-    x.globalCompositeOperation = 'lighter';
-    for (const b of blobs) {
-      const cx = W * (b.ox + .18 * Math.sin(t * b.sx * 2 + b.ox * 6)), cy = H * (b.oy + .14 * Math.cos(t * b.sy * 2 + b.oy * 5));
-      const R = Math.max(W, H) * b.r;
-      const gr = x.createRadialGradient(cx, cy, 0, cx, cy, R);
-      gr.addColorStop(0, `rgba(${b.c},.32)`); gr.addColorStop(1, `rgba(${b.c},0)`);
-      x.fillStyle = gr; x.fillRect(0, 0, W, H);
-    }
-    // aurora ribbons
-    for (let k = 0; k < 3; k++) {
-      x.beginPath();
-      for (let i = 0; i <= 60; i++) {
-        const px = i / 60 * W, py = H * (.28 + k * .08) + Math.sin(i * .18 + t * (.3 + k * .1) + k) * H * .06 + Math.sin(i * .05 - t * .2) * H * .05;
-        i ? x.lineTo(px, py) : x.moveTo(px, py);
-      }
-      x.strokeStyle = k === 1 ? 'rgba(139,92,246,.10)' : 'rgba(34,211,238,.10)'; x.lineWidth = H * .07; x.stroke();
-    }
-    x.globalCompositeOperation = 'source-over';
-    if (!reduce) requestAnimationFrame(fr);
-  }
-  requestAnimationFrame(fr);
-}
-function heroLine(R) {
-  const svg = $('#heroLine'), W = 1000, H = 300;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const top = [...R.g].slice(0, 5);
-  let out = `<defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="${UP}" stop-opacity="0"/><stop offset=".25" stop-color="${UP}"/><stop offset=".75" stop-color="#a78bfa"/><stop offset="1" stop-color="${DOWN}"/></linearGradient><filter id="hgl"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
-  out += `<line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 6"/>`;
-  top.forEach((t, i) => {
-    const a = se(t.arvot), pts = [];
-    a.forEach((v, j) => { const y = F0 + j; if (v != null && y >= 1900) pts.push({x: (y - 1900) / (P1 - 1900) * W, y: H / 2 - v * H * .42}); });
-    const d = Ke(pts);
-    out += `<path d="${d}" fill="none" stroke="url(#hg)" stroke-width="${i ? 1.2 : 3}" opacity="${i ? .35 : .9}" pathLength="1" class="draw" style="animation-delay:${.3 + i * .2}s;animation-duration:3s" ${i ? '' : 'filter="url(#hgl)"'}/>`;
-    if (!i) out += `<path d="${d}" fill="none" stroke="url(#hg)" stroke-width="1.6" pathLength="1" class="draw" style="animation-delay:.3s;animation-duration:3s"/>`;
-  });
-  svg.innerHTML = out;
-}
-function kpis(R) {
-  const ev = Ve.length, sar = new Set(R.u.flatMap(t => t.sarjat.map(s => s.id))).size;
-  const ln = $('#ledeN'); if (ln && S.kayrat === 'teemat') ln.textContent = `${R.u.length} teemaa ja ${sar} tilastosarjaa`;
-  const far = R.far;
-  $('#kpis').innerHTML = [
-    far ? [`<span style="color:${far.v > 0 ? UP : DOWN}">${esc(far.k.nimi)}</span>`, `Kauimpana verrokeista nyt · Suomi ${far.v > 0 ? 'ylempänä' : 'alempana'} (${far.vuosi})`] : ['–', ''],
-    [`${R.u.length}`, `${S.kayrat === 'teemat' ? 'teemaa' : 'yhdessä liikkuvaa ryhmää'} · ${sar} sarjaa`],
-    [`${ev.toLocaleString('fi-FI')}`, 'kriisiä, päätöstä, lakia ja muutosta aika-akselilla'],
-    [`${be.length}`, 'hallitusta aikajanalla'],
-  ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
-}
 
 /* ---------------- controls ---------------- */
 function controls(R) {
@@ -425,7 +343,7 @@ $('#controls').addEventListener('click', e => {
   else if (a === 'm4') set({maat: ['FIN', 'SWE', 'DNK', 'NOR']});
   else if (a === 'erik') set({erikseen: !S.erikseen, kayrat: 'teemat'});
   else if (a === 'tas') set({tasoitus: !S.tasoitus});
-  else if (a[0] === 'a') set({alku: +a.slice(1), vuosi: null});
+  else if (a[0] === 'a') set({alku: +a.slice(1), vuosi: null, valitut: (S.valitut ?? []).length ? S.valitut : null});
 });
 
 /* ---------------- side list ---------------- */
@@ -444,12 +362,14 @@ function side(R) {
     return `<li class="titem ${on ? 'on' : ''}" data-id="${esc(t.id)}" style="color:${on ? c : ''}" title="${esc(t.nimi)}: ${t.sarjat.length} sarjaa" role="checkbox" aria-checked="${on}" tabindex="0"><span class="dot" style="background:${on ? c : ''}"></span><span class="nm" style="color:${on ? '#fff' : ''}">${esc(t.nimi)}</span>${spark(R.m(t.arvot), S.alku, c, on)}</li>`;
   }).join('');
   const peaks = R.peaks.length ? `<h3 style="margin-top:18px">Suurimmat muutokset</h3><div class="peaks">${R.peaks.map(p => `<button class="peak" data-y="${p.vuosi}" aria-pressed="${R.w === p.vuosi}"><i style="background:${R.col(p.id)}"></i>${p.vuosi} ${p.d > 0 ? '↑' : '↓'}</button>`).join('')}</div>` : '';
-  $('#side').innerHTML = `${tabs}<h3>Järjestys: suurin ero nyt ensin</h3><ul class="tlist">${li}</ul><div class="links"><button data-x="top">Erottuvimmat 4</button><button data-x="clr">Tyhjennä</button></div>${peaks}`;
+  const nimi = S.kayrat === 'teemat' ? 'teemaa' : 'ryhmää', piilo = R.u.length - R.vis.length;
+  const fnote = `<p class="fnote"><b>${R.vis.length}/${R.u.length}</b> ${nimi}, joiden aineisto alkaa viimeistään ${S.alku + TOL}.${piilo ? ` ${piilo} myöhemmin alkavaa piilotettu – valitse myöhempi alkuvuosi yläpalkista.` : ''}</p>`;
+  $('#side').innerHTML = `${tabs}${fnote}<h3>Järjestys: suurin ero nyt ensin</h3><ul class="tlist">${li}</ul><div class="links"><button data-x="top">Erottuvimmat 4</button><button data-x="clr">Tyhjennä</button></div>${peaks}`;
 }
 $('#side').addEventListener('click', e => {
   const k = e.target.closest('[data-k]'); if (k) return set({kayrat: k.dataset.k, valitut: null, erikseen: k.dataset.k === 'ryhmat' ? false : S.erikseen});
   const it = e.target.closest('.titem'); if (it) return toggleSel(it.dataset.id);
-  const x = e.target.closest('[data-x]'); if (x) return set({valitut: x.dataset.x === 'top' ? T(D.u) : []});
+  const x = e.target.closest('[data-x]'); if (x) return set({valitut: x.dataset.x === 'top' ? T(R0.vis) : []});
   const p = e.target.closest('.peak'); if (p) return setYear(+p.dataset.y);
 });
 $('#side').addEventListener('keydown', e => { const it = e.target.closest('.titem'); if (it && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleSel(it.dataset.id); } });
@@ -626,90 +546,6 @@ $('#detail').addEventListener('click', e => {
   if (e.target.closest('#play')) return playing ? stopPlay() : startPlay();
 });
 
-/* ---------------- heatmap ---------------- */
-let HM = null;
-function heat(R) {
-  const cv = $('#heat'), W = cv.parentElement.clientWidth - 32, rows = R.g, alku = S.alku, n = P1 - alku + 1;
-  const LW = Math.min(190, Math.max(110, W * .16)), rh = W < 600 ? 18 : 24, top = 24, H = top + rows.length * rh + 4;
-  const dpr = devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
-  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
-  const cw = (W - LW - 8) / n;
-  HM = {LW, rh, top, cw, rows, alku, W, H};
-  const lerp = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-  const Z = [23, 33, 59], U1 = [76, 201, 255], U2 = [210, 245, 255], D1 = [255, 155, 66], D2 = [255, 228, 196];
-  const colr = v => { const t = Math.min(1, Math.abs(v)) ** .75; const [a, b] = v >= 0 ? [U1, U2] : [D1, D2]; return `rgb(${t < .7 ? lerp(Z, a, t / .7) : lerp(a, b, (t - .7) / .3)})`; };
-  c.font = '600 12px "Source Sans 3", sans-serif'; c.textBaseline = 'middle';
-  rows.forEach((r, i) => {
-    const y = top + i * rh, on = R.sel.includes(r.id), arr = R.m(r.arvot);
-    c.fillStyle = on ? '#ffffff' : '#93a1c2'; c.textAlign = 'right';
-    let nm = r.nimi; while (c.measureText(nm).width > LW - 22 && nm.length > 4) nm = nm.slice(0, -2) + '…';
-    c.fillText(nm, LW - 16, y + rh / 2);
-    c.fillStyle = on ? R.col(r.id) : 'rgba(148,170,220,.25)'; c.beginPath(); c.arc(LW - 7, y + rh / 2, 3.5, 0, 7); c.fill();
-    for (let j = 0; j < n; j++) {
-      const v = arr[alku + j - F0];
-      c.fillStyle = v == null ? 'rgba(255,255,255,.025)' : colr(v);
-      c.fillRect(LW + j * cw, y + 1, Math.ceil(cw) + .3, rh - 2);
-    }
-    if (on) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 1; c.strokeRect(LW - .5, y + .5, n * cw + 1, rh - 1); }
-  });
-  c.fillStyle = '#5d6a8c'; c.textAlign = 'center'; c.font = '11px "Source Sans 3", sans-serif';
-  const step = n > 120 ? 25 : n > 60 ? 10 : 5;
-  for (let y = Math.ceil(alku / step) * step; y <= P1; y += step) c.fillText(y, LW + (y - alku + .5) * cw, 11);
-  // year cursor
-  const xw = LW + (R.w - alku) * cw;
-  c.strokeStyle = '#fff'; c.lineWidth = 2; c.strokeRect(xw, top - 2, Math.max(2, cw), rows.length * rh + 4);
-  c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.moveTo(xw + cw / 2 - 5, top - 9); c.lineTo(xw + cw / 2 + 5, top - 9); c.lineTo(xw + cw / 2, top - 3); c.fill();
-  $('#heatnote').textContent = `${rows.length} ${S.kayrat === 'teemat' ? 'teemaa' : 'ryhmää'} · ${alku}–${P1}${S.tasoitus ? ' · tasoitettu 5 v' : ''}`;
-}
-function heatHit(e) {
-  if (!HM) return null; const r = $('#heat').getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-  const j = Math.floor((px - HM.LW) / HM.cw), i = Math.floor((py - HM.top) / HM.rh);
-  if (i < 0 || i >= HM.rows.length) return null;
-  return {row: HM.rows[i], year: j >= 0 && j <= P1 - HM.alku ? HM.alku + j : null};
-}
-const tip = $('#tip');
-$('#heat').addEventListener('pointermove', e => {
-  const h = heatHit(e); if (!h || h.year == null) { tip.classList.remove('show'); return; }
-  const v = at(R0.m(h.row.arvot), h.year);
-  tip.innerHTML = `<b>${esc(h.row.nimi)}</b> · <span class="num">${h.year}</span><br><span class="num" style="font-size:18px;font-family:var(--display);color:${v == null ? '#93a1c2' : v > 0 ? UP : DOWN}">${v == null ? 'ei arvoa' : sfmt(v, 2)}</span> <span class="k">${v == null ? '' : v > 0 ? 'Suomi ylempänä' : 'Suomi alempana'}</span><br><span class="k">${h.row.sarjat.length} sarjaa · napauta valitaksesi</span>`;
-  tip.style.left = Math.min(innerWidth - 310, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; tip.classList.add('show');
-});
-$('#heat').addEventListener('pointerleave', () => tip.classList.remove('show'));
-$('#heat').addEventListener('click', e => {
-  const h = heatHit(e); if (!h) return; stopPlay();
-  const s = S.valitut ?? [];
-  const patch = {valitut: s.includes(h.row.id) ? s : [...s, h.row.id]};
-  if (h.year != null) patch.vuosi = R0.clampY(h.year);
-  set(patch);
-});
-
-/* ---------------- mirror bars ---------------- */
-function bars(R, full) {
-  const w = R.w, box = $('#mbars');
-  $('#mbTitle').innerHTML = `Vuosi <span class="num" style="background:linear-gradient(90deg,var(--up2),#c4b5fd,var(--down2));-webkit-background-clip:text;background-clip:text;color:transparent">${w}</span>`;
-  const rows = [...R.u].map(t => ({t, v: at(R.m(t.arvot), w)})).sort((a, b) => (b.v ?? -9) - (a.v ?? -9));
-  if (full || !box.querySelector('.mb-row')) {
-    box.innerHTML = `<div class="mb-axis"><span></span><div><span class="l">← Suomi alempana</span><span>verrokkien taso</span><span class="r">Suomi ylempänä →</span></div><span></span></div>` +
-      R.u.map(t => `<div class="mb-row" data-id="${esc(t.id)}"><div class="mb-name">${esc(t.nimi)}</div><div class="mb-track"><div class="mb-bar"></div></div><div class="mb-v num"></div></div>`).join('');
-  }
-  const els = {}; box.querySelectorAll('.mb-row').forEach(el => els[el.dataset.id] = el);
-  rows.forEach(({t, v}, i) => {
-    const el = els[t.id]; if (!el) return;
-    el.style.order = i; el.classList.toggle('on', R.sel.includes(t.id));
-    const b = el.querySelector('.mb-bar'), c = R.col(t.id);
-    if (v == null) { b.style.left = '50%'; b.style.width = '0'; }
-    else if (v >= 0) { b.style.left = '50%'; b.style.width = (v * 50) + '%'; b.style.background = `linear-gradient(90deg,${UP}33,${UP})`; }
-    else { b.style.left = (50 + v * 50) + '%'; b.style.width = (-v * 50) + '%'; b.style.background = `linear-gradient(90deg,${DOWN},${DOWN}33)`; }
-    b.style.boxShadow = R.sel.includes(t.id) ? `0 0 14px ${v >= 0 ? UP : DOWN}` : 'none';
-    el.querySelector('.mb-name').style.borderRight = R.sel.includes(t.id) ? `3px solid ${c}` : '3px solid transparent';
-    el.querySelector('.mb-name').style.paddingRight = '8px';
-    const vv = el.querySelector('.mb-v'); vv.textContent = v == null ? '–' : sfmt(v, 2); vv.style.color = v == null ? '#5d6a8c' : v > 0 ? UP : DOWN;
-  });
-  box.style.display = 'flex'; box.style.flexDirection = 'column';
-  box.querySelector('.mb-axis').style.order = -1;
-}
-$('#mbars').addEventListener('click', e => { const r = e.target.closest('.mb-row'); r && toggleSel(r.dataset.id); });
-
 /* ---------------- play ---------------- */
 function startPlay() {
   let y = R0.w >= R0.C ? S.alku : R0.w;
@@ -727,27 +563,25 @@ function render(force) {
   const full = force || sk !== structKey;
   if (full) {
     const anim = force === 'init' || sk.split('/').slice(0, 5).join() !== structKey.split('/').slice(0, 5).join() || true;
-    controls(R); side(R); chart(R, anim); kpis(R); bars(R, true);
+    controls(R); side(R); chart(R, anim);
     structKey = sk;
   } else {
-    side(R); bars(R, false);
+    side(R);
   }
-  chartDyn(R); detail(R); heat(R);
+  chartDyn(R); detail(R);
   writeURL(S);
 }
 function set(patch, quiet) { D && (D.touched = true); Object.assign(S, patch); if (!quiet) render(); }
 function setYear(y) {
   const ny = R0.clampY(y); if (ny === R0.w && S.vuosi === ny) return;
   S.vuosi = ny; const R = derive(); R0 = R;
-  chartDyn(R); detail(R); heat(R); bars(R, false);
+  chartDyn(R); detail(R);
   $('#side').querySelectorAll('.peak').forEach(p => p.setAttribute('aria-pressed', +p.dataset.y === R.w));
   writeURL(S);
 }
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const R = derive(); R0 = R; chart(R, false); chartDyn(R); heat(R); }, 150); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const R = derive(); R0 = R; chart(R, false); chartDyn(R); }, 150); });
 
-aurora();
 render('init');
-heroLine(R0);
 
 </script>
 </body>
