@@ -218,13 +218,38 @@ footer.site a{color:var(--muted)}
 .fadeArea{opacity:0;animation:fa 1.2s .5s ease forwards}@keyframes fa{to{opacity:1}}
 .pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.6;transform:scale(1.6)}}
+
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 40px;flex-wrap:wrap}
+.top .tr{max-width:720px}
+.top .lede{margin:0}
+.top .headline{margin:6px 0 0;font-size:13.5px}
+/* ---------- koko näytön tila ---------- */
+html.fit,html.fit body{height:100%;overflow:hidden}
+html.fit body{display:flex;flex-direction:column}
+html.fit .top{flex:none;padding:14px 2vw 10px;max-width:none;width:100%}
+html.fit .top .title{font-size:clamp(34px,3.4vw,52px);margin:.1em 0 0}
+html.fit .top .lede{font-size:13.5px}
+html.fit .top .headline{font-size:12.5px}
+html.fit section.block{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 2vw 14px;max-width:none;width:100%}
+html.fit .controls{position:static;flex:none;margin-bottom:10px;padding:7px 12px}
+html.fit .dash{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:12px}
+html.fit .side,html.fit .detail{position:static;max-height:none;height:100%;min-height:0}
+html.fit .stage{height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+html.fit .detail-body{min-height:0}
+html.fit footer.site{display:none}
+@media (max-height:760px){html.fit .top .lede{display:none}html.fit .top .eyebrow{display:none}html.fit .top{padding-top:10px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="eyebrow">Pohjoismainen peili · Suomi · Ruotsi · Tanska · Norja</div>
-  <h1 class="title">Suomi <em>peilissä</em></h1>
-  <p class="lede">Nolla on verrokkien taso. Ylhäällä Suomen luvut ovat suurempia, alhaalla pienempiä – ei parempia tai huonompia. Vedä kuvaa tai paina ▶ ja katso, miten erot elävät.</p>
+  <div class="tl">
+    <div class="eyebrow">Pohjoismainen peili · Suomi · Ruotsi · Tanska · Norja</div>
+    <h1 class="title">Suomi <em>peilissä</em></h1>
+  </div>
+  <div class="tr">
+    <p class="lede">Nolla on verrokkien taso. Ylhäällä Suomen luvut ovat suurempia, alhaalla pienempiä – ei parempia tai huonompia. Vedä kuvaa tai paina ▶ ja katso, miten erot elävät.</p>
+    <p class="headline" id="headline"></p>
+  </div>
 </header>
 <section class="block" id="peili">
   <div class="controls glass" id="controls"></div>
@@ -334,7 +359,8 @@ function controls(R) {
       <button class="toggle" data-act="erik" aria-pressed="${R.erikseen}" title="${S.kayrat === 'ryhmat' ? 'Vain teemakäyrille' : 'Oma viiva kullekin verrokille'}"><i></i>Kuhunkin erikseen</button></div>
     <div class="cg"><label>Alkaen</label>${seg(ALUT.map(a => ['a' + a, a]), k => k === 'a' + S.alku)}</div>
     <div class="cg"><button class="toggle" data-act="tas" aria-pressed="${S.tasoitus}" title="Viiden vuoden keskitetty keskiarvo (vain piirto)"><i></i>Tasoitus 5 v</button></div>
-    <div class="headline">${far ? `Kauimpana verrokeista nyt: <strong>${esc(far.k.nimi)}</strong>, Suomi <strong style="color:${far.v > 0 ? UP : DOWN}">${far.v > 0 ? 'ylempänä' : 'alempana'}</strong> (${far.vuosi}). Ylempänä ei tarkoita parempaa.` : ''}</div>`;
+`;
+  $('#headline').innerHTML = `${far ? `Kauimpana verrokeista nyt: <strong>${esc(far.k.nimi)}</strong>, Suomi <strong style="color:${far.v > 0 ? UP : DOWN}">${far.v > 0 ? 'ylempänä' : 'alempana'}</strong> (${far.vuosi}). Ylempänä ei tarkoita parempaa.` : ''}`;
 }
 $('#controls').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -382,7 +408,9 @@ function chart(R, full) {
   const narrow = W < 560;
   const lanes = [...fe.map(e => ({id: e.id, nimi: e.nimi, h: 26})), {id: 'jst', nimi: narrow ? 'Pankkikriisit FI · SE · DK · NO' : 'Pankkikriisit (JST): Suomi, Ruotsi, Tanska, Norja', h: 44}, {id: 'hallitus', nimi: 'Hallitukset', h: 38}];
   const LH = lanes.reduce((a, l) => a + l.h, 0);
-  const PH = Math.max(260, Math.min(470, innerHeight - 110 - 60 - LH - 60));
+  const fit = document.documentElement.classList.contains('fit'), st = svg.parentElement;
+  const avail = fit ? st.clientHeight - 16 - $('#legend').offsetHeight - (34 + 26 + LH + 8) : 0;
+  const PH = fit ? Math.max(150, avail) : Math.max(260, Math.min(470, innerHeight - 110 - 60 - LH - 60));
   const TOP = 34, L = 44, Rm = 14, alku = S.alku;
   const H = TOP + PH + 26 + LH + 8;
   const x = y => L + (y - alku) / (P1 - alku) * (W - L - Rm);
@@ -579,7 +607,9 @@ function setYear(y) {
   $('#side').querySelectorAll('.peak').forEach(p => p.setAttribute('aria-pressed', +p.dataset.y === R.w));
   writeURL(S);
 }
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const R = derive(); R0 = R; chart(R, false); chartDyn(R); }, 150); });
+const setFit = () => document.documentElement.classList.toggle('fit', innerWidth >= 1060 && innerHeight >= 600);
+setFit();
+let rz; addEventListener('resize', () => { setFit(); clearTimeout(rz); rz = setTimeout(() => { const R = derive(); R0 = R; chart(R, false); chartDyn(R); }, 150); });
 
 render('init');
 
