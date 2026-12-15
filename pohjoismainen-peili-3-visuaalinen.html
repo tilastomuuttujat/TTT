@@ -238,6 +238,10 @@ html.fit .stage{height:100%;min-height:0;overflow:hidden;display:flex;flex-direc
 html.fit .detail-body{min-height:0}
 html.fit footer.site{display:none}
 @media (max-height:760px){html.fit .top .lede{display:none}html.fit .top .eyebrow{display:none}html.fit .top{padding-top:10px}}
+.showall{display:block;margin:10px 0 0;background:none;border:0;padding:0;color:var(--up2);font-size:12.5px;border-bottom:1px dashed rgba(155,231,255,.4)}
+.showall:hover{color:#fff}
+.drivers.all li{border-top:1px solid var(--line);padding:4px 0}
+.drivers li.na{color:var(--dim)}
 </style>
 </head>
 <body>
@@ -313,7 +317,7 @@ function writeURL(e) {
     try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch {}
   }, 250);
 }
-let S = readURL(), tab = 'kayrat', hover = null, expanded = {}, playing = null;
+let S = readURL(), tab = 'kayrat', hover = null, expanded = {}, allSer = {}, playing = null;
 
 /* ---------------- derived ---------------- */
 let D = null, lastKey = '';
@@ -543,12 +547,14 @@ function detail(R) {
   if (tab === 'kayrat') {
     const pt = R.selK.map(k => ({k, m: Oe(k.arvot, w), tav: Ae(k.arvot, w)})).sort((a, b) => (b.m ? Math.abs(b.m.d) : -1) - (a.m ? Math.abs(a.m.d) : -1));
     body = pt.length ? `<p class="note">Muutos: ${w - 5}–${w - 1} → ${w + 1}–${w + 5}, vuosittaisista arvoista.</p>` + pt.map(({k, m, tav}, i) => {
-      const v = at(k.arvot, w), c = R.col(k.id), dr = m && i < 3 ? Me(k.sarjat, S.maat, w) : [];
+      const v = at(k.arvot, w), c = R.col(k.id), all = !!allSer[k.id], dr = all ? Me(k.sarjat, S.maat, w, Infinity) : m && i < 3 ? Me(k.sarjat, S.maat, w) : [], nos = all ? k.sarjat.filter(x => !dr.some(e => e.s === x)) : [];
       const gl = v == null ? '' : v >= 0 ? `left:50%;width:${v * 50}%;background:linear-gradient(90deg,${UP}55,${UP})` : `left:${50 + v * 50}%;width:${-v * 50}%;background:linear-gradient(90deg,${DOWN},${DOWN}55)`;
       const per = R.erikseen ? `<p class="chg num" style="margin:0 0 4px">${R.d.map(({maa, kayrat}) => { const r = at(kayrat.find(t => t.id === k.id)?.arvot ?? [], w); return `${Le[maa]} ${r == null ? '–' : sfmt(r, 2)}`; }).join(' · ')}</p>` : '';
       return `<div class="ccard"><div class="top"><i style="background:${c};box-shadow:0 0 10px ${c}"></i><strong>${esc(k.nimi)}</strong><span class="val num" style="color:${v == null ? '' : v > 0 ? UP : DOWN}">${v == null ? '–' : sfmt(v, 2)}</span></div><div class="gauge"><b style="${gl}"></b></div>${per}` +
         (m ? `<div class="chg num">${sfmt(m.ennen, 2)} → ${sfmt(m.jalkeen, 2)} ${tav !== null && tav >= .8 ? `<span class="rare">nopeampi kuin ${Math.round(100 * tav)} % käyrän muutoksista</span>` : '· tavallista vaihtelua'}</div>` : '<div class="chg">Muutosta ei voi laskea (liian vähän havaintoja).</div>') +
-        (dr.length ? `<ul class="drivers">${dr.map(e => `<li><span title="${esc(e.s.nimi)}">${esc(e.s.nimi)}</span><span class="num" style="color:${e.d > 0 ? UP : DOWN}">${e.d > 0 ? '↑' : '↓'} ${fmt(Math.abs(e.d), 2)}</span></li>`).join('')}</ul>` : '') + `</div>`;
+        (all ? `<p class="note" style="margin:10px 0 2px">Kaikki ${k.sarjat.length} sarjaa, suurin muutos ensin</p>` : '') +
+        (dr.length || nos.length ? `<ul class="drivers${all ? ' all' : ''}">${dr.map(e => `<li><span title="${esc(e.s.nimi)}">${esc(e.s.nimi)}</span><span class="num" style="color:${e.d > 0 ? UP : DOWN}">${e.d > 0 ? '↑' : '↓'} ${fmt(Math.abs(e.d), 2)}</span></li>`).join('')}${nos.map(x => `<li class="na"><span title="${esc(x.nimi)}">${esc(x.nimi)}</span><span title="Liian vähän havaintoja vuoden ${w} ympärillä">–</span></li>`).join('')}</ul>` : '') +
+        (k.sarjat.length ? `<button class="showall" data-all="${esc(k.id)}" aria-expanded="${all}">${all ? 'Näytä vähemmän' : `Näytä kaikki ${k.sarjat.length} sarjaa`}</button>` : '') + `</div>`;
     }).join('') : '<p class="note">Valitse vähintään yksi käyrä vasemmalta.</p>';
   } else if (tab === 'tapahtumat') {
     body = [...fe.map(e => ({id: e.id, nimi: e.nimi})), {id: 'jst', nimi: 'Pankkikriisit (JST)'}].map(g => {
@@ -570,6 +576,7 @@ function detail(R) {
 $('#detail').addEventListener('click', e => {
   const d = e.target.closest('[data-d]'); if (d) { stopPlay(); return setYear(R0.w + +d.dataset.d); }
   const t = e.target.closest('[data-t]'); if (t) { tab = t.dataset.t; return detail(R0); }
+  const sa = e.target.closest('[data-all]'); if (sa) { allSer[sa.dataset.all] = !allSer[sa.dataset.all]; return detail(R0); }
   const g = e.target.closest('[data-g]'); if (g) { expanded[g.dataset.g] = !expanded[g.dataset.g]; return detail(R0); }
   if (e.target.closest('#play')) return playing ? stopPlay() : startPlay();
 });
