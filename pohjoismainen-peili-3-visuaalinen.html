@@ -243,7 +243,7 @@ html.fit footer.site{display:none}
 .showall:hover{color:#fff}
 .drivers.all li{border-top:1px solid var(--line);padding:4px 0}
 .drivers li.na{color:var(--dim)}
-</style>
+.titem .from{font-size:10px;opacity:.6;font-weight:400;margin-left:2px}</style>
 </head>
 <body>
 <header class="top">
@@ -287,6 +287,7 @@ const {f:F0, p:P1, ce, le, se, ue, T, je, Oe, Ae, Me, Ie, Ve, xe, be, fe, Ne, Ue
 const $ = s => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
 const ALUT = [1850, 1900, 1950, 1980, 2000], ALKU0 = 1980, TOL = 5, OLETUS = 'Tulonjako';
+const rajaV = a => { const i = ALUT.indexOf(a); return (i >= 0 && i < ALUT.length - 1 ? ALUT[i + 1] - 1 : a) + TOL; };
 const fmt = (e, t = 1) => (Math.abs(e) < .5 * 10 ** -t ? 0 : e).toLocaleString('fi-FI', {minimumFractionDigits: 0, maximumFractionDigits: t}).replace('-', '−');
 const sfmt = (e, t = 1) => (e > 0 && fmt(e, t) !== '0' ? '+' : '') + fmt(e, t);
 const fix = (v, d = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d).replace('.', ',');
@@ -341,7 +342,7 @@ function derive() {
   const m = a => tasoitus ? se(a) : a;
   const col = id => colorOf(u.findIndex(t => t.id === id));
   const start = t => { const i = t.arvot.findIndex(v => v != null); return i < 0 ? null : F0 + i; };
-  const vis = u.filter(t => { const s0 = start(t); return s0 != null && s0 <= alku + TOL; });
+  const vis = u.filter(t => { const s0 = start(t); return s0 != null && s0 <= rajaV(alku); });
   const g = [...vis].sort((a, b) => Math.abs(ue(b.arvot)?.v ?? 0) - Math.abs(ue(a.arvot)?.v ?? 0));
   const first = g[0]?.id;
   const v = (S.valitut ?? []).filter(id => vis.some(t => t.id === id));
@@ -356,7 +357,7 @@ function derive() {
   const w = clampY(S.vuosi ?? big?.vuosi ?? C);
   let far = null;
   for (const t of vis) { const l = ue(t.arvot); l && (!far || Math.abs(l.v) > Math.abs(far.v)) && (far = {k: t, ...l}); }
-  return {u, vis, d, m, col, g, sel, selK, C, clampY, peaks, w, erikseen, far, others};
+  return {u, vis, start, d, m, col, g, sel, selK, C, clampY, peaks, w, erikseen, far, others};
 }
 const at = (arr, y) => arr[y - F0] ?? null;
 
@@ -395,11 +396,11 @@ function side(R) {
   const tabs = `<div class="seg" style="margin-bottom:10px"><button data-k="teemat" aria-pressed="${S.kayrat === 'teemat'}">Teemat</button><button data-k="ryhmat" aria-pressed="${S.kayrat === 'ryhmat'}">Yhdessä liikkuvat</button></div>`;
   const li = R.g.map(t => {
     const on = R.sel.includes(t.id), c = R.col(t.id);
-    return `<li class="titem ${on ? 'on' : ''}" data-id="${esc(t.id)}" style="color:${on ? c : ''}" title="${esc(t.nimi)}: ${t.sarjat.length} sarjaa" role="checkbox" aria-checked="${on}" tabindex="0"><span class="dot" style="background:${on ? c : ''}"></span><span class="nm" style="color:${on ? '#fff' : ''}">${esc(t.nimi)}</span>${spark(R.m(t.arvot), S.alku, c, on)}</li>`;
+    return `<li class="titem ${on ? 'on' : ''}" data-id="${esc(t.id)}" style="color:${on ? c : ''}" title="${esc(t.nimi)}: ${t.sarjat.length} sarjaa" role="checkbox" aria-checked="${on}" tabindex="0"><span class="dot" style="background:${on ? c : ''}"></span><span class="nm" style="color:${on ? '#fff' : ''}">${esc(t.nimi)}${R.start(t) > S.alku + TOL ? `<small class="from"> alk. ${R.start(t)}</small>` : ''}</span>${spark(R.m(t.arvot), S.alku, c, on)}</li>`;
   }).join('');
   const peaks = R.peaks.length ? `<h3 style="margin-top:18px">Suurimmat muutokset</h3><div class="peaks">${R.peaks.map(p => `<button class="peak" data-y="${p.vuosi}" aria-pressed="${R.w === p.vuosi}"><i style="background:${R.col(p.id)}"></i>${p.vuosi} ${p.d > 0 ? '↑' : '↓'}</button>`).join('')}</div>` : '';
   const nimi = S.kayrat === 'teemat' ? 'teemaa' : 'ryhmää', piilo = R.u.length - R.vis.length;
-  const fnote = `<p class="fnote"><b>${R.vis.length}/${R.u.length}</b> ${nimi}, joiden aineisto alkaa viimeistään ${S.alku + TOL}.${piilo ? ` ${piilo} myöhemmin alkavaa piilotettu – valitse myöhempi alkuvuosi yläpalkista.` : ''}</p>`;
+  const fnote = `<p class="fnote"><b>${R.vis.length}/${R.u.length}</b> ${nimi}, joiden aineisto alkaa viimeistään ${rajaV(S.alku)}. ”alk.” kertoo, mistä vuodesta teeman käyrä alkaa.${piilo ? ` ${piilo} myöhemmin alkavaa piilotettu – valitse myöhempi alkuvuosi yläpalkista.` : ''}</p>`;
   $('#side').innerHTML = `${tabs}${fnote}<h3>Järjestys: suurin ero nyt ensin</h3><ul class="tlist">${li}</ul><div class="links"><button data-x="top">Erottuvimmat 4</button><button data-x="clr">Tyhjennä</button></div>${peaks}`;
 }
 $('#side').addEventListener('click', e => {
