@@ -287,7 +287,7 @@ const {f:F0, p:P1, ce, le, se, ue, T, je, Oe, Ae, Me, Ie, Ve, xe, be, fe, Ne, Ue
 const $ = s => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
 const ALUT = [1850, 1900, 1950, 1980, 2000], ALKU0 = 1980, TOL = 5, OLETUS = 'Tulonjako';
-const rajaV = a => { const i = ALUT.indexOf(a); return (i >= 0 && i < ALUT.length - 1 ? ALUT[i + 1] - 1 : a) + TOL; };
+const rajaV = a => { const i = ALUT.indexOf(a); return i >= 0 && i < ALUT.length - 1 ? ALUT[i + 1] - 1 : a + TOL; };
 const fmt = (e, t = 1) => (Math.abs(e) < .5 * 10 ** -t ? 0 : e).toLocaleString('fi-FI', {minimumFractionDigits: 0, maximumFractionDigits: t}).replace('-', '−');
 const sfmt = (e, t = 1) => (e > 0 && fmt(e, t) !== '0' ? '+' : '') + fmt(e, t);
 const fix = (v, d = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d).replace('.', ',');
