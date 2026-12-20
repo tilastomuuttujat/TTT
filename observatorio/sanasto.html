@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Yhteinen sanasto · Analyysikompassi</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f0;--paper:#fffefa;--ink:#24353d;--muted:#657279;--line:#dedfd6;--accent:#286d78;--soft:#eaf1f0;font:16px/1.55 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1120px;margin:auto;padding:24px clamp(16px,4vw,48px) 60px}a{color:var(--accent)}header{border-bottom:1px solid var(--line);background:var(--paper)}header div{max-width:1120px;margin:auto;padding:14px clamp(16px,4vw,48px)}h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.12;margin:24px 0 12px}h2{font-size:1.2rem;margin:0}p{margin:8px 0}.muted{color:var(--muted);font-size:.89rem}.controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin:20px 0 12px}label{font-size:.8rem;font-weight:650;display:block}input,select{width:100%;margin-top:5px;font:inherit;color:var(--ink);border:1px solid var(--line);background:white;border-radius:8px;min-height:44px;padding:8px}a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #176a9b;outline-offset:3px}.entry{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:12px;scroll-margin-top:12px}.entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.chip{font-size:.75rem;color:var(--accent);background:var(--soft);border-radius:20px;padding:3px 9px}.id{font:.78rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere;color:var(--muted)}.mapping{border-top:1px solid var(--line);padding:10px 0 4px;overflow-wrap:anywhere}.mapping p{margin:4px 0}summary{cursor:pointer;font-weight:650;margin-top:10px;font-size:.88rem}details{margin-top:12px}.legend{border-left:3px solid var(--accent);padding:6px 12px;background:var(--soft);font-size:.85rem}.legend summary{margin:0}.clear{font-size:.86rem}#results{margin-top:15px}.note{font-size:.85rem;color:var(--muted)}@media(max-width:650px){.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.entry{padding:14px}}
+</style></head>
+<body><header><div><a id="back" href="index.html">← Analyysikompassi</a></div></header><main>
+<h1>Yhteinen sanasto</h1><p>Teemat, aikakaudet, alueet, mittarit ja avainkäsitteet yhdistävät Atlaksen aineistoja. Alkuperäiset tunnisteet ja laskentaperusteet säilyvät.</p>
+<details class="legend"><summary>Miten lähdekohdistuksia tulkitaan?</summary><p><strong>Sama tunniste tai nimellinen rajaus</strong> (exact): lähteen nimike tai rajaus vastaa yhteistä tunnistetta, ei todennettu aineistojen tilastollinen vastaavuus. <strong>Laajempi / suppeampi:</strong> lähteen käsite on laajempi tai suppeampi kuin yhteinen käsite. <strong>Liittyvä:</strong> temaattinen yhteys, ei syy-yhteys. <strong>Lähdesarja:</strong> nimetty lähdesarja. <strong>Sama mittariperhe:</strong> käsitteellisesti läheinen sarja; yksikkö, väestö, ajanjakso ja menetelmä on tarkistettava ennen vertailua.</p></details>
+<div class="controls"><label>Hae sanastosta<input id="search" type="search" placeholder="Esim. syntyvyys, MK02, gm_tfr"></label><label>Tunnistetyyppi<select id="type"><option value="">Kaikki</option><option value="theme">Teemat</option><option value="period">Aikakaudet</option><option value="region">Maakunnat</option><option value="country">Maat</option><option value="metric">Mittarit</option><option value="concept">Avainkäsitteet</option></select></label><label>Lähde<select id="source"><option value="">Kaikki lähteet</option></select></label></div>
+<p id="count" class="muted" aria-live="polite"></p><a id="clear" class="clear" href="sanasto.html">Tyhjennä rajaukset</a>
+<div id="results"></div><noscript>Sanaston haku tarvitsee JavaScriptin. <a href="sanasto.js">Avaa sanastotiedosto.</a></noscript>
+<p id="version" class="note"></p></main><script src="sanasto.js"></script><script>
+'use strict';
+const v=ATLAS_VOCABULARY,$=id=>document.getElementById(id);
+const types={theme:'Teema',period:'Aikakausi',region:'Maakunta',country:'Maa',metric:'Mittari',concept:'Avainkäsite'};
+const relation={exact:'Sama nimike tai rajaus',broader:'Lähde laajempi',narrower:'Lähde suppeampi',related:'Liittyvä', 'source-series':'Lähdesarja','same-family':'Sama mittariperhe'};
+const entries=[...v.themes,...v.periods,...v.regions,...v.countries,...v.metrics,...v.concepts];
+const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
+const params=new URLSearchParams(location.search);
+const focus=entries.find(x=>x.id===params.get('id'));
+$('search').value=params.get('q')||'';
+$('type').value=focus?focus.id.split(':')[0]:(types[params.get('type')]?params.get('type'):'');
+for(const [id,s] of Object.entries(v.sources)){const o=el('option',s.repo+' · '+s.path);o.value=id;$('source').append(o)}
+$('source').value=v.sources[params.get('source')]?params.get('source'):'';
+const normalize=s=>String(s).toLocaleLowerCase('fi').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function render(selected=''){
+ const query=normalize($('search').value).trim(),type=$('type').value,source=$('source').value;
+ const matches=entries.filter(e=>{const ms=v.mappings.filter(m=>m.id===e.id);return (!selected||e.id===selected)&&(!type||e.id.startsWith(type+':'))&&(!source||ms.some(m=>m.source===source))&&(!query||normalize([e.id,e.label,e.description,e.unit,e.theme,...ms.flatMap(m=>[m.localId,m.localLabel,m.note,v.sources[m.source].repo])].join(' ')).includes(query))});
+ $('count').textContent=matches.length+' / '+entries.length+' tunnistetta · '+v.mappings.length+' lähdekohdistusta yhteensä';$('results').replaceChildren();
+ for(const e of matches){const type=e.id.split(':')[0],card=el('article',undefined,'entry'),head=el('div',undefined,'entry-head');head.append(el('h2',e.label),el('span',types[type],'chip'));card.append(head,el('div',e.id,'id'));
+ if(e.start)card.append(el('p',e.start+'–'+e.end+(e.status==='scenario-window'?' · skenaarioikkuna':' · historiallinen tutkimusikkuna')));
+ if(e.unit)card.append(el('p','Yksikkö: '+e.unit));
+ if(e.description)card.append(el('p',e.description));
+ if(e.status==='working-definition')card.append(el('p','Atlaksen työmääritys; ei vahvistettu lähteen määritelmä.','note'));
+ if(e.theme){const t=v.themes.find(t=>t.id===e.theme);const a=el('a',t.label);a.href='?type=theme&id='+encodeURIComponent(t.id);card.append(a)}
+ if(type==='theme'||type==='period'||type==='region'){const a=el('a','Käytä kompassissa');const p=new URLSearchParams();if(type==='theme')p.set('teema',e.slug);if(type==='region')p.set('maakunta',e.slug);if(type==='period'){p.set('alku',e.start);p.set('loppu',e.end)}a.href='index.html?'+p;const row=el('p');row.append(a);card.append(row)}
+ const maps=v.mappings.filter(m=>m.id===e.id&&(!source||m.source===source));if(maps.length){const detail=el('details');detail.open=Boolean(selected);detail.append(el('summary',maps.length+' lähdekohdistusta'));for(const m of maps){const box=el('div',undefined,'mapping'),s=v.sources[m.source],a=el('a',s.repo+' · '+s.path);a.href=s.url;box.append(a,el('p',m.localLabel),el('div',m.localId,'id'),el('p',relation[m.relation]+' · '+m.note,'note'));detail.append(box)}card.append(detail)}else card.append(el('p','Ei vielä lähdekohdistuksia.','note'));
+ $('results').append(card)}
+ if(!matches.length)$('results').append(el('p','Ei hakua vastaavia tunnisteita.'));
+}
+for(const id of ['search','type','source'])$(id).addEventListener(id==='search'?'input':'change',()=>{render();const p=new URLSearchParams();if($('search').value)p.set('q',$('search').value);if($('type').value)p.set('type',$('type').value);if($('source').value)p.set('source',$('source').value);history.replaceState(null,'',location.pathname+(p.size?'?'+p:''))});
+$('version').textContent='Sanasto '+v.version+' · '+v.updated+' · Ensimmäinen kohdistusversio, ei kattavuus- tai vertailukelpoisuustodistus.';
+render(focus?.id||'');
+</script></body></html>

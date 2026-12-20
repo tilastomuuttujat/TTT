@@ -1,8 +1,8 @@
 'use strict';
 // Yhteinen tutkimuskonteksti. Välitä vain kohdekoodissa todetut parametrit.
 const ATLAS_CONTEXT = (() => {
-const THEMES=[["","Kaikki teemat"],["vaesto","Väestö"],["syntyvyys","Syntyvyys"],["muuttoliike","Muuttoliike"],["kaupungistuminen","Kaupungistuminen"],["tyo","Työ ja työllisyys"],["tuotanto","Tuotanto"],["talous","Talous"],["tulot","Tulonjako"],["asuminen","Asuminen"],["julkinen","Julkinen talous"],["verotus","Verotus"],["koulutus","Koulutus"],["hyvinvointi","Hyvinvointi ja hoiva"],["instituutiot","Instituutiot ja luottamus"],["kulttuuri","Kulttuuri"],["energia","Energia"],["teknologia","Teknologia"],["ennusteet","Väestöennusteet"]];
-const REGIONS=[["","Ei aluerajausta"],["MK21","Ahvenanmaa"],["MK09","Etelä-Karjala"],["MK14","Etelä-Pohjanmaa"],["MK10","Etelä-Savo"],["MK18","Kainuu"],["MK05","Kanta-Häme"],["MK16","Keski-Pohjanmaa"],["MK13","Keski-Suomi"],["MK08","Kymenlaakso"],["MK19","Lappi"],["MK06","Pirkanmaa"],["MK15","Pohjanmaa"],["MK12","Pohjois-Karjala"],["MK17","Pohjois-Pohjanmaa"],["MK11","Pohjois-Savo"],["MK07","Päijät-Häme"],["MK04","Satakunta"],["MK01","Uusimaa"],["MK02","Varsinais-Suomi"]];
+const THEMES=[["","Kaikki teemat"],...ATLAS_VOCABULARY.themes.map(t=>[t.slug,t.label])];
+const REGIONS=[["","Ei aluerajausta"],...ATLAS_VOCABULARY.regions.map(r=>[r.slug,r.label])];
 const PEERS=[["","Kohteen oletus"],["se-dk","Ruotsi + Tanska"],["se-dk-no","Ruotsi + Tanska + Norja"]];
 const DEFAULT={theme:"",from:1990,to:2025,region:"",peers:""};
 const keys=["theme","from","to","region","peers"];

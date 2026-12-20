@@ -52,5 +52,11 @@ Sovitettu avaus ei muuta kohdesovelluksen lähdekoodia. Se käyttää vain tarki
 
 Kohteita 11 kaikkiaan, mutta aktiivisten sovitinten määrä riippuu valitusta kontekstista. Sovellus ei väitä julkaisujen tai niiden lähdedatan olevan selaimessa varmennettuja; tarkistettu lähdekoodin tulkinta ja ohjelmallisesti tuotetut linkit. `tests/catalog.test.cjs` tarkistaa myös sovittimet, kontekstin säilymisen, virheelliset vuosivälit ja yhteensopivien välineiden suodatuksen.
 
-Vaihe 4: pysyvien teema-, mittari-, aikakausi-, alue- ja avainkäsitetunnisteiden yhdenmukaistaminen repoissa. Tämän jälkeen voidaan lisätä tarkempia sovittimia ja yhteisiä tutkimuspolkuja.
+## Vaihe 4 – yhteinen sanasto
+
+`sanasto.js` sisältää versionoidun yhteisen tunnistekerroksen (teema, aikakausi, maakunta, maa, mittari ja avainkäsite). `sanasto.html` on haku- ja tarkastelunäkymä; kompassin teema- ja maakuntavalinnat luetaan samasta rekisteristä. Aikakausi valitsee vuosivälin, mutta URL-parametrit säilyvät ennallaan.
+
+Tunnisteet ovat pysyviä: `theme:syntyvyys`, `period:1946-1975`, `region:MK02`, `metric:fertility.tfr`, `concept:toimintavara`. Älä käytä nimeä avaimena äläkä vaihda vanhaa tunnistetta nimen muuttuessa. Lähteen paikallinen tunniste säilytetään `mappings`-taulukossa yhdessä lähdetiedoston kanssa. Lähdekohdistuksen suhde kuvaa lähdetermiä suhteessa yhteiseen tunnisteeseen: exact (nimike tai rajaus), broader, narrower, related, source-series tai same-family. Kohdistukset ovat toimituksellinen pilotti, eivät tilastollisen vastaavuuden todistus, kausaalisuhteita tai lähdejärjestelmien migraatio. Mittariin liittyvän vertailun edellytykset on tarkistettava lähteestä.
+
+Aikakaudet perustuvat vivid-data-visionsin theme-coverage-jaksoihin; 2026–2050 on erillinen skenaarioikkuna. Maakuntakoodit noudattavat alueellisen väestöaineiston 2026 aluejakoa. Avainkäsitteet ovat työmäärityksiä; mahdolliset ilmiölinkit eivät tarkoita lähteen omaa käsitetunnistetta. Täydentäminen: tarkista lähde-ID ja määritelmä, lisää kohdistus ja aja `node observatorio/tests/catalog.test.cjs`. Vaihe 5 voi hyödyntää yhteisiä tunnisteita tutkimuspolkujen ja päällekkäisten työkalujen jäsentämisessä.
 
