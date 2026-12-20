@@ -60,3 +60,9 @@ Tunnisteet ovat pysyviä: `theme:syntyvyys`, `period:1946-1975`, `region:MK02`, 
 
 Aikakaudet perustuvat vivid-data-visionsin theme-coverage-jaksoihin; 2026–2050 on erillinen skenaarioikkuna. Maakuntakoodit noudattavat alueellisen väestöaineiston 2026 aluejakoa. Avainkäsitteet ovat työmäärityksiä; mahdolliset ilmiölinkit eivät tarkoita lähteen omaa käsitetunnistetta. Täydentäminen: tarkista lähde-ID ja määritelmä, lisää kohdistus ja aja `node observatorio/tests/catalog.test.cjs`. Vaihe 5 voi hyödyntää yhteisiä tunnisteita tutkimuspolkujen ja päällekkäisten työkalujen jäsentämisessä.
 
+
+## Vaihe 5 – temaattiset tutkimuspolut
+
+`tutkimuspolut.js` sisältää kuusi toimituksellista tutkimuspolkua ja 33 askelta, jotka viittaavat moduuli- ja sanastotunnisteisiin. `polut.html` näyttää tutkimuskysymyksen, askelkohtaisen tarkistusohjeen, kohdevälineen, välittyvät ja välittämättä jäävät rajaukset sekä liittyvät yhteisen sanaston käsitteet. Kompassi suosittelee polkua valitun teeman tai siihen liittyvän teeman perusteella; ohjattu polku vaihtaa pääteeman valittuun tutkimusaiheeseen ja säilyttää aikavälin, maakunnan ja verrokit. Syntyvyyden alueaskel käyttää nimenomaisesti väestöä taustateemana. Simulaatiot avataan olemassa oleviin välineisiin, eivätkä ne tuota tässä käyttöliittymässä uusia ennusteita.
+
+Polun URL-parametrit: `polku`, `askel`, `valmis` ja `polkukonteksti` (normalisoidun kontekstin tunniste). Läpikäyntimerkinnät säilyvät samalla tutkimuslinkillä ja nollautuvat polun tai kontekstin vaihtuessa; ne eivät kuvaa näytön vahvuutta. Kohdevälineet eivät synkronoi tuloksia takaisin. Testi kattaa tunnisteiden eheyden, kaikki kahdeksan tarkastelusuuntaa, URL-tilan, kontekstin, etenemisen sekä polkunäkymän ohjelmallisesti. Uuden polun lisääminen ei edellytä lähdesovellusten muuttamista.

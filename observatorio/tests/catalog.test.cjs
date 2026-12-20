@@ -3,6 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const root=process.argv[2]||path.resolve(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),registry=fs.readFileSync(path.join(root,'moduulit.js'),'utf8');
 const vocab=fs.readFileSync(path.join(root,'sanasto.js'),'utf8');
+const pathsScript=fs.readFileSync(path.join(root,'tutkimuspolut.js'),'utf8');
 const contextScript=fs.readFileSync(path.join(root,'konteksti.js'),'utf8');
 const app=html.match(/<script>\s*\n([\s\S]*?)<\/script>/)[1];
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length);
@@ -12,7 +13,7 @@ elements['scope-select'].value='selected';
 const document={getElementById:id=>elements[id],createElement:t=>new El(t),createElementNS:(ns,t)=>new El(t),createTextNode:t=>t};
 const window={handlers:{},addEventListener(k,v){this.handlers[k]=v}};
 let hash='',search='';const location={pathname:'/observatorio/',get search(){return search},get hash(){return hash},set hash(v){hash=v;window.handlers.hashchange?.()}};const history={replaceState(_a,_b,url){const u=new URL(url,'https://example.test');search=u.search;hash=u.hash}};
-const ctx=vm.createContext({document,window,location,history,URLSearchParams,URL});vm.runInContext(registry+'\n'+vocab+'\n'+contextScript+'\n'+app,ctx);
+const ctx=vm.createContext({document,window,location,history,URLSearchParams,URL});vm.runInContext(registry+'\n'+vocab+'\n'+contextScript+'\n'+pathsScript+'\n'+app,ctx);
 const catalog=vm.runInContext('ATLAS_MODULES',ctx),directions=vm.runInContext('ATLAS_DIRECTIONS',ctx);
 assert.equal(directions.length,8);assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);
 assert.equal(new Set(catalog.map(x=>x.href)).size,catalog.length);
@@ -80,3 +81,17 @@ vm.runInContext(vocab+'\n'+vocabApp,vctx);assert.equal(vels.results.children.len
 vels.type.value='';vels.search.value='MK02';vels.search.handlers.input();assert.equal(vels.results.children.length,1);
 vels.search.value='___ei_tuloksia___';vels.search.handlers.input();assert.ok(vels.count.textContent.startsWith('0 /'));
 console.log('PASS: '+items.length+' canonical identifiers, '+vocabulary.mappings.length+' source mappings, periods, metric distinctions, glossary search and deep link');
+
+const pathList=vm.runInContext('ATLAS_PATHS',ctx),pathApi=vm.runInContext('ATLAS_PATH_STATE',ctx);
+assert.equal(new Set(pathList.map(p=>p.id)).size,pathList.length);
+for(const p of pathList){assert.ok(vocabulary.themes.some(t=>t.id===p.theme));assert.ok(p.steps.length>=5);assert.equal(new Set(p.steps.map(s=>s.id)).size,p.steps.length);assert.ok(p.steps.every(s=>byId(s.module)&&!byId(s.module).legacy&&s.question&&s.task&&(!s.theme||vocabulary.themes.some(t=>t.id===s.theme))));assert.ok(p.related.every(id=>items.some(x=>x.id===id)))}
+assert.equal(new Set(pathList.flatMap(p=>p.steps.map(s=>byId(s.module).direction))).size,8);
+let route=pathApi.read('?teema=syntyvyys&alku=1990&loppu=2025&maakunta=MK02&verrokit=se-dk-no');assert.equal(route.path.id,'syntyvyys');assert.equal(route.context.region,'MK02');
+route.done=['vertailu'];route.step='murros';let saved=pathApi.write('',route);let restored=pathApi.read(saved);assert.equal(restored.step,'murros');assert.equal(restored.done[0],'vertailu');assert.equal(restored.context.peers,'se-dk-no');
+let modified=new URLSearchParams(saved);modified.set('alku','2000');assert.equal(pathApi.read(modified).done.length,0);assert.equal(pathApi.read(modified).step,'vertailu');
+let switched=pathApi.choose(route,'asuminen');assert.equal(switched.context.theme,'asuminen');assert.equal(switched.context.region,'MK02');assert.equal(switched.done.length,0);assert.equal(pathApi.stepContext(route,route.path.steps.find(s=>s.id==='alue')).theme,'vaesto');assert.equal(route.context.theme,'syntyvyys');
+const pathHtml=fs.readFileSync(path.join(root,'polut.html'),'utf8');const pathApp=pathHtml.match(/<script>\s*\n([\s\S]*?)<\/script>/)[1];const pels=Object.fromEntries([...pathHtml.matchAll(/\bid="([^"]+)"/g)].map(x=>[x[1],new El(x[1])]));
+let psearch=saved;const pctx=vm.createContext({document:{getElementById:id=>pels[id],createElement:t=>new El(t)},location:{get search(){return psearch},pathname:'/polut.html'},history:{replaceState(_a,_b,url){psearch=new URL(url,'https://example.test').search}},URLSearchParams,URL});
+vm.runInContext(registry+'\n'+vocab+'\n'+contextScript+'\n'+pathsScript+'\n'+pathApp,pctx);assert.equal(pels.paths.children.length,6);assert.equal(pels.steps.children.length,6);assert.equal(pels['step-title'].textContent,route.path.steps[1].question);assert.ok(pels['open-tool'].href.includes('kohde='));
+pels.done.checked=true;pels.done.handlers.change();assert.equal(pathApi.read(psearch).done.length,2);pels.next.handlers.click();assert.equal(pathApi.read(psearch).step,'selitys');assert.ok(pels['direction-link'].href.endsWith('#mekanismit'));pels.paths.children[3].handlers.click();assert.equal(pathApi.read(psearch).path.id,'asuminen');assert.equal(pathApi.read(psearch).done.length,0);
+assert.ok(elements['path-link'].href.includes('polut.html'));console.log('PASS: '+pathList.length+' paths, '+pathList.reduce((n,p)=>n+p.steps.length,0)+' stages, all 8 directions, context, progress, step links and selection');
