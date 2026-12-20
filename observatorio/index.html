@@ -28,6 +28,24 @@ main{max-width:1450px;margin:auto;padding:clamp(22px,4vw,48px) clamp(18px,4vw,48
 .tool-meta{font-size:.68rem;color:#596b72;display:block;margin-top:6px;line-height:1.35}.tool-legacy{color:#87632d;font-weight:650}.result-heading{font-size:.85rem;margin:11px 0 1px;color:var(--selected);font-weight:700}.more-tools{width:100%;margin-top:12px;cursor:pointer}.tool:first-child{border-left:1px solid var(--line);padding-left:15px}.tool.featured{border-left:4px solid var(--selected);padding-left:12px}.empty-results{padding:18px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:.9rem}
 .wheel-choice .dir{font-size:.72em}.open-note{margin-top:13px}.description{margin-bottom:16px}
 @media(max-width:420px){.catalog-controls input[type=search],.catalog-controls select{font-size:16px}.filter-row{grid-template-columns:1fr}.search-row button{padding:8px}}
+
+.context-panel{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:16px 20px;margin-bottom:22px;box-shadow:0 6px 24px #24353d07}
+.context-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.context-head h2{margin:0;font-size:1.04rem;font-weight:650}.context-head p{margin:0;color:var(--muted);font-size:.77rem}
+.context-grid{display:grid;grid-template-columns:1.35fr .65fr .65fr 1.05fr 1.3fr;gap:10px;align-items:end}
+.context-grid label{display:flex;flex-direction:column;gap:4px;font-size:.75rem;color:var(--muted);font-weight:650}
+.context-grid input,.context-grid select{width:100%;min-width:0;min-height:44px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:.87rem}
+.context-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.context-summary{font-size:.79rem;color:var(--muted);margin:0;flex:1;min-width:210px}
+.context-buttons{display:flex;gap:8px;align-items:center}.context-buttons button{border:1px solid var(--line);border-radius:8px;padding:7px 11px;background:white;color:var(--ink);font:inherit;font-size:.77rem;font-weight:650;cursor:pointer}
+.context-buttons button:hover{border-color:var(--accent)}
+.context-error{color:#a0392c;font-size:.8rem;margin:6px 0 0}.context-error:empty{display:none}
+.context-link{display:block;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;margin-top:8px;font-size:.8rem}.context-link[hidden]{display:none}
+.context-transfer{display:block;margin-top:6px;color:#23655b;font-size:.74rem;line-height:1.4;font-weight:650}
+.context-pending,.context-note{display:block;color:var(--muted);font-size:.72rem;line-height:1.4;margin-top:3px}.context-note{color:#805b21}
+.tool-wrap{min-width:0}.tool-original{display:block;width:max-content;max-width:100%;color:var(--muted);font-size:.74rem;padding:5px 10px;text-decoration:underline;text-underline-offset:2px}.tool-original:hover{color:var(--ink)}
+@media(max-width:850px){.context-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.context-grid label:first-child{grid-column:1/-1}.context-panel{padding:14px}}
+@media(max-width:420px){.context-grid input,.context-grid select{font-size:16px}.context-summary{min-width:0}.context-buttons{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -35,6 +53,19 @@ main{max-width:1450px;margin:auto;padding:clamp(22px,4vw,48px) clamp(18px,4vw,48
 <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brandmark">TTT</span><span>Suomen rakennemuutosten atlas</span></a><a href="../index.html" class="back">← Pääsivulle</a></div></header>
 <main>
 <div class="intro"><div><p class="eyebrow">Yhteiskunnan analyysikompassi · 1850–2050</p><h1>Minkä varaan Suomi rakentuu?</h1></div><p>Valitse kysymystäsi vastaava tarkastelusuunta. Kompassi kokoaa yhteen olemassa olevat tutkimusvälineet – historiasta tilastoihin, mekanismeihin ja tulevaisuuteen.</p></div>
+<section class="context-panel" aria-labelledby="context-heading">
+<div class="context-head"><h2 id="context-heading">Yhteinen tutkimuskonteksti</h2><p>Valinnat säilyvät suunnasta toiseen ja tutkimuslinkissä.</p></div>
+<div class="context-grid">
+<label for="ctx-theme">Teema<select id="ctx-theme"></select></label>
+<label for="ctx-from">Alkuvuosi<input id="ctx-from" type="number" min="1850" max="2049" step="1" inputmode="numeric"></label>
+<label for="ctx-to">Loppuvuosi<input id="ctx-to" type="number" min="1851" max="2050" step="1" inputmode="numeric"></label>
+<label for="ctx-region">Maakunta<select id="ctx-region"></select></label>
+<label for="ctx-peers">Verrokit<select id="ctx-peers"></select></label>
+</div>
+<p id="context-error" class="context-error" role="alert"></p>
+<div class="context-foot"><p id="context-summary" class="context-summary" aria-live="polite"></p><div class="context-buttons"><button id="context-reset" type="button">Palauta oletukset</button><button id="context-share" type="button">Kopioi tutkimuslinkki</button></div></div>
+<input id="context-link" class="context-link" type="text" aria-label="Kopioitava tutkimuslinkki" readonly hidden>
+</section>
 <div class="workspace">
 <section class="wheel-card" aria-labelledby="wheel-title"><div class="section-top"><h2 id="wheel-title">Valitse tarkastelusuunta</h2><p class="hint" id="catalog-total">8 näkökulmaa</p></div>
 <div class="wheel" id="wheel" aria-label="Analyysikompassi"><svg id="wheel-svg" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="288" fill="none" stroke="#d8ddd8"/><circle cx="300" cy="300" r="120" fill="#f2f4ef" stroke="#d8ddd8"/></svg><div class="wheel-center"><span>Minkä varaan</span><strong>Suomi</strong><span>rakentuu?</span><small>1850–2050</small></div></div>
@@ -44,7 +75,7 @@ main{max-width:1450px;margin:auto;padding:clamp(22px,4vw,48px) clamp(18px,4vw,48
 <div class="catalog-controls" aria-label="Tutkimusvälineiden rajaus">
 <div class="search-row"><label for="module-search">Hae tutkimusvälineitä<input type="search" id="module-search" placeholder="Esim. syntyvyys, velka, asuminen"></label><button type="button" id="clear-search">Tyhjennä</button></div>
 <div class="filter-row"><label for="scope-select">Tarkastelusuunta<select id="scope-select"><option value="selected">Valittu suunta</option><option value="all">Kaikki suunnat</option></select></label><label for="repo-select">Repositorio<select id="repo-select"><option value="">Kaikki repot</option></select></label></div>
-<label class="check"><input type="checkbox" id="legacy-toggle"> Näytä myös vanhat kuntavisualisoinnit (toimintaa ei varmistettu)</label>
+<label class="check"><input type="checkbox" id="compatible-toggle"> Näytä vain nykyiseen kontekstiin kytkeytyvät välineet</label><label class="check"><input type="checkbox" id="legacy-toggle"> Näytä myös vanhat kuntavisualisoinnit (toimintaa ei varmistettu)</label>
 </div>
 <div id="result-status" class="results-status" role="status"></div><div id="results"></div><button class="more-tools" id="more-tools" type="button" hidden>Näytä lisää</button>
 <p class="open-note">Välineet avautuvat uuteen välilehteen. Luettelo perustuu lähdetiedostoihin ja julkaisumäärityksiin; kaikkien kohteiden selaintoimintaa ei ole varmistettu.</p>
@@ -54,11 +85,21 @@ main{max-width:1450px;margin:auto;padding:clamp(22px,4vw,48px) clamp(18px,4vw,48
 <footer class="footer"><span>Analyysivälineet voivat käyttää eri aineistoja ja tarkastelujaksoja. Ajallinen yhteys ei yksin osoita syy-yhteyttä.</span><a href="https://github.com/tilastomuuttujat/TTT/tree/main/observatorio">Lähdekoodi GitHubissa</a></footer>
 </main>
 <script src="moduulit.js"></script>
+<script src="konteksti.js"></script>
 <script>
 'use strict';
 // Moduulirekisteri: käyttäjälle näkyvät tarkastelusuunnat ovat riippumattomia repositorioista.
 const REGISTRY=ATLAS_DIRECTIONS;
 const $=id=>document.getElementById(id); const svg=$('wheel-svg');const ns='http://www.w3.org/2000/svg';const buttons=[];const paths=[];let current=1; let visibleLimit=8;
+let context=ATLAS_CONTEXT.read(location.search||"");
+function persistContext(){try{history.replaceState(null,"",(location.pathname||"")+ATLAS_CONTEXT.write(location.search||"",context)+location.hash)}catch(_){}}
+function writeContextControls(){ $('ctx-theme').value=context.theme;$('ctx-from').value=String(context.from);$('ctx-to').value=String(context.to);$('ctx-region').value=context.region;$('ctx-peers').value=context.peers; }
+function updateContextSummary(){const n=ATLAS_MODULES.filter(x=>ATLAS_CONTEXT.adapt(x,context).adapted).length;$('context-summary').textContent=ATLAS_CONTEXT.summary(context)+" · "+n+" välinettä vastaanottaa vähintään yhden valinnan"+(context.to>2025?" · vuoden 2025 jälkeinen jakso voi sisältää skenaarioita":"");}
+function contextFromControls(){const from=Number($('ctx-from').value),to=Number($('ctx-to').value);
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from<1850||to>2050||from>=to){$('context-error').textContent="Valitse nouseva vuosiväli 1850–2050. Aiempi tutkimuskonteksti on edelleen käytössä.";return false;}
+ context=ATLAS_CONTEXT.normalize({theme:$('ctx-theme').value,from,to,region:$('ctx-region').value,peers:$('ctx-peers').value});$('context-error').textContent="";$('context-link').hidden=true;persistContext();updateContextSummary();renderResults();return true}
+function options(id,rows){for(const [v,t] of rows){const o=element("option","",t);o.value=v;$(id).append(o)}}
+
 const polar=(r,a)=>[300+r*Math.sin(a*Math.PI/180),300-r*Math.cos(a*Math.PI/180)];
 const sector=(i)=>{const a=i*45-22.5,b=i*45+22.5;const u=polar(280,a),v=polar(280,b),w=polar(126,b),x=polar(126,a);return `M${u} A280 280 0 0 1 ${v} L${w} A126 126 0 0 0 ${x} Z`};
 function navigate(index){$('scope-select').value='selected';const i=(index+REGISTRY.length)%REGISTRY.length;const hash='#'+REGISTRY[i].id;if(location.hash!==hash)location.hash=hash;else render(i)}
@@ -68,29 +109,39 @@ function element(tag,cls,txt){const el=document.createElement(tag);if(cls)el.cla
 function normalize(s){return String(s).toLocaleLowerCase('fi').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function matchingModules(){
  const q=normalize($('module-search').value.trim()).split(/\s+/).filter(Boolean),repo=$('repo-select').value,all=$('scope-select').value==='all',legacy=$('legacy-toggle').checked;
- return ATLAS_MODULES.filter(x=>(all||x.direction===REGISTRY[current].id)&&(!repo||x.repo===repo)&&(legacy||!x.legacy)&&q.every(w=>normalize([x.title,x.description,x.repo,...x.tags,REGISTRY.find(d=>d.id===x.direction).name].join(' ')).includes(w)));
+ return ATLAS_MODULES.filter(x=>(all||x.direction===REGISTRY[current].id)&&(!repo||x.repo===repo)&&(legacy||!x.legacy)&&(!$("compatible-toggle").checked||ATLAS_CONTEXT.adapt(x,context).adapted)&&q.every(w=>normalize([x.title,x.description,x.repo,...x.tags,REGISTRY.find(d=>d.id===x.direction).name].join(' ')).includes(w)));
 }
 function renderResults(reset=true){
  if(reset)visibleLimit=8;
  const all=$('scope-select').value==='all', rows=matchingModules(), result=$('results'), shown=rows.slice(0,visibleLimit);const list=element('div','tools');
- $('result-status').textContent=rows.length===0?'Ei osumia':shown.length+' / '+rows.length+' välinettä';
+ $('result-status').textContent=rows.length===0?'Ei osumia':shown.length+' / '+rows.length+' välinettä · '+rows.filter(x=>ATLAS_CONTEXT.adapt(x,context).adapted).length+' kontekstiin kytkettyä';
  let last='';
  for(const x of shown){
   if(all&&last!==x.direction){last=x.direction;list.append(element('h3','result-heading',REGISTRY.find(d=>d.id===last).name))}
-  const a=element('a','tool'+(x===rows[0]&&!all&&!$('module-search').value&&!$('repo-select').value?' featured':''));a.href=x.href;a.target='_blank';a.rel='noopener';const t=element('span');
+  const a=element('a','tool'+(x===rows[0]&&!all&&!$('module-search').value&&!$('repo-select').value?' featured':''));const transfer=ATLAS_CONTEXT.adapt(x,context);a.href=transfer.url;a.target='_blank';a.rel='noopener';const t=element('span');
   t.append(element('span','tool-title',x.title),element('span','tool-desc',x.description),element('span','tool-meta'+(x.legacy?' tool-legacy':''),x.repo+(x.legacy?' · vanha, selaintesti puuttuu':'')));
-  const arrow=element('span','tool-arrow','↗');arrow.setAttribute('aria-hidden','true');a.append(t,arrow);list.append(a);
+  if(transfer.applied.length)t.append(element('span','context-transfer','Välitetään: '+transfer.applied.join(' · ')));
+  if(transfer.pending.length)t.append(element('span','context-pending','Valitse tarvittaessa kohteessa: '+transfer.pending.join(', ')));
+  for(const note of transfer.notes)t.append(element('span','context-note',note));
+  if(!transfer.adapted)t.append(element('span','context-note','Avautuu kohteen oletusnäkymässä; konteksti säilyy kompassissa.'));
+  const arrow=element('span','tool-arrow','↗');arrow.setAttribute('aria-hidden','true');a.append(t,arrow);
+  const wrap=element('div','tool-wrap');wrap.append(a);if(transfer.adapted){const original=element('a','tool-original','Avaa ilman yhteisiä rajauksia');original.href=x.href;original.target='_blank';original.rel='noopener';wrap.append(original)}list.append(wrap);
  }
- result.replaceChildren(rows.length?list:element('div','empty-results','Kokeile toista hakusanaa, repositoriota tai valitse kaikki suunnat.'));
+ result.replaceChildren(rows.length?list:element('div','empty-results','Kokeile toista hakusanaa, repositoriota tai poista yhteensopivuusrajaus. Voit myös valita kaikki suunnat.'));
  $('more-tools').hidden=shown.length>=rows.length;$('more-tools').textContent='Näytä lisää ('+Math.max(0,rows.length-shown.length)+')';
 }
 function render(i){current=i;const m=REGISTRY[i];$('detail').style.setProperty('--selected',m.color);buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));paths.forEach((p,j)=>p.classList.toggle('active',i===j));$('direction-select').value=m.id;$('counter').textContent=`${i+1} / ${REGISTRY.length}`;const c=$('detail-content');const heading=element('h2','',m.name);heading.id='detail-title';c.replaceChildren(element('p','direction',m.dir),heading,element('p','question',m.question),element('p','description',m.description));document.title=m.name+' · Analyysikompassi';renderResults()}
 $('catalog-total').textContent=REGISTRY.length+' näkökulmaa · '+ATLAS_MODULES.length+' välinettä';
 for(const repo of [...new Set(ATLAS_MODULES.map(x=>x.repo))].sort((a,b)=>a.localeCompare(b,'fi'))){const o=element('option','',repo);o.value=repo;$('repo-select').append(o)}
-$('module-search').addEventListener('input',()=>renderResults());$('scope-select').addEventListener('change',()=>renderResults());$('repo-select').addEventListener('change',()=>renderResults());$('legacy-toggle').addEventListener('change',()=>renderResults());
-$('clear-search').addEventListener('click',()=>{$('module-search').value='';$('repo-select').value='';$('scope-select').value='selected';$('legacy-toggle').checked=false;renderResults();$('module-search').focus()});
+$('module-search').addEventListener('input',()=>renderResults());$('scope-select').addEventListener('change',()=>renderResults());$('repo-select').addEventListener('change',()=>renderResults());$('legacy-toggle').addEventListener('change',()=>renderResults());$('compatible-toggle').addEventListener('change',()=>renderResults());
+$('clear-search').addEventListener('click',()=>{$('module-search').value='';$('repo-select').value='';$('scope-select').value='selected';$('legacy-toggle').checked=false;$('compatible-toggle').checked=false;renderResults();$('module-search').focus()});
 $('more-tools').addEventListener('click',()=>{visibleLimit+=8;renderResults(false)});
-$('prev').addEventListener('click',()=>navigate(current-1));$('next').addEventListener('click',()=>navigate(current+1));$('direction-select').addEventListener('change',e=>navigate(REGISTRY.findIndex(m=>m.id===e.target.value)));window.addEventListener('hashchange',()=>{$('scope-select').value='selected';render(readHash())});render(readHash());
+$('prev').addEventListener('click',()=>navigate(current-1));$('next').addEventListener('click',()=>navigate(current+1));$('direction-select').addEventListener('change',e=>navigate(REGISTRY.findIndex(m=>m.id===e.target.value)));window.addEventListener('hashchange',()=>{$('scope-select').value='selected';render(readHash())});
+options('ctx-theme',ATLAS_CONTEXT.THEMES);options('ctx-region',ATLAS_CONTEXT.REGIONS);options('ctx-peers',ATLAS_CONTEXT.PEERS);writeContextControls();
+for(const id of ['ctx-theme','ctx-from','ctx-to','ctx-region','ctx-peers'])$(id).addEventListener('change',contextFromControls);
+$('context-reset').addEventListener('click',()=>{context={...ATLAS_CONTEXT.DEFAULT};writeContextControls();contextFromControls()});
+$('context-share').addEventListener('click',async()=>{if(!contextFromControls())return;try{await navigator.clipboard.writeText(location.href);$('context-share').textContent='Linkki kopioitu';setTimeout(()=>$('context-share').textContent='Kopioi tutkimuslinkki',2200)}catch(_){const field=$('context-link');field.value=location.href;field.hidden=false;field.focus();field.select()}});
+persistContext();updateContextSummary();render(readHash());
 </script>
 </body>
 </html>

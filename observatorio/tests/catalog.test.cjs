@@ -2,6 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=process.argv[2]||path.resolve(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),registry=fs.readFileSync(path.join(root,'moduulit.js'),'utf8');
+const contextScript=fs.readFileSync(path.join(root,'konteksti.js'),'utf8');
 const app=html.match(/<script>\s*\n([\s\S]*?)<\/script>/)[1];
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length);
 class El{constructor(tag){this.tagName=tag;this.children=[];this.attrs={};this.handlers={};this.value='';this.checked=false;this.style={setProperty:(k,v)=>this.style[k]=v};this.dataset={};this.classList={add:()=>{},toggle:(k,v)=>this.attrs[k]=v}}setAttribute(k,v){this.attrs[k]=v}append(...els){this.children.push(...els)}replaceChildren(...els){this.children=els}addEventListener(k,v){this.handlers[k]=v}focus(){this.focused=true}}
@@ -9,8 +10,8 @@ const elements=Object.fromEntries(ids.map(id=>[id,new El(id)]));
 elements['scope-select'].value='selected';
 const document={getElementById:id=>elements[id],createElement:t=>new El(t),createElementNS:(ns,t)=>new El(t),createTextNode:t=>t};
 const window={handlers:{},addEventListener(k,v){this.handlers[k]=v}};
-let hash='';const location={get hash(){return hash},set hash(v){hash=v;window.handlers.hashchange?.()}};
-const ctx=vm.createContext({document,window,location});vm.runInContext(registry+'\n'+app,ctx);
+let hash='',search='';const location={pathname:'/observatorio/',get search(){return search},get hash(){return hash},set hash(v){hash=v;window.handlers.hashchange?.()}};const history={replaceState(_a,_b,url){const u=new URL(url,'https://example.test');search=u.search;hash=u.hash}};
+const ctx=vm.createContext({document,window,location,history,URLSearchParams,URL});vm.runInContext(registry+'\n'+contextScript+'\n'+app,ctx);
 const catalog=vm.runInContext('ATLAS_MODULES',ctx),directions=vm.runInContext('ATLAS_DIRECTIONS',ctx);
 assert.equal(directions.length,8);assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);
 assert.equal(new Set(catalog.map(x=>x.href)).size,catalog.length);
@@ -31,3 +32,27 @@ elements['clear-search'].handlers.click();assert.equal(elements['module-search']
 elements['scope-select'].value='all';elements['legacy-toggle'].checked=true;elements['legacy-toggle'].handlers.change();assert.equal(selected().length,catalog.length);
 elements['direction-select'].handlers.change({target:{value:'alueet'}});assert.equal(location.hash,'#alueet');assert.ok(selected().every(x=>x.direction==='alueet'));
 console.log('PASS: '+catalog.length+' unique modules, 8 directions, hash links, search, repo and scope filter, pagination, legacy filter, keyboard');
+
+const api=vm.runInContext('ATLAS_CONTEXT',ctx);
+const state={theme:'syntyvyys',from:1990,to:2025,region:'MK02',peers:'se-dk-no'};
+const query=api.write('?other=kept',state);assert.equal(new URLSearchParams(query).get('other'),'kept');assert.deepEqual(JSON.parse(JSON.stringify(api.read(query))),state);
+assert.equal(api.normalize({from:'2050',to:'1850'}).from,1990);assert.equal(api.normalize({region:'bogus'}).region,'');
+const byId=id=>catalog.find(x=>x.id===id);const testAdapt=(id,c=state)=>api.adapt(byId(id),c);
+let u=testAdapt('ttt:pohjoismainen-peili-6-visuaalinen.html');let p=new URL(u.url,'https://example.test').searchParams;assert.equal(p.get('alku'),'1980');assert.equal(p.get('vuosi'),'2025');assert.equal(p.get('mittari'),'vae_fertility_historical');assert.equal(p.get('verrokit'),'se-dk-no');assert.ok(u.pending.includes('Maakunta'));assert.ok(u.notes.some(s=>s.includes('1980')));
+u=testAdapt('muutoksen-kartta:src/routes/pohjoismainen-peili-3.tsx');p=new URL(u.url).searchParams;assert.equal(p.get('alku'),'1990');assert.equal(p.get('vuosi'),'2024');assert.equal(p.get('valitut'),'Väestö');
+u=testAdapt('ttt:alueellinen-eriytyminen.html',{...state,theme:'tyo',from:1980});p=new URLSearchParams(u.url.split('#')[1]);assert.equal(p.get('teema'),'tyo');assert.equal(p.get('maakunta'),'MK02');assert.equal(p.get('jakso'),'1990-2025');assert.ok(u.pending.includes('Verrokit'));
+u=testAdapt('muutoksen-kartta:src/routes/skanneri.tsx');p=new URL(u.url).searchParams;assert.ok(p.has('kohde'));assert.equal(p.has('a'),false);assert.equal(p.has('b'),false);
+u=testAdapt('muutoksen-kartta:src/routes/selitykset.tsx');assert.equal(new URL(u.url).searchParams.get('ilmio'),'syntyvyys');
+u=testAdapt('muutoksen-kartta:src/routes/mikroskooppi.tsx');assert.equal(new URL(u.url).searchParams.get('vuosi'),'2025');
+u=testAdapt('ttt:murrosverkosto.html');assert.equal(new URLSearchParams(u.url.split('#')[1]).get('linssi'),'sukupolvet');
+for(const id of ['ttt:atlas/murros/arviointikartta.html','ttt:atlas/murroskartta.html'])assert.equal(new URLSearchParams(testAdapt(id).url.split('#')[1]).get('y'),'1990-2025');
+u=testAdapt('ttt:murrosmatriisi-saadossimulaattori-v6.html');assert.equal(new URLSearchParams(u.url.split('#')[1]).get('f'),'2025');assert.equal(testAdapt('ttt:murrosmatriisi-saadossimulaattori-v6.html',{...state,to:2024}).adapted,false);
+u=testAdapt('ttt:simuloi.html');p=new URL(u.url,'https://example.test').searchParams;assert.equal(p.get('ls'),'2000');assert.equal(p.get('le'),'2025');assert.equal(p.get('year'),'2025');
+const unknown=catalog.find(x=>x.repo==='vivid-data-visions');assert.equal(api.adapt(unknown,state).url,unknown.href);assert.equal(api.adapt(unknown,state).adapted,false);
+const future=testAdapt('ttt:pohjoismainen-peili-6-visuaalinen.html',{...state,from:2030,to:2050});p=new URL(future.url,'https://example.test').searchParams;assert.equal(p.has('vuosi'),false);assert.equal(p.has('alku'),false);
+elements['ctx-theme'].value='syntyvyys';elements['ctx-from'].value='1990';elements['ctx-to'].value='2025';elements['ctx-region'].value='MK02';elements['ctx-peers'].value='se-dk-no';elements['ctx-theme'].handlers.change();
+assert.equal(new URLSearchParams(location.search).get('teema'),'syntyvyys');assert.equal(new URLSearchParams(location.search).get('maakunta'),'MK02');
+buttons[1].handlers.click();assert.equal(new URLSearchParams(location.search).get('teema'),'syntyvyys');elements['ctx-from'].value='2040';elements['ctx-to'].value='1980';elements['ctx-from'].handlers.change();assert.ok(elements['context-error'].textContent);assert.equal(api.read(location.search).from,1990);
+elements['context-reset'].handlers.click();assert.equal(api.read(location.search).theme,'');
+elements['scope-select'].value='all';elements['compatible-toggle'].checked=true;elements['compatible-toggle'].handlers.change();assert.ok(selected().length>0&&selected().length<catalog.length);
+console.log('PASS: context serialization, 11 adapters, URL semantics, invalid ranges, context persistence, compatibility filter, reset');

@@ -31,4 +31,26 @@ Lähdepolut tarkastettu repoista, modernien reittien osoitteet reitti- ja julkai
 node observatorio/tests/catalog.test.cjs
 ```
 
-Vaihe 3: yhteiset teema-, ajanjakso- ja aluevalinnat sekä moduulikohtaisesti todetut tuetut URL-parametrit. Nykyiset suodattimet koskevat moduuliluetteloa, eivät kohdesovellusten tietoja.
+## Vaihe 3 – yhteinen tutkimuskonteksti
+
+`konteksti.js` sisältää teemarekisterin, maakunnat (19, alueellinen-vaesto.json), verrokkivalinnat, URL-tilan ja sovittimet. Kompassin osoite säilyttää parametrit `teema`, `alku`, `loppu`, `maakunta` ja `verrokit`. Suunta säilyy hashissa. Oletusaika on 1990–2025; tyhjä teema, maakunta tai verrokkiasetus tarkoittaa, ettei rajausta pyydetä. Tutkimuslinkin voi kopioida tai jakaa osoiteriviltä.
+
+Sovitettu avaus ei muuta kohdesovelluksen lähdekoodia. Se käyttää vain tarkistettuja parametreja ja näyttää sovituksen, puuttuvat valinnat sekä linkin ilman yhteisiä rajauksia. Muut moduulit avataan alkuperäisessä osoitteessa. Konteksti ei synkronoidu takaisin kohdesovelluksesta; avoin kompassi säilyttää valinnat.
+
+| Kohde | Lähdekoodista tunnistettu rajapinta | Huomio |
+| --- | --- | --- |
+| TTT Pohjoismainen peili 6 | `readURL`: alku, vuosi, verrokit, valitut, mittari | Diskreetti alkuvuosi ja kohdevuosi, ei rajattu koko aikaväli. Syntyvyys avaa kokonaishedelmällisyyden mittarin. |
+| Muutoksen kartan peili 3 | `validateSearch`, JAKSOT ja tila | Diskreetti alku, enintään 2024, syntyvyys väestöryhmän kautta. |
+| TTT Alueellinen eriytyminen | `readDeepLink`, `applyDeepLink`: teema, maakunta, jakso | 1990–2025 perusikkuna, kohde sovittaa sarjakohtaiset vuodet. Ennusteiden aikajakso jätetään kohteelle. |
+| Muutoksen kartan skanneri | `kohde`, DEFAULT_TARGET | Syntyvyyden hedelmällisyysmittari; a/b ovat vertailuvuosia, eivät aikaväli, joten niitä ei käytetä jakson rajaukseen. |
+| Muutoksen kartan selitykset | `ilmio=syntyvyys` | Vain todettu ilmiö. |
+| Muutoksen kartan mikroskooppi | `vuosi`, Y0–Y1 | Kohdevuosi 1870–2025. |
+| TTT Murrosverkosto | `readUrl`: linssi, murrosverkosto.json | Teemaan liittyvä, ei identtinen, tulkintalinssi. |
+| TTT Arviointikartta ja Murroskartta | `readState`: hash y=alku-loppu | Aikaväli 1850–2050, ei automaattista linssikohdistusta. |
+| TTT Säädössimulaattori 6 | `readState`: f, Y0/Y1 | Simulaation kohdevuosi 2025–2050, ei historiallinen havainto. |
+| TTT Yhteiskunnan suunnan simulaattori | `urlToState`: ls, le, year | Elämänpolun jakso 2000–2050, ei yleinen historiallinen suodatus. |
+
+Kohteita 11 kaikkiaan, mutta aktiivisten sovitinten määrä riippuu valitusta kontekstista. Sovellus ei väitä julkaisujen tai niiden lähdedatan olevan selaimessa varmennettuja; tarkistettu lähdekoodin tulkinta ja ohjelmallisesti tuotetut linkit. `tests/catalog.test.cjs` tarkistaa myös sovittimet, kontekstin säilymisen, virheelliset vuosivälit ja yhteensopivien välineiden suodatuksen.
+
+Vaihe 4: pysyvien teema-, mittari-, aikakausi-, alue- ja avainkäsitetunnisteiden yhdenmukaistaminen repoissa. Tämän jälkeen voidaan lisätä tarkempia sovittimia ja yhteisiä tutkimuspolkuja.
+
