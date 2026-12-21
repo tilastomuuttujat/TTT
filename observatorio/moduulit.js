@@ -303,7 +303,7 @@ const ATLAS_MODULES = [
     "repo": "nordic-data-benchmark",
     "path": "public/plugins/moduli016.js",
     "title": "Elinkaarikoordinaatisto — TTT-analyysi",
-    "description": "Interaktiivinen 9×6-koordinaatisto: yhdeksän elämänvaiheen ja kuuden aikakauden risteykset neljästä tulokulmasta (rakenteellinen, taloudellinen, kulttuurinen, subjektiivinen). Kriisikerros, kausaaliketjut ja väestöpainepalkki 2024–2040. Lähdevaroitus: vanha Supabase-haku, Turso-siirto tarkistettava.",
+    "description": "Interaktiivinen 9×6-koordinaatisto: yhdeksän elämänvaiheen ja kuuden aikakauden risteykset neljästä tulokulmasta (rakenteellinen, taloudellinen, kulttuurinen, subjektiivinen). J-koodiluokitus historiallisesta julkaisuotoksesta. Kriisiketjut ja väestöpainepalkki ovat havainnollistavia, eivät vahvistettuja mittauksia.",
     "href": "https://tilastomuuttujat.github.io/nordic-data-benchmark/#ws=%7B%22panes%22%3A%5B%22moduli016%22%5D%7D",
     "tags": [
       "elinkaari",
@@ -312,7 +312,7 @@ const ATLAS_MODULES = [
       "kausaaliketjut",
       "demografia",
       "tilannekuva",
-      "supabase"
+      "luokitusotos"
     ],
     "legacy": false
   },
@@ -1163,13 +1163,15 @@ const ATLAS_MODULES = [
     "repo": "nordic-data-benchmark",
     "path": "public/plugins/moduli017.js",
     "title": "TTT-Navigaattori · Klusteri × Aika × Vanavesi",
-    "description": "Interaktiivinen navigaattori joka esittää klusterit, ajan ja vanavedet kolmen funktion (vahvistava, varautuminen, korjaava) kautta. Lähdevaroitus: Supabase-haun epäonnistuessa näyttö voi käyttää pseudoarvoja, ei tutkimusnäyttöä.",
+    "description": "Oletuksena Turso-viennin 12 jäljitettävää aikasarjaa. Vanha klusteri × aika × vanavesi -visualisointi avataan erillisenä synteettisenä esittelytilana.",
     "href": "https://tilastomuuttujat.github.io/nordic-data-benchmark/#ws=%7B%22panes%22%3A%5B%22moduli017%22%5D%7D",
     "tags": [
       "navigaattori",
       "klusteri",
       "vanavesi",
-      "aikajana"
+      "aikajana",
+      "turso",
+      "tutkimusaineisto"
     ],
     "legacy": false
   },
