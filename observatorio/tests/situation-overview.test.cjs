@@ -22,11 +22,11 @@ class El{constructor(tag){this.tagName=tag;this.children=[];this.handlers={};thi
  const page=read('tilannekuva.html'),js=read('tilannekuva.js'),ids={};for(const x of page.matchAll(/\bid="([^"]+)"/g))ids[x[1]]=new El('div');
  for(const id of [...js.matchAll(/\$\('([^']+)'\)/g)].map(m=>m[1]))assert(ids[id],id);
  const storage=new Map([[D.KEY,D.pack(base)]]),localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
- Object.assign(env,{document:{getElementById:k=>ids[k],createElement:t=>new El(t),createElementNS:(_,t)=>new El(t),body:new El('body')},location:{search:'?kohde=m1',href:'https://example.com/observatorio/tilannekuva.html'},localStorage,confirm:()=>true,window:{addEventListener(){}}});
+ Object.assign(env,{document:{getElementById:k=>ids[k],createElement:t=>new El(t),createElementNS:(_,t)=>new El(t),body:new El('body')},location:{search:'?kohde=m1&alku=1945&loppu=1969',href:'https://example.com/observatorio/tilannekuva.html'},localStorage,confirm:()=>true,window:{addEventListener(){}}});
  vm.runInContext(js,env,{filename:'tilannekuva.js'});for(let i=0;i<100&&!ids.status.textContent.includes('14 lähdemekanismia');i++)await new Promise(r=>setTimeout(r,20));
- assert.equal(ids.error.textContent,'');assert.match(ids.status.textContent,/14 lähdemekanismia/);assert.equal(ids.indicators.children.length,4);assert.equal(ids.target.value,'desk:m1');
+ assert.equal(ids.error.textContent,'');assert.match(ids.status.textContent,/14 lähdemekanismia/);assert.equal(ids.indicators.children.length,4);assert.equal(ids.target.value,'desk:m1');assert.equal(ids.from.value,1945);assert.equal(ids.to.value,1969);
  const card=ids.effects.children[0],fields=card.children.filter(n=>n.tagName==='label').map(n=>n.children[0]);fields[0].value='strengthen';fields[0].handlers.change();fields[1].value='Perusteltu ehdotus';fields[1].handlers.input();
- ids.save.handlers.click();assert.match(ids['save-status'].textContent,/tallennettu/);assert.equal(D.parse(storage.get(D.KEY)).length,3);assert.equal(C.validate(JSON.parse(D.parse(storage.get(D.KEY)).at(-1).capabilityAssessment)).effects.protect.direction,'strengthen');
+ ids.save.handlers.click();assert.match(ids['save-status'].textContent,/tallennettu/);assert.equal(D.parse(storage.get(D.KEY)).length,3);const stored=C.validate(JSON.parse(D.parse(storage.get(D.KEY)).at(-1).capabilityAssessment));assert.equal(stored.effects.protect.direction,'strengthen');assert.equal(stored.from,1945);assert.equal(stored.to,1969);
  ids.history.handlers.click();assert.equal(ids.from.value,1850);assert.equal(ids.to.value,2025);
  console.log('PASS: 12 exact checked series, 14 pinned mechanisms, DOM load, deep link, user assessment save, historical range');
 })().catch(e=>{console.error(e);process.exitCode=1});
