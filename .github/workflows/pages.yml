@@ -34,6 +34,9 @@ jobs:
           python3 scripts/build-comparability.py --check
           python3 -m unittest discover -s observatorio/tests -p test_comparability.py
           node observatorio/tests/comparability.test.cjs
+          python3 scripts/build-series-comparison.py --check
+          python3 -m unittest discover -s observatorio/tests -p test_series_comparison.py
+          node observatorio/tests/series-comparison.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
