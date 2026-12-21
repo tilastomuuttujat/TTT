@@ -41,6 +41,7 @@ jobs:
           python3 scripts/build-explanation-sources.py --check
           node observatorio/tests/explanation-layer.test.cjs
           node observatorio/tests/hypothesis-comparison.test.cjs
+          node observatorio/tests/mechanism-network.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs

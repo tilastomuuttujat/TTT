@@ -1,0 +1,42 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),M=require('../mekanismiverkosto-malli.js'),H=require('../hypoteesivertailu-malli.js');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8'),env=vm.createContext({URL,URLSearchParams,console});
+for(const p of ['moduulit.js','sanasto.js','konteksti.js','tutkimuspolut.js','tutkimuspoyta.js'])vm.runInContext(read(p),env);
+const D=vm.runInContext('ATLAS_DESK',env),C=vm.runInContext('ATLAS_CONTEXT',env),date='2026-12-21T12:00:00.000Z',context=C.normalize({theme:'tyo',from:1990,to:2025});
+const r=(id,type,extra={})=>D.validate({id,type,title:id,body:'kirjaus',source:'Lähde',limits:'Rajaus',url:'https://example.com/data',status:'tarkistettava',context,effective:context,created:date,updated:date,...extra});
+const a=r('a','mekanismi'),b=r('b','hypoteesi'),b2=r('b2','mekanismi',{title:'a'}),e=r('e','naytto',{status:'lahde-tarkistettu'}),f=r('f','historia');
+function compare(id,question,second,direction){
+ let draft=H.add(H.add({...H.blank(),question},a,'a1'),second,'b1');draft.hypotheses[0].claim='Väite';draft.hypotheses[0].expected='Odotus';draft.hypotheses[0].evidence=[{record:'e',direction,reason:'Oma arvio',revision:date}];draft.hypotheses[1].evidence=[{record:'missing',direction:'challenge',reason:'Puuttuu',revision:''}];draft.hypotheses[1].missing='Avoin tutkimuskysymys';
+ const report=H.report(draft,[a,b,b2,e,f]);return r(id,'paatelma',{source:'Käyttäjän hypoteesivertailu',body:report.text,comparison:H.pack(draft),refs:report.refs});
+}
+const c1=compare('hvp-c1','Ilmiö A',b,'support'),c2=compare('hvp-c2','Ilmiö B',b2,'challenge'),old=r('hvp-old','paatelma',{source:'Käyttäjän hypoteesivertailu',refs:['a','f']});
+const bad=r('hvp-bad','paatelma',{comparison:JSON.stringify({version:1,hypotheses:[{},{}]})});
+const records=[a,b,b2,e,f,c1,c2,old,bad];
+assert.equal(JSON.parse(D.pack(records)).version,4);assert.equal(D.parse(D.pack(records)).find(x=>x.id===c1.id).comparison,c1.comparison);
+for(const v of [1,2,3])assert.equal(D.parse(JSON.stringify({version:v,records:[a]})).length,1);
+assert.throws(()=>D.validate({...a,comparison:'not json'}),/JSON/);
+const g=M.build(records,H,D);
+assert.equal(g.cases.filter(c=>c.structured).length,2);assert.equal(g.warnings.length,1);assert.equal(g.recurring.length,1);assert.equal(g.recurring[0].recordId,'a');assert.equal(g.shared.length,1);assert.equal(g.shared[0].recordId,'e');
+assert(g.edges.some(e=>e.from==='r:e'&&e.to==='r:a'&&e.kind==='support'&&e.caseId===c1.id));
+assert(g.edges.some(e=>e.from==='r:e'&&e.to==='r:a'&&e.kind==='challenge'&&e.caseId===c2.id));
+assert(g.edges.some(e=>e.kind==='legacy'&&e.caseId===old.id));assert(!g.edges.some(e=>e.caseId===old.id&&e.kind==='support'));
+assert(g.gaps.some(x=>x.items.some(s=>s.includes('Lähdekirjaus puuttuu'))));assert(g.nodes.find(n=>n.id==='r:missing').missing);
+assert.equal(M.view(g,{caseId:c1.id}).edges.filter(e=>e.kind==='challenge'&&e.to==='r:a').length,0);
+assert(M.view(g,{nodeId:'r:a'}).edges.every(e=>e.from==='r:a'||e.to==='r:a'));
+const edited=records.map(x=>x.id==='e'?{...x,updated:'2026-12-22T12:00:00.000Z'}:x);assert(M.build(edited,H,D).edges.some(e=>e.stale));
+assert.equal(M.temporal(a,b).kind,'limittäin');assert.equal(M.temporal({...a,context:{from:1900,to:1910}},b).gap,80);
+const changed=M.lagDraft({from:'a',to:'b',min:2,max:6,reason:'Testattava oletus',id:'lag1',now:date},records,D);assert.equal(changed.find(x=>x.id==='a').relations[0].type,'mahdollinen-vaikutus');assert.equal(changed.find(x=>x.id==='a').relations[0].status,'ehdotettu');assert.match(changed.find(x=>x.id==='a').relations[0].reason,/2–6 vuotta/);assert(M.build(changed,H,D).edges.some(e=>e.kind==='mahdollinen-vaikutus'));
+assert.throws(()=>M.lagDraft({from:'a',to:'a',min:1,max:4,reason:'x',id:'lag2',now:date},records,D),/kaksi eri/);
+assert.throws(()=>M.lagDraft({from:'a',to:'b',min:9,max:2,reason:'x',id:'lag2',now:date},records,D),/Viive|viive/);
+console.log('PASS: structured snapshot roundtrip, versions 1–3, exact cross-case identity, shared sources, distinct evidence roles, legacy and corrupt snapshots, missing/stale sources, context interval, lag validation');
+class El{constructor(tag){this.tagName=tag;this.children=[];this.handlers={};this.dataset={};this.value='';this.textContent='';this.disabled=false;this.attrs={}}append(n){this.children.push(n)}replaceChildren(...n){this.children=n;this.textContent='';this.value=''}addEventListener(k,v){this.handlers[k]=v}setAttribute(k,v){this.attrs[k]=v}}
+const html=read('mekanismiverkosto.html'),js=read('mekanismiverkosto.js'),ids={};for(const x of html.matchAll(/\bid="([^"]+)"/g))ids[x[1]]=new El('div');
+for(const id of [...js.matchAll(/\$\('([^']+)'\)/g)].map(m=>m[1]))assert(ids[id],id);
+const storage=new Map([[D.KEY,D.pack(records)]]),localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
+Object.assign(env,{document:{getElementById:k=>ids[k],createElement:t=>new El(t),createElementNS:(_,t)=>new El(t),body:new El('body')},crypto:require('node:crypto').webcrypto,location:{search:'?vertailu=hvp-c1'},localStorage,window:{addEventListener(){}}});
+for(const f of ['hypoteesivertailu-malli.js','mekanismiverkosto-malli.js','mekanismiverkosto.js'])vm.runInContext(read(f),env,{filename:f});
+assert.equal(ids.error.textContent,'');assert.equal(ids.case.value,c1.id);assert.equal(ids.graph.children[0].tagName,'svg');assert.ok(ids.metrics.children.length===5);
+ids.reset.handlers.click();assert.equal(ids.case.value,'');
+ids['lag-from'].value='a';ids['lag-to'].value='b';ids['lag-min'].value='1';ids['lag-max'].value='5';ids['lag-reason'].value='Ehdotettu viive';ids['save-lag'].handlers.click();
+assert.equal(ids.error.textContent,'');assert.equal(D.parse(storage.get(D.KEY)).find(x=>x.id==='a').relations[0].status,'ehdotettu');assert.equal(D.parse(storage.get(D.KEY)).find(x=>x.id===c1.id).comparison,c1.comparison);
+console.log('PASS: DOM boot, cross-comparison deep link, graph, reset, explicit lag save, immutable comparison preservation');

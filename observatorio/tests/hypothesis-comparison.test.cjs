@@ -48,6 +48,6 @@ fields[0].value='e1';fields[0].handlers.change();fields[1].value='support';field
 assert.equal(ids.error.textContent,'');assert(ids.hypotheses.children[0].children.some(n=>n.dataset.direction==='support'));
 
 ids.question.value='Miksi muutos?';ids.question.handlers.input();ids['save-draft'].handlers.click();assert.equal(H.parse(storage.get(H.KEY)).hypotheses.length,2);assert.equal(H.parse(storage.get(H.KEY)).hypotheses[0].evidence[0].record,'e1');
-ids['save-desk'].handlers.click();assert.equal(ids.error.textContent,'');assert.equal(D.parse(storage.get(D.KEY)).length,5);
+ids['save-desk'].handlers.click();assert.equal(ids.error.textContent,'');assert.equal(D.parse(storage.get(D.KEY)).length,5);assert.equal(H.parse(D.parse(storage.get(D.KEY)).at(-1).comparison).hypotheses.length,2);
 const before=storage.get(H.KEY);storage.set(H.KEY,H.pack(H.blank()));ids['save-draft'].handlers.click();assert.match(ids.error.textContent,/toisessa välilehdessä/);assert.notEqual(storage.get(H.KEY),before);
 console.log('PASS: DOM boot, phase-16 deep link, candidate selection, save draft, save desk, stale-tab protection');
