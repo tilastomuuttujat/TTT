@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),C=require('../tilannekuva-malli.js'),T=require('../tasapainoaikajana-malli.js'),J=require('../jannitekartta-malli.js');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const env=vm.createContext({URL,URLSearchParams,console,TextEncoder,TextDecoder,crypto:require('node:crypto').webcrypto,fetch:async u=>{const b=fs.readFileSync(path.resolve(root,u));return {ok:true,arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}}});
+for(const f of ['moduulit.js','sanasto.js','konteksti.js','tutkimuspolut.js','tutkimuspoyta.js','tilannekuva-malli.js','tilannekuva-aineistot.js','tasapainoaikajana-malli.js','tasapainoaikajana-aineistot.js','jannitekartta-malli.js'])vm.runInContext(read(f),env,{filename:f});
+const S=vm.runInContext('ATLAS_SITUATION_SOURCES',env),H=vm.runInContext('ATLAS_TIMELINE_SOURCES',env);
+assert.equal(J.pairs.length,6);assert.equal(new Set(J.pairs.map(p=>[p.a,p.b].sort().join('-'))).size,6);assert.equal(new Set(J.pairs.flatMap(p=>p.tests.map(t=>t.id))).size,12);
+const example={x:'x',y:'y',sx:1,sy:-1},series=new Map([['x',{start:2000,values:[0,1,null,3,4,5]}],['y',{start:2001,values:[8,7,6,5,null,3]}]]);
+let v=J.test(example,series,2000,2006);assert.equal(v.state,'match');assert.deepEqual(v.points.map(p=>p.year),[2001,2003,2004]);assert.deepEqual(v.first,{year:2001,x:1,y:8});assert.deepEqual(v.last,{year:2004,x:4,y:5});assert.equal(v.dx,3);assert.equal(v.dy,-3);assert.equal(v.missing,4);
+assert.equal(J.test({...example,sy:1},series,2000,2006).state,'other');assert.equal(J.test(example,series,2001,2003).state,'insufficient');assert.equal(J.test(example,series,2001,2003).dx,null);assert.equal(J.test(example,null,2000,2006).state,'unavailable');
+const future=new Map([['x',{start:2023,values:[1,2,3,999,999]}],['y',{start:2023,values:[3,2,1,999,999]}]]);
+v=J.test(example,future,2023,2030);assert.equal(v.last.year,2025);assert.equal(v.expected,3);assert.equal(v.state,'match');assert.equal(J.test(example,future,2026,2050).state,'scenario');assert.equal(J.test(example,future,2026,2050).points.length,0);
+assert.throws(()=>J.test(example,series,2050,2000));assert.equal(J.classify('strengthen','weaken'),'tension');assert.equal(J.classify('strengthen','strengthen'),'joint');assert.equal(J.classify('weaken','weaken'),'bothWeak');assert.equal(J.classify('mixed','strengthen'),'conditional');assert.equal(J.classify('unknown','weaken'),'incomplete');
+const date='2026-12-21T12:00:00Z',mech={id:'m1',title:'Mekanismi',updated:date},a=C.blank(2008,2030);a.target={kind:'desk',id:mech.id,title:mech.title,revision:date};a.effects.recover={direction:'weaken',reason:'Hypoteesi',evidence:[]};a.effects.renew={direction:'strengthen',reason:'Hypoteesi',evidence:[]};
+const rec={id:'r1',title:'Arvio',status:'tarkistettava',capabilityAssessment:JSON.stringify(C.validate(a))};
+(async()=>{
+ const [data,hist,atlas]=await Promise.all([S.series(),H.history(),S.mechanisms()]);assert.equal(hist.map.size,340);assert.equal(atlas.size,14);
+ for(const p of J.pairs){assert.equal(p.tests.length,2);for(const t of p.tests){assert(data.by.has(t.x),t.x);assert(data.by.has(t.y),t.y);assert(t.limits&&t.condition);for(const period of T.periods){const result=J.test(t,data.by,period.from,period.to);assert(result.points.every(pt=>pt.year>=period.from&&pt.year<=period.to&&pt.year<=2025));if(period.scenario)assert.equal(result.state,'scenario');else if(result.available>=3)assert(['match','other'].includes(result.state))}}}
+ const p=J.select('recover-renew'),row=J.evaluate(p,data.by,[mech,rec],atlas,2008,2025);assert.equal(row.counts.tension,1);assert.equal(row.assessments[0].targetState,'saatavilla');assert.equal(J.evaluate(p,data.by,[rec],atlas,2008,2025).assessments[0].targetState,'puuttuu');assert.equal(J.evaluate(p,data.by,[mech,rec],atlas,1850,1899).counts.tension,0);assert.equal(J.evaluate(p,data.by,[mech,rec],atlas,2026,2050).counts.tension,1);assert.equal(J.evaluate(p,data.by,null,atlas,2008,2025).counts,null);
+ // DOM smoke tests: query selection, all six pairs, invalid range, scenario, pair selection, period cells and no writes.
+ class Element{constructor(tag){this.tagName=tag;this.children=[];this.value='';this.textContent='';this.style={setProperty(){}};this.attrs={}}append(n){this.children.push(n)}replaceChildren(){this.children=[]}setAttribute(k,v){this.attrs[k]=v}}
+ const ids=Object.fromEntries([...read('jannitekartta.html').matchAll(/\bid="([^"]+)"/g)].map(x=>[x[1],new Element('div')]));
+ for(const [,id] of read('jannitekartta.js').matchAll(/\$\('([^']+)'\)/g))assert(ids[id],id);
+ const url=new URL('https://example.com/observatorio/jannitekartta.html?pari=protect-fund&alku=1945&loppu=1969');
+ Object.assign(env,{document:{getElementById:id=>ids[id],createElement:t=>new Element(t),createElementNS:(_,t)=>new Element(t)},location:url,window:{history:{replaceState(_,__,v){url.search=v}},addEventListener(){}},localStorage:{getItem(){return null},setItem(){throw Error('Read-only!')}},navigator:{clipboard:{writeText:async()=>{}}}});
+ vm.runInContext(read('jannitekartta.js'),env);for(let n=0;n<100&&!ids.status.textContent.includes('Murrosatlas tarkistettu');n++)await new Promise(r=>setTimeout(r,20));
+ assert.ok(ids.status.textContent.includes('Murrosatlas tarkistettu'),ids.status.textContent);assert.equal(ids.error.textContent,'');assert.equal(ids.period.value,'1945');assert.equal(ids.pairs.children.length,6);assert.match(ids['detail-title'].textContent,/Turva ja julkinen rahoitus/);
+ ids.pairs.children[3].onclick();assert.equal(url.searchParams.get('pari'),'recover-renew');ids.period.value='2026';ids.period.onchange();assert.equal(url.searchParams.get('alku'),'2026');assert.equal(ids.tests.children.length,3);assert.equal(ids.tests.children[1].children[1].textContent,J.labels.scenario);
+ ids.from.value='2050';ids.to.value='2000';ids.apply.onclick();assert.match(ids.error.textContent,/vuodet/);assert.equal(url.searchParams.get('alku'),'2026');
+ ids.period.value='2008';ids.period.onchange();assert.equal(ids.error.textContent,'');assert.equal(url.searchParams.get('alku'),'2008');assert.equal(ids.history.children[0].children[1].children.length,2);
+ console.log('PASS: all six pairs, 12 locked metric tests, exact common years, missingness, scenarios, source/assessment status, query, DOM and read-only state');
+})().catch(e=>{console.error(e);process.exitCode=1});

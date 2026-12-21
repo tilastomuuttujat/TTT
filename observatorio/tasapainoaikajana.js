@@ -38,7 +38,7 @@
   el('p','Arvolaji: '+(s.dataClass||'ei eritelty')+' · '+s.coverage.basis,e).className='muted';link(e,'Aikasarja ja alkuperäiset arvot','aikasarjavertailu.html?'+new URLSearchParams({a:s.id,alku:p.from,loppu:p.to}));const d=el('details',null,e);el('summary','Lähdeversio',d);el('p',s.id+' · '+s.commit,d);if(s.note)el('p',s.note,d)
  }
  function detail(parent,p){const box=el('article',null,parent);box.className='panel'+(p.scenario?' scenario':'');el('h2',label(p),box);el('p',p.scenario?'Tulevaisuusskenaario – ei toteutunut kehitys eikä ennuste':'Historiallinen tutkimusjakso',box).className='muted';el('h3','Tutkittava yhteys',box);el('p',p.question,box);
-  const a=el('p',null,box);link(a,'Arvioi mekanismeja valitulla jaksolla',T.link(p));
+  const a=el('p',null,box);link(a,'Arvioi mekanismeja valitulla jaksolla',T.link(p));el('span',' · ',a);link(a,'Tutki jännitteitä tällä jaksolla','jannitekartta.html?'+new URLSearchParams({alku:p.from,loppu:p.to}));
   const grid=el('div',null,box);grid.className='grid';for(const c of p.cells){const card=el('section',null,grid);card.className='ability';card.style.setProperty('--c',c.color);el('h3',c.title,card);el('strong',c.theme,card);
    el('p',C.capabilities.find(x=>x.id===c.id).question,card).className='muted';
    const anchor=el('details',null,card);anchor.open=true;el('summary',p.scenario?'Skenaarioankkurit':'Murrosatlaksen historialliset ankkurit',anchor);
