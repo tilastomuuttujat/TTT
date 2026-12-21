@@ -46,6 +46,7 @@ jobs:
           node observatorio/tests/timeline.test.cjs
           node observatorio/tests/tension-map.test.cjs
           node observatorio/tests/feedback-map.test.cjs
+          node observatorio/tests/reform-simulator.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
