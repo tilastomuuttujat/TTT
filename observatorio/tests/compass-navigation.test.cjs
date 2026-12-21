@@ -27,7 +27,8 @@ let u=new URL(el.href,'https://test.invalid');assert.equal(u.searchParams.get('s
 env.current=7;vm.runInContext('updateCentreLink()',env);u=new URL(el.href,'https://test.invalid');assert.equal(u.searchParams.get('suunta'),'havainto');
 const back={},caption={};
 Object.assign(env,{location:{search:u.search},$:(id)=>id==='compass-back'?back:caption});
-const returnCode=js.slice(js.indexOf(" if(typeof location"),js.indexOf(" let state=K.example()"));
+const returnCode=centre.match(/<script>\s*\n([\s\S]*?)<\/script>/)[1];
+env.document={getElementById:id=>id==='compass-back'?back:caption};
 vm.runInContext(returnCode,env);assert.match(back.href,/#havainto$/);assert.equal(new URL(back.href,'https://test.invalid').searchParams.get('teema'),'syntyvyys');assert.equal(caption.hidden,false);
 back.href='index.html';env.location.search='?suunta=unknown';vm.runInContext(returnCode,env);assert.equal(back.href,'index.html');
 new vm.Script(html.match(/<script>\s*\n([\s\S]*?)<\/script>/)[1]);new vm.Script(js);

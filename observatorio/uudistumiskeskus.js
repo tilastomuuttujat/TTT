@@ -4,15 +4,6 @@
  const el=(t,v,p)=>{const n=document.createElement(t);if(v!=null)n.textContent=v;if(p)p.append(n);return n},link=(p,t,u)=>{const a=el('a',t,p);a.href=u;return a},opt=(s,v,t)=>{const o=el('option',t,s);o.value=v};
  const fmt=n=>new Intl.NumberFormat('fi-FI',{maximumFractionDigits:2}).format(n),diff=n=>(n>0?'+':'')+fmt(n),name=id=>S.cases.find(x=>x.id===id).title,profile=id=>M.profile(id).title,title=id=>T.by(id).title;
  const units={need:'kpl',recovery:'h',renewal:'h',net:'€'},labels={budget:'Vuosikustannusraja',shift:'Työsiirtymäraja',funding:'Alijäämäraja',outside:'Aloitus jakson ulkopuolella',need:'Vältetty avuntarve',recovery:'Palautuva aika',renewal:'Uusi toiminta',net:'Nettokassa'};
- // Kompassin valinnat säilytetään paluulinkissä, ei tulkita mallin asetuksiksi.
- if(typeof location!=='undefined'&&location.search){
-  const q=new URLSearchParams(location.search),direction=q.get('suunta'),c=ATLAS_CONTEXT.read(q);
-  if(ATLAS_DIRECTIONS.some(d=>d.id===direction)){
-   $('compass-back').href='index.html'+ATLAS_CONTEXT.write('',c)+'#'+direction;
-   $('compass-context').textContent='Kompassin tutkimuskonteksti: '+ATLAS_CONTEXT.summary(c)+' · Säilyy paluulinkissä. Tilannekeskuksen laskenta- ja aikakausivalinnat tehdään erikseen.';
-   $('compass-context').hidden=false;
-  }
- }
  let state=K.example(),result=null,view=null,series=null,neon=null,history=null,ready=false,errors=[];
  const statusInfo=()=>({series:series?{date:series.manifest.date,files:series.manifest.files.map(f=>({source:f.source,commit:f.commit,sha256:f.sha256}))}:null,neon:neon?.commit||null,history:history?.commit||null});
  function table(root,headers,rows){root.replaceChildren();const t=el('table',null,root),hr=el('tr',null,el('thead',null,t));for(const h of headers)el('th',h,hr).scope='col';const b=el('tbody',null,t);for(const row of rows){const tr=el('tr',null,b);for(const [i,v] of row.entries()){const c=el(i?'td':'th',typeof v==='object'?v.text:String(v),tr);if(typeof v==='object'){if(v.href){c.textContent='';link(c,v.text,v.href)}c.className=v.className||''}}}}
