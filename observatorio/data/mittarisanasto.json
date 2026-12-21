@@ -1,0 +1,675 @@
+{
+  "schema": 1,
+  "date": "2026-12-21",
+  "families": [
+    {
+      "id": "employment",
+      "label": "Työllisyys",
+      "theme": "theme:tyo",
+      "rule": "Työllisyysasteen ikäraja, perusjoukko ja työvoimatutkimuksen menetelmä on säilytettävä. Työllisten osuus koko väestöstä ei ole sama mittari kuin työikäisten työllisyysaste.",
+      "variants": [
+        {
+          "id": "emp-15-64",
+          "label": "Työllisyysaste 15–64",
+          "metric": "metric:employment.rate-15-64",
+          "definition": "Työlliset suhteessa 15–64-vuotiaaseen väestöön; menetelmäversiot 2019 ja 2021 erillään.",
+          "keys": [
+            "fi.histlabour.lfs2019.employment_rate",
+            "fi.histlabour.lfs2021.employment_rate_15_64"
+          ]
+        },
+        {
+          "id": "emp-20-64",
+          "label": "Työllisyysaste 20–64",
+          "metric": "metric:employment.rate-20-64",
+          "definition": "Työlliset suhteessa 20–64-vuotiaisiin; sukupuoli ja perheasema erikseen.",
+          "keys": [
+            "eurostat.erkaantuminen.lfsa_ergan.e1",
+            "statfin.tyti15h5.1.a18_0.employment",
+            "statfin.tyti15h5.1.a18_v.employment",
+            "statfin.tyti15h5.2.a18_0.employment",
+            "statfin.tyti15h5.2.a18_v.employment"
+          ]
+        },
+        {
+          "id": "emp-25-29",
+          "label": "Työllisyysaste 25–29",
+          "metric": "metric:employment.rate-25-29",
+          "definition": "Työlliset suhteessa 25–29-vuotiaisiin; maa ja lähde erikseen.",
+          "keys": [
+            "safe_corridor.employment_rate_25_29",
+            "eurostat.nordics.lfsa_ergan.y25_29",
+            "eurostat.nordics.lfsa_ergan.y25_29.dk",
+            "eurostat.nordics.lfsa_ergan.y25_29.se"
+          ]
+        },
+        {
+          "id": "emp-30-34",
+          "label": "Työllisyysaste 30–34",
+          "metric": "metric:employment.rate-30-34",
+          "definition": "Työlliset suhteessa 30–34-vuotiaisiin; maa ja lähde erikseen.",
+          "keys": [
+            "safe_corridor.employment_rate_30_34",
+            "eurostat.nordics.lfsa_ergan.y30_34",
+            "eurostat.nordics.lfsa_ergan.y30_34.dk",
+            "eurostat.nordics.lfsa_ergan.y30_34.se"
+          ]
+        },
+        {
+          "id": "emp-25-34",
+          "label": "Työllisyysaste 25–34",
+          "definition": "Ikäryhmä 25–34; ei 25–29 tai 30–34.",
+          "keys": [
+            "oecd.employment_rate_25_34",
+            "tyollisyysaste_2534"
+          ]
+        },
+        {
+          "id": "emp-15-24",
+          "label": "Työllisyysaste 15–24",
+          "definition": "Ikäryhmä 15–24.",
+          "keys": [
+            "tyollisyysaste_1524"
+          ]
+        },
+        {
+          "id": "emp-25-54",
+          "label": "Työllisyysaste 25–54",
+          "definition": "Ikäryhmä 25–54.",
+          "keys": [
+            "tyollisyysaste_2554"
+          ]
+        },
+        {
+          "id": "emp-55-64",
+          "label": "Työllisyysaste 55–64",
+          "definition": "Ikäryhmä 55–64.",
+          "keys": [
+            "eurostat.erkaantuminen.lfsa_ergan.e2"
+          ]
+        },
+        {
+          "id": "emp-15plus",
+          "label": "Työllisyysaste 15+",
+          "metric": "metric:employment.rate-15plus",
+          "definition": "15 vuotta täyttäneet; yläikäraja ja lähdemääritelmä tarkistettava.",
+          "keys": []
+        },
+        {
+          "id": "emp-pop",
+          "label": "Työllisten osuus koko väestöstä",
+          "metric": "metric:employment.population-share",
+          "definition": "Työlliset suhteessa koko väestöön, ei työikäiseen väestöön.",
+          "keys": []
+        }
+      ]
+    },
+    {
+      "id": "unemployment",
+      "label": "Työttömyys",
+      "theme": "theme:tyo",
+      "rule": "Työttömyysasteen nimittäjä on työvoima, ei koko väestö. Ikärajat, tutkimusmenetelmä, sukupuoli ja opiskelijakohortti pidetään erillisinä.",
+      "variants": [
+        {
+          "id": "unemp-general",
+          "label": "Työttömyysaste, ikäraja tarkistettava",
+          "metric": "metric:employment.unemployment",
+          "definition": "Lähteen oma työvoimarajaus ja menetelmä; ei suoraan ikäryhmittäisiin.",
+          "keys": [
+            "fi.histlabour.lfs2019.unemployment_rate",
+            "gmd.2026_09.unemp"
+          ]
+        },
+        {
+          "id": "unemp-15-74",
+          "label": "Työttömyysaste 15–74",
+          "definition": "Työvoimatutkimus, ikäryhmä 15–74, menetelmä 2021.",
+          "keys": [
+            "fi.histlabour.lfs2021.unemployment_rate"
+          ]
+        },
+        {
+          "id": "unemp-15-24",
+          "label": "Nuorisotyöttömyysaste 15–24",
+          "definition": "15–24-vuotias työvoima.",
+          "keys": [
+            "indicator_import.nuorisotyottomyys_1524",
+            "nuorisotyottomyys_1524"
+          ]
+        },
+        {
+          "id": "unemp-18-64",
+          "label": "Työttömyysaste 18–64",
+          "definition": "18–64-vuotias työvoima, lähderajaus tarkistettava.",
+          "keys": [
+            "tyottomyysaste_1864"
+          ]
+        },
+        {
+          "id": "unemp-25-29",
+          "label": "Työttömyysaste 25–29",
+          "definition": "25–29-vuotias työvoima.",
+          "keys": [
+            "safe_corridor.unemployment_rate_25_29"
+          ]
+        },
+        {
+          "id": "unemp-30-34",
+          "label": "Työttömyysaste 30–34",
+          "definition": "30–34-vuotias työvoima.",
+          "keys": [
+            "safe_corridor.unemployment_rate_30_34",
+            "eurostat.nordics.lfsa_urgan.y30_34",
+            "eurostat.nordics.lfsa_urgan.y30_34.dk",
+            "eurostat.nordics.lfsa_urgan.y30_34.se"
+          ]
+        },
+        {
+          "id": "unemp-25-34",
+          "label": "Työttömyysaste 25–34",
+          "definition": "25–34-vuotias työvoima; sukupuoliryhmät erikseen.",
+          "keys": [
+            "oecd.unemployment_rate_25_34",
+            "nordics.unemployment_rate_25_34_men_1990_2024",
+            "nordics.unemployment_rate_25_34_women_1990_2024"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fertility",
+      "label": "Syntyvyys",
+      "theme": "theme:syntyvyys",
+      "rule": "Kokonaishedelmällisyys, syntyneiden lukumäärä ja yleinen syntyvyysluku ovat eri mittareita. Syntymäjärjestystä ja sukupolvikohorttia ei summata ilman lähteen määritelmää.",
+      "variants": [
+        {
+          "id": "tfr",
+          "label": "Kokonaishedelmällisyys",
+          "metric": "metric:fertility.tfr",
+          "definition": "Laskennallinen lapsiluku naista kohti vallitsevilla ikäkohtaisilla hedelmällisyysluvuilla.",
+          "keys": [
+            "eurostat.erkaantuminen.demo_find.e7",
+            "gapminder.finland.children_per_woman_total_fertility.v20261026",
+            "indicator_import.syntyvyys_tfr",
+            "nordics.tfr_1950_2024",
+            "syntyvyys_tfr",
+            "ttt_tfr_edata"
+          ]
+        },
+        {
+          "id": "birth-rate",
+          "label": "Yleinen syntyvyysluku",
+          "metric": "metric:fertility.crude-birth-rate",
+          "definition": "Elävänä syntyneet suhteessa koko väestöön, yleensä 1 000 asukasta kohti.",
+          "keys": []
+        },
+        {
+          "id": "birth-count",
+          "label": "Elävänä syntyneet",
+          "definition": "Henkilömäärä vuodessa; syntymäjärjestys, tuntematon järjestys ja kokonaismäärä eroteltava.",
+          "keys": [
+            "eurostat.demo_fordagec.1",
+            "eurostat.demo_fordagec.2",
+            "eurostat.demo_fordagec.3",
+            "eurostat.demo_fordagec.ge4",
+            "eurostat.demo_fordagec.total",
+            "eurostat.demo_fordagec.unk",
+            "fi.histwellbeing20261021.births_annual1939",
+            "indicator_import.ttt_elavanasyntyneet",
+            "ttt_elavanasyntyneet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "population",
+      "label": "Väestö ja huoltosuhde",
+      "theme": "theme:vaesto",
+      "rule": "Väestön määrä, suhteellinen ikärakenne ja kaupunkiväestön osuus eivät ole sama mittari. Alue, viiteajankohta, ikärajat ja yksikön mittakaava tarkistettava.",
+      "variants": [
+        {
+          "id": "population-count",
+          "label": "Väestön määrä",
+          "metric": "metric:population.total",
+          "definition": "Väestö henkilöinä tai lähteen omassa mittakaavassa; ei automaattista muunnosta miljooniksi.",
+          "keys": [
+            "owid.finland.population.v20261026",
+            "fi.regional.population_observed_a2026",
+            "ttt_vakiluku"
+          ]
+        },
+        {
+          "id": "population-mean",
+          "label": "Keskiväkiluku",
+          "definition": "Keskimääräinen väestömäärä; ei vuoden lopun väkiluku.",
+          "keys": [
+            "fi.statfin15ai.total.ep.fe4e7bf6af"
+          ]
+        },
+        {
+          "id": "dep",
+          "label": "Väestöllinen huoltosuhde",
+          "metric": "metric:population.dependency",
+          "definition": "Huollettavat suhteessa työikäisiin, ikärajat tarkistettava.",
+          "keys": [
+            "indicator_import.ttt_huoltosuhde",
+            "ttt_huoltosuhde"
+          ]
+        },
+        {
+          "id": "old-dep",
+          "label": "Vanhuushuoltosuhde",
+          "definition": "65 vuotta täyttäneet suhteessa 15–64-vuotiaisiin, lähteen mittakaava tarkistettava.",
+          "keys": [
+            "vanhuushuoltosuhde"
+          ]
+        },
+        {
+          "id": "urban",
+          "label": "Kaupunkiväestön osuus",
+          "metric": "metric:population.urban-share",
+          "definition": "Kaupunkiväestön osuus, kansalliset määritelmät voivat poiketa.",
+          "keys": [
+            "kaupungistumisaste"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Elinajanodote",
+      "theme": "theme:hyvinvointi",
+      "rule": "Syntymähetken elinajanodote ei ole jäljellä oleva elinaika muussa iässä. Sukupuoli, alue ja periodi- tai kohorttimenetelmä säilytetään.",
+      "variants": [
+        {
+          "id": "life-birth",
+          "label": "Elinajanodote syntymähetkellä",
+          "metric": "metric:health.life-expectancy-birth",
+          "definition": "Odotettavissa olevat elinvuodet syntymähetkellä; sukupuoliryhmät erikseen.",
+          "keys": [
+            "elinajanodote",
+            "elinajanodote_0v",
+            "ttt_elinajan_edata",
+            "eurostat.erkaantuminen.demo_mlexpec.e11",
+            "owid.finland.life-expectancy.v20261026",
+            "statfin.12am.v20261019.eodote_0.sex1",
+            "statfin.12am.v20261019.eodote_0.sex2",
+            "statfin.12am.v20261019.eodote_0.sexSSS"
+          ]
+        },
+        {
+          "id": "life-15",
+          "label": "Elinajanodote 15-vuotiaana",
+          "definition": "Jäljellä oleva elinaika 15-vuotiaana.",
+          "keys": [
+            "elinajanodote_15v"
+          ]
+        },
+        {
+          "id": "life-25",
+          "label": "Elinajanodote 25-vuotiaana",
+          "definition": "Jäljellä oleva elinaika 25-vuotiaana.",
+          "keys": [
+            "elinajanodote_25v"
+          ]
+        },
+        {
+          "id": "life-50",
+          "label": "Elinajanodote 50-vuotiaana",
+          "definition": "Jäljellä oleva elinaika 50-vuotiaana.",
+          "keys": [
+            "elinajanodote_50v"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "label": "Tuotanto ja tuottavuus",
+      "theme": "theme:tuotanto",
+      "rule": "Kansalliset valuutat, USD, PPP, hinta- ja volyymi-indeksit sekä tuottavuus työllistä tai työtuntia kohti on pidettävä erillään.",
+      "variants": [
+        {
+          "id": "gdp-national",
+          "label": "BKT asukasta kohden, kiinteät hinnat",
+          "metric": "metric:economy.real-gdp-pc-national",
+          "definition": "Kiinteähintainen kansallisen valuutan BKT/asukas. GMD-yksikkö on tarkistettava ennen laskentaa.",
+          "keys": [
+            "gmd.2026_09.rgdp_pc"
+          ]
+        },
+        {
+          "id": "gdp-usd",
+          "label": "BKT asukasta kohden, USD",
+          "metric": "metric:economy.real-gdp-pc-usd",
+          "definition": "USD kiintein hinnoin; hintavuosi erikseen.",
+          "keys": []
+        },
+        {
+          "id": "gdp-ppp",
+          "label": "BKT asukasta kohden, PPP",
+          "metric": "metric:economy.gdp-pc-ppp",
+          "definition": "Ostovoimakorjattu BKT, lähteen hintavuosi tarkistettava.",
+          "keys": [
+            "owid.finland.gdp-per-capita-maddison-project-database.v20261026"
+          ]
+        },
+        {
+          "id": "gdp-pc-index",
+          "label": "BKT asukasta kohden, volyymi-indeksi",
+          "definition": "Indeksi 1926=100, ei rahamäärä.",
+          "keys": [
+            "fi.statfin15ai.total.b1gmh.b60cef008d"
+          ]
+        },
+        {
+          "id": "productivity-hour",
+          "label": "BKT tehtyä työtuntia kohti",
+          "metric": "metric:production.gdp-hour",
+          "definition": "Työtuntia kohti; valuutta-, hinta- ja indeksiperuste tarkistettava; ei työllistä kohti.",
+          "keys": [
+            "fi.atlas1960.productivity_esa2010",
+            "eurostat.erkaantuminen.nama_10_lp_ulc.e5",
+            "fi.turning.index1975.productivity_esa2010"
+          ]
+        },
+        {
+          "id": "productivity-index-unknown",
+          "label": "Historiallinen tuottavuusindeksi, nimittäjä avoin",
+          "definition": "Lähtökohtana 1960=100; nimittäjä osoitettava lähteestä.",
+          "keys": [
+            "fi.atlas1960.productivity_1960_1974"
+          ]
+        },
+        {
+          "id": "productivity-worker",
+          "label": "BKT työllistä kohti",
+          "definition": "Tuotanto työllistä kohti, ei työtuntia kohti.",
+          "keys": [
+            "naytto.derived.v20261129.h42.productivity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt",
+      "label": "Julkinen velka",
+      "theme": "theme:julkinen",
+      "rule": "Valtionvelka ei ole koko julkinen velka. Sektori, bruttovelka/nettovelka, konsolidointi ja BKT:n versio tarkistettava.",
+      "variants": [
+        {
+          "id": "debt-general",
+          "label": "Julkinen velka / BKT",
+          "metric": "metric:public.debt-gdp",
+          "definition": "Koko julkinen sektori, lähteen sektorirajaus ja yksikkö tarkistettava.",
+          "keys": [
+            "gmd.2026_09.gen_govdebt_gdp",
+            "nordics.debt_gdp_1995_2024"
+          ]
+        },
+        {
+          "id": "debt-central",
+          "label": "Valtionvelka / BKT",
+          "metric": "metric:public.central-debt-gdp",
+          "definition": "Keskushallinnon velka; ei koko julkinen velka.",
+          "keys": [
+            "valtionvelka_bktsta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income",
+      "label": "Tulonjako ja toimeentulo",
+      "theme": "theme:tulot",
+      "rule": "Gini-kertoimen tulokäsite ja tulonsiirrot, köyhyysraja, perusjoukko, hintavuosi ja valuutta säilytetään. Gini-asteikko 0–1 ei ole sama näyttöasteikko kuin 0–100.",
+      "variants": [
+        {
+          "id": "gini-disposable",
+          "label": "Gini, käytettävissä olevat tulot",
+          "metric": "metric:income.gini-100",
+          "definition": "Vasta kulutusyksikön, tulonsiirtojen, myyntivoittojen ja mittakaavan tarkistuksen jälkeen vertailuun.",
+          "keys": [
+            "fi.distribution.gini2020.disposable",
+            "fi.distribution.gini2025.disposable",
+            "statfin.tjt.11x3.sl1tjkt.gini"
+          ]
+        },
+        {
+          "id": "gini-gross",
+          "label": "Gini, bruttotulot",
+          "metric": "metric:income.gini-100",
+          "definition": "Bruttotulot; ei käytettävissä oleva tulo.",
+          "keys": [
+            "fi.distribution.gini2020.gross"
+          ]
+        },
+        {
+          "id": "gini-market",
+          "label": "Gini, tuotannontekijätulot",
+          "metric": "metric:income.gini-100",
+          "definition": "Markkinatulojen jakauma ennen tulonsiirtoja; tarkista lähderajaus.",
+          "keys": [
+            "fi.distribution.gini2020.market"
+          ]
+        },
+        {
+          "id": "gini-unspecified",
+          "label": "Gini, tulokäsite tarkistettava",
+          "metric": "metric:income.gini-100",
+          "definition": "Tuloja koskeva määritelmä vielä tarkistettava.",
+          "keys": [
+            "gini_kerroin",
+            "eurostat.erkaantuminen.ilc_di12.e15"
+          ]
+        },
+        {
+          "id": "poverty60-rate",
+          "label": "Pienituloisuusaste 60 %",
+          "definition": "Osuus, tuloraja 60 % mediaanista; väestöryhmä erikseen.",
+          "keys": [
+            "fi.distribution.poverty2024.rate60",
+            "statfin.eot13wm.2.pt_aste60",
+            "statfin.eot13wm.81.pt_aste60"
+          ]
+        },
+        {
+          "id": "poverty60-count",
+          "label": "Pienituloisten lukumäärä 60 %",
+          "definition": "Henkilömäärä, ei osuus.",
+          "keys": [
+            "fi.distribution.poverty2024.persons60"
+          ]
+        },
+        {
+          "id": "poverty-risk",
+          "label": "Köyhyysriski, lähteen määritelmä",
+          "definition": "Köyhyysriskiaste; tuloraja ja perusjoukko tarkistettava.",
+          "keys": [
+            "eurostat.erkaantuminen.ilc_li02.e14",
+            "elakkeensaajien_pienituloisuus",
+            "tyo_pienituloisuus"
+          ]
+        },
+        {
+          "id": "real-wage",
+          "label": "Reaalipalkkaindeksi",
+          "definition": "Palkkojen ostovoiman indeksi; perusvuosi säilytetään.",
+          "keys": [
+            "fi.historical20261026.jst.real_wage_index"
+          ]
+        },
+        {
+          "id": "median-income",
+          "label": "Ekvivalentti käytettävissä oleva mediaanitulo",
+          "definition": "Ikäryhmä, maat, valuutat, hintavuodet ja käteistulon rajaus erikseen.",
+          "keys": [
+            "nordic_income.dk_person_equivalised_disposable_income_median_25_29",
+            "nordic_income.dk_person_equivalised_disposable_income_median_30_34",
+            "nordic_income.fi_person_equivalised_disposable_cash_income_median_25_34",
+            "nordic_income.se_person_net_income_median_25_29",
+            "nordic_income.se_person_net_income_median_30_34"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "label": "Asuminen",
+      "theme": "theme:asuminen",
+      "rule": "Vuokra, reaalihinta, asumiskustannusten mediaaniosuus, rasiterajan ylittävien osuus ja ostajan ikä ovat eri mittareita. Kotitaloustyyppi, alue ja hallintamuoto säilytetään.",
+      "variants": [
+        {
+          "id": "rent-new",
+          "label": "Uusien vuokrasuhteiden neliövuokra",
+          "definition": "Euroa/m²/kk, uudet sopimukset; asunnon koko ja alue erikseen.",
+          "keys": [
+            "statfin.11x4.ksu.01",
+            "statfin.11x4.ksu.02",
+            "statfin.11x4.msu.01",
+            "statfin.11x4.msu.02",
+            "statfin.11x4.pks.01",
+            "statfin.11x4.pks.02"
+          ]
+        },
+        {
+          "id": "rent-all",
+          "label": "Asuntojen neliövuokra, laajemmat lähteet",
+          "definition": "Nimellinen neliövuokra; rahoitusmuoto, alue ja sopimuskanta tarkistettava.",
+          "keys": [
+            "housing.rents_11x5.keskivuokra",
+            "housing.rents_archive1962"
+          ]
+        },
+        {
+          "id": "home-price",
+          "label": "Asuntojen reaalihintaindeksi",
+          "definition": "Reaalihintaindeksi; asuntotyyppi, alue ja perusvuosi erikseen.",
+          "keys": [
+            "housing.prices_13mz.rind00",
+            "gmd.2026_09.rhpi",
+            "statfin.13mz.ksu.01",
+            "statfin.13mz.ksu.02",
+            "statfin.13mz.msu.01",
+            "statfin.13mz.msu.02",
+            "statfin.13mz.pks.01",
+            "statfin.13mz.pks.02"
+          ]
+        },
+        {
+          "id": "cost-net-share",
+          "label": "Asumiskustannusten nettotulo-osuuden mediaani",
+          "definition": "Asumiskustannukset suhteessa nettotuloihin; mediaani, ei rasiterajan ylittäneiden osuus.",
+          "keys": [
+            "statfin.tjt12g9.10.2.askpros2",
+            "vivid.housing_wealth.housing.costShare",
+            "alle35_oma_asumisrasitus_netto",
+            "alle35_omapari_asumisrasitus_netto",
+            "alle35_vuokra_asumisrasitus_netto",
+            "alle35_vuokrapari_asumisrasitus_netto",
+            "indicator_import.alle35_vuokra_asumisrasitus_netto",
+            "lapsiperheiden_asumisrasitus_oma",
+            "lapsiperheiden_asumisrasitus_vuokra"
+          ]
+        },
+        {
+          "id": "cost-gross-share",
+          "label": "Asumiskustannusten bruttotulo-osuuden mediaani",
+          "definition": "Bruttotuloihin suhteutettu kustannusosuus, ei nettotuloihin.",
+          "keys": [
+            "alle35_oma_asumisrasitus_brutto",
+            "alle35_vuokra_asumisrasitus_brutto"
+          ]
+        },
+        {
+          "id": "cost-overburden",
+          "label": "Asumiskustannusrasitteen ylittävien osuus",
+          "definition": "Rasiteraja ja kotitalous-/henkilönimittäjä tarkistettava; ei mediaaniosuus.",
+          "keys": [
+            "statfin.tjt12g9.10.2.askras41",
+            "lapsiperheiden_asumisrasitus_yli40_vuokra",
+            "safe_corridor.housing_cost_overburden_25_29",
+            "safe_corridor.housing_cost_overburden_25_29_above60",
+            "safe_corridor.housing_cost_overburden_25_29_below60"
+          ]
+        },
+        {
+          "id": "first-buyer",
+          "label": "Ensiasunnon ostajan ikä",
+          "definition": "Ostajan ikä vuosina, perusjoukko ja tunnistamistapa tarkistettava.",
+          "keys": [
+            "statfin.asas.first_home_buyer_age"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Koulutus ja työelämään siirtyminen",
+      "theme": "theme:koulutus",
+      "rule": "Keskimääräiset koulutusvuodet eivät ole työllistymisen mittari. Valmistumisesta kulunut aika, tutkintotaso, ikäryhmä, päätoimisuus ja alue on erotettava.",
+      "variants": [
+        {
+          "id": "school-years",
+          "label": "Keskimääräiset koulutusvuodet",
+          "metric": "metric:education.mean-years",
+          "definition": "Koulutusvuodet, kohdeikäryhmä ja lähde erikseen.",
+          "keys": [
+            "owid.finland.mean_years_schooling_15_64"
+          ]
+        },
+        {
+          "id": "graduate-1",
+          "label": "Työlliset vuosi tutkinnon jälkeen",
+          "definition": "Työlliset yhteensä 1 v tutkinnosta, tutkintoaste ja alue erikseen.",
+          "keys": [
+            "statfin.sijk111l.cohort.31.tyollinen1vpaastayhtosuus",
+            "statfin.sijk111l.cohort.32.tyollinen1vpaastayhtosuus",
+            "statfin.sijk111l.cohort.62.tyollinen1vpaastayhtosuus",
+            "statfin.sijk111l.cohort.63.tyollinen1vpaastayhtosuus",
+            "statfin.sijk111l.cohort.71.tyollinen1vpaastayhtosuus",
+            "statfin.sijk111l.cohort.72.tyollinen1vpaastayhtosuus",
+            "statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-09",
+            "statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-10",
+            "statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-11",
+            "statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-14",
+            "statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-18",
+            "statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-19",
+            "statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-09",
+            "statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-10",
+            "statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-11",
+            "statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-14",
+            "statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-18",
+            "statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-19",
+            "statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-09",
+            "statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-10",
+            "statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-11",
+            "statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-14",
+            "statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-18",
+            "statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-19",
+            "statfin.sijk111l.cohort.sss.tyollinen1vpaastayhtosuus"
+          ]
+        },
+        {
+          "id": "graduate-main",
+          "label": "Päätoimisesti työlliset vuosi tutkinnon jälkeen",
+          "definition": "Päätoimisesti työlliset; ei kaikki työlliset.",
+          "keys": [
+            "statfin.sijk11lb.age25_29.employment_1y",
+            "statfin.sijk11lb.age30_34.employment_1y"
+          ]
+        },
+        {
+          "id": "graduate-1-3",
+          "label": "Vastavalmistuneiden työllisyysaste 1–3 vuotta",
+          "definition": "1–3 vuotta valmistumisesta, maat erikseen.",
+          "keys": [
+            "eurostat.nordics.edat_lfse_24.recent_graduates",
+            "eurostat.nordics.edat_lfse_24.recent_graduates.dk",
+            "eurostat.nordics.edat_lfse_24.recent_graduates.se"
+          ]
+        }
+      ]
+    }
+  ]
+}

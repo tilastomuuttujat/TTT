@@ -27,6 +27,8 @@ jobs:
         run: |
           python3 scripts/build-indicator-register.py --check
           node observatorio/tests/indicator-register.test.cjs
+          node scripts/build-metric-harmonization.mjs --check
+          node observatorio/tests/metric-harmonization.test.mjs
           node observatorio/tests/catalog.test.cjs
 
       - name: Generate article share pages
