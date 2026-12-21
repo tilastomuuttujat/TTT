@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "date": "2026-12-21",
+  "sources": [
+    {
+      "id": "ttt-turso",
+      "repo": "TTT",
+      "path": "observatorio/data/turso-otos.json",
+      "label": "TTT · Turso-otos",
+      "kind": "series",
+      "commit": "e725d510394fd1315468915dbacb1de14d328f66"
+    },
+    {
+      "id": "muutos-turso",
+      "repo": "muutoksen-kartta",
+      "path": "src/data/perinto-turso.json",
+      "label": "Muutoksen kartta · Turso-vienti",
+      "kind": "mirror",
+      "commit": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+    },
+    {
+      "id": "ttt-meta",
+      "repo": "TTT",
+      "path": "observatorio/data/lahteet.json",
+      "label": "TTT · lähdemanifesti",
+      "kind": "metadata",
+      "commit": "e725d510394fd1315468915dbacb1de14d328f66"
+    },
+    {
+      "id": "vivid-teemat",
+      "repo": "vivid-data-visions",
+      "path": "src/data/research/theme-coverage.json",
+      "label": "Vivid · teemakattavuus",
+      "kind": "metadata",
+      "commit": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+    },
+    {
+      "id": "vivid-paamittarit",
+      "repo": "vivid-data-visions",
+      "path": "scripts/data/readiness/main-metric-catalog.json",
+      "label": "Vivid · päämittarit",
+      "kind": "metadata",
+      "commit": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+    },
+    {
+      "id": "muutos-skanneri",
+      "repo": "muutoksen-kartta",
+      "path": "src/data/scanner.json",
+      "label": "Muutoksen kartta · skanneri",
+      "kind": "series",
+      "commit": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+    },
+    {
+      "id": "nordic-turso",
+      "repo": "nordic-data-benchmark",
+      "path": "public/data/turso-research.json",
+      "label": "Nordic · Turso-valikoima",
+      "kind": "mirror",
+      "commit": "f0455f069d392557d81ab9c4b45f5dce695c30ab"
+    },
+    {
+      "id": "nordic-vanha",
+      "repo": "nordic-data-benchmark",
+      "path": "public/data/indicators_ref.json",
+      "label": "Nordic · vanha mittariluettelo",
+      "kind": "metadata",
+      "commit": "f0455f069d392557d81ab9c4b45f5dce695c30ab"
+    },
+    {
+      "id": "neon-ilmiot",
+      "repo": "hyvinvointivaltion-atlas",
+      "path": "public/data/reasoning-chain.json",
+      "label": "Hyvinvointivaltion atlas · Neon-ilmiöt",
+      "kind": "phenomena",
+      "commit": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd"
+    },
+    {
+      "id": "nordic-manifest",
+      "repo": "nordic-data-benchmark",
+      "path": "public/data/manifest.json",
+      "label": "Nordic · vanha julkaisumanifesti",
+      "kind": "metadata",
+      "commit": "f0455f069d392557d81ab9c4b45f5dce695c30ab"
+    }
+  ]
+}

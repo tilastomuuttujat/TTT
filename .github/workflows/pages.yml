@@ -23,6 +23,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Validate indicator registry
+        run: |
+          python3 scripts/build-indicator-register.py --check
+          node observatorio/tests/indicator-register.test.cjs
+          node observatorio/tests/catalog.test.cjs
+
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
 

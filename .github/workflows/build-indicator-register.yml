@@ -1,0 +1,27 @@
+name: Build indicator register candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/build-indicator-register.py --check
+      - run: node observatorio/tests/indicator-register.test.cjs
+      - run: python scripts/build-indicator-register.py --output candidate/indikaattorirekisteri.json
+      - run: python scripts/build-indicator-register.py --check --output candidate/indikaattorirekisteri.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indicator-register-candidate
+          path: candidate/indikaattorirekisteri*.json
+          if-no-files-found: error
