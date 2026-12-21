@@ -31,6 +31,9 @@ jobs:
           node observatorio/tests/metric-harmonization.test.mjs
           node observatorio/tests/catalog.test.cjs
           node observatorio/tests/statute-simulation.test.cjs
+          python3 scripts/build-comparability.py --check
+          python3 -m unittest discover -s observatorio/tests -p test_comparability.py
+          node observatorio/tests/comparability.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs

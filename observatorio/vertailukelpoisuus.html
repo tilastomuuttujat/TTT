@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mittarien vertailukelpoisuus · Analyysikompassi</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3ee;--paper:#fffefa;--ink:#24353d;--muted:#586970;--line:#d8ddd6;--accent:#256e74;--soft:#e7f0ed;font:16px/1.5 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{background:var(--paper);border-bottom:1px solid var(--line)}nav,main{max-width:1180px;margin:auto;padding:16px clamp(16px,4vw,48px)}nav{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:.88rem}a{color:var(--accent);overflow-wrap:anywhere}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.13;margin:14px 0}h2{font-size:1.22rem;margin:0 0 12px}h3{font-size:1rem;margin:12px 0 6px}p{margin:8px 0}.muted{color:var(--muted);font-size:.87rem}.intro{max-width:790px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:20px 0}.stats button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--paper);padding:10px 12px;font-size:.85rem;min-height:75px;border-left:4px solid var(--accent)}.stats strong{font-size:1.6rem;line-height:1.15}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,24px);margin:14px 0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{min-width:0}label{display:block;font-weight:650;font-size:.86rem}input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:white;min-height:44px;padding:8px 10px;width:100%}input,select{margin-top:5px;width:100%}select{max-width:100%;text-overflow:ellipsis}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #176a9b;outline-offset:3px}.preset{display:grid;grid-template-columns:180px minmax(0,1fr);gap:10px}.result{border-left:6px solid #7d8587;padding:15px 18px;background:#eef0ee;border-radius:8px}.result[data-status=comparable]{border-color:#237c5c;background:#e9f4ed}.result[data-status=convertible]{border-color:#336a99;background:#e6eff8}.result[data-status=conditional]{border-color:#a8701f;background:#fff2db}.result[data-status=not-comparable]{border-color:#ad4b45;background:#fbeceb}.tablewrap{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:650px;table-layout:fixed}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}th{font-weight:650}th:first-child{width:18%}th:last-child{width:23%}td:nth-child(2),td:nth-child(3){width:29%}.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}.links a{display:block}.note{font-size:.9rem;border-left:3px solid var(--accent);padding:8px 12px;background:var(--soft)}#error{color:#a12727}details{margin-top:14px}summary{cursor:pointer;font-weight:650}footer{margin:24px 0;color:var(--muted);font-size:.85rem}@media(max-width:640px){.controls,.links,.preset{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><header><nav><a href="index.html">← Analyysikompassi</a><a href="indikaattorirekisteri.html">Indikaattorirekisteri</a><a href="mittariharmonisointi.html">Mittarisanasto ja harmonisointi</a><a href="aineistot.html">Turso- ja Neon-aineistot</a></nav></header>
+<main><h1>Mittarien vertailukelpoisuus</h1><p class="intro">Valitse kaksi lähdetietuetta. Näet, missä käyttötarkoituksessa vertailu on tarkistettu, mitä ehtoja se vaatii ja mitkä määritelmät tai rajaukset estävät niiden käyttämisen samana mittarina.</p><p id="version" class="muted" role="status">Ladataan lukittua rekisteriä…</p><p id="error" role="alert"></p>
+<div id="stats" class="stats" aria-label="Arvioidut sarjaparit"></div>
+<section class="panel"><h2>Arvioidut vertailut</h2><p class="muted">Ensimmäinen kohdennettu pilotti. Luokat koskevat tietueparia ja ilmoitettua tarkoitusta, eivät koko mittaria. Kaikki muut parit ovat tarkistamatta.</p><div class="preset"><label>Luokka<select id="status"><option value="">Kaikki arvioidut parit</option></select></label><label>Valitse tarkistus<select id="preset"><option value="">Valitse sarjapari</option></select></label></div></section>
+<section class="panel"><h2>Vertaile aineistoja</h2><div class="controls"><div class="field"><label for="search-a">Hae sarjaa A</label><input id="search-a" type="search" placeholder="Nimi, avain, lähde, ryhmä"><label for="a">Sarja A</label><select id="a"><option value="">Valitse sarja</option></select><p class="muted" id="count-a"></p></div><div class="field"><label for="search-b">Hae sarjaa B</label><input id="search-b" type="search" placeholder="Nimi, avain, lähde, ryhmä"><label for="b">Sarja B</label><select id="b"><option value="">Valitse sarja</option></select><p class="muted" id="count-b"></p></div></div><div id="detail" aria-live="polite"><p class="muted">Valitse kaksi eri tietuetta tai valmis tarkistus.</p></div></section>
+<section class="panel"><h2>Muunnokset ja tarkistusperiaatteet</h2><p>Mittayksikön muuntaminen ei muuta määritelmää eikä väestöryhmää. Esimerkiksi osuus 0–1 voidaan esittää prosentteina kertomalla sadalla, mutta sitä ei saa soveltaa ilman lähteestä vahvistettua mitta-asteikkoa. Indeksin uudelleenperustaminen vaatii yhteisen perusvuoden ja lähtöarvon. Valuutan, ostovoiman, hintaperustan tai ikävakioinnin muuttaminen vaatii erillistä lähdenäyttöä.</p><p>Automaattinen vertailukelpoisuus on rajattu aiemmin todennettuihin otoskopioihin. Ei automaattista sarjojen yhdistämistä, puuttuvien arvojen täydentämistä tai aikasarjakatkosten ohittamista.</p><p><a href="mittariharmonisointi.html?mode=queue">Avaa vaiheen 12 avoimet avainosumat</a> · <a href="data/vertailusaannot.json">Tarkistussäännöt ja muunnosnäyttö (JSON)</a> · <a href="data/vertailukelpoisuus.json">Vertailuraportti (JSON)</a></p></section>
+<footer>Analyysikompassi · julkaistut, committeihin lukitut tilannekuvat. Ei suoraa tietokantayhteyttä tai Supabase-riippuvuutta.</footer></main>
+<script src="vertailukelpoisuus.js"></script><script>
+const $=id=>document.getElementById(id);
+function el(tag,txt,parent){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(parent)parent.append(n);return n;}
+function link(parent,label,url){const a=el('a',label,parent);a.href=url;return a;}
+function external(parent,label,url){try{const u=new URL(url);if(u.protocol!=='https:')return;const a=link(parent,label,u.href);a.target='_blank';a.rel='noopener noreferrer';}catch{}}
+const show=v=>v==null||v===''?'Ei ilmoitettu':String(v);
+const digest=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function bytes(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return new Uint8Array(await r.arrayBuffer());}
+const parse=b=>JSON.parse(new TextDecoder().decode(b));
+let report,rows=[],by=new Map(),sources=new Map(),lookup=new Map();
+function sourceName(r){return sources.get(r.source)?.label||r.source;}
+function rowName(r){return r.title+' · '+sourceName(r)+(r.group?' · '+r.group:'');}
+function selectRows(side,selected=''){
+ const query=$('search-'+side).value,s=$(side),filtered=rows.filter(r=>matches(query,r,report.variants[r.id],sources.get(r.source)));
+ const chosen=by.get(selected);const visible=filtered.slice(0,150);if(chosen&&!visible.some(r=>r.id===selected))visible.unshift(chosen);
+ s.replaceChildren();let empty=el('option','Valitse sarja',s);empty.value='';
+ for(const r of visible){const o=el('option',rowName(r),s);o.value=r.id;}
+ s.value=chosen?selected:'';$('count-'+side).textContent=filtered.length+' osumaa'+(filtered.length>150?' · näytetään enintään 150, rajaa hakua':'');
+}
+function listPresets(){
+ const s=$('preset'),current=s.value;s.replaceChildren();const blank=el('option','Valitse sarjapari',s);blank.value='';
+ for(const p of report.pairs.filter(p=>!$('status').value||p.status===$('status').value)){const o=el('option',STATUS[p.status][0]+' · '+rowName(by.get(p.a))+' ↔ '+rowName(by.get(p.b)),s);o.value=pairKey(p.a,p.b);}
+ if([...s.options].some(o=>o.value===current))s.value=current;
+}
+function proofLinks(container,r){
+ const block=el('div',null,container);el('h3',rowName(r),block);el('p',r.key,block).className='muted';
+ link(block,'Rekisteritietue','indikaattorirekisteri.html?'+new URLSearchParams({sarja:r.key,tietue:r.id}));
+ const s=sources.get(r.source);if(s)external(block,'Lukittu lähdetiedosto · '+s.commit.slice(0,8),'https://github.com/'+['tilastomuuttujat',s.repo,'blob',s.commit,...s.path.split('/')].map(encodeURIComponent).join('/'));
+ for(const u of r.urls||[])external(block,'Alkuperäinen lähde',u);
+}
+function draw(){
+ const a=by.get($('a').value),b=by.get($('b').value),d=$('detail');d.replaceChildren();
+ const q=new URLSearchParams();if(a)q.set('a',a.id);if(b)q.set('b',b.id);history.replaceState(null,'','?'+q);
+ if(!a||!b){el('p','Valitse kaksi eri tietuetta.',d);return;}
+ const p=classify(a,b,report,lookup), box=el('div',null,d);box.className='result';box.dataset.status=p.status;
+ el('h2',STATUS[p.status][0],box);el('p',p.reason,box);el('p',p.conditions,box).className='muted';
+ if(p.conversion){const c=p.conversion;el('h3','Todennettu muunnos tasosta indeksiksi',box);el('p',c.formula+' · perusvuosi '+c.baseYear+' · lähtöarvo '+c.baseValue+' '+c.unitA,box);el('p',c.count+' vuosiparia, '+c.baseYear+'–'+c.lastYear+' · suurin poikkeama '+c.maxError.toLocaleString('fi-FI',{maximumFractionDigits:4})+' indeksipistettä (raja '+c.tolerance+')',box);const l=el('label','Kokeile muunnosta (ei uusi tilastohavainto)',box),i=el('input',null,l);i.type='number';i.step='any';i.value=String(c.baseValue);const out=el('p',null,box);function calc(){out.textContent=i.value!==''&&Number.isFinite(Number(i.value))?'Indeksi: '+rebase(Number(i.value),c).toLocaleString('fi-FI',{maximumFractionDigits:2}):'Syötä luku.';}i.addEventListener('input',calc);calc();}
+ const wrapper=el('div',null,d);wrapper.className='tablewrap';const t=el('table',null,wrapper),tr=el('tr',null,t);for(const h of ['Tarkistettava','A','B','Huomio'])el('th',h,tr);for(const row of diagnostics(a,b,report.variants)){const r=el('tr',null,t);el('th',row[0],r);for(const v of row.slice(1))el('td',show(v),r);}
+ const proof=el('div',null,d);proof.className='links';proofLinks(proof,a);proofLinks(proof,b);
+}
+async function boot(){
+ try{
+ const [ix,reportBytes,harmony,rules]=await Promise.all(['indikaattorirekisteri.json','vertailukelpoisuus.json','mittariharmonisointi.json','vertailusaannot.json'].map(f=>bytes('data/'+f)));
+ const index=parse(ix);report=parse(reportBytes);if(index.schema!==1||report.schema!==1)throw Error('Tuntematon tietomuoto');
+ const fp=await digest(new TextEncoder().encode(JSON.stringify(index.recordFiles.map(f=>[f.file,f.sha256,f.count]))));
+ if(fp!==report.registryFingerprint||await digest(harmony)!==report.harmonizationSha256||await digest(rules)!==report.rulesSha256)throw Error('Vertailuraportti on vanhentunut');
+ rows=(await Promise.all(index.recordFiles.map(async f=>{if(!/^indikaattorirekisteri-\d{3}\.json$/.test(f.file))throw Error('Virheellinen tiedostopolku');const b=await bytes('data/'+f.file);if(await digest(b)!==f.sha256)throw Error('Rekisteriosan tarkiste poikkeaa');const r=parse(b);if(r.length!==f.count)throw Error('Tietuemäärä poikkeaa');return r;}))).flat();
+ by=new Map(rows.map(r=>[r.id,r]));sources=new Map(index.sources.map(s=>[s.id,s]));if(by.size!==rows.length||rows.length!==report.stats.records)throw Error('Rekisteri ei täsmää');
+ for(const p of report.pairs){if(!STATUS[p.status]||by.get(p.a)?.contentHash!==p.hashA||by.get(p.b)?.contentHash!==p.hashB||lookup.has(pairKey(p.a,p.b)))throw Error('Vertailun lähdeversio ei täsmää');lookup.set(pairKey(p.a,p.b),p);}
+ $('version').textContent=report.date+' · '+rows.length.toLocaleString('fi-FI')+' tietuetta · '+report.stats.pairs+' kirjattua sarjaparia · '+report.stats.reviewedRecordCount+' tietuetta pilotissa';
+ for(const [k,v] of Object.entries(STATUS)){let o=el('option',v[0],$('status'));o.value=k;const button=el('button',null,$('stats'));button.type='button';el('strong',report.stats.counts[k],button);el('span',v[0],button);button.addEventListener('click',()=>{$('status').value=k;listPresets();$('preset').focus();});}
+ $('status').addEventListener('change',listPresets);$('preset').addEventListener('change',()=>{if(!$('preset').value)return;const p=lookup.get($('preset').value);if(p){for(const side of ['a','b']){$('search-'+side).value='';selectRows(side,p[side]);}draw();}});
+ for(const side of ['a','b']){$('search-'+side).addEventListener('input',()=>selectRows(side,$(side).value));$(side).addEventListener('change',draw);}
+ const q=new URLSearchParams(location.search);for(const side of ['a','b'])selectRows(side,q.get(side)||'');listPresets();draw();
+ }catch(e){$('error').textContent='Aineiston tarkistus epäonnistui: '+e.message;$('version').textContent='Vertailu ei ole käytettävissä.';}
+}
+boot();
+</script></body></html>
