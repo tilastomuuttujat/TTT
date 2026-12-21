@@ -1,0 +1,38 @@
+name: Audit Atlas data migrations
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-audit-repositories.mjs
+      - name: Fetch public repositories for read-only inspection
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/atlas-audit"
+          for repo in vivid-data-visions muutoksen-kartta hyvinvointivaltion-atlas nordic-data-benchmark; do
+            git clone --depth=1 "https://github.com/tilastomuuttujat/$repo.git" "$RUNNER_TEMP/atlas-audit/$repo"
+          done
+      - name: Scan tracked source files
+        shell: bash
+        run: |
+          node scripts/audit-repositories.mjs \
+            --repo "TTT=$GITHUB_WORKSPACE" \
+            --repo "vivid-data-visions=$RUNNER_TEMP/atlas-audit/vivid-data-visions" \
+            --repo "muutoksen-kartta=$RUNNER_TEMP/atlas-audit/muutoksen-kartta" \
+            --repo "hyvinvointivaltion-atlas=$RUNNER_TEMP/atlas-audit/hyvinvointivaltion-atlas" \
+            --repo "nordic-data-benchmark=$RUNNER_TEMP/atlas-audit/nordic-data-benchmark"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-migration-signals
+          path: observatorio/data/migraatio-signaalit.json
+          if-no-files-found: error

@@ -1,0 +1,2835 @@
+{
+  "schema": 1,
+  "mode": "targeted-source-scan",
+  "date": "2026-12-21",
+  "rules": [
+    {
+      "id": "supabase-client",
+      "label": "Supabase-tietokantakoodi"
+    },
+    {
+      "id": "supabase-endpoint",
+      "label": "Supabase-osoite tai REST-polku"
+    },
+    {
+      "id": "supabase-auth",
+      "label": "Supabase/Auth-signaali"
+    },
+    {
+      "id": "supabase-credential-ref",
+      "label": "Vanha ympäristömuuttujaviittaus"
+    },
+    {
+      "id": "storage-ref",
+      "label": "Storage-viittaus"
+    },
+    {
+      "id": "write-signal",
+      "label": "Kirjoitusoperaation signaali"
+    },
+    {
+      "id": "turso",
+      "label": "Turso/libSQL-viittaus"
+    },
+    {
+      "id": "neon",
+      "label": "Neon-viittaus"
+    },
+    {
+      "id": "pseudo",
+      "label": "Pseudoarvon tai simuloidun varadatan signaali"
+    },
+    {
+      "id": "snapshot",
+      "label": "Staattinen aineistohaku"
+    },
+    {
+      "id": "supabase-reference",
+      "label": "Supabase-nimiviittaus"
+    }
+  ],
+  "repos": [
+    {
+      "id": "TTT",
+      "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5",
+      "tracked": 454,
+      "inspected": 32,
+      "skipped": {
+        "size": 1,
+        "data-json": 1
+      },
+      "files": [
+        {
+          "path": ".github/workflows/atlas-evidence-replay.yml",
+          "kind": "config",
+          "hits": [
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                30
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/export-atlas-statistics.yml",
+          "kind": "config",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                6,
+                25,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "path": "admin.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 4,
+              "lines": [
+                111,
+                188,
+                207,
+                488
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 1,
+              "lines": [
+                488
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 2,
+              "lines": [
+                111,
+                473
+              ]
+            }
+          ]
+        },
+        {
+          "path": "admin1.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                208
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 2,
+              "lines": [
+                210,
+                215
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 5,
+              "lines": [
+                291,
+                296,
+                377,
+                398,
+                405
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 19,
+              "lines": [
+                445,
+                573,
+                593,
+                594,
+                596,
+                597,
+                605,
+                620
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 3,
+              "lines": [
+                196,
+                208,
+                210
+              ]
+            }
+          ]
+        },
+        {
+          "path": "alueellinen-eriytyminen.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                411
+              ]
+            }
+          ]
+        },
+        {
+          "path": "article-admin.js",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 2,
+              "lines": [
+                19,
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "path": "article-editor.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "path": "artikkeli-studio.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 2,
+              "lines": [
+                178,
+                179
+              ]
+            }
+          ]
+        },
+        {
+          "path": "atlas/atlas-admin.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                948
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 6,
+              "lines": [
+                953,
+                956,
+                1039,
+                1146,
+                2167,
+                2237
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 3,
+              "lines": [
+                2445,
+                2465,
+                2485
+              ]
+            },
+            {
+              "rule": "storage-ref",
+              "count": 3,
+              "lines": [
+                1039,
+                2167,
+                2237
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 26,
+              "lines": [
+                1298,
+                1301,
+                1316,
+                1358,
+                1379,
+                1484,
+                1487,
+                1502
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 12,
+              "lines": [
+                398,
+                697,
+                826,
+                948,
+                951,
+                953,
+                1039,
+                1146
+              ]
+            }
+          ]
+        },
+        {
+          "path": "atlas_admin.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 2,
+              "lines": [
+                13,
+                21
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                6
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 3,
+              "lines": [
+                21,
+                22,
+                23
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 15,
+              "lines": [
+                32,
+                33,
+                34,
+                52,
+                54,
+                56,
+                66,
+                72
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 4,
+              "lines": [
+                5,
+                6,
+                13,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "path": "editor.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                643
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 3,
+              "lines": [
+                648,
+                651,
+                743
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 3,
+              "lines": [
+                1299,
+                1319,
+                1339
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 11,
+              "lines": [
+                864,
+                867,
+                882,
+                973,
+                976,
+                991,
+                1083,
+                1106
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 6,
+              "lines": [
+                374,
+                643,
+                646,
+                648,
+                743,
+                745
+              ]
+            }
+          ]
+        },
+        {
+          "path": "manuadmin.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                1925
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 2,
+              "lines": [
+                1926,
+                1928
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 5,
+              "lines": [
+                2009,
+                2012,
+                2078,
+                2097,
+                2103
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 4,
+              "lines": [
+                3451,
+                3473,
+                3491,
+                3655
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 4,
+              "lines": [
+                1923,
+                1925,
+                1926,
+                1957
+              ]
+            }
+          ]
+        },
+        {
+          "path": "manuadmin2.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                2013
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 2,
+              "lines": [
+                2014,
+                2016
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 5,
+              "lines": [
+                2097,
+                2100,
+                2166,
+                2185,
+                2191
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 7,
+              "lines": [
+                3692,
+                3702,
+                3710,
+                3796,
+                3818,
+                3836,
+                4000
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 4,
+              "lines": [
+                2011,
+                2013,
+                2014,
+                2045
+              ]
+            }
+          ]
+        },
+        {
+          "path": "observatorio/aineistot.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                15
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/export-atlas-json.mjs",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/export-atlas-statistics.mjs",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 5,
+              "lines": [
+                5,
+                12,
+                13,
+                15,
+                29
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/update-observatory-sources.mjs",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "path": "studio.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                213
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 2,
+              "lines": [
+                216,
+                218
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 2,
+              "lines": [
+                709,
+                825
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 10,
+              "lines": [
+                512,
+                525,
+                574,
+                598,
+                628,
+                629,
+                630,
+                645
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 4,
+              "lines": [
+                213,
+                216,
+                227,
+                270
+              ]
+            }
+          ]
+        },
+        {
+          "path": "suomen_rakennemuutosten_atlas.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 2,
+              "lines": [
+                27,
+                193
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 3,
+              "lines": [
+                69,
+                85,
+                193
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 4,
+              "lines": [
+                81,
+                194,
+                205,
+                210
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 3,
+              "lines": [
+                39,
+                288,
+                318
+              ]
+            },
+            {
+              "rule": "snapshot",
+              "count": 3,
+              "lines": [
+                93,
+                114,
+                351
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 7,
+              "lines": [
+                27,
+                69,
+                123,
+                128,
+                138,
+                192,
+                193
+              ]
+            }
+          ]
+        },
+        {
+          "path": "xadmin-2.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                108
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 2,
+              "lines": [
+                110,
+                113
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 4,
+              "lines": [
+                164,
+                183,
+                187,
+                188
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 18,
+              "lines": [
+                224,
+                352,
+                372,
+                373,
+                375,
+                383,
+                398,
+                437
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 2,
+              "lines": [
+                108,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "path": "xadmin.html",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                86
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 2,
+              "lines": [
+                88,
+                91
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 4,
+              "lines": [
+                139,
+                158,
+                162,
+                163
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 15,
+              "lines": [
+                196,
+                324,
+                344,
+                345,
+                347,
+                355,
+                370,
+                409
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 2,
+              "lines": [
+                86,
+                88
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/replay-atlas-evidence.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                339
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 4,
+              "lines": [
+                222,
+                225,
+                256,
+                308
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 3,
+              "lines": [
+                339,
+                340,
+                341
+              ]
+            }
+          ]
+        },
+        {
+          "path": "observatorio/README.md",
+          "kind": "documentation",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 1,
+              "lines": [
+                93
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 6,
+              "lines": [
+                80,
+                84,
+                90,
+                92,
+                94,
+                95
+              ]
+            }
+          ]
+        },
+        {
+          "path": "observatorio/tests/catalog.test.cjs",
+          "kind": "test",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                146
+              ]
+            }
+          ]
+        },
+        {
+          "path": "observatorio/moduulit.js",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                315
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vivid-data-visions",
+      "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa",
+      "tracked": 1064,
+      "inspected": 48,
+      "skipped": {
+        "data-json": 2,
+        "size": 1
+      },
+      "files": [
+        {
+          "path": ".github/workflows/article-editor-actions.yml",
+          "kind": "config",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 1,
+              "lines": [
+                34
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/article-period-analysis.yml",
+          "kind": "config",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 1,
+              "lines": [
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/deploy.yml",
+          "kind": "config",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 1,
+              "lines": [
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-add-text.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                26
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                25,
+                30
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-arviointi.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                34
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 4,
+              "lines": [
+                6,
+                35,
+                39,
+                41
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-atlas.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                29
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                30,
+                34,
+                36
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-content.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                29
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                30,
+                34,
+                36
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-editorial.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                34
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 4,
+              "lines": [
+                33,
+                38,
+                42,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-finance.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                34
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 4,
+              "lines": [
+                6,
+                35,
+                39,
+                41
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-gmd-nordic.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 1,
+              "lines": [
+                36
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-images.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                34
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 4,
+              "lines": [
+                6,
+                35,
+                39,
+                41
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-indicators.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                35
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                36,
+                41,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-lakikartta.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                34
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 4,
+              "lines": [
+                6,
+                35,
+                39,
+                41
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-network.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                29
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                30,
+                34,
+                36
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-nordic-expanded.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 1,
+              "lines": [
+                41
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-pilot.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                27
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                28,
+                32,
+                34
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-research.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                34
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 4,
+              "lines": [
+                6,
+                35,
+                39,
+                41
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/turso-selitysatlas.yml",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                34
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 4,
+              "lines": [
+                6,
+                35,
+                39,
+                41
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/editorial/actions-bridge.mjs",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                5,
+                22
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/editorial/articles.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                170
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                169
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 5,
+              "lines": [
+                12,
+                83,
+                86,
+                92,
+                136
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                13,
+                14,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/editorial/build_browser.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                12,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/editorial/editor_server.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 1,
+              "lines": [
+                201
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/editorial/period-analysis-job.mjs",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 25,
+              "lines": [
+                7,
+                13,
+                72,
+                76,
+                89,
+                93,
+                97,
+                101
+              ]
+            },
+            {
+              "rule": "snapshot",
+              "count": 6,
+              "lines": [
+                6,
+                15,
+                37,
+                45,
+                62,
+                69
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/editorial/turso-browser.js",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                36
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                57,
+                58
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_arviointi.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                30
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                29
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                18
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                10,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_atlas.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                17
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_content.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                15
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_finance.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 4,
+              "lines": [
+                19,
+                104,
+                118,
+                123
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_images.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                31
+              ]
+            },
+            {
+              "rule": "storage-ref",
+              "count": 3,
+              "lines": [
+                29,
+                54,
+                93
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 3,
+              "lines": [
+                137,
+                156,
+                188
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                12,
+                13
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_indicators.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                42
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 2,
+              "lines": [
+                41,
+                62
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 5,
+              "lines": [
+                183,
+                244,
+                252,
+                254,
+                256
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 1,
+              "lines": [
+                12
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 2,
+              "lines": [
+                53,
+                62
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_lakikartta.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                40
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                39
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 4,
+              "lines": [
+                21,
+                115,
+                129,
+                134
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                11,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_network.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                14
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_pilot.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 2,
+              "lines": [
+                9,
+                24
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                22
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                78
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                10,
+                39,
+                45
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 2,
+              "lines": [
+                1,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_research.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                40
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                39
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 4,
+              "lines": [
+                21,
+                112,
+                126,
+                131
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                11,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/migration/turso_selitysatlas.py",
+          "kind": "migration",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                40
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                39
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                18
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 2,
+              "lines": [
+                10,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/publish/export_turso.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 2,
+              "lines": [
+                13,
+                74
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                14,
+                15,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/atlas-data.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "path": "supabase/impact-layer/schema.sql",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 15,
+              "lines": [
+                200,
+                202,
+                205,
+                206,
+                207,
+                209,
+                212,
+                214
+              ]
+            }
+          ]
+        },
+        {
+          "path": "supabase/impact-layer/seed.sql",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 6,
+              "lines": [
+                1,
+                6,
+                14,
+                23,
+                33,
+                37
+              ]
+            }
+          ]
+        },
+        {
+          "path": "docs/turso-publication.md",
+          "kind": "documentation",
+          "hits": [
+            {
+              "rule": "turso",
+              "count": 1,
+              "lines": [
+                42
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 2,
+              "lines": [
+                20,
+                55
+              ]
+            }
+          ]
+        },
+        {
+          "path": "docs/turso-inventory.md",
+          "kind": "documentation",
+          "hits": [
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "muutoksen-kartta",
+      "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a",
+      "tracked": 464,
+      "inspected": 33,
+      "skipped": {
+        "size": 1,
+        "data-json": 1
+      },
+      "files": [
+        {
+          "path": "package.json",
+          "kind": "config",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                48
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                48
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/erkaantuminen/fetch_turso.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 2,
+              "lines": [
+                10,
+                11
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                1,
+                3,
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/selittamaton/fetch_turso.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                10
+              ]
+            },
+            {
+              "rule": "turso",
+              "count": 3,
+              "lines": [
+                1,
+                3,
+                34
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/integrations/supabase/auth-middleware.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                4
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 4,
+              "lines": [
+                37,
+                40,
+                42,
+                77
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 7,
+              "lines": [
+                34,
+                38,
+                40,
+                43,
+                78,
+                81,
+                94
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                26
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 7,
+              "lines": [
+                4,
+                24,
+                45,
+                46,
+                76,
+                94,
+                105
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/integrations/supabase/client.server.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                5
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 4,
+              "lines": [
+                33,
+                36,
+                38,
+                46
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 5,
+              "lines": [
+                34,
+                36,
+                39,
+                46,
+                48
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                24
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 7,
+              "lines": [
+                2,
+                5,
+                22,
+                41,
+                42,
+                60,
+                62
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/integrations/supabase/client.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                2
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 2,
+              "lines": [
+                6,
+                12
+              ]
+            },
+            {
+              "rule": "supabase-auth",
+              "count": 2,
+              "lines": [
+                7,
+                12
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 5,
+              "lines": [
+                2,
+                6,
+                9,
+                10,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/integrations/supabase/previewAuthStorage.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-reference",
+              "count": 2,
+              "lines": [
+                3,
+                37
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/erkaantuminen.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/indicators-data.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                4
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/murros-data.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                5
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/murros.data.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 1,
+              "lines": [
+                1
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 2,
+              "lines": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/naytto.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/peili2.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 3,
+              "lines": [
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/scanner.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/selittamaton.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/selitykset.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 2,
+              "lines": [
+                5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/synteesi.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/routes/index.tsx",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 2,
+              "lines": [
+                74,
+                96
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/build-indicators.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                12
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 2,
+              "lines": [
+                315,
+                338
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 3,
+              "lines": [
+                12,
+                326,
+                392
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/build-murros-data.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 3,
+              "lines": [
+                8,
+                11,
+                27
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                8
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 4,
+              "lines": [
+                2,
+                38,
+                72,
+                84
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/routes/atlas.tsx",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                74
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyvinvointivaltion-atlas",
+      "sha": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd",
+      "tracked": 146,
+      "inspected": 21,
+      "skipped": {
+        "not-read": 1,
+        "data-json": 1
+      },
+      "files": [
+        {
+          "path": ".github/workflows/pages.yml",
+          "kind": "config",
+          "hits": [
+            {
+              "rule": "neon",
+              "count": 2,
+              "lines": [
+                12,
+                34
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/export-atlas.mjs",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                105
+              ]
+            },
+            {
+              "rule": "neon",
+              "count": 2,
+              "lines": [
+                12,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/export-history.sql",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/export-reasoning-chain.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "neon",
+              "count": 2,
+              "lines": [
+                3,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/export-roadmap.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "neon",
+              "count": 2,
+              "lines": [
+                3,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/atlas.functions.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "neon",
+              "count": 2,
+              "lines": [
+                6,
+                66
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/atlas.static.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                30
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/lib/neon.ts",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "neon",
+              "count": 1,
+              "lines": [
+                101
+              ]
+            }
+          ]
+        },
+        {
+          "path": "README.md",
+          "kind": "documentation",
+          "hits": [
+            {
+              "rule": "neon",
+              "count": 3,
+              "lines": [
+                33,
+                35,
+                88
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                233
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nordic-data-benchmark",
+      "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035",
+      "tracked": 209,
+      "inspected": 53,
+      "skipped": {
+        "data-json": 1
+      },
+      "files": [
+        {
+          "path": "host.js",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                57
+              ]
+            },
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                71
+              ]
+            }
+          ]
+        },
+        {
+          "path": "pipeline/__init__.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "path": "pipeline/config.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                8
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 2,
+              "lines": [
+                10,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "path": "pipeline/dp.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-client",
+              "count": 2,
+              "lines": [
+                8,
+                25
+              ]
+            },
+            {
+              "rule": "supabase-endpoint",
+              "count": 4,
+              "lines": [
+                11,
+                20,
+                22,
+                25
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                22
+              ]
+            },
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                90
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "path": "pipeline/steps/export_supabase_views.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-reference",
+              "count": 2,
+              "lines": [
+                42,
+                71
+              ]
+            }
+          ]
+        },
+        {
+          "path": "pipeline/steps/indicators.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 4,
+              "lines": [
+                53,
+                63,
+                128,
+                137
+              ]
+            }
+          ]
+        },
+        {
+          "path": "pipeline/steps/sync.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                174
+              ]
+            }
+          ]
+        },
+        {
+          "path": "public/host.js",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                58
+              ]
+            },
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                72
+              ]
+            }
+          ]
+        },
+        {
+          "path": "public/plugins/moduli010.js",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 1,
+              "lines": [
+                489
+              ]
+            }
+          ]
+        },
+        {
+          "path": "public/plugins/moduli016.js",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 2,
+              "lines": [
+                489,
+                824
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 4,
+              "lines": [
+                488,
+                489,
+                818,
+                1029
+              ]
+            }
+          ]
+        },
+        {
+          "path": "public/plugins/moduli017.js",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 5,
+              "lines": [
+                2738,
+                2749,
+                2758,
+                3028,
+                3032
+              ]
+            },
+            {
+              "rule": "pseudo",
+              "count": 61,
+              "lines": [
+                201,
+                1629,
+                1630,
+                1631,
+                1632,
+                1879,
+                1880,
+                1881
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 5,
+              "lines": [
+                2733,
+                2738,
+                2753,
+                3028,
+                3035
+              ]
+            }
+          ]
+        },
+        {
+          "path": "public/plugins/moduli018.js",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "path": "public/standalone/host.js",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "write-signal",
+              "count": 3,
+              "lines": [
+                59,
+                184,
+                257
+              ]
+            },
+            {
+              "rule": "snapshot",
+              "count": 1,
+              "lines": [
+                78
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/ttt_pipeline.py",
+          "kind": "source",
+          "hits": [
+            {
+              "rule": "supabase-endpoint",
+              "count": 1,
+              "lines": [
+                13
+              ]
+            },
+            {
+              "rule": "supabase-credential-ref",
+              "count": 1,
+              "lines": [
+                14
+              ]
+            },
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                91
+              ]
+            }
+          ]
+        },
+        {
+          "path": "scripts/requirements.txt",
+          "kind": "documentation",
+          "hits": [
+            {
+              "rule": "supabase-reference",
+              "count": 1,
+              "lines": [
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

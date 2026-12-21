@@ -1,0 +1,644 @@
+{
+  "schema": 1,
+  "date": "2026-12-21",
+  "scope": "Lähdekoodin kohdennettu tarkastus viidestä repositoriosta lukituilla commiteilla. Ei kaikkien tiedostojen täyslukua, tietokantojen koeyhteyttä, selaintestiä tai salaisuuksien tarkastusta.",
+  "repos": [
+    {
+      "id": "TTT",
+      "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5",
+      "trackedBlobs": 454,
+      "inspected": 34,
+      "failed": [],
+      "state": "Osittain siirretty",
+      "summary": "Turso-tilastovienti ja observatorion lähdesilta ovat käytössä kooditasolla; ylläpidon vanhat Supabase-kirjoitukset ovat eri asia.",
+      "lastPages": {
+        "name": "Deploy static site to Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5",
+        "created_at": "2026-12-21T08:36:11Z",
+        "html_url": "https://github.com/tilastomuuttujat/TTT/actions/runs/50761576679"
+      }
+    },
+    {
+      "id": "vivid-data-visions",
+      "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa",
+      "trackedBlobs": 1064,
+      "inspected": 51,
+      "failed": [],
+      "state": "Turso-julkaisu",
+      "summary": "Turso-julkaisu ja artikkelieditorin Turso-bridge. Siirtotyökalut ja erillinen Supabase-handoff säilyvät.",
+      "lastPages": {
+        "name": "Tarkista ja julkaise GitHub Pagesiin",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa",
+        "created_at": "2026-12-15T12:51:38Z",
+        "html_url": "https://github.com/tilastomuuttujat/vivid-data-visions/actions/runs/49544207415"
+      }
+    },
+    {
+      "id": "muutoksen-kartta",
+      "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a",
+      "trackedBlobs": 464,
+      "inspected": 35,
+      "failed": [],
+      "state": "Sekalähteinen staattinen julkaisu",
+      "summary": "Turso-otos sekä staattiset perintöaineistot. Supabase-apufunktioita ja auth-koodia jäljellä.",
+      "lastPages": {
+        "name": "Deploy static content to Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a",
+        "created_at": "2026-12-19T17:29:11Z",
+        "html_url": "https://github.com/tilastomuuttujat/muutoksen-kartta/actions/runs/50517470451"
+      }
+    },
+    {
+      "id": "hyvinvointivaltion-atlas",
+      "sha": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd",
+      "trackedBlobs": 146,
+      "inspected": 22,
+      "failed": [
+        "public/data/atlas-version.json"
+      ],
+      "state": "Neon-julkaisu",
+      "summary": "Neon-vienti ja ajastettu Pages-julkaisu; vanha lähdemerkintä ei itsessään ole aktiivinen riippuvuus.",
+      "lastPages": {
+        "name": "Publish Atlas to GitHub Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "schedule",
+        "head_sha": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd",
+        "created_at": "2026-12-20T10:04:57Z",
+        "html_url": "https://github.com/tilastomuuttujat/hyvinvointivaltion-atlas/actions/runs/50611130939"
+      }
+    },
+    {
+      "id": "nordic-data-benchmark",
+      "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035",
+      "trackedBlobs": 209,
+      "inspected": 54,
+      "failed": [],
+      "state": "Vanha Supabase-putki / staattinen julkaisu",
+      "summary": "Pages toimii, mutta tietoputken työnkulku on keskeneräinen ja osa moduuleista käyttää suoraan vanhaa tietokantaa tai pseudoarvoja.",
+      "lastPages": {
+        "name": "Deploy standalone plugin host to GitHub Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035",
+        "created_at": "2026-05-27T18:14:07Z",
+        "html_url": "https://github.com/tilastomuuttujat/nordic-data-benchmark/actions/runs/26529899122"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "N01",
+      "repo": "nordic-data-benchmark",
+      "priority": "P0",
+      "status": "confirmed",
+      "title": "Tietoputken Actions-työnkulku on keskeneräinen",
+      "detail": "ttt-pipeline.yml sisältää workflow_dispatch-syötteet mutta ei jobs-määritystä. Viimeisin tiedoston työnkulkuajo epäonnistui 27.5.2026. Staattisen plugin-hostin Pages-ajo samalta commitilta onnistui.",
+      "action": "Palauta ensin validi, vain tarkistava työnkulku. Vahvista putken riippuvuudet; älä kytke kirjoituksia ennen kohdetietokannan päätöstä.",
+      "evidence": [
+        {
+          "repo": "nordic-data-benchmark",
+          "path": ".github/workflows/ttt-pipeline.yml",
+          "line": 4,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        },
+        {
+          "repo": "nordic-data-benchmark",
+          "path": ".github/workflows/pages.yml",
+          "line": 26,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "repo": "nordic-data-benchmark",
+      "priority": "P0",
+      "status": "confirmed",
+      "title": "Navigaattorin pseudoarvot voivat sekoittua tutkimushavaintoihin",
+      "detail": "moduli017.js:n pseudoVal käyttää tilanteesta riippuen live-dataa tai determinististä pseudoarvoa. Pseudoarvoja käytetään myös luotettavuusmerkintään, trendiin ja tunnuslukuihin. Tämä ei ole tilastollinen varmennus.",
+      "action": "Merkitse jokainen simuloitu arvo näkyvästi; estä pseudoarvojen päätyminen tutkimushavainnoiksi ja tee live/staattinen/esimerkkitila erillisiksi.",
+      "evidence": [
+        {
+          "repo": "nordic-data-benchmark",
+          "path": "public/plugins/moduli017.js",
+          "line": 1993,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        },
+        {
+          "repo": "nordic-data-benchmark",
+          "path": "public/plugins/moduli017.js",
+          "line": 1625,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        },
+        {
+          "repo": "nordic-data-benchmark",
+          "path": "public/plugins/moduli017.js",
+          "line": 2733,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "repo": "nordic-data-benchmark",
+      "priority": "P1",
+      "status": "confirmed",
+      "title": "Erillinen Supabase-tietoputki lukee ja kirjoittaa",
+      "detail": "pipeline/config.py lukee Supabase-tunnukset; dp.py käyttää SDK:ta ja upsertia. Registry viittaa kahdeksaan steps-moduuliin, joita tarkastetusta tiedostopuusta ei löydy (elasticities, ols, forecasts, hoiva, nordic, cofog, plugin_views, budget_export). Murrosmatriisi-Turson skeemaa ei voi olettaa tämän putken vastineeksi.",
+      "action": "Inventoi Nordic-putken omat taulut, näkymät ja laskentasäännöt; palauta tai korvaa puuttuvat moduulit, määritä julkinen Turso-vienti.",
+      "evidence": [
+        {
+          "repo": "nordic-data-benchmark",
+          "path": "pipeline/config.py",
+          "line": 8,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        },
+        {
+          "repo": "nordic-data-benchmark",
+          "path": "pipeline/dp.py",
+          "line": 90,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        },
+        {
+          "repo": "nordic-data-benchmark",
+          "path": "pipeline/registry.py",
+          "line": 4,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        },
+        {
+          "repo": "nordic-data-benchmark",
+          "path": "pipeline/steps/export_supabase_views.py",
+          "line": 65,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "repo": "nordic-data-benchmark",
+      "priority": "P1",
+      "status": "confirmed",
+      "title": "Elinkaarikoordinaatisto hakee edelleen Supabasesta",
+      "detail": "moduli016.js kutsuu j_code_lifecycle REST -polkua ja näyttää live/staattinen-signaalin. Ei näyttöä, että tätä tietokantaa olisi siirretty TTT:n Tursoon.",
+      "action": "Kytke versionoitu oikean tietovarannon julkinen vienti. Säilytä lähdetilan merkintä.",
+      "evidence": [
+        {
+          "repo": "nordic-data-benchmark",
+          "path": "public/plugins/moduli016.js",
+          "line": 824,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        },
+        {
+          "repo": "nordic-data-benchmark",
+          "path": "public/plugins/moduli016.js",
+          "line": 1029,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "repo": "nordic-data-benchmark",
+      "priority": "P1",
+      "status": "confirmed",
+      "title": "Nordic-julkaisu sisältää vanhan tilannekuvan ja puuttuvia näkymiä",
+      "detail": "manifest.json on 27.5.2026: 38 taulua, 67 näkymää, kolme puuttuvaa näkymää (osa-aikatyö sukupuolittain, detrendattu korrelaatio, näennäiskorrelaatiotesti). Pages kopioi public-kansion; julkaisun onnistuminen ei päivitä tilastoa.",
+      "action": "Ratkaise puuttuvat näkymät ja uusi vienti; näytä julkaisun ja aineiston päivämäärät erikseen.",
+      "evidence": [
+        {
+          "repo": "nordic-data-benchmark",
+          "path": "public/data/manifest.json",
+          "line": 0,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        },
+        {
+          "repo": "nordic-data-benchmark",
+          "path": ".github/workflows/pages.yml",
+          "line": 29,
+          "sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035"
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "repo": "TTT",
+      "priority": "P1",
+      "status": "confirmed",
+      "title": "Atlasin ylläpitokirjoitukset kohdistuvat Supabaseen",
+      "detail": "suomen_rakennemuutosten_atlas.html lataa ylläpitodataa RESTistä ja kirjoittaa atlas_stage_mechanisms-tauluun. Lukijaversio käyttää julkaistua tilannekuvaa. Useita vanhoja ylläpitoversioita jäljellä.",
+      "action": "Säilytä lukijaversio; suunnittele valtuutettu Turso-muokkausrajapinta tai GitHub/Turso-editori ja revisionhallinta ennen Authin vaihtoa.",
+      "evidence": [
+        {
+          "repo": "TTT",
+          "path": "suomen_rakennemuutosten_atlas.html",
+          "line": 85,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        },
+        {
+          "repo": "TTT",
+          "path": "suomen_rakennemuutosten_atlas.html",
+          "line": 318,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        },
+        {
+          "repo": "TTT",
+          "path": "admin.html",
+          "line": 473,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        },
+        {
+          "repo": "TTT",
+          "path": "atlas/atlas-admin.html",
+          "line": 1085,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "repo": "TTT",
+      "priority": "P1",
+      "status": "confirmed",
+      "title": "Ylläpitoversiossa on myös yhdistystietoja ja kuvapalvelu",
+      "detail": "atlas/atlas-admin.html hakee esimerkiksi association-tauluja ja linkittää Supabase Storagen kuvia. Niitä ei pidä siirtää tutkimusdatan mukana automaattisesti.",
+      "action": "Erota artikkelit, kuvien julkaisupolku sekä yhdistys- ja käyttäjähallinta. Älä kopioi yksityisiä tauluja julkiseen Turso-vientiin.",
+      "evidence": [
+        {
+          "repo": "TTT",
+          "path": "atlas/atlas-admin.html",
+          "line": 1103,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        },
+        {
+          "repo": "TTT",
+          "path": "atlas/atlas-admin.html",
+          "line": 697,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "repo": "TTT",
+      "priority": "P1",
+      "status": "confirmed",
+      "title": "Vanha evidenssireplay sallii Supabase-kohteen",
+      "detail": "atlas-evidence-replay.yml sisältää manuaalisesti ajettavan tietokantaan soveltamisen, myös --commit-haaran. Sen tarkoitus ja kohde eivät ole sama kuin uusi Turso-tilastovienti.",
+      "action": "Merkitse historiallinen replay vanhan järjestelmän toiminnoksi; tee uusi turvallinen Turso-migraatio erillisenä, testattuna muutoksena.",
+      "evidence": [
+        {
+          "repo": "TTT",
+          "path": ".github/workflows/atlas-evidence-replay.yml",
+          "line": 30,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        },
+        {
+          "repo": "TTT",
+          "path": ".github/workflows/atlas-evidence-replay.yml",
+          "line": 88,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        },
+        {
+          "repo": "TTT",
+          "path": "scripts/replay-atlas-evidence.py",
+          "line": 0,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "repo": "TTT",
+      "priority": "P2",
+      "status": "confirmed",
+      "title": "Julkaistut tilannekuvat eivät vielä osoita uutta Turso-ajoa",
+      "detail": "atlas/tilastomuuttujat.json on 5.8.2026, 12 sarjaa, 27 arvoa; pääatlas on 10.10.2026 ja merkitty Supabase-lähteiseksi. Vaiheen 8 uusi Turso-vienti ei muuta niitä ennen onnistunutta ajoa.",
+      "action": "Aja read-only Turso-vienti oikealla TTT Actions -salaisuudella, tarkista tulos ja suunnittele erillinen laajan Atlas-JSONin vienti.",
+      "evidence": [
+        {
+          "repo": "TTT",
+          "path": "atlas/tilastomuuttujat.json",
+          "line": 0,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        },
+        {
+          "repo": "TTT",
+          "path": "suomen_rakennemuutosten_atlas.json",
+          "line": 0,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        },
+        {
+          "repo": "TTT",
+          "path": "scripts/export-atlas-statistics.mjs",
+          "line": 7,
+          "sha": "2712468b4eebf6dc753b96d4aeb6907737ef52b5"
+        }
+      ]
+    },
+    {
+      "id": "V01",
+      "repo": "vivid-data-visions",
+      "priority": "P3",
+      "status": "verified-path",
+      "title": "Turso-julkaisu on ensisijainen julkaisupolku",
+      "detail": "deploy.yml vie julkaistut sarjat ja tarkistetut kuvat Turso-arkistosta ennen Pages-buildia. Viimeisin havaittu nykyisen commitin Pages-ajo onnistui. Tämä ei takaa kunkin yksittäisen sarjan laatua.",
+      "action": "Säilytä julkisen aineiston sopimus ja tee kuluttajille yhteinen manifesti.",
+      "evidence": [
+        {
+          "repo": "vivid-data-visions",
+          "path": ".github/workflows/deploy.yml",
+          "line": 35,
+          "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+        },
+        {
+          "repo": "vivid-data-visions",
+          "path": "scripts/publish/export_turso.py",
+          "line": 0,
+          "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "repo": "vivid-data-visions",
+      "priority": "P2",
+      "status": "confirmed",
+      "title": "Supabase-handoff mahdollinen vanhassa toimitusskriptissä",
+      "detail": "articles.py:n staged_bundle käyttää SUPABASE_READ_KEY:tä ja codex_editorial_handoff_v1 RPC:tä. Normaali artikkelieditorin Actions-bridge käyttää Turso-tunnusta.",
+      "action": "Rajaa vanha handoff vain historialliseksi siirtotyökaluksi; varmista kutsujat ennen poistamista.",
+      "evidence": [
+        {
+          "repo": "vivid-data-visions",
+          "path": "scripts/editorial/articles.py",
+          "line": 168,
+          "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+        },
+        {
+          "repo": "vivid-data-visions",
+          "path": ".github/workflows/article-editor-actions.yml",
+          "line": 34,
+          "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+        }
+      ]
+    },
+    {
+      "id": "V03",
+      "repo": "vivid-data-visions",
+      "priority": "P3",
+      "status": "historical",
+      "title": "Supabase→Turso-siirtotyönkulut ovat erillisiä migraatiotyökaluja",
+      "detail": "Turso-indikaattorisiirto, kuvat, arviointi, verkosto ja muut siirtotyöt käyttävät alkuperäistä Supabase-lukua. Nämä eivät tarkoita, että Pages käyttäisi Supabasea.",
+      "action": "Säilytä siirtokirjanpito ja tarkistustestit; pidä siirto manuaalisena ja erillään normaalista julkaisusta.",
+      "evidence": [
+        {
+          "repo": "vivid-data-visions",
+          "path": ".github/workflows/turso-indicators.yml",
+          "line": 3,
+          "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+        },
+        {
+          "repo": "vivid-data-visions",
+          "path": "docs/turso-publication.md",
+          "line": 0,
+          "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+        },
+        {
+          "repo": "vivid-data-visions",
+          "path": "docs/turso-inventory.md",
+          "line": 0,
+          "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "repo": "muutoksen-kartta",
+      "priority": "P1",
+      "status": "confirmed",
+      "title": "Vanhat JSON-generaattorit hakevat Supabase-lähteitä",
+      "detail": "build-indicators.py ja build-murros-data.py sisältävät vanhoja tietokantahakuja, kun sivun lukija käyttää valmiita JSON-tiedostoja. Pages rakentaa selainpaketin ilman näiden generaattorien ajoa.",
+      "action": "Siirrä generaattorit Turson julkiseen aineistosopimukseen ja erottele Neon-aineisto. Älä vain nimeä vanhoja JSONeja Turso-dataksi.",
+      "evidence": [
+        {
+          "repo": "muutoksen-kartta",
+          "path": "scripts/build-indicators.py",
+          "line": 1,
+          "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+        },
+        {
+          "repo": "muutoksen-kartta",
+          "path": "scripts/build-murros-data.py",
+          "line": 2,
+          "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+        },
+        {
+          "repo": "muutoksen-kartta",
+          "path": "src/lib/indicators-data.ts",
+          "line": 4,
+          "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+        },
+        {
+          "repo": "muutoksen-kartta",
+          "path": ".github/workflows/static.yml",
+          "line": 34,
+          "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "repo": "muutoksen-kartta",
+      "priority": "P2",
+      "status": "check",
+      "title": "Supabase-luku- ja auth-apukoodi on yhä repossa",
+      "detail": "murros.data.ts sisältää Supabase-kyselyitä, auth-middleware tarkistaa Supabase-istunnon. Näiden kaikkia tuotantokutsujia ei ole varmennettu.",
+      "action": "Tee import-/reitityskattavuustarkastus ja luokittele käytössä olevat apufunktiot. Älä poista auth-koodia ennen käyttötarkoituksen tarkistusta.",
+      "evidence": [
+        {
+          "repo": "muutoksen-kartta",
+          "path": "src/lib/murros.data.ts",
+          "line": 31,
+          "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+        },
+        {
+          "repo": "muutoksen-kartta",
+          "path": "src/integrations/supabase/auth-middleware.ts",
+          "line": 34,
+          "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "repo": "muutoksen-kartta",
+      "priority": "P2",
+      "status": "confirmed",
+      "title": "Turso-otos ja skanneri ovat eri aineistoja",
+      "detail": "perinto-turso.json sisältää 525 sarjaa; scanner.json 520 sarjaa. Täsmälleen samoja sarja-avaimia on 15. Tämä ei tarkoita 15 virheellistä tai arvoiltaan identtistä sarjaa.",
+      "action": "Tee sarjakartoitus määritelmän, yksikön, ryhmän, havaintolajin, vuoden ja lähteen mukaan ennen yhdistelyä.",
+      "evidence": [
+        {
+          "repo": "muutoksen-kartta",
+          "path": "src/data/perinto-turso.json",
+          "line": 0,
+          "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+        },
+        {
+          "repo": "muutoksen-kartta",
+          "path": "src/data/scanner.json",
+          "line": 0,
+          "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+        }
+      ]
+    },
+    {
+      "id": "H01",
+      "repo": "hyvinvointivaltion-atlas",
+      "priority": "P3",
+      "status": "verified-path",
+      "title": "Neon-julkaisu toimii koodin ja Actions-historian perusteella",
+      "detail": "Pages-työnkulku päivittää Neonista push-, schedule- ja valinnaisessa manuaaliajossa. Viimeisin havaittu ajastettu julkaisu onnistui 20.12.2026. Staattinen ilmiöketju on 17.11.2026, erillinen vienti.",
+      "action": "Kytke ilmiöketjun versio ja julkaisupäivä samaan lähdemanifestiin. Älä päättele tuoretta ilmiöketjua Pages-ajon päivämäärästä.",
+      "evidence": [
+        {
+          "repo": "hyvinvointivaltion-atlas",
+          "path": ".github/workflows/pages.yml",
+          "line": 30,
+          "sha": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd"
+        },
+        {
+          "repo": "hyvinvointivaltion-atlas",
+          "path": "scripts/export-reasoning-chain.ts",
+          "line": 0,
+          "sha": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd"
+        },
+        {
+          "repo": "hyvinvointivaltion-atlas",
+          "path": "public/data/reasoning-chain.json",
+          "line": 0,
+          "sha": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "repo": "hyvinvointivaltion-atlas",
+      "priority": "P3",
+      "status": "historical",
+      "title": "Vanha Supabase-nimi on historiallinen provenienssi",
+      "detail": "export-history.sql:n source-kenttä ilmoittaa historiallisen aineiston lähtöjärjestelmän. Se ei ole Supabase-yhteyskutsu. atlas-version.json ei löytynyt Gitistä; Pages-build voi generoida sen, eikä puuttuminen todista julkaisuvikaa.",
+      "action": "Säilytä provenienssi. Varmista erikseen Pages-artefaktin version saatavuus.",
+      "evidence": [
+        {
+          "repo": "hyvinvointivaltion-atlas",
+          "path": "scripts/export-history.sql",
+          "line": 5,
+          "sha": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd"
+        },
+        {
+          "repo": "hyvinvointivaltion-atlas",
+          "path": "scripts/export-atlas.mjs",
+          "line": 100,
+          "sha": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd"
+        }
+      ]
+    }
+  ],
+  "overlap": {
+    "method": "Täsmälleen samat sarja-avaimet kolmesta snapshotista. Ei mittausarvojen, väestön, yksikön, ajanjakson tai määritelmän vastaavuustodistusta.",
+    "sets": [
+      {
+        "name": "Vivid teemakattavuus",
+        "count": 257
+      },
+      {
+        "name": "Muutoksen kartan Turso-otos",
+        "count": 525
+      },
+      {
+        "name": "Muutoksen kartan skanneri",
+        "count": 520
+      }
+    ],
+    "pairs": [
+      {
+        "a": "Vivid teemakattavuus",
+        "b": "Turso-otos",
+        "count": 6
+      },
+      {
+        "a": "Vivid teemakattavuus",
+        "b": "Skanneri",
+        "count": 82
+      },
+      {
+        "a": "Turso-otos",
+        "b": "Skanneri",
+        "count": 15
+      }
+    ],
+    "additional": "Vividin omassa overlap-candidates.json-tiedostossa on 105 ehdokasryhmää samoista tallennetuista soluista; ryhmät eivät ole todettuja duplikaattivirheitä.",
+    "evidence": [
+      {
+        "repo": "vivid-data-visions",
+        "path": "src/data/research/theme-coverage.json",
+        "line": 0,
+        "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+      },
+      {
+        "repo": "muutoksen-kartta",
+        "path": "src/data/perinto-turso.json",
+        "line": 0,
+        "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+      },
+      {
+        "repo": "muutoksen-kartta",
+        "path": "src/data/scanner.json",
+        "line": 0,
+        "sha": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a"
+      },
+      {
+        "repo": "vivid-data-visions",
+        "path": "docs/data-readiness/overlap-candidates.json",
+        "line": 0,
+        "sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa"
+      }
+    ]
+  },
+  "workflowEvidence": {
+    "nordicFailure": {
+      "name": ".github/workflows/ttt-pipeline.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "head_sha": "17818ffb1443d4395b3f101a3532fbb9ecbd3035",
+      "created_at": "2026-05-27T18:14:05Z",
+      "html_url": "https://github.com/tilastomuuttujat/nordic-data-benchmark/actions/runs/26529897860"
+    },
+    "vivid": {
+      "name": "Tarkista ja julkaise GitHub Pagesiin",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "head_sha": "0c69dc28c5ee853eec9a59c5df7992c69ea574aa",
+      "created_at": "2026-12-15T12:51:38Z",
+      "html_url": "https://github.com/tilastomuuttujat/vivid-data-visions/actions/runs/49544207415"
+    }
+  },
+  "coverage": {
+    "read": 196,
+    "failed": 1,
+    "tracked": 2337
+  }
+}
