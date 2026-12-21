@@ -38,6 +38,8 @@ jobs:
           python3 -m unittest discover -s observatorio/tests -p test_series_comparison.py
           node observatorio/tests/series-comparison.test.cjs
           node observatorio/tests/change-scanner.test.cjs
+          python3 scripts/build-explanation-sources.py --check
+          node observatorio/tests/explanation-layer.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
