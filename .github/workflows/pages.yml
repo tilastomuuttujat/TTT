@@ -37,6 +37,7 @@ jobs:
           python3 scripts/build-series-comparison.py --check
           python3 -m unittest discover -s observatorio/tests -p test_series_comparison.py
           node observatorio/tests/series-comparison.test.cjs
+          node observatorio/tests/change-scanner.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs

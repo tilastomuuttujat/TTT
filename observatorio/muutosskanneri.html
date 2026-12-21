@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Muutosskanneri · Analyysikompassi</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3ee;--paper:#fffefa;--ink:#24353d;--muted:#586970;--line:#d6dcd7;--accent:#256e74;--soft:#e7f0ed;font:16px/1.5 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{background:var(--paper);border-bottom:1px solid var(--line)}main,nav{max-width:1220px;margin:auto;padding:16px clamp(14px,4vw,48px)}nav{display:flex;flex-wrap:wrap;gap:12px 20px;font-size:.88rem}a{color:var(--accent);overflow-wrap:anywhere}h1{font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.15;margin:12px 0}h2{font-size:1.2rem;margin:0 0 10px}h3{font-size:1rem;margin:8px 0}p{margin:7px 0}.muted{color:var(--muted);font-size:.87rem}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.5vw,24px);margin:14px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.field{min-width:0}label{display:block;font-weight:650;font-size:.85rem}input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:white;min-height:44px;padding:8px 10px}input:not([type=checkbox]),select{margin-top:5px;width:100%;min-width:0}select{text-overflow:ellipsis}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.toolbar label{flex:1;min-width:105px;max-width:200px}.toolbar button{min-width:100px}button.primary{background:var(--accent);color:white;border-color:var(--accent)}a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #176a9b;outline-offset:3px}.notice{border-left:4px solid #8b9696;background:#eef0ee;padding:10px 14px;border-radius:6px;margin:12px 0}.check{display:flex;align-items:flex-start;gap:10px;padding:10px 0}.check input{min-height:20px;width:20px;flex-shrink:0;margin:2px}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.event{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:9px;padding:14px;min-width:0}.event[data-type=turn]{border-left-color:#146e95}.event[data-type=shock]{border-left-color:#b15c36}.event[data-type=shift]{border-left-color:#705ba5}.event[data-type=divergence]{border-left-color:#27806e}.event .tag{font-weight:650;font-size:.82rem;color:var(--muted)}.event h3{margin:5px 0;font-size:1.05rem}.timeline-wrap{overflow-x:auto;margin:12px 0}.timeline{display:flex;gap:4px;align-items:stretch;min-width:500px}.bin{flex:1;min-width:48px;display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:.75rem;padding:5px 3px;border:1px solid var(--line);background:#fafbf8;min-height:115px}.bin[aria-pressed=true]{border:2px solid #176a9b;background:#e6efee}.bin .bar{background:#397c7a;width:66%;min-height:3px;border-radius:4px 4px 0 0}.bin .num{font-weight:650;color:var(--ink)}.bin .yr{font-size:.72rem;line-height:1.1;text-align:center}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}.summary>div{background:var(--soft);border-radius:8px;padding:10px}.summary strong{font-size:1.35rem;display:block}.pair{border-top:1px solid var(--line);padding:10px 0}.pair:first-child{border-top:0}.tablewrap{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;font-size:.85rem;width:100%;min-width:450px}td,th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}.lag-profile{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.lag-chip{padding:5px 8px;border:1px solid var(--line);border-radius:6px;font-size:.82rem;min-width:52px;text-align:center}.lag-chip strong{display:block}.lag-chip.best{border-color:var(--accent);background:var(--soft)}details{margin-top:12px}summary{cursor:pointer;font-weight:650}#error,#range-error{color:#a12727}footer{font-size:.85rem;color:var(--muted);margin:24px 0}[hidden]{display:none!important}@media(max-width:750px){.grid,.results{grid-template-columns:1fr}.toolbar label{max-width:none}.toolbar button{flex:1}.panel{padding:14px}}
+</style></head><body><header><nav><a href="index.html">← Analyysikompassi</a><a href="aikasarjavertailu.html">Aikasarjavertailu</a><a href="vertailukelpoisuus.html">Vertailukelpoisuus</a><a href="indikaattorirekisteri.html">Indikaattorirekisteri</a></nav></header>
+<main><h1>Muutosskanneri</h1><p>Tunnista julkaistuista vuosiarvoista laskennallisia muutossignaaleja. Skanneri ehdottaa tarkastettavia ajanjaksoja, ei nimeä kriisien syitä, todenna kausaliteettia tai tee ennusteita.</p><p id="status" class="muted" role="status">Ladataan lukittuja aikasarjoja…</p><p id="error" role="alert"></p>
+<section class="panel"><h2>Rajaa tutkimuskohde</h2><label>Esimerkkivertailu<select id="preset" disabled><option value="">Oma valinta</option><option value="employment">Pohjoismainen työllisyys 25–29</option><option value="employment30">Pohjoismainen työllisyys 30–34</option><option value="productivity">Työn tuottavuus 1975–2025</option><option value="income">Kolme Gini-tulokäsitettä</option></select></label><div class="grid" id="selectors"></div>
+<div class="toolbar"><label>Alkuvuosi<input id="from" type="number" step="1" disabled></label><label>Loppuvuosi<input id="to" type="number" step="1" disabled></label><label>Herkkyys<select id="factor" disabled><option value="2">Herkkä · 2 × mittakaava</option><option value="3" selected>Tasapainoinen · 3 ×</option><option value="4">Tiukka · 4 ×</option></select></label><button id="whole" disabled>Koko ajanjakso</button><button id="scan" class="primary" disabled>Skannaa</button></div><p id="range-error" role="alert"></p>
+<label class="check" id="gap-wrap"><input type="checkbox" id="gap" disabled><span>Hyväksyn vaiheen 13 ilmoitetut vertailuehdot. Eron kehitys lasketaan vain hyväksytyn yhteisen asteikon pareille.</span></label>
+<div id="conditions"></div>
+<label class="check"><input type="checkbox" id="lag" disabled><span>Tutki erikseen ajallista yhteisvaihtelua vuosimuutoksista (ei syy-yhteys eikä tasovertailu). Molemmilla oltava lähteessä ilmoitettu kalenterivuosiperuste.</span></label><label>Viiveikkuna<select id="lagmax" disabled><option value="1">±1 vuosi</option><option value="2">±2 vuotta</option><option value="3" selected>±3 vuotta</option><option value="4">±4 vuotta</option><option value="5">±5 vuotta</option></select></label>
+</section>
+<section class="panel"><h2>Muutosvihjeet</h2><div id="summary" class="summary"></div><p id="coverage" class="muted"></p><div id="series-info"></div><div class="toolbar"><label>Signaalityyppi<select id="filter"><option value="">Kaikki</option><option value="turn">Trendikäänne</option><option value="shock">Äkillinen muutos ja paluu</option><option value="shift">Tasosiirtymä</option><option value="divergence">Eron kehitys</option></select></label><button id="reset-bin">Kaikki vuodet</button><label>Järjestys<select id="sort"><option value="year">Aikajärjestys</option><option value="strength">Vahvin numeerinen signaali</option></select></label></div>
+<div class="timeline-wrap"><div id="timeline" class="timeline" aria-label="Signaalien jakauma valitulla ajanjaksolla"></div></div><p id="result-count" class="muted" role="status"></p><div id="events" class="results"></div><button id="more" hidden>Näytä lisää</button></section>
+<section class="panel"><h2>Etäisyys ja mahdolliset viiveet</h2><div id="pair-results"></div></section>
+<details class="panel"><summary>Laskentaperiaatteet ja rajat</summary><p><strong>Mittakaava:</strong> vuosimuutosten itseisarvojen mediaani, kuitenkin vähintään 1 % valitun jakson vaihteluvälistä ja pieni numeerinen alaraja. Vähintään seitsemän peräkkäisten vuosien välistä numeerista muutosta; ei puuttuvien arvojen interpolointia. Herkkyyskerroin on havainnollinen heuristiikka, ei tilastollinen merkitsevyysraja.</p>
+<p><strong>Trendikäänne:</strong> lineaarisen kulmakertoimen muutos kahdessa neljän peräkkäisen vuoden ikkunassa, joilla on yhteinen rajavuosi. Selkeä kulkusuunnan kääntyminen erotetaan trendin nopeuden muutoksesta.</p>
+<p><strong>Äkillinen muutos:</strong> askel verrattuna edelliseen vuoteen ja kolmen edeltävän vuoden mediaaniin. Seurataan ensimmäistä paluuta tai rajan ylitystä mediaanin tuntumaan (0,5 × mittakaava); seuranta katkeaa puuttuvaan arvoon tai aineiston loppuun. Paluu ei tarkoita hyvinvoinnin paranemista tai paluun pysyvyyttä.</p>
+<p><strong>Tasosiirtymä:</strong> viisi vuotta ennen ja viisi jälkeen, edeltävä trendi melko vakaa, mediaaniero yli valitun kynnysarvon ja vähintään neljä jälkimmäistä arvoa samalla puolella. Viisi vuotta ei todista pysyvää rakennemuutosta.</p>
+<p><strong>Eron kehitys:</strong> kahden sarjan yhteisen asteikon etäisyyden muutos ensimmäisen ja viimeisen kolmen peräkkäisen yhteisen vuoden mediaanien välillä. Ei lasketa saman julkaisuotoksen kopiolle eikä arvioimattomalle vertailulle.</p>
+<p><strong>Viive:</strong> Pearsonin korrelaatio vuosimuutosten välillä valituilla viiveillä (samat ankkurivuodet kaikille viiveille, vähintään 15). Erottuva vihje edellyttää nollasta eroavaa viivettä, |r| ≥ 0,65, paranemista nollaviiveeseen ≥ 0,15 ja eroa toiseksi parhaaseen ≥ 0,05. Ei kontrolloi sekoittavia muuttujia, trendikatkoja, autokorrelaatiota tai monen testin vaikutusta. Ei tilastollinen merkitsevyystesti.</p>
+<p>Läheiset saman tyypin signaalit harvennetaan säilyttämällä vahvin: trendissä 3, äkillisessä muutoksessa 2 ja tasosiirtymässä 4 vuoden säde. Eri signaalityypit voivat kuvata samaa muutosta. Aikasarja voi sisältää arvioita tai laskennallisia arvoja, eikä skanneri vahvista niiden havaintostatusta.</p></details>
+<footer>Analyysikompassi · vaiheen 14 lukitut julkaisuotokset · ei suoraa tietokantahakua tai Supabase-yhteyttä.</footer></main>
+<script src="aikasarja-malli.js"></script><script src="muutosskanneri-malli.js"></script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+function el(tag,txt,parent){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(parent)parent.append(n);return n;}
+function link(parent,label,url){const a=el('a',label,parent);a.href=url;return a;}
+const fmt=v=>valid(v)?new Intl.NumberFormat('fi-FI',{maximumSignificantDigits:5}).format(v):'–';
+const digest=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function bytes(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return new Uint8Array(await r.arrayBuffer());}
+const parse=b=>JSON.parse(new TextDecoder().decode(b)),side=['a','b','c'];
+const names={turn:'Trendikäänne',shock:'Äkillinen muutos',shift:'Tasosiirtymä',divergence:'Eron kehitys'};
+const statuses={comparable:'Sama julkaisuotos',conditional:'Ehdollinen',convertible:'Muunnettavissa','not-comparable':'Ei vertailukelpoinen',unreviewed:'Tarkistamatta'};
+let rows=[],by=new Map(),index,review,manifest,sourceMap=new Map(),active=[],events=[],pairResults=[],results=[],range=null,bin=null,limit=30;
+const title=id=>by.get(id)?.title||id;
+function label(r){return r.title+' · '+(sourceMap.get(r.source)?.label||r.source)+(r.group?' · '+r.group:'');}
+function chartLink(ids,from,to){const q=new URLSearchParams();ids.forEach((id,i)=>q.set(side[i],id));q.set('alku',from);q.set('loppu',to);return 'aikasarjavertailu.html?'+q;}
+function buildSelectors(){for(const [i,s] of side.entries()){const box=el('div',null,$('selectors'));box.className='field';
+ const l=el('label','Sarja '+s.toUpperCase()+(i?' (valinnainen)':''),box);l.htmlFor='search-'+s;const input=el('input',null,box);input.id='search-'+s;input.type='search';input.placeholder='Nimi, avain, lähde, ryhmä';
+ const select=el('select',null,box);select.id=s;select.setAttribute('aria-label','Aikasarja '+s.toUpperCase());const count=el('p',null,box);count.id='count-'+s;count.className='muted';
+ input.addEventListener('input',()=>fill(s,select.value));select.addEventListener('change',()=>{$('preset').value='';selectActive(false);});
+}}
+function fill(s,id=''){const words=$('search-'+s).value.toLocaleLowerCase('fi').trim().split(/\s+/).filter(Boolean);const found=rows.filter(r=>words.every(w=>[r.title,r.id,r.unit,r.group,r.note,sourceMap.get(r.source)?.label].some(f=>String(f||'').toLocaleLowerCase('fi').includes(w))));
+ const visible=found.slice(0,150),chosen=by.get(id);if(chosen&&!visible.some(r=>r.id===id))visible.unshift(chosen);const node=$(s);node.replaceChildren();let empty=el('option','Ei valittu',node);empty.value='';
+ visible.forEach(r=>{let o=el('option',label(r),node);o.value=r.id;});node.value=chosen?id:'';$('count-'+s).textContent=found.length+' osumaa'+(found.length>150?' · rajaa hakua':'');}
+function clear(){events=[];results=[];pairResults=[];range=null;bin=null;for(const k of ['summary','series-info','timeline','events','pair-results'])$(k).replaceChildren();$('coverage').textContent='';$('result-count').textContent='Valitse sarja ja validi aikaväli.';$('more').hidden=true;}
+function selectActive(keep=false){const ids=side.map(s=>$(s).value).filter(Boolean);$('gap').checked=false;$('lag').checked=false;if(new Set(ids).size!==ids.length){active=[];clear();$('range-error').textContent='Valitse eri tietueet.';return;}
+ active=ids.map(id=>by.get(id)).filter(Boolean);$('conditions').replaceChildren();if(!active.length){clear();return;}
+ const [lo,hi]=interval(active);for(const k of ['from','to']){$(k).min=lo;$(k).max=hi;}if(!keep){$('from').value=lo;$('to').value=hi;}
+ for(const p of reviewPairs(active,review)){const d=el('p',null,$('conditions'));d.className='muted';el('strong',statuses[p.assessment.status]+' · '+title(p.a)+' ↔ '+title(p.b),d);el('span',' — '+p.assessment.conditions+' ',d);link(d,'Tarkistus','vertailukelpoisuus.html?'+new URLSearchParams({a:p.a,b:p.b}));}
+ run();
+}
+function preset(name){let ids=[];if(name==='employment'||name==='employment30'){const k='ttt-turso:eurostat.nordics.lfsa_ergan.y'+(name==='employment'?'25_29':'30_34');ids=[k,k+'.se',k+'.dk'];}
+ else if(name==='productivity')ids=['muutos-skanneri:fi.atlas1960.productivity_esa2010','muutos-skanneri:fi.turning.index1975.productivity_esa2010'];
+ else if(name==='income')ids=['muutos-skanneri:fi.distribution.gini2020.market','muutos-skanneri:fi.distribution.gini2020.gross','muutos-skanneri:fi.distribution.gini2020.disposable'];
+ if(!ids.length)return;for(const [i,s] of side.entries()){$('search-'+s).value='';fill(s,ids[i]||'');}selectActive(false);}
+function run(){
+ if(!active.length){clear();return;}const f=$('from').value,t=$('to').value,from=Number(f),to=Number(t),[lo,hi]=interval(active);
+ if(!f||!t||!Number.isInteger(from)||!Number.isInteger(to)||from<lo||to>hi||from>to){clear();$('range-error').textContent='Valitse kokonaisluvut '+lo+'–'+hi+' siten, että alku ≤ loppu.';return;}
+ $('range-error').textContent='';const factor=Number($('factor').value),maxLag=Number($('lagmax').value);range=[from,to];bin=null;limit=30;
+ results=active.map(s=>ATLAS_SCAN.scanSeries(s,from,to,factor));events=results.flatMap(r=>r.events);pairResults=[];
+ for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
+  const a=active[i],b=active[j],p=buildPlan([a,b],review,from,to,$('gap').checked),d=ATLAS_SCAN.divergence(a,b,p,factor),l=ATLAS_SCAN.lag(a,b,from,to,maxLag,$('lag').checked,p.pairs[0]?.assessment.mode==='identical-snapshot');
+  pairResults.push({d,l,assessment:p.pairs[0].assessment});if(d.status==='signal')events.push(d);
+ }
+ const summary=$('summary');summary.replaceChildren();for(const [k,name] of Object.entries(names)){const box=el('div',null,summary);el('strong',events.filter(e=>e.type===k).length,box);el('span',name,box);}
+ const lcount=pairResults.filter(p=>p.l.status==='signal').length,box=el('div',null,summary);el('strong',lcount,box);el('span','Viivevihje',box);
+ $('coverage').textContent=from+'–'+to+' · '+active.length+' sarjaa · kynnykset '+factor+' × mittakaava. Samasta muutoksesta voi syntyä useita signaaleja.';
+ const info=$('series-info');info.replaceChildren();for(const r of results){const s=by.get(r.id),p=el('p',null,info);p.className='muted';el('strong',label(s),p);el('span',' · '+r.available+' numeerista vuosipaikkaa, '+r.changes+' peräkkäistä vuosimuutosta · '+(r.scale===null?'liian vähän muutoksia skannaukseen':'mittakaava '+fmt(r.scale)+' '+(s.unit||'(yksikkö ei ilmoitettu)'))+' · ',p);el('span','Aikaperuste: '+(s.yearBasis||'ei ilmoitettu')+' · ',p);const l=Math.max(from,s.start),h=Math.min(to,s.start+s.values.length-1);link(p,'Aikasarja',chartLink([r.id],l<=h?l:s.start,l<=h?h:s.start+s.values.length-1));}
+ drawEvents();drawPairs();const q=new URLSearchParams();for(const s of side)if($(s).value)q.set(s,$(s).value);q.set('alku',from);q.set('loppu',to);q.set('herkkyys',factor);q.set('viive',maxLag);history.replaceState(null,'','?'+q);
+}
+function details(e){const u=e.id?(by.get(e.id).unit||'(yksikkö ei ilmoitettu)'):e.unit;
+ if(e.type==='turn')return (e.reversal?'Selkeä kulkusuunnan kääntyminen. ':'Trendin nopeus muuttuu. ')+'Kulmakerroin '+fmt(e.before)+' → '+fmt(e.after)+' '+u+'/vuosi. Ikkunat '+e.start+'–'+e.year+' ja '+e.year+'–'+e.end+'.';
+ if(e.type==='shock')return 'Edeltävä 3 v mediaani '+fmt(e.baseline)+'; vuoden arvo '+fmt(e.value)+'; vuosimuutos '+fmt(e.step)+' '+u+'. '+(e.returnYear?'Ensimmäinen paluu/ylitys '+e.returnYear+' ('+(e.returnYear-e.year)+' v).':e.reason==='gap'?'Seuranta katkesi puuttuvaan arvoon vuoden '+e.lastFollowed+' jälkeen.':'Paluuta ei havaittu ikkunan loppuun '+e.lastFollowed+' mennessä.')+' Ei oletusta muutoksen syystä tai hyvyydestä.';
+ if(e.type==='shift')return 'Viiden vuoden mediaani '+fmt(e.baseline)+' → '+fmt(e.after)+' '+u+'. '+e.consistent+'/5 jälkimmäisestä arvosta samalla puolella. Ikkuna '+e.start+'–'+e.end+'; ei todistettu pysyvä muutos.';
+ return 'B−A-eron mediaani '+fmt(e.g0)+' → '+fmt(e.g1)+' '+u+'; absoluuttinen etäisyys '+(e.delta<0?'pieneni ':'kasvoi ')+fmt(Math.abs(e.delta))+' '+u+'. Ikkunat '+e.first+'–'+(e.first+2)+' ja '+e.last+'–'+(e.last+2)+'.';
+}
+function drawEvents(){
+ if(!range)return;const [from,to]=range,type=$('filter').value,filtered=events.filter(e=>!type||e.type===type),timeline=$('timeline');timeline.replaceChildren();
+ const step=Math.max(1,Math.ceil((to-from+1)/18)),bins=[];for(let y=from;y<=to;y+=step){const end=Math.min(to,y+step-1);bins.push({start:y,end,count:filtered.filter(e=>e.year>=y&&e.year<=end).length});}
+ const max=Math.max(1,...bins.map(b=>b.count));for(const b of bins){const e=el('button',null,timeline);e.type='button';e.className='bin';e.setAttribute('aria-pressed',String(bin?.start===b.start));e.setAttribute('aria-label',b.start+'–'+b.end+', '+b.count+' signaalia');el('span',b.count,e).className='num';const bar=el('span',null,e);bar.className='bar';bar.style.height=(b.count/max*64)+'px';el('span',b.start===b.end?b.start:b.start+'–'+b.end,e).className='yr';e.addEventListener('click',()=>{bin=bin?.start===b.start?null:b;limit=30;drawEvents();});}
+ const es=filtered.filter(e=>!bin||e.year>=bin.start&&e.year<=bin.end).sort((a,b)=>$('sort').value==='strength'?b.strength-a.strength||a.year-b.year:a.year-b.year||b.strength-a.strength);
+ $('result-count').textContent=es.length+' signaalia'+(bin?' · '+bin.start+'–'+bin.end:'')+' · näytetään '+Math.min(es.length,limit);
+ const root=$('events');root.replaceChildren();if(!es.length)el('p','Ei signaaleja valituilla käyttörajoilla. Tämä ei osoita muutosten puuttumista.',root);
+ for(const e of es.slice(0,limit)){const card=el('article',null,root);card.className='event';card.dataset.type=e.type;el('p',e.year+' · '+names[e.type],card).className='tag';el('h3',e.id?title(e.id):title(e.a)+' ↔ '+title(e.b),card);el('p',details(e),card);el('p','Numeerinen kynnyskerroin: '+fmt(e.strength)+' × mittakaava (ei vaikutuksen suuruus)',card).className='muted';link(card,'Tarkastele lähdearvoja',chartLink(e.id?[e.id]:[e.a,e.b],Math.max(from,e.start),Math.min(to,e.end)));}
+ $('more').hidden=es.length<=limit;
+}
+function drawPairs(){
+ const dest=$('pair-results');dest.replaceChildren();if(!pairResults.length)el('p','Valitse vähintään kaksi sarjaa.',dest);
+ for(const {d,l,assessment} of pairResults){const box=el('div',null,dest);box.className='pair';el('h3','A: '+title(d.a)+' · B: '+title(d.b),box);el('p',statuses[assessment.status]+' · '+assessment.conditions,box).className='muted';
+ if(d.status==='signal'||d.status==='no-signal'){el('p',(d.status==='signal'?'Ero muuttui yli kynnyksen. ':'Ero ei ylittänyt valittua kynnystä. ')+details(d),box);el('p','Yhteisiä numeerisia vuosipaikkoja '+d.common+' · eromuutosten mittakaava '+fmt(d.scale),box).className='muted';}
+ else el('p','Eron kehitys: '+d.reason,box);
+ el('p','Viive: '+l.reason,box);if(l.profile){el('p',l.n+' ankkurivuotta'+(l.from?' ('+l.from+'–'+l.to+')':'')+' · sama otos kaikilla viiveillä. Positiivinen viive = B myöhemmässä vuodessa kuin A.',box).className='muted';
+ const prof=el('div',null,box);prof.className='lag-profile';for(const p of l.profile){const chip=el('div',null,prof);chip.className='lag-chip'+(p.lag===l.best?.lag?' best':'');el('span',(p.lag>0?'+':'')+p.lag+' v',chip);el('strong',fmt(p.r),chip);}
+ if(l.status==='signal')el('p','Vahvin erottuva viive '+l.best.lag+' v, r = '+fmt(l.best.r)+'. Parannus nollaviiveeseen '+fmt(l.improvement)+'; erottuvuus '+fmt(l.separation)+'. Ei syy- tai vaikutussuuntaa koskeva päätelmä.',box);}
+ }
+}
+async function boot(){try{
+ const [mb,ib,rb]=await Promise.all(['aikasarjavertailu.json','indikaattorirekisteri.json','vertailukelpoisuus.json'].map(f=>bytes('data/'+f)));manifest=parse(mb);index=parse(ib);review=parse(rb);
+ if(manifest.schema!==1||index.schema!==1||review.schema!==1||await digest(rb)!==manifest.reviewSha256)throw Error('Vertailuraportti on vanhentunut');
+ const fp=await digest(new TextEncoder().encode(JSON.stringify(index.recordFiles.map(f=>[f.file,f.sha256,f.count]))));
+ if(fp!==manifest.registryFingerprint||fp!==review.registryFingerprint)throw Error('Rekisteri on muuttunut');
+ const recordArrays=await Promise.all(index.recordFiles.map(async f=>{if(!/^indikaattorirekisteri-\d{3}\.json$/.test(f.file))throw Error('Virheellinen rekisteripolku');const b=await bytes('data/'+f.file);if(await digest(b)!==f.sha256)throw Error('Rekisteriosa muuttunut');const rows=parse(b);if(rows.length!==f.count)throw Error('Tietuemäärä muuttunut');return rows;}));
+ const records=new Map(recordArrays.flat().map(r=>[r.id,r]));
+ if(records.size!==index.stats.records)throw Error('Rekisteri ei täsmää');sourceMap=new Map(index.sources.map(s=>[s.id,s]));
+ for(const file of manifest.files){
+  const src=sourceMap.get(file.source);
+  if(!['ttt-turso','muutos-skanneri','nordic-turso'].includes(file.source)||file.file!=='aikasarjat/'+file.source+'.json'||!src||src.commit!==file.commit||src.contentHash!==file.sourceContentHash)throw Error('Tuntematon lähde');
+  const b=await bytes('data/'+file.file);if(await digest(b)!==file.sha256)throw Error('Lähdeotos on muuttunut');const d=parse(b);if(d.series.length!==file.rows)throw Error('Lähteen sarjamäärä poikkeaa');
+  for(const v of d.series){const scan=file.source==='muutos-skanneri',id=file.source+':'+(scan?v.k:v.key),r=records.get(id),start=scan?v.y0:v.from,values=scan?v.v:v.values;
+   if(!r||r.kind!=='arvot julkaistu'||by.has(id)||!Array.isArray(values)||start!==r.coverage.start||start+values.length-1!==r.coverage.end||values.some(v=>v!==null&&!valid(v))||values.filter(valid).length!==r.coverage.available)throw Error('Sarja ei täsmää: '+id);
+   const item={...r,start,values,commit:file.commit};rows.push(item);by.set(id,item);
+  }
+ }
+ if(rows.length!==manifest.stats.series)throw Error('Sarjamäärä ei täsmää');rows.sort((a,b)=>a.title.localeCompare(b.title,'fi'));
+
+ $('status').textContent='Lukittu aineisto '+manifest.date+' · '+rows.length.toLocaleString('fi-FI')+' sarjaa · '+manifest.stats.numericValues.toLocaleString('fi-FI')+' numeerista vuosiarvoa.';
+ buildSelectors();for(const k of ['preset','from','to','factor','whole','scan','gap','lag','lagmax'])$(k).disabled=false;
+ $('preset').addEventListener('change',()=>preset($('preset').value));$('whole').addEventListener('click',()=>selectActive(false));$('scan').addEventListener('click',run);
+ for(const k of ['from','to','factor','gap','lag','lagmax'])$(k).addEventListener('change',run);
+ for(const k of ['filter','sort'])$(k).addEventListener('change',()=>{bin=null;limit=30;drawEvents();});$('reset-bin').addEventListener('click',()=>{bin=null;limit=30;drawEvents();});$('more').addEventListener('click',()=>{limit+=30;drawEvents();});
+ const q=new URLSearchParams(location.search),ids=side.map(s=>q.get(s)||'');if(['2','3','4'].includes(q.get('herkkyys')))$('factor').value=q.get('herkkyys');if(['1','2','3','4','5'].includes(q.get('viive')))$('lagmax').value=q.get('viive');
+ if(!ids.some(Boolean)){$('preset').value='employment';preset('employment');}else{for(const [i,s] of side.entries())fill(s,ids[i]);selectActive(false);const range=[q.get('alku'),q.get('loppu')];if(range.every(v=>v&&/^\d{4}$/.test(v))&&active.length){$('from').value=range[0];$('to').value=range[1];run();}if(ids.some(id=>id&&!by.has(id)))$('status').textContent='Osa valituista tietueista ei kuulu tähän lukittuun aikasarjaotokseen.';}
+ }catch(e){$('error').textContent='Aineiston tarkistus epäonnistui: '+e.message;$('status').textContent='Skannausta ei avata virheellisellä aineistolla.';clear();}
+}
+boot();
+</script></body></html>
