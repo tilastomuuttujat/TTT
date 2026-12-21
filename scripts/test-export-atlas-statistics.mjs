@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readTurso,buildExport,SQL,DEFAULT_URL} from './export-atlas-statistics.mjs';
+const col=(name)=>({name}),cell=(v)=>v===null?{type:'null'}:{type:'text',value:String(v)};
+function result(row){return {type:'ok',response:{type:'execute',result:{cols:Object.keys(row).map(col),rows:[Object.values(row).map(cell)]}}}}
+const s={code:'TEST',title:'Testi',unit:'%',group_name:'test',description:'D',source:'Lähde',source_url:null,decimals:'1',sort_order:'0'},v={series_code:'TEST',year:'2000',value:'1.234567890123456789',note:null};
+test('read-only SQL, schema and raw decimal',async()=>{const fetcher=async(url,opt)=>{assert.equal(url.href,DEFAULT_URL+'/v2/pipeline');assert.equal(opt.redirect,'error');const q=JSON.parse(opt.body);assert.deepEqual(q.requests.slice(1,3).map(x=>x.stmt.sql),SQL);assert.ok(SQL.every(x=>x.startsWith('SELECT')&&x.includes('published=1')));return {ok:true,json:async()=>({results:[{type:'ok'},result(s),result(v),{type:'ok'},{type:'ok'}]})}};const [series,values]=await readTurso({fetcher,token:'test-token'});const x=buildExport(series,values);assert.equal(x.meta.source,'Turso');assert.equal(x.series[0].values[0].value_raw,v.value);assert.equal(x.meta.value_count,1)});
+test('fail closed',async()=>{await assert.rejects(readTurso({token:''}));await assert.rejects(readTurso({token:'test',url:'https://example.com'}));assert.throws(()=>buildExport([],[]));assert.throws(()=>buildExport([s],[{...v,value:null}]));assert.throws(()=>buildExport([s],[v,v]));assert.throws(()=>buildExport([s],[{...v,series_code:'MISSING'}]));await assert.rejects(readTurso({token:'test',fetcher:async()=>({ok:true,json:async()=>({results:[]})})}))});

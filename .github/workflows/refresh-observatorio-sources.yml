@@ -1,0 +1,27 @@
+name: Refresh Observatorio public Turso and Neon snapshots
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: observatorio-snapshot-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update-observatory-sources.mjs
+      - run: node observatorio/tests/catalog.test.cjs
+      - name: Commit validated public snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add observatorio/data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh public Observatorio snapshots"
+            git push
+          fi

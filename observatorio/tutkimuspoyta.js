@@ -1,7 +1,7 @@
 'use strict';
 // Versionoitu paikallinen tutkimuspöytä. Ei lähetä kirjauksia verkkoon.
 const ATLAS_DESK = (() => {
- const VERSION=2,KEY='ttt.observatorio.tutkimuspoyta.v1',MAX=2000;
+ const VERSION=3,KEY='ttt.observatorio.tutkimuspoyta.v1',MAX=2000;
  const TYPES=[['tilasto','Tilastohavainto'],['historia','Historiallinen tapahtuma'],['mekanismi','Mahdollinen mekanismi'],['naytto','Tutkimusnäyttö'],['vastanaytto','Vastanäyttö'],['hypoteesi','Hypoteesi'],['paatelma','Päätelmä'],['skenaario','Skenaario / oletus']];
  const STATUSES=[['tarkistettava','Tarkistettava'],['kirjattu','Kirjattu'],['lahde-tarkistettu','Lähde tarkistettu itse']];
  const REL_TYPES=[['tukee','Tukee'],['haastaa','Haastaa'],['mahdollinen-vaikutus','Mahdollinen vaikutus'],['ajallinen','Ajallinen yhteys'],['tarkentaa','Tarkentaa'],['liittyy','Liittyy']];
@@ -40,10 +40,11 @@ const ATLAS_DESK = (() => {
   const refs=[...new Set((raw.refs||[]).filter(validId))].filter(id=>id!==raw.id).slice(0,MAX);
   if(raw.relations!==undefined&&(!Array.isArray(raw.relations)||raw.relations.length>MAX))throw Error('Virheellinen suhdeluettelo.');
   const relations=(raw.relations||[]).map(r=>validateRelation(r,raw.id));if(new Set(relations.map(r=>r.id)).size!==relations.length)throw Error('Suhdetunniste esiintyy kahdesti samassa kirjauksessa.');
-  return {id:raw.id,type:raw.type,status:raw.status,title,body,source,url,limits,context,effective,moduleId,pathId,stepId,term,refs,relations,created,updated};
+  let origin=null;if(raw.origin!=null){if(typeof raw.origin!=='object'||!['Turso','Neon'].includes(raw.origin.provider))throw Error('Virheellinen aineistoprovenienssi.');const o=raw.origin;for(const [k,n] of Object.entries({kind:80,id:400,version:250,locator:400})){if(typeof o[k]!=='string'||!o[k].trim()||o[k].length>n)throw Error('Virheellinen aineistoprovenienssi: '+k)}origin={provider:o.provider,kind:o.kind,id:o.id,version:o.version,locator:o.locator}}
+  return {id:raw.id,type:raw.type,status:raw.status,title,body,source,url,limits,context,effective,moduleId,pathId,stepId,term,refs,relations,origin,created,updated};
  }
  function parse(text){
-  const v=JSON.parse(text);if(!v||![1,VERSION].includes(v.version)||!Array.isArray(v.records)||v.records.length>MAX)throw Error('Tuntematon tiedostoversio tai liian suuri aineisto.');
+  const v=JSON.parse(text);if(!v||![1,2,VERSION].includes(v.version)||!Array.isArray(v.records)||v.records.length>MAX)throw Error('Tuntematon tiedostoversio tai liian suuri aineisto.');
   const records=v.records.map(validate);if(new Set(records.map(r=>r.id)).size!==records.length)throw Error('Tiedostossa on päällekkäisiä tunnisteita.');return records;
  }
  function pack(records){return JSON.stringify({format:'TTT-tutkimuspoyta',version:VERSION,records},null,2)}
@@ -81,6 +82,6 @@ const ATLAS_DESK = (() => {
   const sort=(a,b)=>a.record.title.localeCompare(b.record.title,'fi');incoming.sort(sort);outgoing.sort(sort);
   return {all,links,missing,incoming,outgoing};
  }
- function report(records){const out=['# Tutkimuspöytä','', 'Käyttäjän kirjaamia havaintoja ja tulkintoja. Tarkistustila ei ole riippumaton varmennus.'];for(const [type,name] of TYPES){const group=records.filter(r=>r.type===type);if(!group.length)continue;out.push('','## '+name);for(const r of group){out.push('','### '+r.title,'Tunniste: '+r.id,'Tila: '+label(STATUSES,r.status),'Tutkimuskonteksti: '+ATLAS_CONTEXT.summary(r.context));if(JSON.stringify(r.effective)!==JSON.stringify(r.context))out.push('Vaiheen rajaus: '+ATLAS_CONTEXT.summary(r.effective));if(r.moduleId)out.push('Väline: '+(module(r.moduleId)?.title||r.moduleId)+' ('+r.moduleId+')');if(r.pathId)out.push('Polku / vaihe: '+r.pathId+' / '+r.stepId);if(r.term)out.push('Sanasto: '+r.term);out.push('',r.body,'','Lähde: '+(r.source||'Ei kirjattu')+(r.url?' · '+r.url:''),'Rajaukset ja epävarmuus: '+(r.limits||'Ei kirjattu'));if(r.refs.length)out.push('Liittyvät kirjaukset: '+r.refs.join(', '));for(const e of r.relations||[]){const to=records.find(x=>x.id===e.target);out.push('Suhde → '+(to?.title||e.target)+' ['+e.target+']: '+label(REL_TYPES,e.type)+' · '+label(REL_STATUS,e.status),'Perustelu: '+e.reason,'Suhteen lähde: '+(e.source||'Ei kirjattu')+(e.url?' · '+e.url:''))}}}return out.join('\n')+'\n'}
+ function report(records){const out=['# Tutkimuspöytä','', 'Käyttäjän kirjaamia havaintoja ja tulkintoja. Tarkistustila ei ole riippumaton varmennus.'];for(const [type,name] of TYPES){const group=records.filter(r=>r.type===type);if(!group.length)continue;out.push('','## '+name);for(const r of group){out.push('','### '+r.title,'Tunniste: '+r.id,'Tila: '+label(STATUSES,r.status),'Tutkimuskonteksti: '+ATLAS_CONTEXT.summary(r.context));if(JSON.stringify(r.effective)!==JSON.stringify(r.context))out.push('Vaiheen rajaus: '+ATLAS_CONTEXT.summary(r.effective));if(r.moduleId)out.push('Väline: '+(module(r.moduleId)?.title||r.moduleId)+' ('+r.moduleId+')');if(r.pathId)out.push('Polku / vaihe: '+r.pathId+' / '+r.stepId);if(r.term)out.push('Sanasto: '+r.term);if(r.origin)out.push('Aineistoprovenienssi: '+r.origin.provider+' · '+r.origin.kind+' · '+r.origin.id+' · '+r.origin.locator+' · '+r.origin.version);out.push('',r.body,'','Lähde: '+(r.source||'Ei kirjattu')+(r.url?' · '+r.url:''),'Rajaukset ja epävarmuus: '+(r.limits||'Ei kirjattu'));if(r.refs.length)out.push('Liittyvät kirjaukset: '+r.refs.join(', '));for(const e of r.relations||[]){const to=records.find(x=>x.id===e.target);out.push('Suhde → '+(to?.title||e.target)+' ['+e.target+']: '+label(REL_TYPES,e.type)+' · '+label(REL_STATUS,e.status),'Perustelu: '+e.reason,'Suhteen lähde: '+(e.source||'Ei kirjattu')+(e.url?' · '+e.url:''))}}}return out.join('\n')+'\n'}
  return {KEY,MAX,TYPES,STATUSES,REL_TYPES,REL_STATUS,validateRelation,edges,upsertRelation,removeRelation,neighbourhood,entries,module,label,safeUrl,validate,parse,pack,merge,link,scope,filter,report};
 })();

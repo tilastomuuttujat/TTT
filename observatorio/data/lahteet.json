@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "sources": {
+    "turso": {
+      "repo": "muutoksen-kartta",
+      "commit": "4a25b25aef4b814282f1d049bf5c9ae07ea5eb6a",
+      "path": "src/data/perinto-turso.json",
+      "file": "data/turso-otos.json",
+      "description": "Tallennettu Turso-vienti. Ei koko tietokanta; arvojen alkuperäinen desimaaliteksti ja ryhmäavain eivät aina sisälly otokseen.",
+      "exportRun": 45765429773,
+      "additionalExportRuns": [
+        45779668907,
+        45780791569,
+        45810897747,
+        45823000228,
+        45828714559,
+        45829959916,
+        45835404394,
+        45864199600,
+        45867428462,
+        46272778274,
+        46295284687
+      ],
+      "seriesCount": 525
+    },
+    "neon": {
+      "repo": "hyvinvointivaltion-atlas",
+      "commit": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd",
+      "path": "public/data/reasoning-chain.json",
+      "file": "data/neon-ilmiot.json",
+      "description": "Neonin ilmiöketjujen julkinen tilannekuva, ei koko havaintotietokanta.",
+      "generatedAt": "2026-11-17T19:18:56.625Z",
+      "phenomena": 196,
+      "transitions": 198,
+      "memberships": 256
+    }
+  },
+  "public": {
+    "turso": "https://tilastomuuttujat.github.io/vivid-data-visions/data/turso/catalog.json",
+    "neon": "https://tilastomuuttujat.github.io/hyvinvointivaltion-atlas/data/atlas.json"
+  }
+}

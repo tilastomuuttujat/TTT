@@ -1,45 +1,36 @@
-name: Export Atlas Statistics JSON
-
+name: Export Atlas Statistics JSON from Turso
 on:
   workflow_dispatch:
-
+  workflow_call:
+    secrets:
+      TURSO_AUTH_TOKEN:
+        required: true
 permissions:
   contents: write
-
+concurrency:
+  group: atlas-turso-statistics-export
+  cancel-in-progress: false
 jobs:
   export:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Install dependencies
-        run: |
-          npm install @supabase/supabase-js
-
-      - name: Export statistics
+      - name: Test readonly exporter
+        run: node --test scripts/test-export-atlas-statistics.mjs
+      - name: Export published statistics from Turso
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: |
-          node scripts/export-atlas-statistics.mjs
-
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+          TURSO_DATABASE_URL: ${{ vars.TURSO_DATABASE_URL }}
+        run: node scripts/export-atlas-statistics.mjs
       - name: Commit JSON if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add atlas/tilastomuuttujat.json
-
-          if git diff --cached --quiet; then
-            echo "No changes."
-          else
-            git commit -m "Update tilastomuuttujat.json"
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Atlas statistics from Turso"
             git push
           fi

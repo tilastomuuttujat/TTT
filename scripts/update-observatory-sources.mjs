@@ -1,0 +1,14 @@
+import { readFile,writeFile,mkdir,rename,rm } from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+const SOURCES={turso:{repo:'muutoksen-kartta',path:'src/data/perinto-turso.json',file:'data/turso-otos.json'},neon:{repo:'hyvinvointivaltion-atlas',path:'public/data/reasoning-chain.json',file:'data/neon-ilmiot.json'}};
+export function check(t,n){if(typeof t.source!=='string'||!t.source.startsWith('Turso,')||!Array.isArray(t.series)||!t.series.length||new Set(t.series.map(x=>x.key)).size!==t.series.length||!t.series.every(x=>typeof x.key==='string'&&typeof x.title==='string'&&Number.isInteger(x.from)&&Array.isArray(x.values)))throw Error('Turso-otoksen muoto ei täsmää');if(!n.generatedAt||!Array.isArray(n.phenomena)||!n.phenomena.length||!Array.isArray(n.transitions)||!Array.isArray(n.memberships)||new Set(n.phenomena.map(x=>x.id)).size!==n.phenomena.length||!n.phenomena.every(x=>x.id&&x.title))throw Error('Neon-otoksen muoto ei täsmää')}
+async function json(url){const res=await fetch(url,{headers:{'User-Agent':'TTT-observatorio-public-snapshot'},redirect:'error',signal:AbortSignal.timeout(60000)});if(!res.ok)throw Error('Julkinen lähde ei vastannut: '+res.status);return res.json()}
+async function source(s){const c=await json('https://api.github.com/repos/tilastomuuttujat/'+s.repo+'/commits/HEAD');if(!/^[a-f0-9]{40}$/.test(c.sha))throw Error('Lähdecommit ei kelpaa');return {commit:c.sha,data:await json('https://raw.githubusercontent.com/tilastomuuttujat/'+s.repo+'/'+c.sha+'/'+s.path)}}
+export async function main(){const root=path.resolve('observatorio'),manifest=JSON.parse(await readFile(path.join(root,'data/lahteet.json'),'utf8'));
+ const [t,n]=await Promise.all([source(SOURCES.turso),source(SOURCES.neon)]);check(t.data,n.data);
+ const meta={...manifest,sources:{turso:{...manifest.sources.turso,...SOURCES.turso,commit:t.commit,exportRun:t.data.exportRun,additionalExportRuns:t.data.additionalExportRuns,seriesCount:t.data.series.length},neon:{...manifest.sources.neon,...SOURCES.neon,commit:n.commit,generatedAt:n.data.generatedAt,phenomena:n.data.phenomena.length,transitions:n.data.transitions.length,memberships:n.data.memberships.length}}};
+ const writes=[[SOURCES.turso.file,t.data],[SOURCES.neon.file,n.data],['data/lahteet.json',meta]];
+ await mkdir(path.join(root,'data'),{recursive:true});try{for(const [file,data] of writes)await writeFile(path.join(root,file+'.tmp'),JSON.stringify(data)+'\n');for(const [file] of writes)await rename(path.join(root,file+'.tmp'),path.join(root,file))}finally{for(const [file] of writes)await rm(path.join(root,file+'.tmp'),{force:true})}
+ console.log('Validoitu Turso-otos:',t.data.series.length,'sarjaa; Neon:',n.data.phenomena.length,'ilmiötä. Git-julkaisu tehdään erikseen.');}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1});
