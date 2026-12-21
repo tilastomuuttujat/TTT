@@ -1192,6 +1192,22 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/ristiinanalyysi.html",
+    "direction": "mekanismit",
+    "repo": "TTT",
+    "path": "observatorio/ristiinanalyysi.html",
+    "title": "Ilmiöiden ristiinanalyysi",
+    "description": "Useiden teemojen yhteinen aikajana, vuosimuutosten viivevertailu ja mekanismihypoteesit.",
+    "href": "ristiinanalyysi.html",
+    "tags": [
+      "ilmiö",
+      "viive",
+      "vertailu",
+      "mekanismi"
+    ],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/selityskerros.html",
     "direction": "mekanismit",
     "repo": "TTT",

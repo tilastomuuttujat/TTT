@@ -37,6 +37,10 @@ function adapt(x,raw){
  };
  switch(x.id){
  case "ttt:observatorio/paattelyverkosto.html":if(c.theme)put("theme","teema",c.theme,label(THEMES,c.theme));break;
+ case "ttt:observatorio/ristiinanalyysi.html":{
+  put("from","alku",c.from,"Alkuvuosi "+c.from);put("to","loppu",c.to,"Loppuvuosi "+c.to);
+  if(["syntyvyys","tyo","julkinen","asuminen","vaesto","hyvinvointi"].includes(c.theme))put("theme","teema",c.theme,label(THEMES,c.theme));
+  notes.push("Valtakunnalliset mittarit; maakuntaa ja verrokkimaita ei sovelleta laskentaan.");break;}
  case "ttt:observatorio/ilmioanalyysi.html":
  case "ttt:observatorio/aineistot.html":{
   put("from","alku",c.from,"Alkuvuosi "+c.from);put("to","loppu",c.to,"Loppuvuosi "+c.to);

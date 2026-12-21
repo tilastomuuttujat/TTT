@@ -39,7 +39,7 @@
  function render(){
   view=P.build(state,sources);const c=state.context,q=C.write('',c);$('question').textContent=view.question;$('context').textContent=C.summary(c);status();
   $('coverage').textContent=view.profile?'Kuuden kuratoidun teeman aineisto- ja ilmiöankkureita. Kattavuus vaihtelee suunnittain; valitse työkalu jatkotarkasteluun.':'Tälle teemalle ei ole vielä kuratoituja ankkureita. Näytetään kompassin tutkimusvälineet, ei tekaistuja havaintoja.';
-  $('back').href='index.html'+q+(state.origin?'#'+state.origin:'');$('path').href=ATLAS_PATH_STATE.startLink('',c).href;$('path').textContent=view.path?'Teeman tutkimuspolku':'Tutkimuspolut (valitse teema)';$('desk').href=$('desk-open').href=D.link('',c);$('data').href='aineistot.html'+q;
+  $('back').href='index.html'+q+(state.origin?'#'+state.origin:'');$('path').href=ATLAS_PATH_STATE.startLink('',c).href;$('path').textContent=view.path?'Teeman tutkimuspolku':'Tutkimuspolut (valitse teema)';$('desk').href=$('desk-open').href=D.link('',c);$('data').href='aineistot.html'+q;$('cross').href='ristiinanalyysi.html'+q+(state.origin?'&suunta='+encodeURIComponent(state.origin):'');
   const root=$('cards');root.replaceChildren();if(!view.cards.length)empty(root,'Valitse vähintään yksi tarkastelusuunta.');
   for(const d of view.cards){const a=el('section',null,root,'card');a.style.setProperty('--direction',d.color);el('p',d.dir,a,'direction-name');el('h2',d.name,a);el('p',d.links[0]?.question||d.question,a,'question');const e=el('div',null,a,'evidence');
    if(d.id==='tilastot'||d.id==='alueet'||d.id==='peili'){
