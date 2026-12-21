@@ -38,7 +38,7 @@
   const root=$('detail');root.replaceChildren();const n=g.nodes.find(n=>n.id===$('focus').value);if(!n)return;el('h3',n.title,root);el('p',n.roles.map(r=>M.roles[r]).join(' · ')+' · '+n.cases.length+' vertailuun liitetty',root).className='muted';
   if(n.missing)el('p','Kirjaus ei ole tutkimuspöydällä; tunniste säilytetty.',root).className='warning';
   if(n.record){const d=el('details',null,root);el('summary','Kirjauksen sisältö ja lähde',d);el('p',n.record.body,d);el('p','Lähde: '+(n.record.source||'Ei kirjattu'),d);if(n.record.url){const a=el('a','Avaa lähde',d);a.href=n.record.url;a.target='_blank';a.rel='noopener noreferrer'}if(n.record.limits)el('p',n.record.limits,d);}
-  const c=g.cases.find(c=>M.rec(c.id)===n.id);if(c)button(root,'Rajaa tähän vertailuun',()=>caseChoice(c.id));
+  const c=g.cases.find(c=>M.rec(c.id)===n.id);if(c)button(root,'Rajaa tähän vertailuun',()=>caseChoice(c.id));if(n.record&&(['hypoteesi','mekanismi'].includes(n.record.type)||n.record.comparison!==undefined)){const p=el('p',null,root),a=el('a','Arvioi neljän kyvyn näkökulmasta',p);a.href='tilannekuva.html?kohde='+encodeURIComponent(n.record.id);}
  }
  function edgeTable(){
   const root=$('edges');root.replaceChildren();const table=el('table',null,root),head=el('thead',null,table),hr=el('tr',null,head);for(const t of ['Lähtö','Suhde','Kohde','Tila ja perustelu'])el('th',t,hr);const body=el('tbody',null,table),nodes=new Map(g.nodes.map(n=>[n.id,n]));

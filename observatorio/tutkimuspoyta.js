@@ -1,7 +1,7 @@
 'use strict';
 // Versionoitu paikallinen tutkimuspöytä. Ei lähetä kirjauksia verkkoon.
 const ATLAS_DESK = (() => {
- const VERSION=4,KEY='ttt.observatorio.tutkimuspoyta.v1',MAX=2000;
+ const VERSION=5,KEY='ttt.observatorio.tutkimuspoyta.v1',MAX=2000;
  const TYPES=[['tilasto','Tilastohavainto'],['historia','Historiallinen tapahtuma'],['mekanismi','Mahdollinen mekanismi'],['naytto','Tutkimusnäyttö'],['vastanaytto','Vastanäyttö'],['hypoteesi','Hypoteesi'],['paatelma','Päätelmä'],['skenaario','Skenaario / oletus']];
  const STATUSES=[['tarkistettava','Tarkistettava'],['kirjattu','Kirjattu'],['lahde-tarkistettu','Lähde tarkistettu itse']];
  const REL_TYPES=[['tukee','Tukee'],['haastaa','Haastaa'],['mahdollinen-vaikutus','Mahdollinen vaikutus'],['ajallinen','Ajallinen yhteys'],['tarkentaa','Tarkentaa'],['liittyy','Liittyy']];
@@ -43,10 +43,11 @@ const ATLAS_DESK = (() => {
   let origin=null;if(raw.origin!=null){if(typeof raw.origin!=='object'||!['Turso','Neon'].includes(raw.origin.provider))throw Error('Virheellinen aineistoprovenienssi.');const o=raw.origin;for(const [k,n] of Object.entries({kind:80,id:400,version:250,locator:400})){if(typeof o[k]!=='string'||!o[k].trim()||o[k].length>n)throw Error('Virheellinen aineistoprovenienssi: '+k)}origin={provider:o.provider,kind:o.kind,id:o.id,version:o.version,locator:o.locator}}
   // Rakenteinen, muuttumaton vertailuotos. Tavallinen editori säilyttää sen erillään muokattavasta tekstikoosteesta.
   let comparison;if(raw.comparison!==undefined){if(typeof raw.comparison!=='string'||raw.comparison.length>60000)throw Error('Virheellinen vertailuotos.');let v;try{v=JSON.parse(raw.comparison)}catch{throw Error('Vertailuotos ei ole JSON-muotoinen.')}if(v?.version!==1||!Array.isArray(v.hypotheses)||v.hypotheses.length<2||v.hypotheses.length>4)throw Error('Tuntematon vertailuotoksen rakenne.');comparison=raw.comparison;}
-  return {id:raw.id,type:raw.type,status:raw.status,title,body,source,url,limits,context,effective,moduleId,pathId,stepId,term,refs,relations,origin,created,updated,...(comparison===undefined?{}:{comparison})};
+  let capabilityAssessment;if(raw.capabilityAssessment!==undefined){if(typeof raw.capabilityAssessment!=='string'||raw.capabilityAssessment.length>20000)throw Error('Virheellinen kykyarvio.');let v;try{v=JSON.parse(raw.capabilityAssessment)}catch{throw Error('Kykyarvio ei ole JSON-muotoinen.')}if(v?.version!==1||!v.target||!v.effects)throw Error('Tuntematon kykyarvion rakenne.');capabilityAssessment=raw.capabilityAssessment;}
+  return {id:raw.id,type:raw.type,status:raw.status,title,body,source,url,limits,context,effective,moduleId,pathId,stepId,term,refs,relations,origin,created,updated,...(comparison===undefined?{}:{comparison}),...(capabilityAssessment===undefined?{}:{capabilityAssessment})};
  }
  function parse(text){
-  const v=JSON.parse(text);if(!v||![1,2,3,VERSION].includes(v.version)||!Array.isArray(v.records)||v.records.length>MAX)throw Error('Tuntematon tiedostoversio tai liian suuri aineisto.');
+  const v=JSON.parse(text);if(!v||![1,2,3,4,VERSION].includes(v.version)||!Array.isArray(v.records)||v.records.length>MAX)throw Error('Tuntematon tiedostoversio tai liian suuri aineisto.');
   const records=v.records.map(validate);if(new Set(records.map(r=>r.id)).size!==records.length)throw Error('Tiedostossa on päällekkäisiä tunnisteita.');return records;
  }
  function pack(records){return JSON.stringify({format:'TTT-tutkimuspoyta',version:VERSION,records},null,2)}

@@ -12,8 +12,8 @@ function compare(id,question,second,direction){
 const c1=compare('hvp-c1','Ilmiö A',b,'support'),c2=compare('hvp-c2','Ilmiö B',b2,'challenge'),old=r('hvp-old','paatelma',{source:'Käyttäjän hypoteesivertailu',refs:['a','f']});
 const bad=r('hvp-bad','paatelma',{comparison:JSON.stringify({version:1,hypotheses:[{},{}]})});
 const records=[a,b,b2,e,f,c1,c2,old,bad];
-assert.equal(JSON.parse(D.pack(records)).version,4);assert.equal(D.parse(D.pack(records)).find(x=>x.id===c1.id).comparison,c1.comparison);
-for(const v of [1,2,3])assert.equal(D.parse(JSON.stringify({version:v,records:[a]})).length,1);
+assert.equal(JSON.parse(D.pack(records)).version,5);assert.equal(D.parse(D.pack(records)).find(x=>x.id===c1.id).comparison,c1.comparison);
+for(const v of [1,2,3,4])assert.equal(D.parse(JSON.stringify({version:v,records:[a]})).length,1);
 assert.throws(()=>D.validate({...a,comparison:'not json'}),/JSON/);
 const g=M.build(records,H,D);
 assert.equal(g.cases.filter(c=>c.structured).length,2);assert.equal(g.warnings.length,1);assert.equal(g.recurring.length,1);assert.equal(g.recurring[0].recordId,'a');assert.equal(g.shared.length,1);assert.equal(g.shared[0].recordId,'e');
@@ -28,7 +28,7 @@ assert.equal(M.temporal(a,b).kind,'limittäin');assert.equal(M.temporal({...a,co
 const changed=M.lagDraft({from:'a',to:'b',min:2,max:6,reason:'Testattava oletus',id:'lag1',now:date},records,D);assert.equal(changed.find(x=>x.id==='a').relations[0].type,'mahdollinen-vaikutus');assert.equal(changed.find(x=>x.id==='a').relations[0].status,'ehdotettu');assert.match(changed.find(x=>x.id==='a').relations[0].reason,/2–6 vuotta/);assert(M.build(changed,H,D).edges.some(e=>e.kind==='mahdollinen-vaikutus'));
 assert.throws(()=>M.lagDraft({from:'a',to:'a',min:1,max:4,reason:'x',id:'lag2',now:date},records,D),/kaksi eri/);
 assert.throws(()=>M.lagDraft({from:'a',to:'b',min:9,max:2,reason:'x',id:'lag2',now:date},records,D),/Viive|viive/);
-console.log('PASS: structured snapshot roundtrip, versions 1–3, exact cross-case identity, shared sources, distinct evidence roles, legacy and corrupt snapshots, missing/stale sources, context interval, lag validation');
+console.log('PASS: structured snapshot roundtrip, versions 1–4, exact cross-case identity, shared sources, distinct evidence roles, legacy and corrupt snapshots, missing/stale sources, context interval, lag validation');
 class El{constructor(tag){this.tagName=tag;this.children=[];this.handlers={};this.dataset={};this.value='';this.textContent='';this.disabled=false;this.attrs={}}append(n){this.children.push(n)}replaceChildren(...n){this.children=n;this.textContent='';this.value=''}addEventListener(k,v){this.handlers[k]=v}setAttribute(k,v){this.attrs[k]=v}}
 const html=read('mekanismiverkosto.html'),js=read('mekanismiverkosto.js'),ids={};for(const x of html.matchAll(/\bid="([^"]+)"/g))ids[x[1]]=new El('div');
 for(const id of [...js.matchAll(/\$\('([^']+)'\)/g)].map(m=>m[1]))assert(ids[id],id);

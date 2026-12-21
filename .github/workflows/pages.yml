@@ -42,6 +42,7 @@ jobs:
           node observatorio/tests/explanation-layer.test.cjs
           node observatorio/tests/hypothesis-comparison.test.cjs
           node observatorio/tests/mechanism-network.test.cjs
+          node observatorio/tests/situation-overview.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
