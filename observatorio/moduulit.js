@@ -96,14 +96,14 @@ const ATLAS_DIRECTIONS = [
     "id": "havainto",
     "dir": "Luode",
     "short": "LU",
-    "name": "Havainnot ja päätelmät",
+    "name": "Uudistuminen, havainnot ja näyttö",
     "label": [
-      "Havainnot ja",
-      "päätelmät"
+      "Uudistuminen",
+      "ja näyttö"
     ],
     "color": "#53668e",
-    "question": "Mihin tieto ja tulkinnat perustuvat?",
-    "description": "Tarkastele havaintoja, avainkäsitteitä, tutkimustuloksia ja päätelmiä. Erota havainto, tulkinta ja näyttö toisistaan."
+    "question": "Mitä voidaan uudistaa ja miten vaikutukset todennetaan?",
+    "description": "Tutki uudistusten vaihtoehtoja, havaintoja, näyttöä ja päätelmiä. Mallilaskelma ei ole toteutunut vaikutus."
   }
 ];
 const ATLAS_MODULES = [
@@ -116,6 +116,36 @@ const ATLAS_MODULES = [
     "description": "Pitkä kehityskaari ja historialliset ankkurit.",
     "href": "../suomen_rakennemuutosten_atlas.html",
     "tags": [],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/tasapainoaikajana.html",
+    "direction": "historia",
+    "repo": "TTT",
+    "path": "observatorio/tasapainoaikajana.html",
+    "title": "Tasapainon aikajana 1850–2050",
+    "description": "Neljän yhteiskunnallisen kyvyn historiallinen kehitys ja skenaariojakso.",
+    "href": "tasapainoaikajana.html",
+    "tags": [
+      "historia",
+      "neljä",
+      "kykyä",
+      "aikajana"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/tilannekuva.html",
+    "direction": "historia",
+    "repo": "TTT",
+    "path": "observatorio/tilannekuva.html",
+    "title": "Neljän kyvyn tilannekuva",
+    "description": "Suojaava, palauttava, uudistava ja rahoittava kyky lähdeaineistossa.",
+    "href": "tilannekuva.html",
+    "tags": [
+      "neljä",
+      "kykyä"
+    ],
     "legacy": false
   },
   {
@@ -333,6 +363,36 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/vertailukelpoisuus.html",
+    "direction": "peili",
+    "repo": "TTT",
+    "path": "observatorio/vertailukelpoisuus.html",
+    "title": "Vertailukelpoisuus",
+    "description": "Tarkista, mitä tilastojen välillä voidaan verrata.",
+    "href": "vertailukelpoisuus.html",
+    "tags": [
+      "mittarit",
+      "Pohjoismaat",
+      "vertailu"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/aikasarjavertailu.html",
+    "direction": "peili",
+    "repo": "TTT",
+    "path": "observatorio/aikasarjavertailu.html",
+    "title": "Aikasarjavertailu",
+    "description": "Vertaile harmonisoituja havaintoja yhteisessä aikaikkunassa.",
+    "href": "aikasarjavertailu.html",
+    "tags": [
+      "mittarit",
+      "Pohjoismaat",
+      "vertailu"
+    ],
+    "legacy": false
+  },
+  {
     "id": "muutoksen-kartta:src/routes/maavertailu.tsx",
     "direction": "peili",
     "repo": "muutoksen-kartta",
@@ -436,6 +496,64 @@ const ATLAS_MODULES = [
     "description": "Etsi tarkempaa tutkimista vaativia muutosjaksoja.",
     "href": "https://tilastomuuttujat.github.io/muutoksen-kartta/skanneri/",
     "tags": [],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/aineistot.html",
+    "direction": "tilastot",
+    "repo": "TTT",
+    "path": "observatorio/aineistot.html",
+    "title": "Turso- ja Neon-aineistot",
+    "description": "Lähdesarjat, alkuperä ja tutkimuspöydän lähdehavainnot.",
+    "href": "aineistot.html",
+    "tags": [
+      "Turso",
+      "Neon",
+      "data",
+      "lähteet"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/indikaattorirekisteri.html",
+    "direction": "tilastot",
+    "repo": "TTT",
+    "path": "observatorio/indikaattorirekisteri.html",
+    "title": "Indikaattorirekisteri",
+    "description": "Etsi mittareita ja niiden lähteitä.",
+    "href": "indikaattorirekisteri.html",
+    "tags": [
+      "mittarit",
+      "tilastot"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/mittariharmonisointi.html",
+    "direction": "tilastot",
+    "repo": "TTT",
+    "path": "observatorio/mittariharmonisointi.html",
+    "title": "Mittarien harmonisointi",
+    "description": "Käsitteiden, yksiköiden ja sarjojen kohdistukset.",
+    "href": "mittariharmonisointi.html",
+    "tags": [
+      "mittarit",
+      "vertailu"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/muutosskanneri.html",
+    "direction": "tilastot",
+    "repo": "TTT",
+    "path": "observatorio/muutosskanneri.html",
+    "title": "Muutosskanneri",
+    "description": "Tunnista aikasarjojen muutoksia ja poikkeamia.",
+    "href": "muutosskanneri.html",
+    "tags": [
+      "tilastot",
+      "murrokset"
+    ],
     "legacy": false
   },
   {
@@ -820,6 +938,48 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/uudistusstressi.html",
+    "direction": "tulevaisuus",
+    "repo": "TTT",
+    "path": "observatorio/uudistusstressi.html",
+    "title": "Uudistusohjelmien kestävyystestaus",
+    "description": "Ehdollinen stressitestaus eri toimintaympäristöissä.",
+    "href": "uudistusstressi.html",
+    "tags": [
+      "skenaario",
+      "stressi"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/sopeutuva-uudistus.html",
+    "direction": "tulevaisuus",
+    "repo": "TTT",
+    "path": "observatorio/sopeutuva-uudistus.html",
+    "title": "Sopeutuva uudistusohjelma",
+    "description": "Aikataulujen sopeutuminen ennalta asetettujen sääntöjen mukaan.",
+    "href": "sopeutuva-uudistus.html",
+    "tags": [
+      "skenaario",
+      "sopeutuminen"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/uudistumisstrategiat.html",
+    "direction": "tulevaisuus",
+    "repo": "TTT",
+    "path": "observatorio/uudistumisstrategiat.html",
+    "title": "Uudistumisstrategioiden vertailu",
+    "description": "Kiinteän ja sopeutuvien strategioiden ehdollinen vertailu.",
+    "href": "uudistumisstrategiat.html",
+    "tags": [
+      "skenaario",
+      "strategia"
+    ],
+    "legacy": false
+  },
+  {
     "id": "ttt:hyvinvointisimulaattori.html",
     "direction": "tulevaisuus",
     "repo": "TTT",
@@ -1032,6 +1192,77 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/selityskerros.html",
+    "direction": "mekanismit",
+    "repo": "TTT",
+    "path": "observatorio/selityskerros.html",
+    "title": "Selityskerros",
+    "description": "Yhdistä havaitut muutokset mahdollisiin selityksiin.",
+    "href": "selityskerros.html",
+    "tags": [
+      "syyt",
+      "mekanismit",
+      "hypoteesit"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/hypoteesivertailu.html",
+    "direction": "mekanismit",
+    "repo": "TTT",
+    "path": "observatorio/hypoteesivertailu.html",
+    "title": "Hypoteesivertailu",
+    "description": "Tarkastele vaihtoehtoisten selitysten näyttöä ja rajoja.",
+    "href": "hypoteesivertailu.html",
+    "tags": [
+      "syyt",
+      "hypoteesit"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/mekanismiverkosto.html",
+    "direction": "mekanismit",
+    "repo": "TTT",
+    "path": "observatorio/mekanismiverkosto.html",
+    "title": "Mekanismiverkosto",
+    "description": "Tutki mekanismien välisiä yhteyksiä.",
+    "href": "mekanismiverkosto.html",
+    "tags": [
+      "verkosto",
+      "mekanismit"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/jannitekartta.html",
+    "direction": "mekanismit",
+    "repo": "TTT",
+    "path": "observatorio/jannitekartta.html",
+    "title": "Rakenteellisten jännitteiden kartta",
+    "description": "Tarkastele kahden mittarin tutkimusehtoja.",
+    "href": "jannitekartta.html",
+    "tags": [
+      "jännitteet",
+      "tasapaino"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/palautekytkennat.html",
+    "direction": "mekanismit",
+    "repo": "TTT",
+    "path": "observatorio/palautekytkennat.html",
+    "title": "Palautekytkentöjen kartta",
+    "description": "Tutki itseään vahvistavia ja vaimentavia palautekehähypoteeseja.",
+    "href": "palautekytkennat.html",
+    "tags": [
+      "palautekehät",
+      "mekanismit"
+    ],
+    "legacy": false
+  },
+  {
     "id": "ttt:atlas/index.html",
     "direction": "mekanismit",
     "repo": "TTT",
@@ -1184,6 +1415,107 @@ const ATLAS_MODULES = [
     "description": "Atlas-pallo, Neonin havainnot, käsitteet ja selitysrakenteet.",
     "href": "https://tilastomuuttujat.github.io/hyvinvointivaltion-atlas/",
     "tags": [],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/uudistussimulaattori.html",
+    "direction": "havainto",
+    "repo": "TTT",
+    "path": "observatorio/uudistussimulaattori.html",
+    "title": "Uudistusten vaikutussimulaattori",
+    "description": "Havainnollistavat vaikutuslaskelmat 2026–2050.",
+    "href": "uudistussimulaattori.html",
+    "tags": [
+      "uudistuminen",
+      "vaikutukset",
+      "skenaario"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/uudistusten-todentaminen.html",
+    "direction": "havainto",
+    "repo": "TTT",
+    "path": "observatorio/uudistusten-todentaminen.html",
+    "title": "Uudistusten todentaminen",
+    "description": "Tutkimushypoteesit, pilotit ja näytön arviointi.",
+    "href": "uudistusten-todentaminen.html",
+    "tags": [
+      "uudistuminen",
+      "todentaminen",
+      "näyttö"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/uudistusohjelma.html",
+    "direction": "havainto",
+    "repo": "TTT",
+    "path": "observatorio/uudistusohjelma.html",
+    "title": "Rakenteellinen uudistusohjelma",
+    "description": "Vertaa uudistusten ajoitusta ja yhteisvaikutuksia mallissa.",
+    "href": "uudistusohjelma.html",
+    "tags": [
+      "uudistuminen",
+      "ohjelma"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/uudistuspriorisointi.html",
+    "direction": "havainto",
+    "repo": "TTT",
+    "path": "observatorio/uudistuspriorisointi.html",
+    "title": "Uudistusten priorisointi",
+    "description": "Tutki vaihtoehtoja valituilla rajoitteilla ja painotuksilla.",
+    "href": "uudistuspriorisointi.html",
+    "tags": [
+      "uudistuminen",
+      "priorisointi"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/migraatiotarkastus.html",
+    "direction": "havainto",
+    "repo": "TTT",
+    "path": "observatorio/migraatiotarkastus.html",
+    "title": "Migraatiotarkastus",
+    "description": "Tarkastele aineistolähteiden siirtymää ja yhteensopivuutta.",
+    "href": "migraatiotarkastus.html",
+    "tags": [
+      "Turso",
+      "Neon",
+      "migraatio"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/paattelyverkosto.html",
+    "direction": "havainto",
+    "repo": "TTT",
+    "path": "observatorio/paattelyverkosto.html",
+    "title": "Päättelyverkosto",
+    "description": "Tutki omien havaintojen, hypoteesien ja päätelmien suhteita.",
+    "href": "paattelyverkosto.html",
+    "tags": [
+      "näyttö",
+      "tutkimuspöytä"
+    ],
+    "legacy": false
+  },
+  {
+    "id": "ttt:observatorio/uudistumiskeskus.html",
+    "direction": "havainto",
+    "repo": "TTT",
+    "path": "observatorio/uudistumiskeskus.html",
+    "title": "Uudistumiskyvyn tilannekeskus",
+    "description": "Historiallinen konteksti ja ehdollinen tulevaisuustarkastelu.",
+    "href": "uudistumiskeskus.html",
+    "tags": [
+      "tilannekeskus",
+      "uudistuminen"
+    ],
     "legacy": false
   },
   {

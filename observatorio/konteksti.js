@@ -36,6 +36,12 @@ function adapt(x,raw){
   else {const t=(version===6?map6:map3)[c.theme];if(t){put("theme","valitut",t,"Teemakäyrä: "+t);if(c.theme==="syntyvyys"||c.theme==="asuminen"||c.theme==="julkinen"||c.theme==="instituutiot"||c.theme==="hyvinvointi")notes.push("Teemavalinta on kohteen laajempi tai rajatumpi mittariryhmä")}}
  };
  switch(x.id){
+ case "ttt:observatorio/paattelyverkosto.html":if(c.theme)put("theme","teema",c.theme,label(THEMES,c.theme));break;
+ case "ttt:observatorio/aineistot.html":{
+  put("from","alku",c.from,"Alkuvuosi "+c.from);put("to","loppu",c.to,"Loppuvuosi "+c.to);
+  for(const [key,param,labels] of [["theme","teema",THEMES],["region","maakunta",REGIONS],["peers","verrokit",PEERS]])if(c[key])put(key,param,c[key],label(labels,c[key]));
+  notes.push("Tutkimuskonteksti välitetään, ei automaattista lähdehavaintojen suodatusta.");break;}
+
  case "ttt:pohjoismainen-peili-6-visuaalinen.html":peili(6);break;
  case "muutoksen-kartta:src/routes/pohjoismainen-peili-3.tsx":peili(3);break;
  case "ttt:alueellinen-eriytyminen.html":{

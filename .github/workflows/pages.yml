@@ -54,6 +54,7 @@ jobs:
           node observatorio/tests/reform-adapt.test.cjs
           node observatorio/tests/reform-strategies.test.cjs
           node observatorio/tests/reform-centre.test.cjs
+          node observatorio/tests/compass-navigation.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
