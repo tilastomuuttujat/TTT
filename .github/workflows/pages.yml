@@ -30,6 +30,7 @@ jobs:
           node scripts/build-metric-harmonization.mjs --check
           node observatorio/tests/metric-harmonization.test.mjs
           node observatorio/tests/catalog.test.cjs
+          node observatorio/tests/statute-simulation.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
