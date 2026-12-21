@@ -37,10 +37,11 @@ function adapt(x,raw){
  };
  switch(x.id){
  case "ttt:observatorio/paattelyverkosto.html":if(c.theme)put("theme","teema",c.theme,label(THEMES,c.theme));break;
+ case "ttt:observatorio/ilmioanalyysi.html":
  case "ttt:observatorio/aineistot.html":{
   put("from","alku",c.from,"Alkuvuosi "+c.from);put("to","loppu",c.to,"Loppuvuosi "+c.to);
   for(const [key,param,labels] of [["theme","teema",THEMES],["region","maakunta",REGIONS],["peers","verrokit",PEERS]])if(c[key])put(key,param,c[key],label(labels,c[key]));
-  notes.push("Tutkimuskonteksti välitetään, ei automaattista lähdehavaintojen suodatusta.");break;}
+  notes.push(x.id==="ttt:observatorio/ilmioanalyysi.html"?"Rajaukset vaikuttavat kuratoituihin lähdeankkureihin, eivät kaikkien kohdevälineiden omiin rajauksiin.":"Tutkimuskonteksti välitetään, ei automaattista lähdehavaintojen suodatusta.");break;}
 
  case "ttt:pohjoismainen-peili-6-visuaalinen.html":peili(6);break;
  case "muutoksen-kartta:src/routes/pohjoismainen-peili-3.tsx":peili(3);break;

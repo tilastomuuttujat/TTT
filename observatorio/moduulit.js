@@ -1418,6 +1418,22 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/ilmioanalyysi.html",
+    "direction": "havainto",
+    "repo": "TTT",
+    "path": "observatorio/ilmioanalyysi.html",
+    "title": "Ilmiöanalyysi",
+    "description": "Rinnakkaiset tarkastelusuunnat, yhteinen tutkimuskonteksti ja lähdeankkurit.",
+    "href": "ilmioanalyysi.html",
+    "tags": [
+      "ilmiö",
+      "analyysi",
+      "tutkimus",
+      "vertailu"
+    ],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/uudistussimulaattori.html",
     "direction": "havainto",
     "repo": "TTT",
