@@ -4,6 +4,7 @@ const root=process.argv[2]||path.resolve(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),registry=fs.readFileSync(path.join(root,'moduulit.js'),'utf8');
 const vocab=fs.readFileSync(path.join(root,'sanasto.js'),'utf8');
 const pathsScript=fs.readFileSync(path.join(root,'tutkimuspolut.js'),'utf8');
+const deskScript=fs.readFileSync(path.join(root,'tutkimuspoyta.js'),'utf8');
 const contextScript=fs.readFileSync(path.join(root,'konteksti.js'),'utf8');
 const app=html.match(/<script>\s*\n([\s\S]*?)<\/script>/)[1];
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length);
@@ -13,7 +14,7 @@ elements['scope-select'].value='selected';
 const document={getElementById:id=>elements[id],createElement:t=>new El(t),createElementNS:(ns,t)=>new El(t),createTextNode:t=>t};
 const window={handlers:{},addEventListener(k,v){this.handlers[k]=v}};
 let hash='',search='';const location={pathname:'/observatorio/',get search(){return search},get hash(){return hash},set hash(v){hash=v;window.handlers.hashchange?.()}};const history={replaceState(_a,_b,url){const u=new URL(url,'https://example.test');search=u.search;hash=u.hash}};
-const ctx=vm.createContext({document,window,location,history,URLSearchParams,URL});vm.runInContext(registry+'\n'+vocab+'\n'+contextScript+'\n'+pathsScript+'\n'+app,ctx);
+const ctx=vm.createContext({document,window,location,history,URLSearchParams,URL});vm.runInContext(registry+'\n'+vocab+'\n'+contextScript+'\n'+pathsScript+'\n'+deskScript+'\n'+app,ctx);
 const catalog=vm.runInContext('ATLAS_MODULES',ctx),directions=vm.runInContext('ATLAS_DIRECTIONS',ctx);
 assert.equal(directions.length,8);assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);
 assert.equal(new Set(catalog.map(x=>x.href)).size,catalog.length);
@@ -92,6 +93,31 @@ let modified=new URLSearchParams(saved);modified.set('alku','2000');assert.equal
 let switched=pathApi.choose(route,'asuminen');assert.equal(switched.context.theme,'asuminen');assert.equal(switched.context.region,'MK02');assert.equal(switched.done.length,0);assert.equal(pathApi.stepContext(route,route.path.steps.find(s=>s.id==='alue')).theme,'vaesto');assert.equal(route.context.theme,'syntyvyys');
 const pathHtml=fs.readFileSync(path.join(root,'polut.html'),'utf8');const pathApp=pathHtml.match(/<script>\s*\n([\s\S]*?)<\/script>/)[1];const pels=Object.fromEntries([...pathHtml.matchAll(/\bid="([^"]+)"/g)].map(x=>[x[1],new El(x[1])]));
 let psearch=saved;const pctx=vm.createContext({document:{getElementById:id=>pels[id],createElement:t=>new El(t)},location:{get search(){return psearch},pathname:'/polut.html'},history:{replaceState(_a,_b,url){psearch=new URL(url,'https://example.test').search}},URLSearchParams,URL});
-vm.runInContext(registry+'\n'+vocab+'\n'+contextScript+'\n'+pathsScript+'\n'+pathApp,pctx);assert.equal(pels.paths.children.length,6);assert.equal(pels.steps.children.length,6);assert.equal(pels['step-title'].textContent,route.path.steps[1].question);assert.ok(pels['open-tool'].href.includes('kohde='));
+vm.runInContext(registry+'\n'+vocab+'\n'+contextScript+'\n'+pathsScript+'\n'+deskScript+'\n'+pathApp,pctx);assert.equal(pels.paths.children.length,6);assert.equal(pels.steps.children.length,6);assert.equal(pels['step-title'].textContent,route.path.steps[1].question);assert.ok(pels['open-tool'].href.includes('kohde='));
 pels.done.checked=true;pels.done.handlers.change();assert.equal(pathApi.read(psearch).done.length,2);pels.next.handlers.click();assert.equal(pathApi.read(psearch).step,'selitys');assert.ok(pels['direction-link'].href.endsWith('#mekanismit'));pels.paths.children[3].handlers.click();assert.equal(pathApi.read(psearch).path.id,'asuminen');assert.equal(pathApi.read(psearch).done.length,0);
 assert.ok(elements['path-link'].href.includes('polut.html'));console.log('PASS: '+pathList.length+' paths, '+pathList.reduce((n,p)=>n+p.steps.length,0)+' stages, all 8 directions, context, progress, step links and selection');
+
+const desk=vm.runInContext('ATLAS_DESK',ctx);
+const state6={theme:'syntyvyys',from:1990,to:2025,region:'MK02',peers:'se-dk-no'};
+const stepState=pathApi.read('?teema=syntyvyys&maakunta=MK02&verrokit=se-dk-no');stepState.step='alue';
+const query6=pathApi.write('',stepState),url6=desk.link(query6,state6,stepState.path.steps.find(x=>x.id==='alue').module,true);
+const scoped=desk.scope(url6.split('?')[1]);assert.equal(scoped.pathId,'syntyvyys');assert.equal(scoped.stepId,'alue');assert.equal(scoped.context.theme,'syntyvyys');assert.equal(scoped.effective.theme,'vaesto');assert.equal(scoped.context.region,'MK02');assert.ok(scoped.back.startsWith('polut.html'));
+assert.equal(desk.scope(desk.link(query6,state6,'ttt:murrosverkosto.html').split('?')[1]).pathId,'');
+const note={id:'test1',type:'tilasto',status:'tarkistettava',title:'Havainto',body:'Sisältö',source:'Lähde',url:'https://example.test/data',limits:'Rajaus',context:state6,effective:scoped.effective,moduleId:scoped.moduleId,pathId:scoped.pathId,stepId:scoped.stepId,term:'metric:fertility.tfr',refs:[],created:'2026-12-21T00:00:00Z',updated:'2026-12-21T00:00:00Z'};
+const n=desk.validate(note);assert.equal(desk.parse(desk.pack([n]))[0].title,'Havainto');assert.throws(()=>desk.validate({...note,url:'javascript:alert(1)'}));assert.throws(()=>desk.validate({...note,status:'lahde-tarkistettu',source:'',url:''}));assert.throws(()=>desk.validate({...note,context:{...state6,from:1700}}));assert.throws(()=>desk.parse(JSON.stringify({version:1,records:[note,note]})));
+const second=desk.validate({...note,id:'test2',type:'paatelma',refs:['test1'],title:'Päätelmä'});const merged=desk.merge([n],[n,second,desk.validate({...note,title:'Ristiriita'})]);assert.equal(merged.added,1);assert.equal(merged.identical,1);assert.equal(merged.conflicts.length,1);assert.equal(merged.records[0].title,'Havainto');assert.equal(desk.filter(merged.records,{type:'paatelma'}).length,1);assert.match(desk.report(merged.records),/Liittyvät kirjaukset: test1/);assert.match(desk.report([n]),/Vaiheen rajaus:/);assert.ok(elements['desk-link'].href.includes('tutkimuspoyta.html'));assert.ok(pels['desk-step'].href.includes('lahdepolku=1'));
+const deskHtml=fs.readFileSync(path.join(root,'tutkimuspoyta.html'),'utf8');assert.ok(deskHtml.includes('localStorage')&&deskHtml.includes('api.merge')&&deskHtml.includes('api.report'));new vm.Script(deskHtml.match(/<script>\s*\n([\s\S]*?)<\/script>/)[1]);console.log('PASS: desk context, path provenance, validation, JSON roundtrip, non-destructive merge, filters, report, entry links, JS syntax');
+
+class DeskEl extends El{
+ constructor(tag){super(tag);this.selected=false}
+ get options(){return this.children}get selectedOptions(){return this.children.filter(o=>o.selected)}
+}
+const makeDesk=storage=>{const els=Object.fromEntries([...deskHtml.matchAll(/\bid="([^"]+)"/g)].map(x=>[x[1],new DeskEl(x[1])]));const sandbox=vm.createContext({document:{getElementById:id=>els[id],createElement:t=>new DeskEl(t)},window:{addEventListener(){}},location:{search:url6.split('?')[1]},localStorage:storage,URLSearchParams,URL,confirm:()=>true});vm.runInContext(registry+'\n'+vocab+'\n'+contextScript+'\n'+pathsScript+'\n'+deskScript+'\n'+deskHtml.match(/<script>\s*\n([\s\S]*?)<\/script>/)[1],sandbox);return {els,sandbox}};
+let backing=null;const fakeStorage={getItem:()=>backing,setItem:(_k,v)=>{backing=v}};let d=makeDesk(fakeStorage);
+assert.equal(d.els.module.value,scoped.moduleId);assert.equal(d.els.module.disabled,true);
+d.els.title.value='Testihavainto';d.els.body.value='Testiteksti';d.els.editor.handlers.submit({preventDefault(){}});assert.equal(desk.parse(backing).length,1);assert.match(d.els.count.textContent,/1 \/ 1/);
+d=makeDesk(fakeStorage);assert.match(d.els.count.textContent,/1 \/ 1/);
+const record=d.els.records.children[1],actions=record.children.at(-1);actions.children[0].handlers.click();assert.equal(d.els.title.value,'Testihavainto');d.els.title.value='Muokattu';d.els.editor.handlers.submit({preventDefault(){}});assert.equal(desk.parse(backing)[0].title,'Muokattu');
+const stale=makeDesk(fakeStorage);d.els.title.value='Uusi';d.els.body.value='Uusi teksti';d.els.editor.handlers.submit({preventDefault(){}});assert.equal(desk.parse(backing).length,2);stale.els.title.value='Vanha';stale.els.body.value='Vanha';stale.els.editor.handlers.submit({preventDefault(){}});assert.equal(desk.parse(backing).length,2);assert.match(stale.els['form-message'].textContent,/toisessa välilehdessä/);
+d.els['filter-type'].value='paatelma';d.els['filter-type'].handlers.change();assert.match(d.els.count.textContent,/0 \/ 2/);
+console.log('PASS: desk UI create, edit, local persistence, theme and type filter, stale-tab protection');
