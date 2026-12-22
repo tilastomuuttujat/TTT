@@ -37,6 +37,7 @@ function adapt(x,raw){
  };
  switch(x.id){
  case "ttt:observatorio/paattelyverkosto.html":if(c.theme)put("theme","teema",c.theme,label(THEMES,c.theme));break;
+ case "ttt:observatorio/pullonkaulat.html":
  case "ttt:observatorio/kaannekohdat.html":
  case "ttt:observatorio/vaikutushistoria.html":
  case "ttt:observatorio/vaikutusverkosto.html":

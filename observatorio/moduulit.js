@@ -1192,6 +1192,17 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/pullonkaulat.html",
+    "direction": "mekanismit",
+    "repo": "TTT",
+    "path": "observatorio/pullonkaulat.html",
+    "title": "Rakenteelliset pullonkaulat",
+    "description": "Neljän kyvyn malli: oireiden yhteiset mekanismihypoteesit, historialliset käännekohdat ja mittarivertailu.",
+    "href": "pullonkaulat.html",
+    "tags": ["mekanismi","historia","kyvyt","uudistuminen"],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/kaannekohdat.html",
     "direction": "historia",
     "repo": "TTT",

@@ -61,6 +61,7 @@ jobs:
           node observatorio/tests/impact-network.test.cjs
           node observatorio/tests/impact-history.test.cjs
           node observatorio/tests/turning-points.test.cjs
+          node observatorio/tests/bottlenecks.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
