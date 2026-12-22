@@ -1192,6 +1192,17 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/kaannekohdat.html",
+    "direction": "historia",
+    "repo": "TTT",
+    "path": "observatorio/kaannekohdat.html",
+    "title": "Historialliset käännekohdat",
+    "description": "Kuusi tutkimustapausta: mahdolliset vaikutusketjut, vaihtoehdot ja ennen–jälkeen-vertailu.",
+    "href": "kaannekohdat.html",
+    "tags": ["historia","mekanismi","vertailu"],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/vaikutushistoria.html",
     "direction": "mekanismit",
     "repo": "TTT",
