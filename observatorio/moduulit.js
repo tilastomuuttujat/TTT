@@ -1192,6 +1192,17 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/asutusperinto.html",
+    "direction": "alueet",
+    "repo": "TTT",
+    "path": "observatorio/asutusperinto.html",
+    "title": "Koko maan asuttamisen taloudellinen perintö 1850–2050",
+    "description": "Asutuspolitiikka, pohjoismainen väestövertailu, hajautuneisuus, palvelujen saavutettavuus ja ehdollinen kustannuslaskenta.",
+    "href": "asutusperinto.html",
+    "tags": ["asuminen","alueet","historia","julkinen talous","pohjoismaat"],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/uudistamispolku.html",
     "direction": "tulevaisuus",
     "repo": "TTT",

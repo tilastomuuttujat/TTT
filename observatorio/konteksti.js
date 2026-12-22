@@ -37,6 +37,9 @@ function adapt(x,raw){
  };
  switch(x.id){
  case "ttt:observatorio/paattelyverkosto.html":if(c.theme)put("theme","teema",c.theme,label(THEMES,c.theme));break;
+ case "ttt:observatorio/asutusperinto.html":
+  put("from","alku",c.from,"Alkuvuosi "+c.from);put("to","loppu",c.to,"Loppuvuosi "+c.to);
+  notes.push("Suomen historialliset sarjat rajataan aikaväliin; pohjoismainen vertailu kiinteillä lähdevuosilla, ei maakuntarajausta.");break;
  case "ttt:observatorio/uudistamispolku.html":
  case "ttt:observatorio/vipupisteet.html":
  case "ttt:observatorio/uudistusvaihtoehdot.html":

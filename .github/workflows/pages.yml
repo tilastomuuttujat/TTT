@@ -65,6 +65,7 @@ jobs:
           node observatorio/tests/reform-choices.test.cjs
           node observatorio/tests/leverage.test.cjs
           node observatorio/tests/roadmap.test.cjs
+          node observatorio/tests/settlement.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
