@@ -1192,6 +1192,22 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/vaikutushistoria.html",
+    "direction": "mekanismit",
+    "repo": "TTT",
+    "path": "observatorio/vaikutushistoria.html",
+    "title": "Vaikutusverkoston historiallinen muutos",
+    "description": "Seitsemän aikakauden lähdekattavuus, käännekohdat ja saman mittariparin viivevertailu.",
+    "href": "vaikutushistoria.html",
+    "tags": [
+      "mekanismi",
+      "historia",
+      "vertailu",
+      "vaikutus"
+    ],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/vaikutusverkosto.html",
     "direction": "mekanismit",
     "repo": "TTT",

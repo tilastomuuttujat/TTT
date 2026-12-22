@@ -1,0 +1,32 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const env=vm.createContext({URL,URLSearchParams,TextEncoder,TextDecoder,crypto:require('node:crypto').webcrypto,console,fetch:async url=>{const b=fs.readFileSync(path.resolve(root,url));return {ok:true,arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}}});
+const html=read('vaikutushistoria.html');
+for(const [,f] of html.matchAll(/<script src="([^"]+)"/g))if(f!=='vaikutushistoria.js')vm.runInContext(read(f),env,{filename:f});
+const H=vm.runInContext('ATLAS_IMPACT_HISTORY',env),G=vm.runInContext('ATLAS_IMPACT',env),V=vm.runInContext('ATLAS_VERIFICATION',env),D=vm.runInContext('ATLAS_DESK',env),json=x=>JSON.parse(JSON.stringify(x));
+const state=H.read('?teema=tyo&alku=1990&loppu=2025&suunta=peili&yhteys=tyo-julkinen');
+assert.deepEqual(json(H.read(H.write(state))),json(state));assert.equal(H.periods.length,7);assert.equal(H.periods[0].start,1850);assert.equal(H.periods.at(-1).end,2050);for(let i=1;i<7;i++)assert.equal(H.periods[i].start,H.periods[i-1].end+1);
+assert.equal(state.a,'period:1995-2007');assert.equal(state.b,'period:2008-2025');assert.equal(H.read('?yhteys=bad&historiaviive=100').lag,0);
+const p=H.getPeriod(state.b),h=V.hypotheses.find(h=>h.id===state.edge),now='2026-12-22T10:00:00Z',ctx={...H.context(state,p),theme:h.from};
+const record=D.validate({id:'test-support',title:'Mekanismiarvio',body:h.question+'\nOma arvio: '+V.verdicts.support+'\nPerustelu',context:ctx,effective:ctx,moduleId:'ttt:observatorio/todentamismatriisi.html',status:'tarkistettava',type:'hypoteesi',source:'TTT',url:'https://test.invalid/observatorio/'+V.link(H.windowState(state,p).cross,h),created:now,updated:now,refs:[],relations:[]});
+class El{constructor(tag){this.tagName=tag;this.children=[];this.value='';this.checked=false;this.attrs={};this.style={setProperty(){}}}append(n){this.children.push(n)}replaceChildren(){this.children=[]}setAttribute(k,v){this.attrs[k]=v}}
+const els=Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>[x[1],new El('div')]));
+const storage=new Map([[D.KEY,D.pack([record])]]);let writes=0,search=H.write(state);
+Object.assign(env,{document:{getElementById:id=>els[id],createElement:t=>new El(t),createElementNS:(_ns,t)=>new El(t),body:new El('body')},location:{get search(){return search},pathname:'/observatorio/vaikutushistoria.html',get href(){return 'https://test.invalid/observatorio/vaikutushistoria.html'+search}},history:{replaceState(_a,_b,u){search=new URL(u,'https://test.invalid').search}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>{writes++;storage.set(k,v)}}});
+(async()=>{
+ const [series,history,neon]=await vm.runInContext('Promise.all([ATLAS_SITUATION_SOURCES.series(),ATLAS_TIMELINE_SOURCES.history(),ATLAS_FEEDBACK_SOURCES.neon()])',env);
+ const sources={series,history,neon};const v=H.build(state,sources,[record]);assert.equal(v.snapshots.length,7);assert(v.snapshots.every(s=>s.edges.length===10));assert(v.snapshots.slice(0,6).every(s=>s.edges.every(e=>e.anchors.every(a=>a.to<=2025&&a.from>=s.period.start&&a.to<=s.period.end&&a.from<=a.to))));
+ const future=v.snapshots.at(-1);assert(future.edges.every(e=>e.coverage==='scenario'&&!e.anchors.length&&!e.assessment.length));assert(future.edges.some(e=>e.future.length));assert(!future.lag);
+ assert(v.snapshots.slice(0,6).every(s=>s.edges.every(e=>!e.future.length)));assert(v.snapshots.some(s=>s.edges.some(e=>e.anchors.some(a=>a.phase==='alkaa'))));assert(v.snapshots.some(s=>s.edges.some(e=>e.anchors.some(a=>a.phase==='jatkuu'))));
+ assert.equal(v.rows.find(r=>r.id===state.edge).right.status,'support');assert.equal(v.rows.find(r=>r.id===state.edge).left.status,'none');assert.equal(v.rows.find(r=>r.id===state.edge).change,'Arvio puuttuu');assert(v.snapshots.slice(0,5).every(s=>s.edges.every(e=>e.status==='none')));
+ assert(H.build(state,{}).snapshots.slice(0,6).every(s=>s.edges.every(e=>e.coverage==='unknown')));
+ assert(v.snapshots[5].lag.n>=10);assert(v.snapshots[0].lag.r===null);
+ vm.runInContext(read('vaikutushistoria.js'),env);assert.equal(writes,0);assert.equal(els.graphs.children.length,2);assert.equal(els.matrix.children.length,10);assert.equal(els['lag-rows'].children.length,7);assert.match(els.back.href,/#peili$/);
+ for(let i=0;i<100&&els['source-status'].children.some(x=>x.textContent.includes('ladataan'));i++)await new Promise(r=>setTimeout(r,20));
+ assert(els['source-status'].children.every(x=>x.textContent.includes('tarkiste täsmää')));assert.match(els['review-diff'].textContent,/Arvio puuttuu/);
+ els['era-b'].value='period:2026-2050';els['era-b'].onchange();assert.match(els['review-diff'].textContent,/Ei historiallista/);assert.equal(H.read(search).b,'period:2026-2050');
+ els.swap.onclick();assert.equal(H.read(search).a,'period:2026-2050');els.edge.value='asuminen-syntyvyys';els.edge.onchange();assert.equal(H.read(search).edge,'asuminen-syntyvyys');
+ els.note.value='Testikysymys';els.save.onclick();assert.equal(writes,1,els['save-status'].textContent);const last=D.parse(storage.get(D.KEY)).at(-1);assert.equal(last.moduleId,'ttt:observatorio/vaikutushistoria.html');assert.equal(last.status,'tarkistettava');assert.match(last.body,/Lähdeversiot/);
+ console.log('PASS: 7 disjoint periods, 70 edge-windows, coverage and source date boundaries, historical/scenario separation, exact-window reviews, lag calculation, comparison UI and explicit local save');
+})().catch(e=>{console.error(e);process.exitCode=1});

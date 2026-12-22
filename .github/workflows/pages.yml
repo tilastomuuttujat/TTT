@@ -59,6 +59,7 @@ jobs:
           node observatorio/tests/cross-analysis.test.cjs
           node observatorio/tests/mechanism-verification.test.cjs
           node observatorio/tests/impact-network.test.cjs
+          node observatorio/tests/impact-history.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
