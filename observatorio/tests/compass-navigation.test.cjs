@@ -6,7 +6,7 @@ vm.runInContext(read('moduulit.js')+'\n'+read('sanasto.js')+'\n'+read('konteksti
 const dirs=vm.runInContext('ATLAS_DIRECTIONS',env),mods=vm.runInContext('ATLAS_MODULES',env),api=vm.runInContext('ATLAS_CONTEXT',env);
 assert.deepEqual(Array.from(dirs,d=>d.id),['historia','peili','tilastot','alueet','tulevaisuus','paatokset','mekanismit','havainto']);
 const local=mods.filter(m=>m.path.startsWith('observatorio/'));
-assert.equal(local.length,32);
+assert.equal(local.length,33);
 for(const m of local){assert.equal(m.href,m.path.slice('observatorio/'.length));assert(fs.existsSync(path.join(root,m.href)),m.href)}
 assert.equal(new Set(mods.map(m=>m.id)).size,mods.length);
 assert.equal(new Set(mods.map(m=>m.href)).size,mods.length);
@@ -36,5 +36,5 @@ env.document={getElementById:id=>id==='compass-back'?back:caption};
 vm.runInContext(returnCode,env);assert.match(back.href,/#havainto$/);assert.equal(new URL(back.href,'https://test.invalid').searchParams.get('teema'),'syntyvyys');assert.equal(caption.hidden,false);
 back.href='index.html';env.location.search='?suunta=unknown';vm.runInContext(returnCode,env);assert.equal(back.href,'index.html');
 new vm.Script(html.match(/<script>\s*\n([\s\S]*?)<\/script>/)[1]);new vm.Script(js);
-console.log('PASS: 8 stable directions, 32 observatory tools, unique targets, verified context adapters, centre roundtrip and invalid direction');
+console.log('PASS: 8 stable directions, 33 observatory tools, unique targets, verified context adapters, centre roundtrip and invalid direction');
 

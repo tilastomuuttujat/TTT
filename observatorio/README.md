@@ -356,3 +356,10 @@ Testi: `node observatorio/tests/reform-choices.test.cjs`.
 Seitsemällä uudistuksella on 21 mahdollista paria, joista 13 sisältää kuratoidun vahvistumisen ja haitan hypoteesin sekä todentamisehdotuksen. Puuttuva pari merkitään tuntemattomaksi; yhteinen kohdistus ei itsessään tarkoita synergiaa. Kuusi ehdollista järjestysliitosta koskee edellytyksen tarkistamista ennen seuraavaa etenemistä, ei uudistusten pakollista aloitusjärjestystä. Käyttäjä voi ottaa liitoksia pois ja palauttaa ne. Topologiset tarkistuskerrokset ja ristiriitakehän tunnistus; valinnan ulkopuoliset mahdolliset edellytykset näkyvät erikseen. Ei vaikutusten yhteenlaskua, optimointia, aikatauluennustetta eikä paremmuusjärjestystä. URL:ssa valinnat ja poistettujen liitosten tunnisteet, perustelu istuntokohtainen, JSON-vienti ja nimenomainen paikallinen tarkistettava tutkimushypoteesi. Linkit kompassista, vaiheista 38–39 ja tilannekeskuksesta. Ei uutta lähdeaineistojen laskentaa, tietokantakirjoituksia eikä Supabase-riippuvuutta.
 
 Testi: `node observatorio/tests/leverage.test.cjs`.
+
+
+## Vaihe 41: Yhteiskunnan uudistamispolku 2027–2050
+
+`uudistamispolku.html` jatkaa vaiheen 40 valituista uudistuksista ja tarkistettavista riippuvuuksista. Suunnittelujaksot ovat 2027–2030 (kokeilut), 2031–2035 (ehdollinen laajentaminen) sekä 2036–2050 (rakenteellinen seuranta). Kokeilu ja laajennus voidaan siirtää tai jättää aikatauluttamatta. Neljä näyttöehtoa ja riippuvuuksien tarkistukset ovat käyttäjän omia arvioita: ne eivät todenna vaikutuksia tai anna hyväksyntää toteutukselle. Samassa jaksossa olevien tarkistusten järjestystä ei päätellä. Puuttuvat parit sekä valitsemattomat mahdolliset edellytykset pysyvät näkyvissä. Neljän kyvyn seuranta on kysymysmuotoinen, ei tulevaisuusennuste. Historiallinen konteksti säilyy erillään suunnitteluhorisontista. URL sisältää suunnitelman, ei omia arvioita tai muistiinpanoja; JSON-vienti ja nimenomainen paikallinen tallennus tutkimuspöydälle erikseen. Ei tietokantakirjoituksia eikä uutta Supabase-riippuvuutta.
+
+Testi: `node observatorio/tests/roadmap.test.cjs`.

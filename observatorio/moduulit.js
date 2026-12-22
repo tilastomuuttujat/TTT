@@ -1192,6 +1192,17 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/uudistamispolku.html",
+    "direction": "tulevaisuus",
+    "repo": "TTT",
+    "path": "observatorio/uudistamispolku.html",
+    "title": "Yhteiskunnan uudistamispolku 2027–2050",
+    "description": "Kokeilut, ehdollinen laajentaminen ja uudistusten pitkä seuranta; riippuvuudet ja avoimet näyttöehdot.",
+    "href": "uudistamispolku.html",
+    "tags": ["uudistuminen","kyvyt","skenaario","päätökset"],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/vipupisteet.html",
     "direction": "paatokset",
     "repo": "TTT",
