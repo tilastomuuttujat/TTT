@@ -1192,6 +1192,22 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/todentamismatriisi.html",
+    "direction": "mekanismit",
+    "repo": "TTT",
+    "path": "observatorio/todentamismatriisi.html",
+    "title": "Mekanismien todentamismatriisi",
+    "description": "Hypoteesin näyttö, vastanäyttö, vaihtoehtoiset selitykset, kriteerit ja tietopuutteet.",
+    "href": "todentamismatriisi.html",
+    "tags": [
+      "mekanismi",
+      "näyttö",
+      "vastanäyttö",
+      "hypoteesi"
+    ],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/ristiinanalyysi.html",
     "direction": "mekanismit",
     "repo": "TTT",
@@ -1650,3 +1666,4 @@ const ATLAS_MODULES = [
     "legacy": false
   }
 ];
+
