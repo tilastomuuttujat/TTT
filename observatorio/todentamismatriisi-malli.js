@@ -29,8 +29,8 @@ const ATLAS_VERIFICATION=(()=>{
    return {id:'series:'+id,theme:t,title:r?.title||id,kind:'Tilastosarja',key:id,url:r?P.seriesRow(r,c,sources.series.sourceMap).url:'',unit:r?.unit||'',basis:r?.yearBasis||'',group:r?.group||'',dataClass:r?.dataClass||'',version:r?.commit||'',window:w?{first:w.first,last:w.last,available:w.available,slots:w.slots}:null,available:!!w?.available};
   }));
   const ev=X.events(X.normalize({...s.cross,themes:[h.from,h.to]}),sources);
-  const history=ev.historical.map(x=>({id:'history:'+x.id,kind:'Historiallinen ankkuri',key:x.id,title:x.title,start:x.start,end:x.end,url:sources.history.url,version:sources.history.commit,available:true}));
-  const neon=h.anchors.map(key=>sources.neon?.map.get(key)).filter(x=>x&&P.overlap(x.start,x.end,c,2025)).map(x=>({id:'neon:'+x.id,kind:'Neon-ilmiö',key:x.id,title:x.title,start:x.start,end:x.end,status:x.status,detail:x.change,url:sources.neon.url,version:sources.neon.commit,available:true}));
+  const history=ev.historical.map(x=>({id:'history:'+x.id,kind:'Historiallinen ankkuri',key:x.id,title:x.title,start:Math.max(c.from,x.start),end:Math.min(c.to,x.end,2025),sourceStart:x.start,sourceEnd:x.end,url:sources.history.url,version:sources.history.commit,available:true}));
+  const neon=h.anchors.map(key=>sources.neon?.map.get(key)).filter(x=>x&&P.overlap(x.start,x.end,c,2025)).map(x=>({id:'neon:'+x.id,kind:'Neon-ilmiö',key:x.id,title:x.title,start:Math.max(c.from,x.start),end:Math.min(c.to,x.end,2025),sourceStart:x.start,sourceEnd:x.end,status:x.status,detail:x.change,url:sources.neon.url,version:sources.neon.commit,available:true}));
   const a=s.cross.a,b=s.cross.b,cat=X.catalogue,am=cat.find(x=>x.id===a),bm=cat.find(x=>x.id===b);
   const related=am&&bm&&((am.theme===h.from&&bm.theme===h.to)||(am.theme===h.to&&bm.theme===h.from));
   let lag=null;if(related&&sources.series?.by.has(a)&&sources.series.by.has(b)){const r=X.lagged(sources.series.by.get(a),sources.series.by.get(b),c,s.cross.lag);lag={a,b,lag:r.lag,r:r.r,n:r.n,first:r.first,last:r.last,reason:r.reason}}
