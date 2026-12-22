@@ -348,3 +348,11 @@ Testi: `node observatorio/tests/bottlenecks.test.cjs`.
 Viisi uudistusta käyttää olemassa olevien vaiheiden 23–24 profiileja linkkeinä. Asumisen käyttöehtoja ja rahoituksen välitystä varten ei ole omaa laskentaprofiilia; niitä ei korvata toisella mallilla. Nollalisävaikutusten vertailuprofiili ei tarkoita muuttumatonta nykyuraa. Vaiheet 25–30 jatkavat ohjelma-, priorisointi- ja stressianalyysia. Historiallinen lähdekonteksti avataan vaiheessa 38; tämä väline ei kopioi aineistoja eikä laske uudelleen tilastosarjoja. Ei tietokantakirjoituksia eikä Supabase-riippuvuutta.
 
 Testi: `node observatorio/tests/reform-choices.test.cjs`.
+
+## Vaihe 40 – Yhteiskunnan uudistamisen vipupisteet
+
+`vipupisteet.html` yhdistää vaiheiden 38–39 kuusi pullonkaulaa, seitsemän uudistushypoteesia ja kahdeksan oiretta. Nykyura jää vaiheeseen 39 vertailuksi, ei uudistukseksi. Interaktiivinen verkko, rinnakkainen linkkitaulukko ja valitun pullonkaulan tutkimuspolku; neljän kyvyn ryhmittely käyttää vaiheen 38 ensisijaista tutkimuskykyä. Kattavuusluku laskee vain erilliset kuratoidut liitokset, ei vaikutusta. Oireet ja pullonkaulat deduplikoidaan. Vaiheen 39 valitut A/B-uudistukset siirtyvät kartalle (ei baselinea).
+
+Seitsemällä uudistuksella on 21 mahdollista paria, joista 13 sisältää kuratoidun vahvistumisen ja haitan hypoteesin sekä todentamisehdotuksen. Puuttuva pari merkitään tuntemattomaksi; yhteinen kohdistus ei itsessään tarkoita synergiaa. Kuusi ehdollista järjestysliitosta koskee edellytyksen tarkistamista ennen seuraavaa etenemistä, ei uudistusten pakollista aloitusjärjestystä. Käyttäjä voi ottaa liitoksia pois ja palauttaa ne. Topologiset tarkistuskerrokset ja ristiriitakehän tunnistus; valinnan ulkopuoliset mahdolliset edellytykset näkyvät erikseen. Ei vaikutusten yhteenlaskua, optimointia, aikatauluennustetta eikä paremmuusjärjestystä. URL:ssa valinnat ja poistettujen liitosten tunnisteet, perustelu istuntokohtainen, JSON-vienti ja nimenomainen paikallinen tarkistettava tutkimushypoteesi. Linkit kompassista, vaiheista 38–39 ja tilannekeskuksesta. Ei uutta lähdeaineistojen laskentaa, tietokantakirjoituksia eikä Supabase-riippuvuutta.
+
+Testi: `node observatorio/tests/leverage.test.cjs`.

@@ -63,6 +63,7 @@ jobs:
           node observatorio/tests/turning-points.test.cjs
           node observatorio/tests/bottlenecks.test.cjs
           node observatorio/tests/reform-choices.test.cjs
+          node observatorio/tests/leverage.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs

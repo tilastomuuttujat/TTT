@@ -1192,6 +1192,17 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/vipupisteet.html",
+    "direction": "paatokset",
+    "repo": "TTT",
+    "path": "observatorio/vipupisteet.html",
+    "title": "Yhteiskunnan uudistamisen vipupisteet",
+    "description": "Uudistusyhdistelmien kartta: yhteiset pullonkaulat, vahvistumisen ja haitan hypoteesit, ehdollinen tarkistusjärjestys.",
+    "href": "vipupisteet.html",
+    "tags": ["uudistuminen","mekanismi","kyvyt","päätökset"],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/uudistusvaihtoehdot.html",
     "direction": "paatokset",
     "repo": "TTT",

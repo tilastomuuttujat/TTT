@@ -1,0 +1,56 @@
+'use strict';
+(()=>{
+ const L=ATLAS_LEVERAGE,R=ATLAS_REFORM_CHOICES,B=ATLAS_BOTTLENECKS,C=ATLAS_CONTEXT,D=ATLAS_DESK,$=id=>document.getElementById(id);
+ const el=(t,v,p)=>{const n=document.createElement(t);if(v!=null)n.textContent=v;if(p)p.append(n);return n},link=(p,t,u)=>{const a=el('a',t,p);a.href=u;return a},opt=(p,id,t)=>{const o=el('option',t,p);o.value=id;return o};
+ let state=L.read(location.search),view;const drafts=new Map(),key=()=>JSON.stringify([state.base.id,state.selected,state.disabled]);
+ const nam=L.name,baseFor=id=>B.normalize({...state.base,id});
+ function choiceLink(id,target){return 'uudistusvaihtoehdot.html'+R.write({base:baseFor(target),a:id,b:'baseline'})}
+ function svg(t,a,p){const n=document.createElementNS('http://www.w3.org/2000/svg',t);for(const [k,v] of Object.entries(a))n.setAttribute(k,String(v));p.append(n);return n}
+ function graph(){
+  const root=$('graph');root.replaceChildren();const g=svg('svg',{viewBox:'0 0 940 425',class:'map',role:'img','aria-label':'Seitsemän uudistuksen ja kuuden pullonkaulan kohdistuskartta. Sama tieto on taulukossa.'},root),y1=i=>53+i*54,y2=i=>64+i*62;
+  svg('text',{x:17,y:22,class:'label'},g).textContent='UUDISTUKSET';svg('text',{x:672,y:22,class:'label'},g).textContent='PULLONKAULAT';
+  // Piirrä valitsemattomat ensin, valitut päällimmäisinä.
+  for(const on of [false,true])for(const [i,r] of L.reforms.entries())if(state.selected.includes(r.id)===on)for(const id of r.targets){
+   const j=L.candidates.findIndex(c=>c.id===id),focus=id===state.base.id;
+   svg('path',{d:'M 260 '+y1(i)+' C 410 '+y1(i)+', 520 '+y2(j)+', 660 '+y2(j),fill:'none',stroke:on?(focus?'#a77c40':'#397c65'):'#c5cec9','stroke-width':2,opacity:on?0.86:0.45},g)
+  }
+  for(const [i,r] of L.reforms.entries()){const on=state.selected.includes(r.id);svg('rect',{x:10,y:y1(i)-18,width:250,height:36,rx:7,fill:on?'#d7eae2':'#f3f5f2',stroke:on?'#397c65':'#c5cec9'},g);svg('text',{x:20,y:y1(i)+5},g).textContent=nam(r.id)}
+  for(const [i,t] of view.targets.entries()){const focus=t.id===state.base.id,c=B.capabilities.find(c=>c.id===t.primary);svg('rect',{x:660,y:y2(i)-20,width:270,height:40,rx:7,fill:t.reforms.length?'#e4f0e9':'#f5f5f2',stroke:focus?'#a77c40':'#c5cec9','stroke-width':focus?2:1},g);svg('rect',{x:660,y:y2(i)-20,width:5,height:40,rx:2,fill:c.color},g);svg('text',{x:676,y:y2(i)+5},g).textContent=nam(t.id)+' · '+t.reforms.length}
+ }
+ function matrix(){const head=$('matrix-head'),body=$('matrix');head.replaceChildren();body.replaceChildren();const tr=el('tr',null,head);el('th','Uudistus / pullonkaula',tr).scope='col';
+  for(const t of view.targets){const th=el('th',null,tr);th.scope='col';if(t.id===state.base.id)th.className='focus';const b=el('button',nam(t.id),th);b.type='button';b.setAttribute('aria-pressed',String(t.id===state.base.id));b.onclick=()=>{state={...state,base:baseFor(t.id)};render();$('focus').focus()}}
+  for(const r of L.reforms){const tr=el('tr',null,body),on=state.selected.includes(r.id);if(on)tr.className='chosen';el('th',nam(r.id),tr).scope='row';for(const t of view.targets){const hit=r.targets.includes(t.id),td=el('td',null,tr);td.className=[hit?'hit':'none',on?'chosen':'',t.id===state.base.id?'focus':''].join(' ');if(hit){const a=link(td,'●',choiceLink(r.id,t.id));a.setAttribute('aria-label',nam(r.id)+' / '+nam(t.id)+' – vertaa nykyuraan')}else{td.textContent='—';td.setAttribute('aria-label','Ei kuratoitua kohdistusta')}}}
+ }
+ function render(){
+  state=L.normalize(state);view=L.build(state);try{history.replaceState(null,'',location.pathname+L.write(state))}catch(_){}
+  $('focus').value=state.base.id;for(const [id,input] of inputs)input.checked=state.selected.includes(id);
+  $('summary').replaceChildren();for(const [n,t] of [[view.selected.length+'/7','Valitut uudistukset'],[view.covered.length+'/6','Kytketyt pullonkaulat'],[view.symptoms.length+'/8','Kytketyt oirehypoteesit'],[view.selectedPairs.filter(p=>p.relation).length+'/'+view.selectedPairs.length,'Kuratoidut uudistusparit']]){const e=el('article',null,$('summary'));el('strong',n,e);el('span',t,e)}
+  $('back').href='index.html'+C.write('',state.base.context)+(state.base.origin?'#'+state.base.origin:'');$('diagnosis').href=$('focus-source').href=view.links.diagnosis;$('choices').href=$('focus-choice').href=view.links.choice;
+  $('focus-title').textContent=view.focus.title;$('focus-question').textContent=view.focus.question;$('focus-alt').textContent='Vaihtoehtoiset selitykset: '+view.focus.alternative;$('focus-test').textContent='Todentaminen: '+view.focus.test;
+  const a=B.period(state.base.a),b=B.period(state.base.b);$('period').textContent='Vaiheen 38 historiallinen konteksti '+a.start+'–'+a.end+' / '+b.start+'–'+b.end+(a.future||b.future?' · skenaariot eivät ole havaintoja.':'.');
+  $('focus-targets').replaceChildren();const t=view.targets.find(t=>t.id===state.base.id);if(!t.reforms.length)el('p','Ei valittuja kohdistuksia. Vertailulinkki tarjoaa vaiheen 39 kuratoidun ehdotuksen.', $('focus-targets'));else for(const id of t.reforms){const p=el('p',null,$('focus-targets'));link(p,L.get(id).title,choiceLink(id,t.id));el('span',' · '+L.get(id).lever,p)}
+  graph();matrix();
+  $('caps').replaceChildren();for(const c of view.caps){const e=el('article',null,$('caps'));e.className='cap';e.style.setProperty('--cap',c.color);el('h3',c.title,e);const ul=el('ul',null,e);for(const t of c.targets){const li=el('li',null,ul);link(li,t.title,'pullonkaulat.html'+B.write(baseFor(t.id)));el('span',' · '+t.reforms.length+' valittua liitosta',li)}}
+  $('symptoms').textContent=view.symptoms.map(s=>s.title).join(' · ')||'Ei kytkettyjä oireita.';
+  $('pairs').replaceChildren();const unknown=view.selectedPairs.filter(p=>!p.relation).length;$('pair-summary').textContent=view.selectedPairs.length?view.selectedPairs.length+' valittua paria · '+unknown+' ilman kuratoitua yhteisvaikutusarviota.':'Valitse vähintään kaksi uudistusta parivertailuun.';
+  for(const p of view.selectedPairs){const e=el('article',null,$('pairs'));e.className='box'+(p.relation?'':' unknown');el('h3',nam(p.a)+' + '+nam(p.b),e);el('p','Yhteinen kohdistus: '+(p.shared.map(nam).join(', ')||'ei kuratoitua yhteistä kohdistusta'),e).className='muted';
+   if(p.relation){el('p','Mahdollinen vahvistuminen: '+p.relation.benefit,e).className='benefit';el('p','Mahdollinen ristiriita tai haitta: '+p.relation.risk,e).className='risk';el('p','Todentaminen: '+p.relation.test,e)}else el('p','Ei kuratoitua yhteisvaikutushypoteesia. Tutki pari erikseen; ei oletusta neutraaliudesta.',e);
+   link(e,'Vertaile toimintatapoja','uudistusvaihtoehdot.html'+R.write({base:baseFor(p.shared[0]||state.base.id),a:p.a,b:p.b}))
+  }
+  $('dependencies').replaceChildren();if(!view.applicable.length)el('p','Ei valittujen uudistusten välisiä kuratoituja järjestysehtoja.', $('dependencies'));
+  for(const p of view.applicable){const label=el('label',null,$('dependencies'));label.className='order-option';const input=el('input',null,label);input.type='checkbox';input.checked=!state.disabled.includes(p.id);const c=el('span',null,label);el('strong',nam(p.a)+' → '+nam(p.b),c);el('small',p.before,c);input.onchange=()=>{state={...state,disabled:input.checked?state.disabled.filter(id=>id!==p.id):[...state.disabled,p.id]};render();const e=$('dependencies').children[view.applicable.findIndex(x=>x.id===p.id)];e?.querySelector?.('input')?.focus()}}
+  $('sequence').replaceChildren();for(const [i,level] of view.order.layers.entries()){const e=el('article',null,$('sequence'));e.className='box';el('h3','Tarkistuskerros '+(i+1),e);const ul=el('ul',null,e);for(const id of level)el('li',nam(id),ul)}
+  $('order-status').textContent=view.order.cycle.length?'Ristiriita järjestysehtojen välillä. Selvitä kehä ennen etenemistä.':view.selected.length?(view.active.length?'Kerrokset perustuvat vain valittuihin ehdollisiin järjestysliitoksiin.':'Ei aktiivisia järjestysehtoja. Yksi kerros ei tarkoita, että kaikki olisivat toteutettavissa yhtä aikaa.'):'Ei valittuja uudistuksia.';
+  $('absent').replaceChildren();if(view.absent.length){el('h3','Valinnan ulkopuoliset mahdolliset edellytykset', $('absent'));el('p','Nämä ovat tarkistettavia mahdollisuuksia, eivät puuttuvia pakollisia uudistuksia.', $('absent')).className='muted';const ul=el('ul',null,$('absent'));for(const p of view.absent)el('li',nam(p.a)+' → '+nam(p.b)+': '+p.before,ul)}
+  $('note').value=drafts.get(key())||'';$('save-status').textContent='';
+ }
+ const inputs=new Map();for(const r of L.reforms){const label=el('label',null,$('pick')),input=el('input',null,label);input.type='checkbox';el('span',r.title,label);inputs.set(r.id,input);input.onchange=()=>{state={...state,selected:input.checked?[...state.selected,r.id]:state.selected.filter(id=>id!==r.id)};render()}}
+ for(const t of L.candidates)opt($('focus'),t.id,t.title);
+ $('focus').onchange=()=>{state={...state,base:baseFor($('focus').value)};render()};
+ $('all').onclick=()=>{state={...state,selected:L.reforms.map(r=>r.id)};render()};$('none').onclick=()=>{state={...state,selected:[]};render()};$('focus-preset').onclick=()=>{state={...state,selected:R.linked(state.base.id).map(r=>r.id)};render()};
+ $('note').oninput=()=>{drafts.set(key(),$('note').value);$('save-status').textContent=''};
+ function snapshot(){return {format:'TTT-vipupisteet',version:1,view:L.build(state),note:$('note').value.trim(),created:new Date().toISOString(),method:'Vaiheen 39 kohdistukset ja vaiheen 40 kuratoidut parit; historialliset aineistot vaiheessa 38. Ei numeerista yhteisvaikutusarviota.'}}
+ $('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'})),a=el('a',null,document.body);a.href=u;a.download='vipupisteet.json';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+ $('save').onclick=()=>{try{const s=snapshot();if(!s.note||s.note.length>4000)throw Error('Kirjaa perustelut (1–4000 merkkiä).');if(!view.selected.length)throw Error('Valitse ainakin yksi uudistus.');const body=[s.note,'Uudistukset: '+view.selected.map(r=>r.title).join('; '),'Kohdistukset: '+view.covered.map(t=>t.title+' ('+t.reforms.map(nam).join(', ')+')').join('; '),'Parit: '+view.selectedPairs.map(p=>nam(p.a)+' + '+nam(p.b)+(p.relation?' · tutkittava vahvistuminen ja haitta':' · ei kuratoitua arviota')).join('; '),'Aktiiviset järjestysehdot: '+view.active.map(p=>nam(p.a)+' → '+nam(p.b)+': '+p.before).join('; '),'Tarkistuskerrokset: '+view.order.layers.map(x=>x.map(nam).join(', ')).join(' / '),'Historiallinen tutkimuspolku: '+view.links.diagnosis].join('\n');const context=state.base.context;const r=D.validate({id:'leverage-'+crypto.randomUUID(),title:'Vipupisteyhdistelmä: '+view.focus.title,type:'hypoteesi',status:'tarkistettava',body,source:'TTT vaihe 40 · kuratoitu vipupistekartta',url:location.href,limits:view.limits,context,effective:context,moduleId:'ttt:observatorio/vipupisteet.html',created:s.created,updated:s.created,refs:[],relations:[]});const old=localStorage.getItem(D.KEY),records=old?D.parse(old):[];localStorage.setItem(D.KEY,D.pack(D.merge(records,[r]).records));$('save-status').textContent='Tallennettu paikallisesti tarkistettavaksi.'}catch(e){$('save-status').textContent=e.message}};
+ render();
+})();
