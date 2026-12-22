@@ -1192,6 +1192,22 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/vaikutusverkosto.html",
+    "direction": "mekanismit",
+    "repo": "TTT",
+    "path": "observatorio/vaikutusverkosto.html",
+    "title": "Yhteiskunnan vaikutusverkosto",
+    "description": "Suunnatut hypoteesit, palautekytkennät, vaikutusreitit ja uudistamiskohteet.",
+    "href": "vaikutusverkosto.html",
+    "tags": [
+      "mekanismi",
+      "vaikutus",
+      "verkosto",
+      "uudistuminen"
+    ],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/todentamismatriisi.html",
     "direction": "mekanismit",
     "repo": "TTT",
