@@ -340,3 +340,11 @@ Testi: `node observatorio/tests/turning-points.test.cjs`.
 Seitsemän sanaston aikakauden 7 × 4 kattavuusmatriisi käyttää tasapainoaikajanan samoja 16 tilastosarjaa (lukittu Turso-/skanneriotos). Aikakauden lopun viiden vuoden havaintoikkuna on sama kaikille mittareille. A:n ja B:n erot lasketaan vain, kun molemmissa on viisi vuosiarvoa samasta sarjasta; ei imputointia, yhdistelmäindeksiä, kykyjen suuntaluokitusta eikä kausaalipäättelyä. Tilastollinen rajaus enintään 2025, skenaariojakso erillään, ei maakunta- tai verrokkilaskentaa. Lähdeversiot ja puuttuva saatavuus näkyvät, paikallinen hypoteesikirjaus ja JSON-vienti. Linkit kompassista, neljän kyvyn tilannekuvasta ja tasapainoaikajanalta, vaikutushistoriasta ja käännekohdista. Ei tietokantakirjoituksia eikä Supabase-riippuvuutta.
 
 Testi: `node observatorio/tests/bottlenecks.test.cjs`.
+
+## Vaihe 39 – Rakenteellisista pullonkauloista ratkaisuihin
+
+`uudistusvaihtoehdot.html` vertaa kahta toimintatapaa kuuteen vaiheen 38 pullonkaulaan. Seitsemän kuratoitua uudistushypoteesia ja nykyuran vertailu; kaikki vaihtoehdot ovat valittavissa, myös ilman kuratoitua kohdistusta. Neljän kyvyn ehdolliset vaikutusreitit, mahdollisesti vapautuvat voimavarat, kustannusten ja työn kantajat, riskit, vaikutusten järjestys, testiehdotus ja keskeytys-/uudelleenarviointiehto. Ei vaikutuspisteitä, euromääräistä säästöarviota, kausaalipäättelyä tai automaattista priorisointia. Viisi erillistä tutkimusehtoa kummallekin vaihtoehdolle, oletus selvittämättä; käyttäjän merkinnät eivät ole riippumatonta varmennusta. Luonnokset säilyvät istunnossa valintakohtaisesti. URL välittää vaiheen 38 kontekstin ja A/B-valinnat, ei perusteluja tai arvioita. JSON-vienti ja nimenomainen paikallinen hypoteesikirjaus tarkistettavana tutkimuspöydälle.
+
+Viisi uudistusta käyttää olemassa olevien vaiheiden 23–24 profiileja linkkeinä. Asumisen käyttöehtoja ja rahoituksen välitystä varten ei ole omaa laskentaprofiilia; niitä ei korvata toisella mallilla. Nollalisävaikutusten vertailuprofiili ei tarkoita muuttumatonta nykyuraa. Vaiheet 25–30 jatkavat ohjelma-, priorisointi- ja stressianalyysia. Historiallinen lähdekonteksti avataan vaiheessa 38; tämä väline ei kopioi aineistoja eikä laske uudelleen tilastosarjoja. Ei tietokantakirjoituksia eikä Supabase-riippuvuutta.
+
+Testi: `node observatorio/tests/reform-choices.test.cjs`.

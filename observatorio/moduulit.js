@@ -1192,6 +1192,17 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/uudistusvaihtoehdot.html",
+    "direction": "paatokset",
+    "repo": "TTT",
+    "path": "observatorio/uudistusvaihtoehdot.html",
+    "title": "Rakenteellisten uudistamisvaihtoehtojen vertailu",
+    "description": "Pullonkaulasta ratkaisuihin: neljä kykyä, voimavarat, kustannussiirtymät ja tutkimusehdot.",
+    "href": "uudistusvaihtoehdot.html",
+    "tags": ["uudistuminen","mekanismi","kyvyt","päätökset"],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/pullonkaulat.html",
     "direction": "mekanismit",
     "repo": "TTT",
