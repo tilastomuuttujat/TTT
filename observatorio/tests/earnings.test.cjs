@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),ctx=vm.createContext({URLSearchParams,URL,Intl,console});
-for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js'])vm.runInContext(read(f),ctx,{filename:f});
+for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js'])vm.runInContext(read(f),ctx,{filename:f});
 const M=vm.runInContext('ATLAS_EARNINGS',ctx),plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(M.comparison.length,4);assert.deepEqual(plain(M.comparison.map(c=>c.fullTime)),[64.5,67.5,61.4,63.5]);for(const c of M.comparison)assert(Math.abs(c.fullTime+c.partPopulation+c.notEmployed-100)<.11);
 assert.deepEqual(plain(M.read('?alku=1995&loppu=2050&verrokit=se-dk')),{from:1995,to:2050,selected:['FIN','SWE','DNK']});assert.equal(M.read('?alku=2050&loppu=1991').from,1990);
@@ -49,3 +49,24 @@ assert.equal(els['structure-cards'].children.length,4);assert.equal(els['structu
 assert.match(els['structure-equation'].textContent,/Hajotelma/);assert.match(els['structure-table'].children[0].children[3].textContent,/ei tietoa/);
 const oldEquation=els['structure-equation'].textContent;els['structure-peer'].value='DK';els['structure-peer'].onchange();assert.notEqual(els['structure-equation'].textContent,oldEquation);const oldYear=els['structure-equation'].textContent;els['structure-year'].value='2024';els['structure-year'].onchange();assert.notEqual(els['structure-equation'].textContent,oldYear);
 console.log('PASS: working-age economic structure, common denominator, missing median, exact decomposition and UI');
+
+const V=vm.runInContext('ATLAS_EARNINGS_DIVERGENCE',ctx);
+for(const c of V.countries){
+ for(const [k,v] of Object.entries(V.D.core[c])){assert.equal(v.length,31);assert.equal(v.filter(x=>x===null).length,k==='hicp'?1:0)}
+ assert.equal(V.raw(c,1995).wage,null);assert.equal(V.index(c,1995,2008,'wage'),null);
+ for(const m of V.metrics)assert.equal(V.index(c,2008,2008,m.id),100);
+ for(const y of V.D.sectorYears){assert.equal(V.sectorShares(c,y).length,10);assert(Math.abs(V.sectorShares(c,y).reduce((a,b)=>a+b.share,0)-100)<0.02)}
+ for(let y=1995;y<=2025;y++){const r=V.raw(c,y);assert(Math.abs(r.output-r.work*r.productivity/1000)<1e-12)}
+}
+assert.equal(V.D.core.FI.pop.at(-1),3166179);assert.equal(V.D.core.FI.wages.at(-1),114619);assert.equal(V.D.core.FI.gva.at(-1),105.047);
+assert(Math.abs(V.growth('FI',2008,2025,'output')-4.479757607)<1e-6);
+assert(Math.abs(V.growth('DK',2008,2025,'productivity')-25.66993334)<1e-6);
+for(const c of ['SE','DK','NO'])for(const [a,b] of [[1996,2008],[2008,2025],[2015,2025]]){const d=V.decomposition(c,a,b);assert(Math.abs(d.output-d.work-d.productivity)<1e-9)}
+assert.equal(V.series('wage',2008).find(s=>s.country==='FI').points.find(p=>p.year===2010).break,true);
+assert(V.breakCrossed(2008,2015));assert(!V.breakCrossed(2010,2025));assert.throws(()=>V.raw('FI',2050));assert.throws(()=>V.growth('FI',2025,2008,'wage'));
+els['div-from'].value='2008';els['div-to'].value='2025';els['div-peer'].value='SE';els['div-metric'].value='output';
+vm.runInContext(read('ansaintakyky-eriytymisnakyma.js'),ctx);
+assert.equal(els['div-growth'].children.length,4);assert.equal(els['div-components'].children.length,3);assert.equal(els['div-periods'].children.length,4);assert.equal(els['div-sectors'].children.length,10);assert.equal(els['div-sources'].children.length,6);
+assert.match(els['div-status'].textContent,/2010/);els['div-metric'].value='wage';els['div-metric'].onchange();assert.match(els['div-chart'].children[0].textContent,/Reaalinen palkkasumma/);
+els['div-from'].value='2019';els['div-to'].value='2015';els['div-to'].onchange();assert.equal(els['div-growth'].children.length,0);assert.match(els['div-status'].textContent,/Valitse/);
+console.log('PASS: 1995–2025 real earnings, hours, GVA, productivity, sector shares, missing data and UI');
