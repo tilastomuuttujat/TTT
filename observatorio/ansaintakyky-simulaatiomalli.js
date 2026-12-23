@@ -29,16 +29,20 @@ const ATLAS_EARNINGS_SIMULATION=(()=>{
  const presets=Object.freeze({continuation,sweden:Object.freeze({...continuation,productivity:round2(historicProductivity.SE)}),reform:Object.freeze({...continuation,productivity:round2(historicProductivity.SE),workVolume:5,healthEfficiency:5,otherEfficiency:3,transition:.5})});
  const labels={continuation:'Hitaan kasvun vertailupolku',sweden:'Ruotsin historiallinen tuottavuuskasvu',reform:'Yhdistetty uudistusskenaario'};
  const finite=Number.isFinite,compound=(g,n)=>Math.pow(1+g/100,n);
- function validate(input){
+ function validate(input,path=null){
   if(!input||typeof input!=='object')throw Error('Anna skenaarion oletukset.');
   const p={};for(const f of fields){const v=input[f.id];if(typeof v!=='number'||!finite(v)||v<f.min||v>f.max)throw Error(f.label+': anna luku välillä '+f.min+'–'+f.max+'.');p[f.id]=v}
-  for(let n=0;n<=25;n++){const total=base.population*compound(p.population,n),working=base.working*compound(p.working,n),old=base.old*compound(p.ageing,n);if(working+old>total)throw Error('Väestöoletukset ovat ristiriidassa vuonna '+(start+n)+': työikäiset ja 65+ ylittävät kokonaisväestön.')}
+  if(path!==null){
+   if(!Array.isArray(path)||path.length!==26)throw Error('Väestöpolun on katettava vuodet 2025–2050.');
+   path.forEach((v,n)=>{if(v.year!==start+n||![v.population,v.working,v.old].every(x=>finite(x)&&x>0)||v.working+v.old>v.population)throw Error('Virheellinen väestöpolku vuonna '+(start+n));});
+   for(const k of ['population','working','old'])if(Math.abs(path[0][k]-base[k])>1e-6)throw Error('Väestöpolun on alettava vuoden 2025 lähtötilanteesta.');
+  }else for(let n=0;n<=25;n++){const total=base.population*compound(p.population,n),working=base.working*compound(p.working,n),old=base.old*compound(p.ageing,n);if(working+old>total)throw Error('Väestöoletukset ovat ristiriidassa vuonna '+(start+n)+': työikäiset ja 65+ ylittävät kokonaisväestön.')}
   return p;
  }
- function simulate(input){
-  const p=validate(input);
+ function simulate(input,path=null){
+  const p=validate(input,path);
   const rows=Array.from({length:26},(_,n)=>{
-   const y=start+n,f=n/25,working=base.working*compound(p.working,n),pop=base.population*compound(p.population,n),old=base.old*compound(p.ageing,n),work=1+p.workVolume/100*f,prod=compound(p.productivity,n);
+   const y=start+n,f=n/25,working=path?path[n].working:base.working*compound(p.working,n),pop=path?path[n].population:base.population*compound(p.population,n),old=path?path[n].old:base.old*compound(p.ageing,n),work=1+p.workVolume/100*f,prod=compound(p.productivity,n);
    const gdp=base.gdp*(working/base.working)*work*prod;
    const taxShare=base.taxShare+p.taxChange*f,interestShare=base.interestShare+(p.interestTarget-base.interestShare)*f;
    const tax=gdp*taxShare/100,otherRevenue=gdp*base.otherShare/100,revenue=tax+otherRevenue;
@@ -49,7 +53,7 @@ const ATLAS_EARNINGS_SIMULATION=(()=>{
    const transition=y>=2026&&y<=2035?p.transition*1000:0,primary=oldExpense+healthExpense+otherExpense+transition,interest=gdp*interestShare/100,expense=primary+interest,balance=revenue-expense;
    return {year:y,population:pop,working,old,oldShare:100*old/pop,workIndex:100*work,productivityIndex:100*prod,gdp,tax,otherRevenue,revenue,oldExpense,healthExpense,otherExpense,transition,primary,interest,expense,balance,balancePct:100*balance/gdp,revenuePct:100*revenue/gdp,expensePct:100*expense/gdp,primaryBalancePct:100*(revenue-primary)/gdp,taxShare,interestShare};
   });
-  return {assumptions:p,rows};
+  return {assumptions:p,demography:path===null?'compound':'externalPath',rows};
  }
  const groups=[['Tuottavuus',['productivity']],['Väestörakenne',['working','population','ageing']],['Työpanos',['workVolume']],['Menojen yksikkökasvu ja rakenne',['oldIntensity','healthIntensity','healthOldWeight','otherIntensity']],['Palvelujen nettomenojen muutos',['healthEfficiency','otherEfficiency']],['Rahoituksen osuudet ja uudistusmeno',['taxChange','interestTarget','transition']]];
  // Järjestyksestä riippumaton Shapley-hajotelma. Väestöoletukset vaihdetaan yhdessä.
@@ -64,9 +68,9 @@ const ATLAS_EARNINGS_SIMULATION=(()=>{
   const parts=groups.map(([label],i)=>{let value=0;for(let mask=0;mask<=all;mask++){if(mask&(1<<i))continue;const count=mask.toString(2).replace(/0/g,'').length;value+=fact(count)*fact(n-count-1)/fact(n)*(vals[mask|(1<<i)]-vals[mask])}return {label,value}});
   return {year,reference:vals[0],selected:vals[all],gap:vals[all]-vals[0],parts};
  }
- function breakEven(input,year=end){
-  const p=validate(input);if(!Number.isInteger(year)||year<=start||year>end)throw Error('Tuntematon skenaariovuosi.');
-  const r=simulate(p).rows[year-start],netShare=(r.taxShare+base.otherShare-r.interestShare)/100;
+ function breakEven(input,year=end,path=null){
+  const p=validate(input,path);if(!Number.isInteger(year)||year<=start||year>end)throw Error('Tuntematon skenaariovuosi.');
+  const r=simulate(p,path).rows[year-start],netShare=(r.taxShare+base.otherShare-r.interestShare)/100;
   if(netShare<=0)return null;
   const requiredGDP=r.primary/netShare,requiredProductivity=100*(Math.pow(requiredGDP/(base.gdp*(r.working/base.working)*(r.workIndex/100)),1/(year-start))-1);
   return {year,requiredGDP,requiredProductivity,additionalProductivity:requiredProductivity-p.productivity};
