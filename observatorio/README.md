@@ -369,3 +369,11 @@ Testi: `node observatorio/tests/roadmap.test.cjs`.
 
 `asutusperinto.html` on alueellisen eriytymisen tutkimusmoduuli. Seitsemän aikakautta, lähteistetty pohjoismainen vertailu (2024 poikkileikkaus, 2022 ruutuluokitus/Islanti 2017, likimääräiset YK:n WUP 2018 -kuvioluvut 1950–2020), Suomen kuusi sarjaa tarkisteella varmennetusta julkaistusta Turso-pohjaisesta otoksesta, neljä tutkimushypoteesia ja vastahavainto. Hypoteesit, havainnot ja tulevaisuuden laskuesimerkit erotetaan. Ruotsin harvaan asuttujen ruutujen osuus on poimimatta, ei nolla. Laskuri vertaa kahta saman käyntimäärän järjestelyä sekä kiinteän menon jakautumista muuttuvan käyttäjäpohjan kesken erillisinä laskuina. Ei kansantaloudellista kustannusarviota, ei ennusteita eikä tietokantakirjoituksia. URL sisältää rajaukset ja laskuoletukset, ei muistiota. JSON-vienti ja nimenomainen paikallinen tutkimuspöytätallennus.
 Testi: `node observatorio/tests/settlement.test.cjs`.
+
+## Tutkimusmoduuli – Työllisyydestä ansaintakykyyn 1990–2050
+
+Koillinen / Pohjoismainen peili, `ansaintakyky.html`. Tiedot `ansaintakyky-aineisto.js`, puhdas laskenta `ansaintakyky-malli.js`, näkymä `ansaintakyky.js`. Tilannekuva 2025 (SES 2022), 20–64-vuotiaat. Kokoaikaisten osuus = työllisyysaste × (1 − osa-aikaisten osuus työllisistä). Pyöristetyt lähtöluvut. Vuosipalkka OECD:n FTE-keskipalkka, ei henkilön toteutunut vuosiansio. Aikasarjaote Pohjoismaisen peilin lähdeversiosta (Eurostat, oma maa 2008=100) ja Turso-pohjaisesta muutos-skannerin julkaistusta otoksesta (lähdeviite lukittu). Ei interpolaatiota eikä tulevaisuushavaintoja. Suomen historiallinen työllisyys koskee 15–64-vuotiaita, ei samaa väestöpohjaa kuin poikkileikkaus.
+
+Mediaanikynnyslaskenta ottaa aggregoidut 7 luokan henkilömäärät ja väestönimittäjän; ei oletusarvoja, ei varmennettua vertailujakaumaa. Reaalipalkkasumma työikäistä kohden puuttuu, kunnes nimittäjä on tarkistettu. Skenaario on ehdollinen vuositasolaskelma; ei kausaalinen vaikutusarvio eikä ennuste. JSON-vienti erottaa havaintoaineiston, käyttäjäsyötteen ja skenaarion. Ei Supabase-yhteyttä tai live-Turso-tunnuksia.
+
+Testi: `node observatorio/tests/earnings.test.cjs`.

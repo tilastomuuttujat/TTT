@@ -363,6 +363,24 @@ const ATLAS_MODULES = [
     "legacy": false
   },
   {
+    "id": "ttt:observatorio/ansaintakyky.html",
+    "direction": "peili",
+    "repo": "TTT",
+    "path": "observatorio/ansaintakyky.html",
+    "title": "Työllisyydestä ansaintakykyyn 1990–2050",
+    "description": "Kokoaikatyö, työpanos, palkkataso, mediaanipalkkakynnykset ja ehdollinen rahoituslaskelma.",
+    "href": "ansaintakyky.html",
+    "tags": [
+      "työ",
+      "työllisyys",
+      "ansiot",
+      "palkka",
+      "tuottavuus",
+      "Pohjoismaat"
+    ],
+    "legacy": false
+  },
+  {
     "id": "ttt:observatorio/vertailukelpoisuus.html",
     "direction": "peili",
     "repo": "TTT",

@@ -37,6 +37,12 @@ function adapt(x,raw){
  };
  switch(x.id){
  case "ttt:observatorio/paattelyverkosto.html":if(c.theme)put("theme","teema",c.theme,label(THEMES,c.theme));break;
+ case "ttt:observatorio/ansaintakyky.html":{
+  const a=Math.max(1990,c.from),b=Math.min(2050,c.to);
+  if(a<b){put("from","alku",a,"Alkuvuosi "+a);put("to","loppu",b,"Loppuvuosi "+b);if(a!==c.from)notes.push("Aikajakso sovitettu vuoteen 1990.");}else notes.push("Valittu aikaväli ei sovi moduuliin.");
+  if(c.peers)put("peers","verrokit",c.peers,label(PEERS,c.peers));
+  if(c.theme==="tyo")put("theme","teema","tyo","Työ ja työllisyys");
+  notes.push("Aikaväli rajaa aikasarjat, ei poikkileikkausta. Ei maakuntarajausta.");break;}
  case "ttt:observatorio/asutusperinto.html":
   put("from","alku",c.from,"Alkuvuosi "+c.from);put("to","loppu",c.to,"Loppuvuosi "+c.to);
   notes.push("Suomen historialliset sarjat rajataan aikaväliin; pohjoismainen vertailu kiinteillä lähdevuosilla, ei maakuntarajausta.");break;

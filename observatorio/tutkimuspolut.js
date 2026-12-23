@@ -71,6 +71,12 @@ const ATLAS_PATHS = [
         "task": "Vertaa samoja ikäryhmiä sekä tarkista sarjojen määritelmät."
       },
       {
+        "id": "ansaintakyky",
+        "module": "ttt:observatorio/ansaintakyky.html",
+        "question": "Kuinka työllisyys muuttuu, kun tarkastellaan työpanosta ja ansaintakykyä?",
+        "task": "Vertaa kokoaikatyötä, palkkatasoa ja historiallisia aikasarjoja; erottele mediaanikynnyksen puuttuva aineisto ja ehdollinen laskelma."
+      },
+      {
         "id": "tuotanto",
         "module": "vivid-data-visions:src/routes/erotus-tuotanto.tsx",
         "question": "Eriytyvätkö tuotannon ja työpanoksen kehityskulut?",
