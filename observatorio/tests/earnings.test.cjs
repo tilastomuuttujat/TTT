@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),ctx=vm.createContext({URLSearchParams,URL,Intl,console});
-for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js'])vm.runInContext(read(f),ctx,{filename:f});
+for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js','ansaintakyky-tuloaineisto.js','ansaintakyky-tulomalli.js'])vm.runInContext(read(f),ctx,{filename:f});
 const M=vm.runInContext('ATLAS_EARNINGS',ctx),plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(M.comparison.length,4);assert.deepEqual(plain(M.comparison.map(c=>c.fullTime)),[64.5,67.5,61.4,63.5]);for(const c of M.comparison)assert(Math.abs(c.fullTime+c.partPopulation+c.notEmployed-100)<.11);
 assert.deepEqual(plain(M.read('?alku=1995&loppu=2050&verrokit=se-dk')),{from:1995,to:2050,selected:['FIN','SWE','DNK']});assert.equal(M.read('?alku=2050&loppu=1991').from,1990);
@@ -119,3 +119,23 @@ assert.equal(els['ex-bars'].children.length,4);assert.equal(els['ex-table'].chil
 els['ex-sector'].value='C21';els['ex-sector'].onchange();assert.match(els['ex-table'].children[0].children[1].textContent,/84,0/);
 els['ex-labour'].value='80';els['ex-labour'].oninput();assert.equal(els['ex-scenario-result'].children.length,0);assert.match(els['ex-scenario-status'].textContent,/summa/);
 console.log('PASS: export value added, foreign final demand employment, editions, missing observations, scenario identity and UI');
+
+const F=vm.runInContext('ATLAS_EARNINGS_INCOME',ctx);
+assert.equal(Object.keys(F.D.data).length,56);
+for(const s of Object.values(F.D.data))for(const c of F.D.countries)assert.equal(s.values[c].length,31);
+for(const c of F.D.countries)for(let y=1995;y<=2025;y++){
+ const r=F.row(c,y);assert(Math.abs(r.residual)<.21);assert(Math.abs(r.wage+r.social-r.labour)<.21);
+ assert(Math.abs(r.taxSocialPerWorkingAge-r.gdpPerWorkingAge*r.taxSocialShare/100)<1e-8);
+ if(c!=='FI'){const d=F.decompose(c,y);assert(Math.abs(d.gap-d.production-d.share)<1e-8)}
+}
+const f25=F.row('FI',2025),s25=F.row('SE',2025),dk25=F.row('DK',2025);
+assert.equal(f25.gdp,281714);assert.equal(f25.labour,137257);assert.equal(f25.taxSocial,119435);
+assert.equal(f25.balancePct,-3.8);assert.equal(s25.balancePct,-1.6);assert.equal(dk25.balancePct,2.9);assert.equal(dk25.revenueDerived,true);assert.equal(dk25.balanceSource,'gov_10dd_edpt1');
+assert.equal(F.sector('NO',2025).primary,null);assert.equal(F.sector('FI',2025).primary,282278);assert.equal(F.sector('FI',2025).rows[3].disposable,165036);
+assert.equal(F.cell('tax_D91','SE',2025),null);assert.throws(()=>F.row('FI',2050));assert.throws(()=>F.cell('oops','FI',2025));assert.throws(()=>F.decompose('FI',2025));assert.equal(F.series('labourShare')[0].points.length,31);
+assert.equal(F.exportData().comparisons.length,2);
+vm.runInContext(read('ansaintakyky-tulonakyma.js'),ctx);
+assert.equal(els['inc-summary'].children.length,3);assert.equal(els['inc-gdp'].children.length,4);assert.equal(els['inc-tax'].children.length,4);assert.equal(els['inc-budget'].children.length,4);assert.equal(els['inc-sector'].children.length,16);assert.equal(els['inc-owners'].children.length,4);assert.equal(els['inc-decomp'].children.length,3);assert.equal(els['inc-sources'].children.length,8);
+els['inc-metric'].value='labourShare';els['inc-metric'].onchange();assert.match(els['inc-chart'].children[0].textContent,/Palkansaajakorvaukset/);
+els['inc-year'].value='2008';els['inc-year'].onchange();assert.match(els['inc-status'].textContent,/2008/);
+console.log('PASS: income accounts, 1995–2025 coverage, fiscal identity, sector missing data, EDP fallback, decomposition and UI');
