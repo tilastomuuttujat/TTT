@@ -377,3 +377,9 @@ Koillinen / Pohjoismainen peili, `ansaintakyky.html`. Tiedot `ansaintakyky-ainei
 Mediaanikynnyslaskenta ottaa aggregoidut 7 luokan henkilömäärät ja väestönimittäjän; ei oletusarvoja, ei varmennettua vertailujakaumaa. Reaalipalkkasumma työikäistä kohden puuttuu, kunnes nimittäjä on tarkistettu. Skenaario on ehdollinen vuositasolaskelma; ei kausaalinen vaikutusarvio eikä ennuste. JSON-vienti erottaa havaintoaineiston, käyttäjäsyötteen ja skenaarion. Ei Supabase-yhteyttä tai live-Turso-tunnuksia.
 
 Testi: `node observatorio/tests/earnings.test.cjs`.
+
+## Vaihe 44: Ansaintakyvyn empiirinen verorekisterikerros
+
+Sama `ansaintakyky.html#veroaineisto` sisältää Verohallinnon tarkat palkkatulot 2023–2025 ja erilliset veronalaisten ansiotulojen (palkat, eläkkeet, veronalaiset etuudet ym.) tuloluokat 2024–2025, lähdeviitteet ja pyöristyshuomiot. Lähteen 2024 taulukossa otsikon vuosiluku poikkeaa kuvauksesta, ja ylimmän luokan nimike tulkitaan viereisen luokan perusteella; tämä on näkyvissä. Nimelliset summat eivät ole reaalisarja. Verotilasto ei kata samaa perusjoukkoa kuin 20–64-vuotiaiden vertailu. Tuloluokkiin kohdistettu kynnys palauttaa minimi–maksimimäärän ja osuuden vain kyseisen luokkajakauman nimittäjällä; puuttuva luokka tai virheellinen summa torjutaan. Ei interpolointia eikä tulkintaa palkkatulojakaumaksi. Lähdekartta tunnistaa Suomen, Ruotsin, Tanskan, Norjan ja Eurostatin lähteet sekä poimintavajeet. Yhtenäisiä väestöpohjaisia vuosipalkkatuloluokkia ei vielä saatu. JSON-vienti v2 sisältää lukitun veroaineiston omana kenttänään. Uudet tiedostot `ansaintakyky-veroaineisto.js`, `ansaintakyky-veromalli.js`, `ansaintakyky-veronakyma.js`. Ei tietokantakirjoituksia tai Supabase-riippuvuutta.
+
+Testi: `node observatorio/tests/earnings.test.cjs` (myös staattinen käyttöliittymäsavu).
