@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),ctx=vm.createContext({URLSearchParams,URL,Intl,console});
-for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js'])vm.runInContext(read(f),ctx,{filename:f});
+for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js'])vm.runInContext(read(f),ctx,{filename:f});
 const M=vm.runInContext('ATLAS_EARNINGS',ctx),plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(M.comparison.length,4);assert.deepEqual(plain(M.comparison.map(c=>c.fullTime)),[64.5,67.5,61.4,63.5]);for(const c of M.comparison)assert(Math.abs(c.fullTime+c.partPopulation+c.notEmployed-100)<.11);
 assert.deepEqual(plain(M.read('?alku=1995&loppu=2050&verrokit=se-dk')),{from:1995,to:2050,selected:['FIN','SWE','DNK']});assert.equal(M.read('?alku=2050&loppu=1991').from,1990);
@@ -98,3 +98,24 @@ assert.match(els['ind-chart'].children[0].textContent,/Valmistava teollisuus/);
 els['ind-sector'].value='J';els['ind-sector'].onchange();assert.match(els['ind-chart'].children[0].textContent,/Informaatio/);
 els['ind-from'].value='2019';els['ind-to'].value='2015';els['ind-to'].onchange();assert.equal(els['ind-man'].children.length,0);assert.match(els['ind-status'].textContent,/Valitse/);
 console.log('PASS: industry series, missing data, output reconstruction, growth, log decomposition and UI');
+
+const E=vm.runInContext('ATLAS_EARNINGS_EXPORT',ctx);
+assert.equal(E.D.countries.length,4);
+for(const c of E.D.countries){
+ for(const y of [2008,2020]){const r=E.history(c.id,y);assert.equal(r.domestic+r.foreign,100);assert(r.relativeValuePerWorker>0);assert.equal(r.compensation,null);assert.equal(r.publicNet,null)}
+ for(const [s] of E.D.snapshot.sectors){const r=E.snapshot(c.id,s);assert.equal(r.foreign+r.domestic,100)}
+}
+assert.equal(E.history('FIN',2020).persons,610000);assert.equal(E.history('FIN',2008).persons,null);
+assert.equal(E.change('FIN').employment,-3.2);assert.equal(E.change('DNK').employment,.1);
+assert.equal(E.snapshot('FIN','TOTAL').domestic,64.9);assert.equal(E.snapshot('DNK','C21').domestic,83.6);
+assert.equal(E.levels('FIN','C26')[2],3602.2);assert.equal(E.levels('DNK','C21'),null);
+assert.throws(()=>E.history('FIN',2022));assert.throws(()=>E.snapshot('FIN','BAD'));assert.throws(()=>E.history('BAD',2020));
+const exParams={id:'FIN',sector:'TOTAL',gross:1000,labourShare:50,surplusShare:40,labourRate:30,surplusRate:15};
+const ex=E.scenario(exParams);assert(Math.abs(ex.domestic-649)<1e-8);assert(Math.abs(ex.domestic+ex.foreign-ex.gross)<1e-8);assert(Math.abs(ex.labour+ex.surplus+ex.other-ex.domestic)<1e-8);assert(Math.abs(ex.receipts-136.29)<1e-8);assert.equal(ex.netPublic,null);
+for(const bad of [{gross:NaN},{gross:-1},{labourShare:80},{surplusRate:101},{labourRate:-1}])assert.throws(()=>E.scenario({...exParams,...bad}));
+assert.equal(E.exportData().comparison.length,4);
+vm.runInContext(read('ansaintakyky-vientinakyma.js'),ctx);
+assert.equal(els['ex-bars'].children.length,4);assert.equal(els['ex-table'].children.length,4);assert.equal(els['ex-historical'].children.length,4);assert.equal(els['ex-levels'].children.length,16);assert.equal(els['ex-gaps'].children.length,3);assert.equal(els['ex-sources'].children.length,11);assert.equal(els['ex-scenario-result'].children.length,6);
+els['ex-sector'].value='C21';els['ex-sector'].onchange();assert.match(els['ex-table'].children[0].children[1].textContent,/84,0/);
+els['ex-labour'].value='80';els['ex-labour'].oninput();assert.equal(els['ex-scenario-result'].children.length,0);assert.match(els['ex-scenario-status'].textContent,/summa/);
+console.log('PASS: export value added, foreign final demand employment, editions, missing observations, scenario identity and UI');
