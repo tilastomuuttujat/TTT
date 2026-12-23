@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),ctx=vm.createContext({URLSearchParams,URL,Intl,console});
-for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js'])vm.runInContext(read(f),ctx,{filename:f});
+for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js'])vm.runInContext(read(f),ctx,{filename:f});
 const M=vm.runInContext('ATLAS_EARNINGS',ctx),plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(M.comparison.length,4);assert.deepEqual(plain(M.comparison.map(c=>c.fullTime)),[64.5,67.5,61.4,63.5]);for(const c of M.comparison)assert(Math.abs(c.fullTime+c.partPopulation+c.notEmployed-100)<.11);
 assert.deepEqual(plain(M.read('?alku=1995&loppu=2050&verrokit=se-dk')),{from:1995,to:2050,selected:['FIN','SWE','DNK']});assert.equal(M.read('?alku=2050&loppu=1991').from,1990);
@@ -31,3 +31,21 @@ els['tax-median'].onclick();assert.equal(Number(els['tax-threshold'].value),3576
 els['tax-year'].value='2024';els['tax-year'].onchange();assert.equal(els['tax-bands'].children.length,7);
 els['tax-threshold'].value='';els['tax-threshold'].oninput();assert.equal(els['tax-bound'].children.length,0);
 console.log('PASS: Verohallinto observations, bounds, sources, UI');
+
+const S=vm.runInContext('ATLAS_EARNINGS_STRUCTURE',ctx);
+assert.equal(S.D.rows.length,8);
+for(const year of [2024,2025]){
+ const rows=S.compare(year);assert.equal(rows.length,4);assert(rows.every(r=>r.medianThresholdShare===null));
+ assert.equal(rows[0].wagesIndex,100);assert.equal(rows[0].gvaIndex,100);
+ for(const r of rows)assert(Math.abs(r.wagesPerWorkingAge-r.gvaPerWorkingAge*r.wageShare)<1e-8);
+ for(const peer of ['SE','DK','NO']){const d=S.decompose(year,peer);assert(Math.abs(d.wageGap-d.outputComponent-d.shareComponent)<1e-8)}
+}
+const fi25=S.compare(2025)[0];assert.equal(fi25.population,3166179);assert.equal(fi25.employment,76.3);assert.equal(Math.round(fi25.wagesPerWorkingAge),36201);assert.equal(Math.round(fi25.gvaPerWorkingAge),77777);
+const sw25=S.compare(2025).find(r=>r.country==='SE');assert.equal(sw25.employment,81.8);assert.equal(Math.round(sw25.wagesPerWorkingAge),39184);assert.equal(Math.round(sw25.gvaPerWorkingAge),90166);
+assert.equal(Math.round(S.decompose(2025,'SE').wageGap),2983);
+assert.throws(()=>S.derive({...fi25,population:0}));assert.throws(()=>S.derive({...fi25,medianThresholdShare:101}));assert.throws(()=>S.compare(2050));assert.throws(()=>S.decompose(2025,'FI'));
+els['structure-year'].value='2025';els['structure-peer'].value='SE';vm.runInContext(read('ansaintakyky-rakennenakyma.js'),ctx);
+assert.equal(els['structure-cards'].children.length,4);assert.equal(els['structure-table'].children.length,4);assert.equal(els['structure-bars'].children.length,4);assert.equal(els['structure-decomposition'].children.length,4);assert.equal(els['structure-sources'].children.length,3);
+assert.match(els['structure-equation'].textContent,/Hajotelma/);assert.match(els['structure-table'].children[0].children[3].textContent,/ei tietoa/);
+const oldEquation=els['structure-equation'].textContent;els['structure-peer'].value='DK';els['structure-peer'].onchange();assert.notEqual(els['structure-equation'].textContent,oldEquation);const oldYear=els['structure-equation'].textContent;els['structure-year'].value='2024';els['structure-year'].onchange();assert.notEqual(els['structure-equation'].textContent,oldYear);
+console.log('PASS: working-age economic structure, common denominator, missing median, exact decomposition and UI');
