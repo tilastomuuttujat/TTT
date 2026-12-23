@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),ctx=vm.createContext({URLSearchParams,URL,Intl,console});
-for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js','ansaintakyky-tuloaineisto.js','ansaintakyky-tulomalli.js'])vm.runInContext(read(f),ctx,{filename:f});
+for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js','ansaintakyky-tuloaineisto.js','ansaintakyky-tulomalli.js','ansaintakyky-menot-aineisto.js','ansaintakyky-menot-malli.js'])vm.runInContext(read(f),ctx,{filename:f});
 const M=vm.runInContext('ATLAS_EARNINGS',ctx),plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(M.comparison.length,4);assert.deepEqual(plain(M.comparison.map(c=>c.fullTime)),[64.5,67.5,61.4,63.5]);for(const c of M.comparison)assert(Math.abs(c.fullTime+c.partPopulation+c.notEmployed-100)<.11);
 assert.deepEqual(plain(M.read('?alku=1995&loppu=2050&verrokit=se-dk')),{from:1995,to:2050,selected:['FIN','SWE','DNK']});assert.equal(M.read('?alku=2050&loppu=1991').from,1990);
@@ -139,3 +139,21 @@ assert.equal(els['inc-summary'].children.length,3);assert.equal(els['inc-gdp'].c
 els['inc-metric'].value='labourShare';els['inc-metric'].onchange();assert.match(els['inc-chart'].children[0].textContent,/Palkansaajakorvaukset/);
 els['inc-year'].value='2008';els['inc-year'].onchange();assert.match(els['inc-status'].textContent,/2008/);
 console.log('PASS: income accounts, 1995–2025 coverage, fiscal identity, sector missing data, EDP fallback, decomposition and UI');
+
+const C=vm.runInContext('ATLAS_EARNINGS_COST',ctx);
+assert.equal(Object.keys(C.D.data).length,80);
+assert.equal(Object.values(C.D.data).flatMap(s=>Object.values(s.values)).flat().filter(Number.isFinite).length,9112);
+assert.equal(C.D.flags.length,62);
+for(const c of C.D.countries)for(let y=1995;y<=2024;y++){
+ const r=C.row(c,y);assert(Number.isFinite(r.total));assert(Math.abs(r.residual)<.6);assert(r.population>r.working);assert(r.old>=r.old80);
+ if(c!=='FI'){const g=C.gap(c,y),a=C.ageing(c,y);assert(Math.abs(g.total-g.components.reduce((s,v)=>s+v.gap,0)-g.residual)<1e-8);if(a)assert(Math.abs(a.gap-a.age-a.intensity)<1e-8)}
+}
+assert.equal(C.row('FI',2024).total,57.7);assert.equal(C.row('SE',2024).total,50);assert.equal(C.row('FI',2024).oldCost,15.5);assert.equal(C.row('FI',2024).pensions,11.89);
+for(const c of C.D.countries){assert.equal(C.row(c,2025).total,null);assert.equal(C.row(c,2025).pensions,null);assert.equal(C.row(c,2025).perWorking,null);assert(Number.isFinite(C.row(c,2025).fiscalTotal))}
+assert.equal(C.ageing('SE',2025),null);assert.equal(C.gap('SE',2025).total,null);
+assert.throws(()=>C.row('FI',2050));assert.throws(()=>C.gap('FI',2024));assert.equal(C.exportData().comparisons.length,3);
+vm.runInContext(read('ansaintakyky-menot-nakyma.js'),ctx);
+assert.equal(els['cost-functions'].children.length,12);assert.equal(els['cost-summary'].children.length,3);assert.equal(els['cost-age-gap'].children.length,3);assert.equal(els['cost-fiscal'].children.length,4);assert.equal(els['cost-local'].children.length,8);assert.equal(els['cost-sources'].children.length,7);
+els['cost-year'].value='2025';els['cost-year'].onchange();assert.match(els['cost-status'].textContent,/puuttuvat/);assert.equal(els['cost-age-gap'].children.length,1);
+els['cost-metric'].value='GF07';els['cost-metric'].onchange();assert.match(els['cost-chart'].children[0].textContent,/Terveydenhuolto/);
+console.log('PASS: welfare cost structure, missing data, rounding residual, ageing decomposition, UI');
