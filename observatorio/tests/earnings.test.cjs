@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),ctx=vm.createContext({URLSearchParams,URL,Intl,console});
-for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js','ansaintakyky-tuloaineisto.js','ansaintakyky-tulomalli.js','ansaintakyky-menot-aineisto.js','ansaintakyky-menot-malli.js'])vm.runInContext(read(f),ctx,{filename:f});
+for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js','ansaintakyky-tuloaineisto.js','ansaintakyky-tulomalli.js','ansaintakyky-menot-aineisto.js','ansaintakyky-menot-malli.js','ansaintakyky-rahoitusmalli.js'])vm.runInContext(read(f),ctx,{filename:f});
 const M=vm.runInContext('ATLAS_EARNINGS',ctx),plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(M.comparison.length,4);assert.deepEqual(plain(M.comparison.map(c=>c.fullTime)),[64.5,67.5,61.4,63.5]);for(const c of M.comparison)assert(Math.abs(c.fullTime+c.partPopulation+c.notEmployed-100)<.11);
 assert.deepEqual(plain(M.read('?alku=1995&loppu=2050&verrokit=se-dk')),{from:1995,to:2050,selected:['FIN','SWE','DNK']});assert.equal(M.read('?alku=2050&loppu=1991').from,1990);
@@ -157,3 +157,25 @@ assert.equal(els['cost-functions'].children.length,12);assert.equal(els['cost-su
 els['cost-year'].value='2025';els['cost-year'].onchange();assert.match(els['cost-status'].textContent,/puuttuvat/);assert.equal(els['cost-age-gap'].children.length,1);
 els['cost-metric'].value='GF07';els['cost-metric'].onchange();assert.match(els['cost-chart'].children[0].textContent,/Terveydenhuolto/);
 console.log('PASS: welfare cost structure, missing data, rounding residual, ageing decomposition, UI');
+
+const J=vm.runInContext('ATLAS_EARNINGS_FISCAL',ctx),near=(a,b,tol=1e-8)=>assert(Math.abs(a-b)<tol,`${a} vs ${b}`);
+for(const c of J.countries)for(let y=1995;y<=2025;y++){
+ const r=J.row(c,y);for(const k of ['revenue','expense','balance','tax','other','interest','primaryExpense'])assert(Number.isFinite(r[k]),c+' '+y+' '+k);
+ near(r.balance,r.tax+r.other-r.primaryExpense-r.interest+r.residual);
+ near(r.balancePerWorking,r.revenuePerWorking-r.expensePerWorking,1); // source precision
+ if(y>1995){const x=J.change(c,1995,y);near(x.check,0)}
+ if(c!=='FI'){
+  const g=J.peerGap(c,y);near(g.check,0);const h=J.capacity(c,y);for(const p of h.parts)near(p.gap,p.base+p.ratio,1e-7);
+  near(h.gap,h.parts.reduce((s,p)=>s+p.gap,0)+h.residual,1e-7);
+  const z=J.benchmark(c,y);near(z[0].change,0);near(z[3].balance,J.row(c,y).revenue-J.row(c,y).expense);near(z[3].change,z[1].change+z[2].change,1e-7);
+  if(y>1995){const d=J.divergence(c,1995,y);near(d.gap,J.peerGap(c,y).gap-J.peerGap(c,1995).gap);near(d.check,0)}
+ }
+}
+assert.equal(J.row('FI',2025).oldCost,null);assert.equal(J.row('FI',2025,1995).realWage,null);assert.equal(J.row('DK',2025).revenueDerived,true);
+assert.equal(J.exportData().rows.length,124);assert.throws(()=>J.change('FI',2025,2008));assert.throws(()=>J.peerGap('FI',2024));assert.throws(()=>J.series('unknown',2008));
+vm.runInContext(read('ansaintakyky-rahoitusnakyma.js'),ctx);
+assert.equal(els['fisc-overview'].children.length,4);assert.equal(els['fisc-revision'].children.length,8);assert.equal(els['fisc-bridge'].children.length,6);assert.equal(els['fisc-decomp'].children.length,5);assert.equal(els['fisc-benchmark'].children.length,4);assert.equal(els['fisc-summary'].children.length,4);assert.match(els['fisc-status'].textContent,/COFOG/);
+els['fisc-to'].value='2024';els['fisc-to'].onchange();assert.equal(els['fisc-cost'].children.length,4);
+els['fisc-from'].value='1995';els['fisc-metric'].value='realWage';els['fisc-metric'].onchange();assert.match(els['fisc-chart'].children[1].textContent,/Ei havaintoja/);
+els['fisc-from'].value='2025';els['fisc-from'].onchange();assert.equal(els['fisc-overview'].children.length,0);assert.match(els['fisc-status'].textContent,/Valitse/);
+console.log('PASS: fiscal synthesis, common denominator, signed bridges, peer divergence, exact per-working-age decomposition, benchmark and UI');
