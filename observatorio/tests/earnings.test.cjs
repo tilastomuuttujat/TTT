@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),ctx=vm.createContext({URLSearchParams,URL,Intl,console});
-for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js'])vm.runInContext(read(f),ctx,{filename:f});
+for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js'])vm.runInContext(read(f),ctx,{filename:f});
 const M=vm.runInContext('ATLAS_EARNINGS',ctx),plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(M.comparison.length,4);assert.deepEqual(plain(M.comparison.map(c=>c.fullTime)),[64.5,67.5,61.4,63.5]);for(const c of M.comparison)assert(Math.abs(c.fullTime+c.partPopulation+c.notEmployed-100)<.11);
 assert.deepEqual(plain(M.read('?alku=1995&loppu=2050&verrokit=se-dk')),{from:1995,to:2050,selected:['FIN','SWE','DNK']});assert.equal(M.read('?alku=2050&loppu=1991').from,1990);
@@ -70,3 +70,31 @@ assert.equal(els['div-growth'].children.length,4);assert.equal(els['div-componen
 assert.match(els['div-status'].textContent,/2010/);els['div-metric'].value='wage';els['div-metric'].onchange();assert.match(els['div-chart'].children[0].textContent,/Reaalinen palkkasumma/);
 els['div-from'].value='2019';els['div-to'].value='2015';els['div-to'].onchange();assert.equal(els['div-growth'].children.length,0);assert.match(els['div-status'].textContent,/Valitse/);
 console.log('PASS: 1995–2025 real earnings, hours, GVA, productivity, sector shares, missing data and UI');
+
+const I=vm.runInContext('ATLAS_EARNINGS_INDUSTRY',ctx);
+assert.equal(Object.keys(I.D.data).length,11);
+for(const c of I.countries){
+ for(const [id,s] of Object.entries(I.D.data)){
+  const [start,arr]=s.series[c];
+  assert.equal(start+arr.length-1,id==='wdi_rd_gdp'?2023:2024);
+  assert(arr.every(v=>v===null||Number.isFinite(v)));
+  assert.equal(I.value(id,c,2025),null);
+ }
+ for(const [sector] of I.sectors)for(const [metric] of I.metrics)assert(Math.abs(I.sectorIndex(c,sector,2008,2008,metric)-100)<1e-8);
+ for(const [sector] of I.sectors)for(const [a,b] of [[1995,2008],[2008,2024],[2015,2023]]){
+  const d=I.decomposition(c,sector,a,b);assert(Math.abs(d.output-d.hours-d.productivity)<1e-8);
+ }
+}
+const ifi=I.overview('FIN',2008,2024),idk=I.overview('DNK',2008,2024);
+assert(Math.abs(ifi.sectors[0].output+24.713)<.01);
+assert(Math.abs(idk.sectors[0].output-105.156)<.01);
+assert(Math.abs(ifi.sectors[0].hours+21.794)<.01);
+assert.equal(ifi.rd[1],null);assert.equal(I.D.rd2024.values.NOR,null);
+assert.throws(()=>I.value('x','FIN',2008));assert.throws(()=>I.sectorGrowth('FIN','C',2024,2008,'hours'));assert.throws(()=>I.sectorValue('FIN','C21',2008,'output'));
+els['ind-from'].value='2008';els['ind-to'].value='2024';
+vm.runInContext(read('ansaintakyky-teollisuusnakyma.js'),ctx);
+assert.equal(els['ind-man'].children.length,4);assert.equal(els['ind-services'].children.length,8);assert.equal(els['ind-trade'].children.length,4);assert.equal(els['ind-rd'].children.length,4);assert.equal(els['ind-decomp'].children.length,3);assert.equal(els['ind-cases'].children.length,3);assert.equal(els['ind-sources'].children.length,7);
+assert.match(els['ind-chart'].children[0].textContent,/Valmistava teollisuus/);
+els['ind-sector'].value='J';els['ind-sector'].onchange();assert.match(els['ind-chart'].children[0].textContent,/Informaatio/);
+els['ind-from'].value='2019';els['ind-to'].value='2015';els['ind-to'].onchange();assert.equal(els['ind-man'].children.length,0);assert.match(els['ind-status'].textContent,/Valitse/);
+console.log('PASS: industry series, missing data, output reconstruction, growth, log decomposition and UI');
