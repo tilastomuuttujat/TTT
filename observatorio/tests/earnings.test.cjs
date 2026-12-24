@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),ctx=vm.createContext({URLSearchParams,URL,Intl,console});
-for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js','ansaintakyky-tuloaineisto.js','ansaintakyky-tulomalli.js','ansaintakyky-menot-aineisto.js','ansaintakyky-menot-malli.js','ansaintakyky-rahoitusmalli.js','ansaintakyky-simulaatiomalli.js','ansaintakyky-kalibrointiaineisto.js','ansaintakyky-kalibrointimalli.js','ansaintakyky-kayttamatonaineisto.js','ansaintakyky-kayttamatonmalli.js','ansaintakyky-kantokykyaineisto.js','ansaintakyky-kantokykymalli.js'])vm.runInContext(read(f),ctx,{filename:f});
+for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js','ansaintakyky-tuloaineisto.js','ansaintakyky-tulomalli.js','ansaintakyky-menot-aineisto.js','ansaintakyky-menot-malli.js','ansaintakyky-rahoitusmalli.js','ansaintakyky-simulaatiomalli.js','ansaintakyky-kalibrointiaineisto.js','ansaintakyky-kalibrointimalli.js','ansaintakyky-kayttamatonaineisto.js','ansaintakyky-kayttamatonmalli.js','ansaintakyky-kantokykyaineisto.js','ansaintakyky-kantokykymalli.js','ansaintakyky-tuottavuusaineisto.js','ansaintakyky-tuottavuusmalli.js'])vm.runInContext(read(f),ctx,{filename:f});
 const M=vm.runInContext('ATLAS_EARNINGS',ctx),plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(M.comparison.length,4);assert.deepEqual(plain(M.comparison.map(c=>c.fullTime)),[64.5,67.5,61.4,63.5]);for(const c of M.comparison)assert(Math.abs(c.fullTime+c.partPopulation+c.notEmployed-100)<.11);
 assert.deepEqual(plain(M.read('?alku=1995&loppu=2050&verrokit=se-dk')),{from:1995,to:2050,selected:['FIN','SWE','DNK']});assert.equal(M.read('?alku=2050&loppu=1991').from,1990);
@@ -259,9 +259,40 @@ vm.runInContext(read('ansaintakyky-kantokykynakyma.js'),ctx);
 assert.equal(els['job55-summary'].children.length,4);assert.equal(els['job55-compare'].children.length,4);assert.equal(els['job55-industries'].children.length,12);assert.equal(els['job55-history'].children.length,7);assert.equal(els['job55-ses'].children.length,4);assert.equal(els['job55-flows'].children.length,6);
 els['job55-wage'].value='';els['job55-wage'].onchange();assert.equal(vm.runInContext('ATLAS_EARNINGS_JOB_VIEW.exportData().scenario',ctx),null);els['job55-use-anchor'].onclick();assert(Number(els['job55-wage'].value)>0);els['job55-reset'].onclick();
 console.log('PASS: industry wage and value-added denominators, LFS, real productivity, public-budget flows, break-even, export and UI');}
+{
+const P=vm.runInContext('ATLAS_EARNINGS_PRODUCTIVITY',ctx);
+assert.equal(P.D.rows.length,1364);assert.equal(P.D.prices.length,124);assert.equal(P.groups.all.sectors.length,10);assert(!P.groups.all.sectors.includes('C'));
+for(const peer of ['SE','DK','NO'])for(const g of Object.keys(P.groups))for(const year of P.D.years)for(const unit of ['eur','pps']){
+ const a=P.compare(peer,year,g,unit);assert(a);assert.equal(a.rows.length,P.groups[g].sectors.length);
+ near(a.gap,a.within+a.structure+a.residual,1e-8);
+ near(a.within,a.rows.reduce((s,r)=>s+r.within,0),1e-8);
+ near(a.structure,a.rows.reduce((s,r)=>s+r.structure,0),1e-8);
+ if(g!=='all')near(a.residual,0,1e-8);
+}
+for(const c of P.D.countries)for(const g of Object.keys(P.groups)){
+ const t=P.trend(c,1995,2025,g);assert(t.complete);
+ near(t.growth,t.within+t.reallocation+t.residual,1e-8);
+ near(t.within,t.sectorTotals.reduce((s,r)=>s+r.within,0),1e-8);
+ near(t.reallocation,t.sectorTotals.reduce((s,r)=>s+r.reallocation,0),1e-8);
+ for(const r of t.series)near(r.index-100,r.within+r.reallocation+r.residual,1e-8);
+ if(g==='all')assert(Math.abs(t.chainDifference)<0.02);
+}
+const p56=P.trendGap('SE',2008,2025);near(p56.growth,12.66705157136948,1e-6);near(p56.growth,p56.within+p56.reallocation+p56.residual,1e-8);
+near(P.trend('FI',2008,2025).growth,4.3249297917591605,1e-8);near(P.trend('DK',2008,2025).growth,25.67000988579116,1e-8);
+near(P.compare('SE',2025,'all','eur').from,246255/4221600*1000,1e-8);
+near(P.compare('SE',2025,'all','pps').from,49.690474874822456,1e-8);
+assert.equal(P.capital('SE',2025).capitalIndex,null);assert.equal(P.capital('NO',2025).investmentShare,null);near(P.capital('FI',2008).capitalIndex,100);
+assert.throws(()=>P.trend('FI',2025,2008));assert.throws(()=>P.compare('FI',2025));assert.throws(()=>P.compare('SE',2025,'bad'));assert.throws(()=>P.compare('SE',2025,'all','bad'));
+vm.runInContext(read('ansaintakyky-tuottavuusnakyma.js'),ctx);
+assert.equal(els['prod56-summary'].children.length,4);assert.equal(els['prod56-levels'].children.length,3);assert.equal(els['prod56-growth'].children.length,4);assert.equal(els['prod56-growth-sectors'].children.length,10);assert.equal(els['prod56-series'].children.length,18);assert.equal(els['prod56-capital'].children.length,4);
+els['prod56-group'].value='noL';els['prod56-group'].onchange();assert.equal(els['prod56-growth-sectors'].children.length,9);assert.equal(els['prod56-level-sectors'].children.length,9);
+els['prod56-start'].value='2024';els['prod56-end'].value='2023';els['prod56-end'].onchange();assert.equal(els['prod56-growth'].children.length,0);assert.match(els['prod56-growth-status'].textContent,/päättymisvuosi/);
+els['prod56-start'].value='2008';els['prod56-end'].value='2025';els['prod56-peer'].value='DK';els['prod56-peer'].onchange();assert.equal(vm.runInContext('ATLAS_EARNINGS_PRODUCTIVITY_VIEW.exportData().parameters.peer',ctx),'DK');
+console.log('PASS: A10 exclusivity, PPS and nominal level identity, annual previous-year price chaining, official CLV validation, capital missing data, sensitivity filters and UI');
+}
 // Test the actual page-level JSON export handler with a Blob capture.
 let captured;
 ctx.Blob=Blob;ctx.URL={createObjectURL(blob){captured=blob;return 'blob:local-test'},revokeObjectURL(){}};ctx.setTimeout=()=>0;
 ctx.document.body=new El();El.prototype.click=function(){};El.prototype.remove=function(){};
 els.export.onclick();assert(captured instanceof Blob,els['export-status'].textContent);
-captured.text().then(raw=>{const data=JSON.parse(raw);assert.equal(data.schema,13);assert.equal(data.workCapacity.selected.sector,"TOTAL");assert.equal(data.unusedEarningCapacity.comparison.year,2021);assert.equal(data.researchCalibration.projectionId,'NMIGR');assert.equal(data.fiscalSimulation.selectedYear,2035);assert.equal(data.fiscalSimulation.selected.rows.length,26);assert.equal(data.fiscalSimulation.selected.assumptions.workVolume,5);console.log('PASS: full JSON export schema 13 with selected simulator state')}).catch(e=>{console.error(e);process.exitCode=1});
+captured.text().then(raw=>{const data=JSON.parse(raw);assert.equal(data.schema,14);assert.equal(data.productivityDecomposition.parameters.peer,"DK");assert.equal(data.workCapacity.selected.sector,"TOTAL");assert.equal(data.unusedEarningCapacity.comparison.year,2021);assert.equal(data.researchCalibration.projectionId,'NMIGR');assert.equal(data.fiscalSimulation.selectedYear,2035);assert.equal(data.fiscalSimulation.selected.rows.length,26);assert.equal(data.fiscalSimulation.selected.assumptions.workVolume,5);console.log('PASS: full JSON export schema 14 with selected simulator state')}).catch(e=>{console.error(e);process.exitCode=1});
