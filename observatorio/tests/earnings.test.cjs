@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),ctx=vm.createContext({URLSearchParams,URL,Intl,console});
-for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js','ansaintakyky-tuloaineisto.js','ansaintakyky-tulomalli.js','ansaintakyky-menot-aineisto.js','ansaintakyky-menot-malli.js','ansaintakyky-rahoitusmalli.js','ansaintakyky-simulaatiomalli.js','ansaintakyky-kalibrointiaineisto.js','ansaintakyky-kalibrointimalli.js','ansaintakyky-kayttamatonaineisto.js','ansaintakyky-kayttamatonmalli.js','ansaintakyky-kantokykyaineisto.js','ansaintakyky-kantokykymalli.js','ansaintakyky-tuottavuusaineisto.js','ansaintakyky-tuottavuusmalli.js','ansaintakyky-a64-meta.js','ansaintakyky-a64-fi.js','ansaintakyky-a64-se.js','ansaintakyky-a64-dk.js','ansaintakyky-a64-no.js','ansaintakyky-a64-malli.js','ansaintakyky-uudistumisaineisto.js','ansaintakyky-uudistumismalli.js'])vm.runInContext(read(f),ctx,{filename:f});
+for(const f of ['ansaintakyky-aineisto.js','ansaintakyky-malli.js','ansaintakyky-veroaineisto.js','ansaintakyky-veromalli.js','ansaintakyky-rakenneaineisto.js','ansaintakyky-rakennemalli.js','ansaintakyky-eriytymisaineisto.js','ansaintakyky-eriytymismalli.js','ansaintakyky-teollisuusaineisto.js','ansaintakyky-teollisuusmalli.js','ansaintakyky-vientiaineisto.js','ansaintakyky-vientimalli.js','ansaintakyky-tuloaineisto.js','ansaintakyky-tulomalli.js','ansaintakyky-menot-aineisto.js','ansaintakyky-menot-malli.js','ansaintakyky-rahoitusmalli.js','ansaintakyky-simulaatiomalli.js','ansaintakyky-kalibrointiaineisto.js','ansaintakyky-kalibrointimalli.js','ansaintakyky-kayttamatonaineisto.js','ansaintakyky-kayttamatonmalli.js','ansaintakyky-kantokykyaineisto.js','ansaintakyky-kantokykymalli.js','ansaintakyky-tuottavuusaineisto.js','ansaintakyky-tuottavuusmalli.js','ansaintakyky-a64-meta.js','ansaintakyky-a64-fi.js','ansaintakyky-a64-se.js','ansaintakyky-a64-dk.js','ansaintakyky-a64-no.js','ansaintakyky-a64-malli.js','ansaintakyky-uudistumisaineisto.js','ansaintakyky-uudistumismalli.js','ansaintakyky-ketjuaineisto.js','ansaintakyky-ketjumalli.js'])vm.runInContext(read(f),ctx,{filename:f});
 const M=vm.runInContext('ATLAS_EARNINGS',ctx),plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(M.comparison.length,4);assert.deepEqual(plain(M.comparison.map(c=>c.fullTime)),[64.5,67.5,61.4,63.5]);for(const c of M.comparison)assert(Math.abs(c.fullTime+c.partPopulation+c.notEmployed-100)<.11);
 assert.deepEqual(plain(M.read('?alku=1995&loppu=2050&verrokit=se-dk')),{from:1995,to:2050,selected:['FIN','SWE','DNK']});assert.equal(M.read('?alku=2050&loppu=1991').from,1990);
@@ -340,9 +340,30 @@ els['renew58-end'].value='2025';els['renew58-end'].onchange();assert.match(els['
 assert.equal(vm.runInContext('ATLAS_EARNINGS_RENEWAL_VIEW.exportData().parameters.peer',ctx),'DK');
 console.log('PASS: GERD/BERD investment and export denominators, business demography and missing values, A64 replacement identity, lag windows and UI');
 }
+{
+const C=vm.runInContext('ATLAS_EARNINGS_CHAIN',ctx);
+assert.equal(C.D.rows.length,32);assert.equal(C.D.actual.length,104);assert.equal(C.stages.length,5);
+const ids=C.stages.flatMap(s=>s.items.map(i=>i[0]));assert.equal(ids.length,23);assert.equal(new Set(ids).size,23);
+for(const peer of ['SE','DK','NO'])for(const year of C.D.years)for(const mode of ['observed','official']){
+ const r=C.comparison(peer,year,mode);
+ for(const s of r.rows){
+  const kept=s.indicators.filter(i=>i.included);assert.equal(s.count,kept.length);
+  for(const i of kept){near(i.gap,i.other-i.fi);if(mode==='observed')assert(i.rawBoth)}
+  if(kept.length>=2){near(s.mean,kept.reduce((a,i)=>a+i.gap,0)/kept.length);const v=kept.map(i=>i.gap).sort((a,b)=>a-b);near(s.median,(v[Math.floor((v.length-1)/2)]+v[Math.ceil((v.length-1)/2)])/2)}else assert.equal(s.median,null);
+ }
+}
+const f=C.actual('FI',2025);near(f.education,38.2);near(f.employment,76.3);near(f.tax,42.3);assert.equal(f.newCompanyJobs,null);
+assert.equal(C.actual('FI',2000).productivity,100);assert.throws(()=>C.comparison('FI',2026));assert.throws(()=>C.actual('FI',2026));
+const r=C.comparison('SE',2026);near(r.rows[0].indicators[1].fi,78.146);
+console.log('Phase 59 results:',JSON.stringify(['SE','DK','NO'].map(p=>C.comparison(p,2026).rows.map(s=>[s.id,s.median,s.mean,s.count]))));
+vm.runInContext(read('ansaintakyky-ketjunakyma.js'),ctx);
+assert.equal(els['chain59-cards'].children.length,5);assert.equal(els['chain59-stages'].children.length,5);assert.equal(els['chain59-indicators'].children.length,23);assert.equal(els['chain59-history'].children.length,8);assert.equal(els['chain59-actual'].children.length,4);
+els['chain59-peer'].value='DK';els['chain59-peer'].onchange();els['chain59-mode'].value='official';els['chain59-mode'].onchange();els['chain59-actual-year'].value='2024';els['chain59-actual-year'].onchange();assert.equal(vm.runInContext('ATLAS_EARNINGS_CHAIN_VIEW.exportData().parameters.actualYear',ctx),2024);
+console.log('PASS: EIS 2026 fixed-base scores, disjoint chain, actual indicators, median and mean, coverage, UI and year selection');
+}
 // Test the actual page-level JSON export handler with a Blob capture.
 let captured;
 ctx.Blob=Blob;ctx.URL={createObjectURL(blob){captured=blob;return 'blob:local-test'},revokeObjectURL(){}};ctx.setTimeout=()=>0;
 ctx.document.body=new El();El.prototype.click=function(){};El.prototype.remove=function(){};
 els.export.onclick();assert(captured instanceof Blob,els['export-status'].textContent);
-captured.text().then(raw=>{const data=JSON.parse(raw);assert.equal(data.schema,16);assert.equal(data.renewalCapacity.parameters.peer,"DK");assert.equal(data.productivityAnatomy.parameters.peer,"NO");assert.equal(data.productivityDecomposition.parameters.peer,"DK");assert.equal(data.workCapacity.selected.sector,"TOTAL");assert.equal(data.unusedEarningCapacity.comparison.year,2021);assert.equal(data.researchCalibration.projectionId,'NMIGR');assert.equal(data.fiscalSimulation.selectedYear,2035);assert.equal(data.fiscalSimulation.selected.rows.length,26);assert.equal(data.fiscalSimulation.selected.assumptions.workVolume,5);console.log('PASS: full JSON export schema 16 with selected simulator state')}).catch(e=>{console.error(e);process.exitCode=1});
+captured.text().then(raw=>{const data=JSON.parse(raw);assert.equal(data.schema,17);assert.equal(data.renewalChain.parameters.peer,"DK");assert.equal(data.renewalChain.parameters.mode,"official");assert.equal(data.renewalCapacity.parameters.peer,"DK");assert.equal(data.productivityAnatomy.parameters.peer,"NO");assert.equal(data.productivityDecomposition.parameters.peer,"DK");assert.equal(data.workCapacity.selected.sector,"TOTAL");assert.equal(data.unusedEarningCapacity.comparison.year,2021);assert.equal(data.researchCalibration.projectionId,'NMIGR');assert.equal(data.fiscalSimulation.selectedYear,2035);assert.equal(data.fiscalSimulation.selected.rows.length,26);assert.equal(data.fiscalSimulation.selected.assumptions.workVolume,5);console.log('PASS: full JSON export schema 17 with selected simulator state')}).catch(e=>{console.error(e);process.exitCode=1});
