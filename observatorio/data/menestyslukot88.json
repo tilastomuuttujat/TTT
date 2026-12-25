@@ -1,0 +1,1844 @@
+{
+  "schema": 1,
+  "phase": 88,
+  "date": "2026-12-25",
+  "title": "Kun historiallinen menestysratkaisu voi muuttua lukkiutumaksi",
+  "cases": [
+    {
+      "id": "settlement",
+      "title": "Pienviljely ja koko maan asuttaminen",
+      "objective": "Mahdollisuus itsenäiseen toimeentuloon ja asuinpaikkaan; sodanjälkeisen asutuksen järjestäminen.",
+      "preserve": "Omistuksen turva, asumisen kohtuuhintaisuus ja eri alueiden todellinen toimintavara.",
+      "hypothesis": "Kun työpaikat ja asutus eriytyvät, aiemmin hyödyllinen paikallinen infrastruktuuri voi sitoa ylläpitoresursseja suhteessa käyttäjiin.",
+      "rival": "Työpaikkojen ja väestön siirtymät voivat johtua teollisuuden ja palveluiden rakennemuutoksesta riippumatta asutushistoriasta.",
+      "test": "Yhdistä historialliset asutustilat, nykyiset palveluverkot ja työpaikkaosumat alueittain; vertaa saman väestökehityksen kuntia erilaisilla verkostoilla.",
+      "falsify": "Jos ylläpidon kustannus ja saavutettavuus eivät eroa asutusrakenteen mukaan vertailukelpoisilla alueilla, lukkiutumatulkinta heikkenee.",
+      "gap": "Ei yhtenäistä 1918–2025 tila- tai verkostokohtaista kustannus- ja hyötyaineistoa.",
+      "adapt": "Tilojen yhteiskäyttö, liikkumisen ja työn yhteensovitus ennen verkkojen supistamista.",
+      "metric": "Palvelun saavutettavuus, työllisyys, verkon elinkaarikustannus/asukas, käyttötunnit.",
+      "locks": [
+        "housing",
+        "capital"
+      ],
+      "pilots": [
+        "U1",
+        "U2",
+        "R3"
+      ],
+      "scenario": "region",
+      "steps": [
+        {
+          "from": 1918,
+          "to": 1918,
+          "kind": "event",
+          "title": "Vuokratilojen lunastus",
+          "detail": "Lunastus avasi itsenäisen omistuksen väylän.",
+          "refs": [
+            "event:1918"
+          ]
+        },
+        {
+          "from": 1945,
+          "to": 1945,
+          "kind": "event",
+          "title": "Maanhankintalaki",
+          "detail": "Asutustiloja, hallintasopimuksia ja valtion rahoitusmahdollisuus.",
+          "refs": [
+            "event:1945"
+          ]
+        },
+        {
+          "from": 1990,
+          "to": 2025,
+          "kind": "observation",
+          "title": "Asutus ja työpaikat",
+          "detail": "Kuntien väestö- ja työpaikka-aineistot, verkon laskennallinen ylläpito.",
+          "refs": [
+            "ttt:66:1",
+            "ttt:66:2",
+            "ttt:67:1"
+          ]
+        },
+        {
+          "from": 2027,
+          "to": 2050,
+          "kind": "proposal",
+          "title": "Käyttöarvon uudistaminen",
+          "detail": "Paikalliset kokeilut, vaikutusvertailu ja päätös vasta arvioinnin jälkeen.",
+          "refs": [
+            "ttt:76:1",
+            "ttt:77:1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Kuntapohjainen palvelurakenne",
+      "objective": "Paikallinen vastuu ja yhdenvertaisten peruspalvelujen järjestäminen.",
+      "preserve": "Palveluoikeus, saavutettavuus, demokraattinen vastuu ja hoidon jatkuvuus.",
+      "hypothesis": "Rahoituksen, järjestämisen ja arjen toteutuksen eriytyessä yhden järjestäjän säästö voi siirtää työtä toiselle.",
+      "rival": "Saatavuuden vaikeudet voivat johtua työvoiman tarjonnasta, ikärakenteesta, lähtöeroista tai siirtymävaiheesta.",
+      "test": "Vertaile samankaltaisia alueita ennen ja jälkeen järjestämisvastuun muutoksen; seuraa samanaikaisesti hoitoon pääsyä, kokonaisresursseja ja läheisten aikaa.",
+      "falsify": "Jos kokonaisresurssit vähenevät laadun säilyessä eikä kotitalouksille siirry työtä, osaoptimointihypoteesi heikkenee.",
+      "gap": "Yhdenmukainen tarvevakioitu pitkän aikavälin kausaalinen kustannus- ja saatavuusarvio puuttuu.",
+      "adapt": "Yhteinen palvelupolku ja vaikutustili yli organisaatiorajojen.",
+      "metric": "Tarvevakioitu saatavuus, laatu, kotitalouksien aika, kaikkien järjestäjien kulut.",
+      "locks": [
+        "responsibility",
+        "health"
+      ],
+      "pilots": [
+        "S1",
+        "S2",
+        "F1"
+      ],
+      "scenario": "care",
+      "steps": [
+        {
+          "from": 1865,
+          "to": 1865,
+          "kind": "event",
+          "title": "Kunnallishallinto",
+          "detail": "Paikallinen järjestämisvastuu eriytyi.",
+          "refs": [
+            "event:1865"
+          ]
+        },
+        {
+          "from": 1972,
+          "to": 1972,
+          "kind": "event",
+          "title": "Kansanterveyslaki",
+          "detail": "Lakisääteinen perusterveydenhuollon järjestämisrakenne.",
+          "refs": [
+            "event:1972"
+          ]
+        },
+        {
+          "from": 2023,
+          "to": 2025,
+          "kind": "observation",
+          "title": "Uusi järjestämisvastuu",
+          "detail": "Sote ja pelastus siirtyivät hyvinvointialueille (Helsinki erikseen); väliarvio ei osoita valtakunnallista saatavuusparannusta.",
+          "refs": [
+            "event:2023",
+            "reform:fi-sote-access",
+            "reform:fi-sote-cost"
+          ]
+        },
+        {
+          "from": 2027,
+          "to": 2050,
+          "kind": "proposal",
+          "title": "Yhteinen palvelu- ja resurssitili",
+          "detail": "Saavutettavuuden ja työnjaon kokeilu.",
+          "refs": [
+            "ttt:77:1",
+            "ttt:73:3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "title": "Omistusasuminen ja varallisuuden muodostuminen",
+      "objective": "Mahdollisuus vakaaseen asumiseen ja varallisuuden kertymiseen; tavoite on analyysirajaus, ei kaikkien asuntopoliittisten toimien yhteinen motiivi.",
+      "preserve": "Asumisturva ja kotitalouden kohtuullinen varallisuusasema.",
+      "hypothesis": "Asunnon heikko myytävyys tai uuden asunnon omarahoitusvaatimus voi tehdä työpaikan perässä siirtymisen vaikeaksi.",
+      "rival": "Liikkuvuuteen vaikuttavat myös perhe, työpaikan laatu, alueellinen kysyntä ja vuokra-asuntojen saatavuus.",
+      "test": "Yhdistä toteutuneet kaupat, myyntiajat, velka, muuttoliike ja työpaikkaosuma; vertaa vastaavassa elämäntilanteessa olevia kotitalouksia.",
+      "falsify": "Jos myytävyys ja omarahoitus eivät ennusta muuttoa muiden tekijöiden jälkeen, asuntoloukkuoletus heikkenee.",
+      "gap": "Ei aineistossa kotitaloustasoista velka-, kauppa- ja muuttohistoriaa yhdessä.",
+      "adapt": "Vuokra- ja omistusasumisen vaihtoehdot sekä työn ja asumisen kohtaanto; ei pakkomuuttoja.",
+      "metric": "Myyntiaika, nettovarallisuus myynnissä, uuden kodin omarahoitus, työpaikan saavutettavuus.",
+      "locks": [
+        "housing",
+        "capital"
+      ],
+      "pilots": [
+        "U1",
+        "S2",
+        "R3"
+      ],
+      "scenario": "region",
+      "steps": [
+        {
+          "from": 1918,
+          "to": 1945,
+          "kind": "event",
+          "title": "Omistuksen historiallisen väylän esimerkkejä",
+          "detail": "Maatilojen lunastus ja asutustoimet eivät ole sama asia kuin kaupunkien myöhempi omistusasuminen.",
+          "refs": [
+            "event:1918",
+            "event:1945"
+          ]
+        },
+        {
+          "from": 2010,
+          "to": 2025,
+          "kind": "observation",
+          "title": "Kaupat ja neliöhinnat",
+          "detail": "Asuntokauppaa kuvaavat lähdeotokset; aineistomuutos 2020. Aikaikkuna ei väitä lukkiutuman alkaneen 2010.",
+          "refs": [
+            "ttt:68:1"
+          ]
+        },
+        {
+          "from": 2026,
+          "to": 2026,
+          "kind": "hypothesis",
+          "title": "Liikkuvuuden rahoitusehto",
+          "detail": "Asuntoloukun laskuri kuvaa mahdollisen mekanismin eikä sen yleisyyttä.",
+          "refs": [
+            "ttt:68:2",
+            "ttt:66:2"
+          ]
+        },
+        {
+          "from": 2027,
+          "to": 2050,
+          "kind": "proposal",
+          "title": "Asumisen toimintavara",
+          "detail": "Kokeillaan eri hallintamuotoja ja paikallista yhteiskäyttöä.",
+          "refs": [
+            "ttt:76:1",
+            "ttt:77:1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "currency",
+      "title": "Valuuttakurssi ja kilpailukyvyn sopeutuminen",
+      "objective": "Kilpailukyvyn palauttaminen ja ulkoisen tasapainon hallinta; historiallinen tulkintahypoteesi.",
+      "preserve": "Vientikyky, hintavakaus ja tuotannon uudistuminen.",
+      "hypothesis": "Kurssin kautta sopeutuminen voi vähentää painetta uudistaa tuotantoa; rahaliiton oloissa sopeutuminen voi tapahtua muun muassa hinnoissa, palkoissa, työtunneissa ja tuotannossa.",
+      "rival": "Kurssit reagoivat myös dollarin muutoksiin, inflaatioon, ulkoisiin shokkeihin ja tuottavuuteen; kansallisen valuutan ero ei yksin osoita vaikutusta.",
+      "test": "Yhdistä nimellinen ja reaalinen efektiivinen kurssi, vientimäärä, toimialatuottavuus ja työtunnit; vertaa shokkialtistukseltaan samantapaisia maita.",
+      "falsify": "Jos valuuttajärjestelyn muutos ei ennusta sopeutumisen kanavia uskottavalla vastinuralla, tulkinta heikkenee.",
+      "gap": "Aineistossa ei ole identifioitu valuuttapäätösten vaihtoehtoista kehityspolkua eikä yksittäisten devalvaatioiden kausaalivaikutuksia.",
+      "adapt": "Tuotannon monipuolistuminen ja uusi nettotuotanto; ei päätelmää valuuttajärjestelmän vaihtamisesta.",
+      "metric": "Reaalinen efektiivinen kurssi, vientimäärät, toimialojen arvonlisä ja työtunnit.",
+      "locks": [
+        "production",
+        "renewal"
+      ],
+      "pilots": [
+        "U3",
+        "R3",
+        "F1"
+      ],
+      "scenario": "work",
+      "steps": [
+        {
+          "from": 1960,
+          "to": 1998,
+          "kind": "observation",
+          "title": "Kansallisen valuutan aikakausi",
+          "detail": "WDI:n markan dollarikurssin vuosikeskiarvot; muutokset eivät yksin identifioi devalvaatioita.",
+          "refs": [
+            "ttt:69:1"
+          ]
+        },
+        {
+          "from": 1999,
+          "to": 1999,
+          "kind": "event",
+          "title": "Rahayksikön katkos aineistossa",
+          "detail": "Suomen sarja vaihtuu euroon; vertailu käyttää kiinteää muunnoskerrointa.",
+          "refs": [
+            "ttt:69:1"
+          ]
+        },
+        {
+          "from": 2008,
+          "to": 2025,
+          "kind": "observation",
+          "title": "Tuotannon korvautumisen tarkastelu",
+          "detail": "Toimialakontribuutiot ja työn tuottavuus antavat kuvailevan vastinuran.",
+          "refs": [
+            "ttt:56:1",
+            "ttt:58:1",
+            "ttt:60:2"
+          ]
+        },
+        {
+          "from": 2027,
+          "to": 2050,
+          "kind": "proposal",
+          "title": "Tuotannon uudistaminen",
+          "detail": "Kokeilut uuden tuotannon ja ansaintakyvyn lisäämiseksi.",
+          "refs": [
+            "ttt:61:1",
+            "ttt:77:1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "employment",
+      "title": "Työsuhteeseen kytketty toimeentulo ja turva",
+      "objective": "Vanhuuden toimeentuloriskin jakaminen sekä ansaintaan sidotun turvan rakentaminen.",
+      "preserve": "Riittävä toimeentulo, ansaitut oikeudet ja työn kannattavuus.",
+      "hypothesis": "Jos työn tarjonta, työkyky ja turvan ehdot eivät kohtaa, riskit voivat siirtyä työttömyyteen, työkyvyttömyyteen tai kotitaloudelle.",
+      "rival": "Työmarkkina-asema voi muuttua terveydestä, ikärakenteesta, suhdanteesta tai työn kysynnästä riippuen.",
+      "test": "Vertaile uudistuksen kohortteja ja työmarkkina-asemia; yhdistä tulot, työkyky sekä eri etuuksien ja palvelujen käyttö.",
+      "falsify": "Jos työllisyys ja riittävä toimeentulo paranevat ilman muiden riskien kasvua, siirtymähypoteesi heikkenee.",
+      "gap": "Ei kattavaa elinkaaren nettomaksu- ja työkykytietoa kohorteittain.",
+      "adapt": "Työkyvyn ja palkallisen työn yhteinen palvelupolku sekä tulonmuodostuksen seuranta.",
+      "metric": "Työllisyys, työtunnit, riittävä toimeentulo, työttömyys, työkyvyttömyys.",
+      "locks": [
+        "health",
+        "responsibility",
+        "renewal"
+      ],
+      "pilots": [
+        "R1",
+        "R2",
+        "F1"
+      ],
+      "scenario": "finance",
+      "steps": [
+        {
+          "from": 1937,
+          "to": 1937,
+          "kind": "event",
+          "title": "Kansaneläketurva",
+          "detail": "Toimeentuloriskiä jaettiin eläkevakuutuksen kautta.",
+          "refs": [
+            "event:1937"
+          ]
+        },
+        {
+          "from": 1962,
+          "to": 1962,
+          "kind": "event",
+          "title": "TEL ja LEL",
+          "detail": "Ansioperusteista vanhuuden toimeentuloturvaa laajennettiin.",
+          "refs": [
+            "event:1962"
+          ]
+        },
+        {
+          "from": 2017,
+          "to": 2025,
+          "kind": "observation",
+          "title": "Eläkeuudistus",
+          "detail": "Odote ylitti tavoitteen; tutkimus osoitti tietyillä ikäluokilla työllisyyden ohella muiden työmarkkina-asemien kasvua.",
+          "refs": [
+            "reform:fi-pension-age",
+            "reform:fi-pension-work",
+            "reform:fi-pension-fiscal"
+          ]
+        },
+        {
+          "from": 2027,
+          "to": 2050,
+          "kind": "proposal",
+          "title": "Toimeentulon ja työn yhteys",
+          "detail": "Työkyvyn, tehtäväpoolin ja rahoituksen kokeilu.",
+          "refs": [
+            "ttt:77:1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optimization",
+      "title": "Tuottavuuden ja budjettien optimointi",
+      "objective": "Tuotoksen kasvattaminen suhteessa panoksiin sekä menojen ja rahoituksen hallinta.",
+      "preserve": "Tuottavuus, kestävä rahoitus ja laadukas tuotanto.",
+      "hypothesis": "Jos mittari palkitsee panoksen vähennyksestä eikä kokonaisvaikutuksesta, työ, palvelutarve tai kustannus voi siirtyä ulos mittarin rajauksesta.",
+      "rival": "Tuottavuus voi kasvaa aidosti uuden teknologian, osaamisen ja paremman organisoinnin vuoksi ilman siirtymähaittoja.",
+      "test": "Mittaa samanaikaisesti arvonlisä, työpanos, palkkasumma, julkinen saldo, palkaton aika ja palvelun tulos; vältä eri toimijoiden rahavirtojen kaksoislaskentaa.",
+      "falsify": "Jos resurssit aidosti vapautuvat ja tavoitteet säilyvät eikä haittaa siirry, osaoptimoinnin selitys ei päde tapaukseen.",
+      "gap": "Ei yhdistettyä toimija- ja laatutason aineistoa, joka identifioisi budjettiohjauksen kausaalivaikutuksen.",
+      "adapt": "Yhteinen vaikutustili ja uuden työn kokeilu ennen pysyvää rahoitusmuutosta.",
+      "metric": "Arvonlisä, palkkasumma, työtunnit, reaaliset resurssit ja palvelun tulos.",
+      "locks": [
+        "production",
+        "responsibility",
+        "renewal"
+      ],
+      "pilots": [
+        "F1",
+        "F2",
+        "U3"
+      ],
+      "scenario": "work",
+      "steps": [
+        {
+          "from": 1986,
+          "to": 2007,
+          "kind": "hypothesis",
+          "title": "Rahoitus- ja tuotantorakenteen muutos",
+          "detail": "Vaiheen 82 tutkimusikkuna; ei ajoiteta yksittäistä optimointipäätöstä.",
+          "refs": [
+            "ttt:55:1",
+            "ttt:56:1"
+          ]
+        },
+        {
+          "from": 2008,
+          "to": 2025,
+          "kind": "observation",
+          "title": "Työpanoksen ja arvonlisän eritahtisuus",
+          "detail": "Vaiheen 84 vertailu kuvaa eri kehitysuria, ei ohjauksen syyvaikutusta.",
+          "refs": [
+            "ttt:58:1",
+            "ttt:60:1",
+            "ttt:74:3"
+          ]
+        },
+        {
+          "from": 2026,
+          "to": 2026,
+          "kind": "hypothesis",
+          "title": "Kokonaisvaikutuksen laskentakehys",
+          "detail": "Vaiheen 87 mallissa oma budjetti voi parantua reaalivaikutuksen heiketessä; laskelma ei ole havainto.",
+          "refs": [
+            "ttt:73:3",
+            "ttt:75:2"
+          ]
+        },
+        {
+          "from": 2027,
+          "to": 2050,
+          "kind": "proposal",
+          "title": "Yhteinen resurssi- ja tulostili",
+          "detail": "Laajennus vain mitatun vaikutuksen ja suojarajojen perusteella.",
+          "refs": [
+            "ttt:77:1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "title": "Peruskoulu ja koulutuksellinen mahdollisuus",
+      "objective": "Koulutusmahdollisuuksien ja sosiaalisen liikkuvuuden laajentaminen.",
+      "preserve": "Yhdenvertaiset oppimismahdollisuudet ja mahdollisuus jatko-opintoihin.",
+      "hypothesis": "Kun työtehtävät muuttuvat, muodollinen koulutustaso ei yksin takaa osaamisen muuttumista uudeksi työksi ja toimeentuloksi.",
+      "rival": "Koulutuksen hyödyt voivat säilyä myös muuttuvilla työmarkkinoilla; ansaintaeroja määräävät lisäksi työpaikat, terveys ja suhdanne.",
+      "test": "Seuraa kohortteja koulutuksesta työn laatuun, tuloihin ja osaamisen käyttöön; vertaa saman lähtöaseman ryhmiä.",
+      "falsify": "Jos osaamisen käyttö ja sosiaalinen liikkuvuus säilyvät laajasti muuttuvista tehtävistä huolimatta, lukkiutumatulkinta heikkenee.",
+      "gap": "Peruskoulu-uudistuksen kausaalinäyttö on rajattu kohortteihin; nykyistä työmarkkinavälittymistä ei siitä voi päätellä.",
+      "adapt": "Osaamisen, kielen ja uuden työn yhteinen silta koulutusoikeutta heikentämättä.",
+      "metric": "Koulutuksen käyttö työssä, ansiot, liikkuvuus, oppimistulos ja työllisyys.",
+      "locks": [
+        "renewal",
+        "production"
+      ],
+      "pilots": [
+        "R3",
+        "R2",
+        "U3"
+      ],
+      "scenario": "work",
+      "steps": [
+        {
+          "from": 1972,
+          "to": 1977,
+          "kind": "event",
+          "title": "Peruskoulun alueittainen käyttöönotto",
+          "detail": "Vaikutustutkimuksen kohderyhmät ja käyttöönottoikkuna.",
+          "refs": [
+            "reform:fi-school-mobility"
+          ]
+        },
+        {
+          "from": 2009,
+          "to": 2009,
+          "kind": "observation",
+          "title": "Rajattu vaikutusnäyttö",
+          "detail": "Isän ja pojan tulojen sukupolvijousto 0,30 → 0,23 tutkituissa mieskohorteissa.",
+          "refs": [
+            "reform:fi-school-mobility",
+            "reform:se-school-mobility"
+          ]
+        },
+        {
+          "from": 2026,
+          "to": 2026,
+          "kind": "hypothesis",
+          "title": "Osaamisen käyttö työssä",
+          "detail": "Osaamisen ja innovaation välittyminen tuotantoon on erillinen tutkimuskysymys.",
+          "refs": [
+            "ttt:59:1",
+            "ttt:58:1"
+          ]
+        },
+        {
+          "from": 2027,
+          "to": 2050,
+          "kind": "proposal",
+          "title": "Osaamisen ja työn silta",
+          "detail": "Kokeillaan koulutuksesta ja osaamisesta palkalliseen työhön johtavia reittejä.",
+          "refs": [
+            "ttt:77:1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consensus",
+      "title": "Neuvottelurakenteet ja yhteinen riskinjako",
+      "objective": "Ristiriitojen sovittaminen sekä ennakoitavat pelisäännöt ja luottamus.",
+      "preserve": "Edustavuus, sopimisen mahdollisuus ja luottamus.",
+      "hypothesis": "Jos päätös edellyttää monta erillistä hyväksyntää ja kukaan ei kanna kokonaisvaikutusta, tarpeellinen uudistus voi viivästyä.",
+      "rival": "Valmistelu voi parantaa laatua ja hyväksyttävyyttä; viive voi johtua perustellusta tiedontarpeesta tai poliittisista valinnoista.",
+      "test": "Vertaa uudistusten valmistelu-, päätös-, toimeenpano- ja arviointiaikoja sekä toteutuneita hyötyjä; dokumentoi hylätyt vaihtoehdot ja palautteen vaikutus.",
+      "falsify": "Jos pidempi valmistelu tuottaa paremmat pysyvät tulokset eikä aiheuta nettoviivettä, nopeampaa päätöstä ei voi olettaa paremmaksi.",
+      "gap": "Ei yhtenäistä neuvotteluosapuolten vaikutuksen kausaalista aineistoa; viive ei yksin todista korporatismia.",
+      "adapt": "Määräaikainen kokeilu, yhteinen seuranta ja julkiset arviointiehdot; säilytetään osallistuminen.",
+      "metric": "Valmistelu- ja toteutusaika, tavoitteen toteuma, korjauskierrokset ja hyväksyttävyys.",
+      "locks": [
+        "institutions",
+        "responsibility"
+      ],
+      "pilots": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "scenario": "civil",
+      "steps": [
+        {
+          "from": 1962,
+          "to": 1962,
+          "kind": "event",
+          "title": "Yhteinen riskinjako",
+          "detail": "Työeläkelait esimerkkinä institutionaalisesta riskinjaosta; ei neuvottelurakenteen syntyvuosi.",
+          "refs": [
+            "event:1962"
+          ]
+        },
+        {
+          "from": 2006,
+          "to": 2025,
+          "kind": "observation",
+          "title": "Erilaisia uudistusaikatauluja",
+          "detail": "Pohjoismaisten uudistusten vaiheistus sekä luottamuksen ja sopimuskattavuuden otokset.",
+          "refs": [
+            "ttt:71:1",
+            "ttt:72:1",
+            "reform:se-region-plan"
+          ]
+        },
+        {
+          "from": 2026,
+          "to": 2026,
+          "kind": "hypothesis",
+          "title": "Viiveen vaihtoehtoiskustannus",
+          "detail": "Vaiheen 72 laskurissa viiveen nettovaikutus voi olla myös negatiivinen.",
+          "refs": [
+            "ttt:72:2",
+            "ttt:71:2"
+          ]
+        },
+        {
+          "from": 2027,
+          "to": 2050,
+          "kind": "proposal",
+          "title": "Arviointiin sidottu päätös",
+          "detail": "Osallistava rajattu kokeilu ennen mahdollista laajennusta.",
+          "refs": [
+            "ttt:77:1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ttt:55:1",
+      "kind": "registry",
+      "title": "Työpaikkojen arvonlisä ja palkkasumma",
+      "phase": 55,
+      "evidenceClass": "A",
+      "finding": "Neljä maata, toimialakohtaiset arvonlisän, palkkasumman ja työtuntien lähdeotokset.",
+      "limit": "Keskipalkka ei ole mediaani.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 455,
+        "endLine": 460
+      },
+      "fingerprint": "sha256:de03f310d9aca26fd36744067d4223c0e83538fea7b75900bb2ee8329c5ba70d",
+      "module": "tutkimussynteesi.html#record-ttt:55:1"
+    },
+    {
+      "id": "ttt:56:1",
+      "kind": "registry",
+      "title": "Tuottavuuseron hajotelma",
+      "phase": 56,
+      "evidenceClass": "C",
+      "finding": "Samanaikainen tasoero jaetaan toimialan sisäiseen eroon ja työpanososuuksien eroon.",
+      "limit": "Kirjanpidollinen hajotelma, ei kausaalinen kasvutilinpito.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 461,
+        "endLine": 466
+      },
+      "fingerprint": "sha256:76bdfe8fb69e7a457e5c8ba99ef7ccc5de212396c26f60f4c0a20525c79d25c6",
+      "module": "tutkimussynteesi.html#record-ttt:56:1"
+    },
+    {
+      "id": "ttt:58:1",
+      "kind": "registry",
+      "title": "Korvautumissuhde",
+      "phase": 58,
+      "evidenceClass": "C",
+      "finding": "Positiivisten ja negatiivisten toimialakontribuutioiden suhde kuvaa tuotannon rakenteellista vaihtumista.",
+      "limit": "Ei kausaalinen vaikutus eikä tuntituottavuus.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 475,
+        "endLine": 480
+      },
+      "fingerprint": "sha256:c5559b7f77a3f6a5874ed837d862a718a735b1ba5b7d93fe61e8d15a4e9cbc7b",
+      "module": "tutkimussynteesi.html#record-ttt:58:1"
+    },
+    {
+      "id": "ttt:59:1",
+      "kind": "registry",
+      "title": "Osaamisesta tuotannoksi",
+      "phase": 59,
+      "evidenceClass": "D",
+      "finding": "Innovaatioindikaattorit ryhmitellään viiteen vaiheeseen ja verrataan toteumiin.",
+      "limit": "Indeksierot eivät ole yritysten muuntumisasteita.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 481,
+        "endLine": 489
+      },
+      "fingerprint": "sha256:24e322e6b41fc49c1c4fd6d30c836c121257108a4b71c1ed2917c27f918faa1d",
+      "module": "tutkimussynteesi.html#record-ttt:59:1"
+    },
+    {
+      "id": "ttt:60:1",
+      "kind": "registry",
+      "title": "Suomen arvonlisä ja työpanos 2025",
+      "phase": 60,
+      "evidenceClass": "A",
+      "finding": "Arvonlisä 246,255 mrd. €, BKT 281,714 mrd. €, 4 224 milj. työtuntia.",
+      "limit": "Eri aineistovintaažit; ei henkilökohtainen ansainta.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 490,
+        "endLine": 500
+      },
+      "fingerprint": "sha256:b76492ab29ae70d7c14ea9452485154e2ab68df72b5593590aef36b6adaf3681",
+      "module": "tutkimussynteesi.html#record-ttt:60:1"
+    },
+    {
+      "id": "ttt:60:2",
+      "kind": "registry",
+      "title": "Uudistumisvajeen vastinlaskelma",
+      "phase": 60,
+      "evidenceClass": "F",
+      "finding": "Verrokin tuottavuuskasvun soveltaminen Suomen toteutumaan havainnollistaa vaihtoehtoista polkua.",
+      "limit": "Ei mitattu menetys eikä ennuste.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 490,
+        "endLine": 500
+      },
+      "fingerprint": "sha256:caf87060d348eacb2bbe576fa4a54abba5a14a841a61df1aadfd0b5e68dce1fa",
+      "module": "tutkimussynteesi.html#record-ttt:60:2"
+    },
+    {
+      "id": "ttt:61:1",
+      "kind": "registry",
+      "title": "Toimialaveturien vaihtoehdot",
+      "phase": 61,
+      "evidenceClass": "G",
+      "finding": "17 disjunktia NACE-ryhmää muodostavat ehdollisen uudistumissalkun.",
+      "limit": "Painot ovat oletuksia, eivät suositus tai ennuste.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 501,
+        "endLine": 511
+      },
+      "fingerprint": "sha256:3e49a07017974944c49468fa94f216835342804f8efe80e0868ce57b01659035",
+      "module": "tutkimussynteesi.html#record-ttt:61:1"
+    },
+    {
+      "id": "ttt:66:1",
+      "kind": "registry",
+      "title": "Kuntien väestö ja työpaikat",
+      "phase": 66,
+      "evidenceClass": "A",
+      "finding": "308 kunnan väestötiedot 1990–2025; työpaikat 1987–2024.",
+      "limit": "Vuoden 2026 kuntajako; 2025 työpaikkarivi ei ole nolla.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 555,
+        "endLine": 565
+      },
+      "fingerprint": "sha256:a591e99adbba9904b12574ad1b97258f12bc1e8ee2cabd00aa93e609d060c291",
+      "module": "tutkimussynteesi.html#record-ttt:66:1"
+    },
+    {
+      "id": "ttt:66:2",
+      "kind": "registry",
+      "title": "Työpaikkaomavaraisuus",
+      "phase": 66,
+      "evidenceClass": "C",
+      "finding": "Työpaikat sijainnin mukaan jaettuna työllisillä asuinpaikan mukaan × 100.",
+      "limit": "Ei työllisyysaste eikä yksittäisen asukkaan työpaikka.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 555,
+        "endLine": 565
+      },
+      "fingerprint": "sha256:09053f3e0dc1e943c62872505153804be25c11baf929c8e4b55386e0d8db3939",
+      "module": "tutkimussynteesi.html#record-ttt:66:2"
+    },
+    {
+      "id": "ttt:67:1",
+      "kind": "registry",
+      "title": "Asuttamisen elinkaarikustannus",
+      "phase": 67,
+      "evidenceClass": "F",
+      "finding": "Synteettinen tieverkkolaskelma erottaa geometrisen väestömuutoksen ja verkon sopeutumisen.",
+      "limit": "Ei todellista verkon kustannusarviota.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 566,
+        "endLine": 576
+      },
+      "fingerprint": "sha256:abb437fbf6479fea64486f1d5c270eb5858a5af90a41b782202a88b6a23f41b4",
+      "module": "tutkimussynteesi.html#record-ttt:67:1"
+    },
+    {
+      "id": "ttt:68:1",
+      "kind": "registry",
+      "title": "Asuntojen kaupankäynti",
+      "phase": 68,
+      "evidenceClass": "A",
+      "finding": "Vanhojen osakeasuntojen neliöhinnat ja kaupat; aineistomuutos 2020.",
+      "limit": "Neliöhinta ei ole laatuvakioitu hintaindeksi.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 577,
+        "endLine": 584
+      },
+      "fingerprint": "sha256:c879c949b7fdb8925052026195f9e96567f6a5e1883698dba49e112e7ef85cee",
+      "module": "tutkimussynteesi.html#record-ttt:68:1"
+    },
+    {
+      "id": "ttt:68:2",
+      "kind": "registry",
+      "title": "Asuntoloukun herkkyys",
+      "phase": 68,
+      "evidenceClass": "F",
+      "finding": "Myynnin nettovarat ja uuden asunnon omarahoitus erotetaan.",
+      "limit": "Ei todellinen lainalupaus tai arvonmääritys.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 577,
+        "endLine": 584
+      },
+      "fingerprint": "sha256:2f20eced1a35c8038b9fcf473a68bc8de64fcf36d626239fd0c87995fee8810c",
+      "module": "tutkimussynteesi.html#record-ttt:68:2"
+    },
+    {
+      "id": "ttt:69:1",
+      "kind": "registry",
+      "title": "Valuuttakurssin vertailu",
+      "phase": 69,
+      "evidenceClass": "C",
+      "finding": "Markka muunnetaan euroyksiköksi kertoimella 5,94573.",
+      "limit": "Muunnos poistaa rahayksikön katkoksen, ei historiallista kurssimuutosta.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 585,
+        "endLine": 592
+      },
+      "fingerprint": "sha256:10474cfc919a35db609f5e8a63bc029674e05a0e2abd7c3f4fa01b4fbf7c0266",
+      "module": "tutkimussynteesi.html#record-ttt:69:1"
+    },
+    {
+      "id": "ttt:71:1",
+      "kind": "registry",
+      "title": "Neuvottelurakenteet ja luottamus",
+      "phase": 71,
+      "evidenceClass": "B",
+      "finding": "OECD:n sopimuskattavuus ja luottamuskysely rinnakkaisina lähdeotoksina.",
+      "limit": "Ei osoita sopimusjärjestelmän kausaalista vaikutusta.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 603,
+        "endLine": 610
+      },
+      "fingerprint": "sha256:5412a97785eec09a0965a709bc17f631d1a794fc9edeccbf2b59a4916014b38a",
+      "module": "tutkimussynteesi.html#record-ttt:71:1"
+    },
+    {
+      "id": "ttt:71:2",
+      "kind": "registry",
+      "title": "Instituutioiden uudistumisviive",
+      "phase": 71,
+      "evidenceClass": "E",
+      "finding": "Päätösten valmistelu, korjauskierrokset ja toimeenpano voivat vaikuttaa uudistuksen nettohyötyyn.",
+      "limit": "Testattava mekanismi, ei päätelty maaero.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 603,
+        "endLine": 610
+      },
+      "fingerprint": "sha256:7dfb0d43886e4cbbedebeb68554ff87b901471978df4bc2c31ad36e0105be9e5",
+      "module": "tutkimussynteesi.html#record-ttt:71:2"
+    },
+    {
+      "id": "ttt:72:1",
+      "kind": "registry",
+      "title": "Uudistusten aikajaksot",
+      "phase": 72,
+      "evidenceClass": "B",
+      "finding": "Kymmenen lähteistettyä pohjoismaista tapausta; valmistelu, päätös, toimeenpano ja arviointi erikseen.",
+      "limit": "Ei edustava otos eikä vältettävissä olevan viiveen estimaatti.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 611,
+        "endLine": 618
+      },
+      "fingerprint": "sha256:7f6bd09e1c587bb815547eea7d9dec1904f9d2efd12865b66f9bbdcad641ff77",
+      "module": "tutkimussynteesi.html#record-ttt:72:1"
+    },
+    {
+      "id": "ttt:72:2",
+      "kind": "registry",
+      "title": "Viiveen vaihtoehtoiskustannus",
+      "phase": 72,
+      "evidenceClass": "F",
+      "finding": "Havainnollistava nettonykyarvoero voi olla myös negatiivinen.",
+      "limit": "Ei todellinen kustannusarvio.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 611,
+        "endLine": 618
+      },
+      "fingerprint": "sha256:7a015df135c017aeda9ece55e9b7b497d710df030fd6b04989656ec072d4a456",
+      "module": "tutkimussynteesi.html#record-ttt:72:2"
+    },
+    {
+      "id": "ttt:73:3",
+      "kind": "registry",
+      "title": "Julkinen ja yhteiskunnallinen säästö",
+      "phase": 73,
+      "evidenceClass": "F",
+      "finding": "Skenaario erottaa bruttomenon, resurssikustannuksen, palkattoman ajan ja laadun.",
+      "limit": "Ei toteutunut uudistusarvio.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 619,
+        "endLine": 628
+      },
+      "fingerprint": "sha256:9759e916ed433bd1fd398dd23527ef7365629fe23b414dbe381efe754c313219",
+      "module": "tutkimussynteesi.html#record-ttt:73:3"
+    },
+    {
+      "id": "ttt:74:3",
+      "kind": "registry",
+      "title": "Sektorien nettovirrat",
+      "phase": 74,
+      "evidenceClass": "C",
+      "finding": "Rahamaksu vähennetään maksajalta ja lisätään saajalle.",
+      "limit": "Rahamaksu ei ole yhteiskunnan resurssikäyttö.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 629,
+        "endLine": 636
+      },
+      "fingerprint": "sha256:73f35d58360b5f886ab1742fff2784ebcbd75e361d86cac115db8c7e5dcd7d71",
+      "module": "tutkimussynteesi.html#record-ttt:74:3"
+    },
+    {
+      "id": "ttt:75:2",
+      "kind": "registry",
+      "title": "Säästö, siirtymä ja ehkäisy",
+      "phase": 75,
+      "evidenceClass": "F",
+      "finding": "Kolme vaihtoehtoista kuvitteellista toimenpidettä suhteessa vertailupolkuun.",
+      "limit": "Ei ennuste, vältettävä kaksoislaskenta.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 637,
+        "endLine": 644
+      },
+      "fingerprint": "sha256:3eed9c2a17f3a65419edbe6076a6b158dfd2aaaeb2ab2a7f4914235f4420623a",
+      "module": "tutkimussynteesi.html#record-ttt:75:2"
+    },
+    {
+      "id": "ttt:76:1",
+      "kind": "registry",
+      "title": "Viisi voimavarapoolia",
+      "phase": 76,
+      "evidenceClass": "G",
+      "finding": "Energia, tilat, osaaminen ja työ, koneet ja välineet, hoiva ja arkiapu.",
+      "limit": "Pilottiehdotuksia; ei todistettuja hyötyjä.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 645,
+        "endLine": 652
+      },
+      "fingerprint": "sha256:dfa82b7fbc9567654407e1e2641314c2d2b8393409fabbf6147cf51207a7386a",
+      "module": "tutkimussynteesi.html#record-ttt:76:1"
+    },
+    {
+      "id": "ttt:77:1",
+      "kind": "registry",
+      "title": "Neljän kyvyn uudistumisohjelma",
+      "phase": 77,
+      "evidenceClass": "G",
+      "finding": "12 toimenpidettä neljällä ajanjaksolla, suojarajat, riippuvuudet ja arviointiehdot.",
+      "limit": "Tutkimusehdotus, ei hallitusohjelma eikä säästöennuste.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 653,
+        "endLine": 655
+      },
+      "fingerprint": "sha256:3f17944ddf77e1033f088352aa079267e3e79cda9b8ad8e8c5573fdaec26a582",
+      "module": "tutkimussynteesi.html#record-ttt:77:1"
+    },
+    {
+      "id": "reform:fi-sote-access",
+      "kind": "reform",
+      "title": "Suomen sote: saatavuus ja yhdenvertaisuus",
+      "year": 2025,
+      "method": "review",
+      "finding": "Asiantuntija-arviossa palvelujen laatu ja yhdenvertaisuus paranivat, valtakunnallinen saatavuus pysyi pääosin ennallaan ja alueiden erot säilyivät.",
+      "scope": "Väliarvio 2023–2025, Suomen hyvinvointialueet; ei kontrolliryhmää.",
+      "limit": "Palvelutarve, jonot ja tulokset samalla määritelmällä alueittain.",
+      "external": {
+        "name": "Valtioneuvosto 10.12.2025: riippumaton väliarviointi",
+        "url": "https://valtioneuvosto.fi/en/-/1271139/interim-evaluation-wellbeing-services-county-reform-progressing-but-corrections-needed-to-achieve-objectives"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "fi-sote-access"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:fi-sote-cost",
+      "kind": "reform",
+      "title": "Suomen sote: kustannusvaikutus",
+      "year": 2025,
+      "method": "review",
+      "finding": "Rahoitusmallissa ja ohjauksessa korjaustarpeita; käynnistys kulutti resursseja. Pitkän aikavälin kausaalista nettosäästöä ei tässä arvioida.",
+      "scope": "Ei toteutunut säästö verrattuna uudistamattomaan kehitykseen.",
+      "limit": "Yhtenäinen vastinura menoista ja palvelujen tuloksista, myös kotitalouksien kustannukset.",
+      "external": {
+        "name": "Valtioneuvosto 10.12.2025: riippumaton väliarviointi",
+        "url": "https://valtioneuvosto.fi/en/-/1271139/interim-evaluation-wellbeing-services-county-reform-progressing-but-corrections-needed-to-achieve-objectives"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "fi-sote-cost"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:se-region-plan",
+      "kind": "reform",
+      "title": "Ruotsin alueuudistuksen suunnitelma",
+      "year": 2017,
+      "method": "observed",
+      "finding": "Kolmen uuden läänin suunnitelma ei toteutunut; aluejakotoimeksianto päättyi kesäkuussa 2017.",
+      "scope": "Ei toteutuneen reformin vaikutusta; ei nolla-arvoa säästöille.",
+      "limit": "Keskeytyksen kustannus ja vaihtoehtoisen rakenteen vaikutus eivät ole tiedossa.",
+      "external": {
+        "name": "SOU 2018:10, toimeksiannon päättyminen",
+        "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2018/03/sou-201810/"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "se-region-plan"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:fi-pension-age",
+      "kind": "reform",
+      "title": "Suomen eläkeuudistus: odote",
+      "year": 2025,
+      "method": "observed",
+      "finding": "Odotteen arvo 63,2 vuotta eli 0,8 vuotta yli tavoitteen.",
+      "scope": "25-vuotiaan työeläkevakuutetun eläkkeellesiirtymisiän odote, ei lakisääteinen ikäraja eikä todellinen työuran pituus.",
+      "limit": "Reformin oma vaikutus odotteeseen erotettava muista muutoksista.",
+      "external": {
+        "name": "ETK: Eläkkeellesiirtymisikä työeläkejärjestelmässä",
+        "url": "https://www.etk.fi/tutkimus-tilastot-ja-ennusteet/tilastot/elakkeensaajat-ja-elakemenot/elakkeellesiirtymisika-tyoelakejarjestelmassa/"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "fi-pension-age"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:fi-pension-work",
+      "kind": "reform",
+      "title": "Suomen eläkeuudistus: työmarkkina-asema",
+      "year": 2025,
+      "method": "causal",
+      "finding": "Työllisyys +19 prosenttiyksikköä vanhan ja uuden alimman vanhuuseläkeiän välisellä jaksolla. Myös työttömyys, työvoiman ulkopuolisuus ja työkyvyttömyys yleistyivät.",
+      "scope": "Tutkitut kohortit, ikärajan muutos 63 → 63,5 vuotta; kuukausirekisterien erotusten erot. Ei koko väestön vaikutus.",
+      "limit": "Eri etuuksien, työpanoksen, ansioiden ja palveluiden kustannus koko työuran yli.",
+      "external": {
+        "name": "Nivalainen & Ilmakunnas 2025, JPEF",
+        "url": "https://doi.org/10.1017/S1474747225100036"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "fi-pension-work"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:fi-pension-fiscal",
+      "kind": "reform",
+      "title": "Suomen eläkeuudistus: julkistalous",
+      "year": null,
+      "method": "missing",
+      "finding": "Samaa määritelmää ja vastinuraa käyttävää toteutunutta kausaalista kestävyysvaje-estimaattia ei poimittu.",
+      "scope": "Ennakkoarvio ei ole havaittu julkistalouden rahoitusjäämä tai toteutunut säästö.",
+      "limit": "Vertailukelpoinen ex ante / ex post -malliajo samoilla taustaoletuksilla.",
+      "external": null,
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "fi-pension-fiscal"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:fi-school-mobility",
+      "kind": "reform",
+      "title": "Suomen peruskoulu: tuloliikkuvuus",
+      "year": 2009,
+      "method": "causal",
+      "finding": "Isän ja pojan tulojen sukupolvijousto 0,30 → 0,23, noin 23 % pienempi; suurempi tuloliikkuvuus.",
+      "scope": "1960–1966 syntyneet miehet; alueittainen käyttöönotto 1972–1977, erotusten erot. Ei prosenttiyksikkömuutos työllisyydessä.",
+      "limit": "Naiset, myöhemmät kohortit, työkyky ja elinkaarikustannukset.",
+      "external": {
+        "name": "Pekkarinen, Uusitalo & Kerr 2009, Journal of Public Economics",
+        "url": "https://doi.org/10.1016/j.jpubeco.2009.04.006"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "fi-school-mobility"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:se-school-mobility",
+      "kind": "reform",
+      "title": "Ruotsin peruskoulu: koulutus ja ansiot",
+      "year": 2005,
+      "method": "causal",
+      "finding": "Koulutus ja ansiot lisääntyivät vähän koulutettujen isien lapsilla; koulutettujen vanhempien lasten ansiot alenivat, mutta kokonaisvaikutus oli tutkimuksessa myönteinen.",
+      "scope": "1950-luvun kokeilu ja uudistus; alueittainen vertailu. Ei sama mittari kuin Suomen tulojousto.",
+      "limit": "Sama tuloliikkuvuusmittari, kohortit, tulojen mittausikä ja sukupuoli.",
+      "external": {
+        "name": "Meghir & Palme 2005, American Economic Review",
+        "url": "https://doi.org/10.1257/0002828053828671"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "se-school-mobility"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "event:1865",
+      "kind": "event",
+      "title": "Kunnallishallinnon eriytyminen",
+      "year": 1865,
+      "method": "historiallinen tapahtumakuvaus",
+      "finding": "Köyhäinhoidon järjestämisen institutionaalinen vastuu siirtyi kunnille.",
+      "scope": "Seurakunnat → Kunnat (kaupungeissa 1873)",
+      "limit": "Ei todennettu menojen määrän väheneminen.",
+      "external": {
+        "name": "Kansallisarkisto: autonomian ajan viranomaiset",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/autonomian-ajan-viranomaiset"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-vastuu-aineisto.js",
+        "sha256": "96b8df42dac6eac516c6142a78e3cba69f55cc195fe91df4ef2bbc70a7e94cf7",
+        "record": "1865"
+      },
+      "module": "ansaintakyky.html#vastuunsiirtymat"
+    },
+    {
+      "id": "event:1918",
+      "kind": "event",
+      "title": "Vuokra-alueiden lunastus",
+      "year": 1918,
+      "method": "historiallinen tapahtumakuvaus",
+      "finding": "Lunastus avasi väylän itsenäiseen omistukseen; aiempi vuokrasuhde muuttui.",
+      "scope": "Maanomistaja → Lunastava vuokraaja",
+      "limit": "Omaisuusjärjestely, ei euromääräinen nettosäästö tai kaikkien tilojen velkarasite.",
+      "external": {
+        "name": "Finlex: laki vuokra-alueiden lunastamisesta 135-001/1918",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/1918/135-001"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-vastuu-aineisto.js",
+        "sha256": "96b8df42dac6eac516c6142a78e3cba69f55cc195fe91df4ef2bbc70a7e94cf7",
+        "record": "1918"
+      },
+      "module": "ansaintakyky.html#vastuunsiirtymat"
+    },
+    {
+      "id": "event:1937",
+      "kind": "event",
+      "title": "Kansaneläkelaki ja Kela",
+      "year": 1937,
+      "method": "historiallinen tapahtumakuvaus",
+      "finding": "Riskiä jaettiin eläkevakuutuksen kautta; Kela perustettiin vuonna 1937.",
+      "scope": "Kotitalouksien oma turva / paikallinen köyhäinhoito → Valtakunnallinen eläkevakuutus",
+      "limit": "Ensimmäiset eläkkeet maksettiin myöhemmin; ei oleteta koko toimeentulon siirtyneen.",
+      "external": {
+        "name": "Kelan historia",
+        "url": "https://www.kela.fi/historia"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-vastuu-aineisto.js",
+        "sha256": "96b8df42dac6eac516c6142a78e3cba69f55cc195fe91df4ef2bbc70a7e94cf7",
+        "record": "1937"
+      },
+      "module": "ansaintakyky.html#vastuunsiirtymat"
+    },
+    {
+      "id": "event:1945",
+      "kind": "event",
+      "title": "Maanhankintalaki",
+      "year": 1945,
+      "method": "historiallinen tapahtumakuvaus",
+      "finding": "Asutustiloja, hallintasopimuksia ja mahdollisuus valtion lainaan.",
+      "scope": "Valtio ja maanluovuttajat → Siirtoväki ja muut oikeutetut",
+      "limit": "Yhteiskunnallisen hyödyn (omistus ja toimeentulo) sekä verkon myöhempien kustannusten nettonykyarvo avoin.",
+      "external": {
+        "name": "Kansallisarkisto: maanhankintalain toimeenpano",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/maanhankintalain-toimeenpano"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-vastuu-aineisto.js",
+        "sha256": "96b8df42dac6eac516c6142a78e3cba69f55cc195fe91df4ef2bbc70a7e94cf7",
+        "record": "1945"
+      },
+      "module": "ansaintakyky.html#vastuunsiirtymat"
+    },
+    {
+      "id": "event:1962",
+      "kind": "event",
+      "title": "Työeläkelait TEL ja LEL",
+      "year": 1962,
+      "method": "historiallinen tapahtumakuvaus",
+      "finding": "Ansioperusteista vanhuuden toimeentuloturvaa laajennettiin.",
+      "scope": "Työntekijän oma varautuminen, aikaisempi perusturva → Työeläkevakuutus, työnantajat ja vakuutus",
+      "limit": "Eläkejärjestelmässä rahoitus jakautuu maksuihin ja rahastointiin; nykyiset sektorit eivät vastaa 1962 luokitusta.",
+      "external": {
+        "name": "ETK: TEL-LEL 1962",
+        "url": "https://www.etk.fi/suomen-elakejarjestelma/elakeuudistukset/aiemmat-uudistukset/tel-lel-jarjestelma-1962/"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-vastuu-aineisto.js",
+        "sha256": "96b8df42dac6eac516c6142a78e3cba69f55cc195fe91df4ef2bbc70a7e94cf7",
+        "record": "1962"
+      },
+      "module": "ansaintakyky.html#vastuunsiirtymat"
+    },
+    {
+      "id": "event:1972",
+      "kind": "event",
+      "title": "Kansanterveyslaki",
+      "year": 1972,
+      "method": "historiallinen tapahtumakuvaus",
+      "finding": "Yhteinen lakisääteinen perusterveydenhuollon järjestämisrakenne.",
+      "scope": "Hajautetut terveyspalvelut → Kunnallinen kansanterveystyö",
+      "limit": "Palveluverkko ja palvelutarve muuttuvat eri tahtiin.",
+      "external": {
+        "name": "Finlex: Kansanterveyslaki 66/1972",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1972/66"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-vastuu-aineisto.js",
+        "sha256": "96b8df42dac6eac516c6142a78e3cba69f55cc195fe91df4ef2bbc70a7e94cf7",
+        "record": "1972"
+      },
+      "module": "ansaintakyky.html#vastuunsiirtymat"
+    },
+    {
+      "id": "event:2023",
+      "kind": "event",
+      "title": "Sote ja pelastus hyvinvointialueille",
+      "year": 2023,
+      "method": "historiallinen tapahtumakuvaus",
+      "finding": "Budjettiesityksen siirtyviksi nettokustannuksiksi arvioitiin 21,2 mrd. € (2022 tasossa); verotulojen siirto 13,93 mrd. €.",
+      "scope": "Kunnat ja kuntayhtymät → Hyvinvointialueet / Helsinki; pääosin valtion rahoitus",
+      "limit": "Arvio rahoitus- ja tehtäväsiirrosta, ei toteutunut säästö. Helsinki ja HUS huomioitava rajauksissa.",
+      "external": {
+        "name": "VM: vuoden 2023 talousarvioesitys, luku 9.1",
+        "url": "https://budjetti.vm.fi/sisalto.jsp?lang=fi&maindoc=%2F2023%2Ftae%2FhallituksenEsitys%2FhallituksenEsitys.xml&opennode=0%3A1%3A3%3A79%3A81%3A&year=2023"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-vastuu-aineisto.js",
+        "sha256": "96b8df42dac6eac516c6142a78e3cba69f55cc195fe91df4ef2bbc70a7e94cf7",
+        "record": "2023"
+      },
+      "module": "ansaintakyky.html#vastuunsiirtymat"
+    }
+  ],
+  "eras": [
+    {
+      "id": "e1",
+      "from": 1850,
+      "to": 1917,
+      "title": "Paikallisesta vastuusta kunnalliseen rakenteeseen",
+      "reading": "Vaivaishoito ja kunnallishallinto järjestivät paikallista vastuuta. Perhevastuu ja harkinnanvaraisuus säilyivät.",
+      "question": "Kuinka paljon järjestäminen muutti avun määrää ja kuinka paljon vastuunjakoa?",
+      "events": [
+        1852,
+        1865,
+        1879
+      ],
+      "phases": [
+        20,
+        37,
+        42,
+        74
+      ]
+    },
+    {
+      "id": "e2",
+      "from": 1918,
+      "to": 1944,
+      "title": "Omistus, toimeentulo ja yhteinen riskinjako",
+      "reading": "Torpparilunastus ja kansaneläkevakuutus loivat erilaisia väyliä itsenäisempään omistukseen ja toimeentulon turvaamiseen.",
+      "question": "Keiden käytännön toimintavara laajeni, ja kenelle kustannukset tai velvoitteet jäivät?",
+      "events": [
+        1918,
+        1923,
+        1937
+      ],
+      "phases": [
+        37,
+        42,
+        74
+      ]
+    },
+    {
+      "id": "e3",
+      "from": 1945,
+      "to": 1969,
+      "title": "Jälleenrakentaminen ja ansiosidonnainen turva",
+      "reading": "Asuttaminen ja ansioeläketurva kytkivät omistus- ja toimeentuloratkaisuja pitkäaikaiseen rahoitukseen.",
+      "question": "Miten asutuksen ja turvan hyödyt, ylläpito ja rahoitus jakautuivat?",
+      "events": [
+        1945,
+        1962
+      ],
+      "phases": [
+        37,
+        42,
+        67,
+        74
+      ]
+    },
+    {
+      "id": "e4",
+      "from": 1970,
+      "to": 1985,
+      "title": "Palveluverkot ja koulutuksellinen mahdollisuus",
+      "reading": "Kansanterveystyö laajensi kuntien lakisääteistä tehtävää; peruskoulun vaikutustutkimukset tarjoavat rajattua näyttöä koulutus- ja tuloliikkuvuudesta.",
+      "question": "Miten paikallinen saavutettavuus, koulutus ja elämänkaaren ansaintakyky liittyvät toisiinsa?",
+      "events": [
+        1972
+      ],
+      "phases": [
+        37,
+        70,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "id": "e5",
+      "from": 1986,
+      "to": 2007,
+      "title": "Rahoitus, markkinamuutos ja työn uudelleenjärjestyminen",
+      "reading": "Rahoitus- ja järjestelmämuutos on vaiheen 37 tutkimusikkuna; valuutta-, teollisuus- ja työpanosrakenteet tarjoavat testattavia rinnakkaisia mekanismeja.",
+      "question": "Mikä osuus muutoksesta liittyy instituutioihin, toimialashokkeihin tai kansainväliseen kehitykseen?",
+      "events": [
+        2006
+      ],
+      "phases": [
+        37,
+        47,
+        56,
+        69,
+        71,
+        74
+      ]
+    },
+    {
+      "id": "e6",
+      "from": 2008,
+      "to": 2025,
+      "title": "Uudistumisvaje, vastuut ja rahoituspohja",
+      "reading": "Työpanoksen, arvonlisän, pääoman ja palvelujen eritahtisuutta voidaan tutkia aiemmista tilastopoiminnoista. Vastuun siirtyminen näkyy myös sote- ja TE-rakenteissa.",
+      "question": "Onko rahoitusepätasapaino ennen kaikkea tuottavuus-, työpanos-, jakautumis- vai kustannusongelma?",
+      "events": [
+        2017,
+        2023,
+        2025
+      ],
+      "phases": [
+        46,
+        49,
+        51,
+        54,
+        57,
+        58,
+        60,
+        64,
+        66,
+        70,
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "id": "e7",
+      "from": 2026,
+      "to": 2050,
+      "title": "Ehdollinen uudistumisen tutkimuspolku",
+      "reading": "Neljän kyvyn ohjelma, voimavarapoolit ja paikalliset pilotit ovat ehdotuksia, joiden hyödyt pitää todentaa ennen mahdollista laajentamista.",
+      "question": "Millä ehdoilla vapautuu todellisia voimavaroja eikä vastuu vain vaihda kantajaa?",
+      "events": [],
+      "phases": [
+        53,
+        75,
+        76,
+        77
+      ],
+      "scenario": true
+    }
+  ],
+  "locks": [
+    {
+      "id": "production",
+      "title": "Tuotannon korvautumisvaje"
+    },
+    {
+      "id": "housing",
+      "title": "Asumisen ja työpaikkojen kohtaantolukko"
+    },
+    {
+      "id": "health",
+      "title": "Ansainta ja palautumiskyky"
+    },
+    {
+      "id": "capital",
+      "title": "Sidotun pääoman ylläpitolukko"
+    },
+    {
+      "id": "responsibility",
+      "title": "Rahoituspaine ja vastuiden siirtyminen"
+    },
+    {
+      "id": "institutions",
+      "title": "Korjauskierrosten ja rahoituksen lukko"
+    },
+    {
+      "id": "renewal",
+      "title": "Uudistavan investoinnin ja ansainnan lukko"
+    }
+  ],
+  "pilots": [
+    {
+      "id": "F1",
+      "title": "Yhteinen vaikutus- ja resurssitili"
+    },
+    {
+      "id": "S1",
+      "title": "Palvelujen saavutettavuuden turva"
+    },
+    {
+      "id": "R1",
+      "title": "Työkyvyn ja työn yhteinen palvelupolku"
+    },
+    {
+      "id": "U1",
+      "title": "Tila- ja välinepooli"
+    },
+    {
+      "id": "U2",
+      "title": "Paikallinen energiapooli"
+    },
+    {
+      "id": "S2",
+      "title": "Yhteisökortteli ja turvallinen arkiapu"
+    },
+    {
+      "id": "S3",
+      "title": "Perheiden varhainen tuki"
+    },
+    {
+      "id": "R2",
+      "title": "Palkallisen työn tehtäväpooli"
+    },
+    {
+      "id": "R3",
+      "title": "Osaamisen ja kielen silta"
+    },
+    {
+      "id": "U3",
+      "title": "Uuden tuotannon kokeiluverkko"
+    },
+    {
+      "id": "F2",
+      "title": "Ehdollinen tulosrahoitus"
+    },
+    {
+      "id": "F3",
+      "title": "Keskinäisen kuittauksen kokeilu"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "work",
+      "title": "Työn tuottavuus ja ansaintakyky"
+    },
+    {
+      "id": "care",
+      "title": "Hoiva ja palvelurakenne"
+    },
+    {
+      "id": "finance",
+      "title": "Julkinen talous ja toimeentulo"
+    },
+    {
+      "id": "region",
+      "title": "Alueet, asuminen ja kotitalouksien toimintavara"
+    },
+    {
+      "id": "civil",
+      "title": "Kansalaisyhteiskunta ja yhteinen työ"
+    }
+  ],
+  "comparison": {
+    "series": {
+      "output": {
+        "label": "Reaalinen arvonlisä / työikäinen",
+        "unit": "2008 = 100",
+        "phase": 46,
+        "limit": "Oman maan indeksikehitys, ei maiden tasovertailu."
+      },
+      "hours": {
+        "label": "Työtunnit / työikäinen",
+        "unit": "2008 = 100",
+        "phase": 46,
+        "limit": "Kotimaisen tuotannon tunnit / 20–64-vuotiaat. Ei työllisyysaste."
+      },
+      "productivity": {
+        "label": "Reaalinen arvonlisä / työtunti",
+        "unit": "2008 = 100",
+        "phase": 46,
+        "limit": "Maan oma indeksi, ei tuottavuuden tasovertailu."
+      }
+    },
+    "rows": [
+      {
+        "country": "FI",
+        "year": 1995,
+        "output": 64.44035379397178,
+        "hours": 87.0086705645281,
+        "productivity": 74.0619910359175
+      },
+      {
+        "country": "FI",
+        "year": 2007,
+        "output": 99.62279604898117,
+        "hours": 98.5924808973905,
+        "productivity": 101.04502406493143
+      },
+      {
+        "country": "FI",
+        "year": 2008,
+        "output": 100,
+        "hours": 100,
+        "productivity": 100
+      },
+      {
+        "country": "FI",
+        "year": 2024,
+        "output": 104.4765419446511,
+        "hours": 101.49164413949006,
+        "productivity": 102.9410281313983
+      },
+      {
+        "country": "FI",
+        "year": 2025,
+        "output": 104.4797576071823,
+        "hours": 100.14837754820324,
+        "productivity": 104.32496278523762
+      },
+      {
+        "country": "SE",
+        "year": 1995,
+        "output": 72.31445385723725,
+        "hours": 96.27855308574252,
+        "productivity": 75.10961843478931
+      },
+      {
+        "country": "SE",
+        "year": 2007,
+        "output": 101.59211557621606,
+        "hours": 99.24996707904117,
+        "productivity": 102.35984813507257
+      },
+      {
+        "country": "SE",
+        "year": 2008,
+        "output": 100,
+        "hours": 100,
+        "productivity": 100
+      },
+      {
+        "country": "SE",
+        "year": 2024,
+        "output": 118.73515099817631,
+        "hours": 103.88206644626865,
+        "productivity": 114.29802569396345
+      },
+      {
+        "country": "SE",
+        "year": 2025,
+        "output": 120.05036880583673,
+        "hours": 102.61496758595877,
+        "productivity": 116.99108973091343
+      },
+      {
+        "country": "DK",
+        "year": 1995,
+        "output": 79.93632380255407,
+        "hours": 90.41165694348918,
+        "productivity": 88.41373613196514
+      },
+      {
+        "country": "DK",
+        "year": 2007,
+        "output": 99.91918430358702,
+        "hours": 99.0540228513655,
+        "productivity": 100.87342384217925
+      },
+      {
+        "country": "DK",
+        "year": 2008,
+        "output": 100,
+        "hours": 100,
+        "productivity": 100
+      },
+      {
+        "country": "DK",
+        "year": 2024,
+        "output": 120.81893545486284,
+        "hours": 99.2469378038393,
+        "productivity": 121.73568084655706
+      },
+      {
+        "country": "DK",
+        "year": 2025,
+        "output": 124.70020339595193,
+        "hours": 99.22835166860028,
+        "productivity": 125.66993333963836
+      },
+      {
+        "country": "NO",
+        "year": 1995,
+        "output": 78.57355838597819,
+        "hours": 94.11658584867077,
+        "productivity": 83.48534711226768
+      },
+      {
+        "country": "NO",
+        "year": 2007,
+        "output": 100.33898587543146,
+        "hours": 97.9295392855748,
+        "productivity": 102.46038795590613
+      },
+      {
+        "country": "NO",
+        "year": 2008,
+        "output": 100,
+        "hours": 100,
+        "productivity": 100
+      },
+      {
+        "country": "NO",
+        "year": 2024,
+        "output": 109.13619483540158,
+        "hours": 97.15374999286088,
+        "productivity": 112.33348670887251
+      },
+      {
+        "country": "NO",
+        "year": 2025,
+        "output": 110.5419582058313,
+        "hours": 97.07925193301287,
+        "productivity": 113.86774826211892
+      }
+    ],
+    "countries": [
+      "FI",
+      "SE",
+      "DK",
+      "NO"
+    ],
+    "countryNames": {
+      "FI": "Suomi",
+      "SE": "Ruotsi",
+      "DK": "Tanska",
+      "NO": "Norja"
+    },
+    "periods": [
+      [
+        1995,
+        2007
+      ],
+      [
+        2008,
+        2024
+      ],
+      [
+        2008,
+        2025
+      ]
+    ],
+    "fx": [
+      {
+        "year": 1960,
+        "raw": 3.2000000022,
+        "unit": "FIM/USD",
+        "eur": 0.5382013650468487
+      },
+      {
+        "year": 1967,
+        "raw": 3.44999250244999,
+        "unit": "FIM/USD",
+        "eur": 0.5802470852948233
+      },
+      {
+        "year": 1968,
+        "raw": 4.19997000319997,
+        "unit": "FIM/USD",
+        "eur": 0.7063842460387487
+      },
+      {
+        "year": 1982,
+        "raw": 4.8204166659427,
+        "unit": "FIM/USD",
+        "eur": 0.8107358837254129
+      },
+      {
+        "year": 1991,
+        "raw": 4.04397916666667,
+        "unit": "FIM/USD",
+        "eur": 0.6801484706952166
+      },
+      {
+        "year": 1992,
+        "raw": 4.47944,
+        "unit": "FIM/USD",
+        "eur": 0.753387725308751
+      },
+      {
+        "year": 1993,
+        "raw": 5.71229166666667,
+        "unit": "FIM/USD",
+        "eur": 0.9607384907600361
+      },
+      {
+        "year": 1998,
+        "raw": 5.34406583333333,
+        "unit": "FIM/USD",
+        "eur": 0.8988073513821397
+      },
+      {
+        "year": 1999,
+        "raw": 0.938283072395283,
+        "unit": "EUR/USD",
+        "eur": 0.938283072395283
+      },
+      {
+        "year": 2000,
+        "raw": 1.08270508132602,
+        "unit": "EUR/USD",
+        "eur": 1.08270508132602
+      },
+      {
+        "year": 2025,
+        "raw": 0.88496895841236,
+        "unit": "EUR/USD",
+        "eur": 0.88496895841236
+      }
+    ],
+    "fxSource": "https://api.worldbank.org/v2/country/FIN;SWE;DNK;NOR/indicator/PA.NUS.FCRF?date=1960:2025&format=json&per_page=300"
+  },
+  "gates": [
+    {
+      "id": "goal",
+      "title": "Alkuperäinen tavoite säilyy",
+      "detail": "Näyttö tavoitteen nykyisestä merkityksestä ja ehdotetun ratkaisun kyvystä turvata se."
+    },
+    {
+      "id": "rival",
+      "title": "Mekanismi ja vastaselitykset koeteltu",
+      "detail": "Uskottava vertailu ja vaihtoehtoisten selitysten arviointi."
+    },
+    {
+      "id": "resources",
+      "title": "Kokonaisvaikutus ja vastuunjako",
+      "detail": "Vaiheen 87 rahavirrat, reaaliset resurssit, palkaton aika ja laatu."
+    },
+    {
+      "id": "rights",
+      "title": "Oikeudet ja heikoimmassa asemassa olevat",
+      "detail": "Suojarajat, saavutettavuus ja muutoksen vaikutukset eri ryhmille."
+    },
+    {
+      "id": "transition",
+      "title": "Siirtymä ja arviointi",
+      "detail": "Vaiheen 86 rahoitus, riippuvuudet, pilotin arviointi ja keskeytysmahdollisuus."
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/synteesi82.json",
+      "commit": "47dac4015538ed4dd1e1c87650de5bc9c7d98e6f",
+      "sha256": "65af51f2b8137bd62f3fd588590d478d9a9334cae8f9992312e7c1409909e697"
+    },
+    {
+      "path": "data/todentaminen84.json",
+      "commit": "47dac4015538ed4dd1e1c87650de5bc9c7d98e6f",
+      "sha256": "3685d3e2ee3de065a39efb319741150f2865eb636fdf6cb2775ea78086d5ec42"
+    },
+    {
+      "path": "data/lukkiutumat85.json",
+      "commit": "47dac4015538ed4dd1e1c87650de5bc9c7d98e6f",
+      "sha256": "68599b37cae71b3f6973ff4f59eec6ebeb88955ceb83d97b188830e9d459f6d8"
+    },
+    {
+      "path": "data/siirtymakyky86.json",
+      "commit": "47dac4015538ed4dd1e1c87650de5bc9c7d98e6f",
+      "sha256": "483dcff0957998cbd9977fdb5803ad3f692573a176d65cecfaf936c4cb3df228"
+    },
+    {
+      "path": "data/osaoptimointi87.json",
+      "commit": "47dac4015538ed4dd1e1c87650de5bc9c7d98e6f",
+      "sha256": "4ac2044b7247f2856da18be5cd84938cdffc1b5b8bee6a168cbf15d31e9762d3"
+    },
+    {
+      "path": "ansaintakyky-valuuttaaineisto.js",
+      "commit": "47dac4015538ed4dd1e1c87650de5bc9c7d98e6f",
+      "sha256": "fadf035bc67f45dab32f6f62a96518c98a5d05da99fb94f654807811d43a0c38"
+    }
+  ],
+  "limitations": [
+    "Historialliset päätökset, kuvailevat havainnot, tulkintahypoteesit ja ehdotukset erotellaan. Alkuperäinen tavoite on tutkimuksen rajaus, ei väite kaikkien toimijoiden motiiveista.",
+    "Lukkiutumista ei ole osoitettu pelkästään aikajanan tai rinnakkaisen tilastokehityksen avulla. Tarkkaa muuttumisvuotta ei ole päätelty.",
+    "Aiemman ratkaisun syntyminen ei osoita sen nykyisen haitan syytä. Myös säilyttämisen hyödyt ja vaihtoehdot on tutkittava.",
+    "Lähdeankkurit ovat aikaisemman tutkimuksen lukittuja otoksia, ei uusi systemaattinen kirjallisuuskatsaus. Aineistossa olevat rajaukset säilyvät.",
+    "Vuosien 2027–2050 kokeilut ovat ehdollisia ehdotuksia. Käyttäjän porttimerkinnät eivät ole näyttöä, valtuutuksia tai automaattisia toimintasuosituksia.",
+    "Vertailevat indeksit eivät mittaa samojen ihmisten kehitystä eivätkä osoita valuuttakurssijärjestelmän tai muun instituution kausaalivaikutusta."
+  ]
+}

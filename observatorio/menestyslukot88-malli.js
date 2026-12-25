@@ -1,0 +1,14 @@
+'use strict';
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.ATLAS_SUCCESS88=factory();})(typeof globalThis!=='undefined'?globalThis:this,()=>{
+const unique=a=>new Set(a).size===a.length,between=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
+function validate(d){
+ const errs=[],ids=new Set(d.evidence.map(e=>e.id)),locks=new Set(d.locks.map(x=>x.id)),pilots=new Set(d.pilots.map(x=>x.id)),scenarios=new Set(d.scenarios.map(x=>x.id));
+ if(d.phase!==88||!unique(d.cases.map(c=>c.id))||!unique(d.evidence.map(e=>e.id))||!unique(d.gates.map(g=>g.id)))errs.push('schema');
+ for(const c of d.cases){if(!c.steps.length||!['objective','preserve','hypothesis','rival','test','falsify','gap','adapt','metric'].every(k=>typeof c[k]==='string'&&c[k].trim())||!c.locks.every(x=>locks.has(x))||!c.pilots.every(x=>pilots.has(x))||!scenarios.has(c.scenario))errs.push(c.id); for(const s of c.steps){if(!between(s.from,1850,2050)||!between(s.to,s.from,2050)||!['event','observation','hypothesis','proposal'].includes(s.kind)||s.kind==='proposal'&&s.from<2027||s.kind!=='proposal'&&s.to>2026||!s.refs.length||!s.refs.every(x=>ids.has(x)))errs.push(c.id+': '+s.title);}}
+ return errs;
+}
+function timeline(d,{from=1850,to=2050,kind='all',caseId='all'}={}){if(!between(from,1850,2050)||!between(to,from,2050)||!['all','event','observation','hypothesis','proposal'].includes(kind)||caseId!=='all'&&!d.cases.some(c=>c.id===caseId))throw Error('Virheellinen aikajanan rajaus');return d.cases.filter(c=>caseId==='all'||c.id===caseId).flatMap(c=>c.steps.map((s,i)=>({...s,caseId:c.id,caseTitle:c.title,index:i}))).filter(s=>s.to>=from&&s.from<=to&&(kind==='all'||kind===s.kind)).sort((a,b)=>a.from-b.from||a.to-b.to||a.caseId.localeCompare(b.caseId));}
+function compare(d,from,to){if(!d.comparison.periods.some(p=>p[0]===from&&p[1]===to))throw Error('Vertailujakso puuttuu');return d.comparison.countries.map(country=>{const a=d.comparison.rows.find(r=>r.country===country&&r.year===from),b=d.comparison.rows.find(r=>r.country===country&&r.year===to);const change=k=>Number.isFinite(a?.[k])&&Number.isFinite(b?.[k])&&a[k]>0?(b[k]/a[k]-1)*100:null;return {country,from,to,output:change('output'),hours:change('hours'),productivity:change('productivity')};});}
+function decision(d,status={}){for(const [k,v] of Object.entries(status))if(!d.gates.some(g=>g.id===k)||!['unknown','pass','fail'].includes(v))throw Error('Virheellinen arviointitieto');const rows=d.gates.map(g=>({...g,status:status[g.id]??'unknown'})),failed=rows.filter(g=>g.status==='fail').map(g=>g.id),unknown=rows.filter(g=>g.status==='unknown').map(g=>g.id);return {rows,failed,unknown,result:failed.length?'stop':unknown.length?'open':'review',authorised:false};}
+return {validate,timeline,compare,decision};
+});
