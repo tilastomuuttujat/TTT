@@ -1,0 +1,667 @@
+{
+  "schema": 1,
+  "phase": 91,
+  "date": "2026-12-25",
+  "title": "Uuden työn ja tuotantokyvyn synty 1850–2050",
+  "sourceFiles": [
+    {
+      "path": "data/uudistumistoimijat90.json",
+      "sha256": "a2a83ff8c0ff299f569d7ef091a22579588b27838a69fde99cbe2d84474331a3",
+      "commit": "c64ab0928ee71f4501b6963b2fd5e0481c67e938"
+    }
+  ],
+  "sources": {
+    "labour": {
+      "title": "Tilastokeskus: Työttömyys kasvoi vuonna 2025 (27.1.2026)",
+      "url": "https://stat.fi/fi/julkaisu/cmfpdadi40gsg07un1urfrm3q",
+      "limit": "Työvoimatutkimus: henkilöitä 15–74 v, työllisyysaste 20–64 v. Vuosikeskiarvoja; ei työpaikkavirtoja."
+    },
+    "vacancies": {
+      "title": "Tilastokeskus: Avoimia työpaikkoja vuonna 2025 vähemmän kuin edellisvuonna (20.2.2026)",
+      "url": "https://stat.fi/fi/julkaisu/cmfxzk126ghiz07utgwlf7ipu",
+      "limit": "Neljännesvuosittaisten lukujen keskiarvo; ei vuoden aikana avautuneiden paikkojen summa."
+    },
+    "firms": {
+      "title": "Tilastokeskus: Aloittaneet ja lopettaneet yritykset, 2025 Q4",
+      "url": "https://stat.fi/fi/julkaisu/cmg639szawwo107w7ha28esl0",
+      "limit": "Yritysten lukumäärä, ei työpaikkojen määrä. Julkaisuversion vuosisummat."
+    },
+    "growth": {
+      "title": "Tilastokeskus: Kasvuyritysten määrä väheni 19 % vuonna 2025 (17.12.2026)",
+      "url": "https://stat.fi/fi/julkaisu/cmg6473g0xjpn07w7be8rimbs",
+      "limit": "Kasvuyritysten lukumäärä ja niiden henkilöstö, ei uusien työpaikkojen lukumäärä. Muutos lähteen ilmoittama."
+    },
+    "staff": {
+      "title": "Tilastokeskus: Yritysten liikevaihto kasvoi 1,8 % vuonna 2025 (1.10.2026)",
+      "url": "https://stat.fi/fi/julkaisu/cmfqomge7027p08vykcomtyes",
+      "limit": "Ei maa-, metsä- tai kalataloutta. Henkilöstö henkilötyövuosina, myös yrittäjiä. Luvut pyöristettyjä."
+    },
+    "industry": {
+      "title": "ETLA: Innovointi, luova tuho ja tuottavuus, muistio 25, s. 2",
+      "url": "https://www.etla.fi/wp-content/uploads/ETLA-Muistio-Brief-25.pdf",
+      "limit": "Teollisuuden toimipaikkatason keskimääräiset vuosiasteet 1990–2010; ei koko talouden eikä nykyhetken arvio."
+    },
+    "historic": {
+      "title": "Tilastokeskus: Ihmisen toiminta ja ympäristö, elinkeinorakenteen kehitys 1950–1990, s. 35",
+      "url": "https://otos.stat.fi/server/api/core/bitstreams/5d418526-85ed-44ce-9d0d-09744e882552/content#page=36",
+      "limit": "Historiallinen kuvaus, ei yksittäisen uudistuksen kausaalinen vaikutusarvio."
+    },
+    "ai": {
+      "title": "ILO: Generative AI and jobs: A 2025 update",
+      "url": "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update",
+      "limit": "Maailmanlaajuinen ammattitason potentiaalinen altistus, ei Suomen työpaikkakatoennuste."
+    },
+    "flows": {
+      "title": "Tilastokeskus: Työmarkkinavirrat tarkentavat kuvaa työttömyyden ja työllisyyden kehityksestä (2019)",
+      "url": "https://stat.fi/tietotrendit/artikkelit/2019/tyomarkkinavirrat-tarkentavat-kuvaa-tyottomyyden-ja-tyollisyyden-kehityksesta",
+      "limit": "Työmarkkina-asemien siirtymät eivät ole sama tilastokäsite kuin toimipaikkojen työpaikkavirrat."
+    }
+  },
+  "historical": [
+    {
+      "id": "rail",
+      "year": 1862,
+      "title": "Rautatieyhteys Helsinki–Hämeenlinna",
+      "observation": "Säännöllinen liikenne ensimmäisellä rataosuudella alkoi vuonna 1862. Uusi kuljetusyhteys laajensi liikkumisen mahdollisuuksia.",
+      "source": {
+        "name": "Kansallisarkisto: Rautatierakennukset",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/rautatierakennukset"
+      },
+      "limit": "Arkistokuvaus; rakentamisen yksityiskohtaista rahoitus- ja työnjakotietoa ei tässä poimittu.",
+      "mechanism": "Infrastruktuuri",
+      "hypothesis": "Kuljetuskapasiteetti voi avata uusia markkinoita ja työtehtäviä.",
+      "test": "Rakentamisen ja käytön työpanos sekä syrjäytyneet kuljetusmuodot.",
+      "actors": [
+        "state"
+      ]
+    },
+    {
+      "id": "pellervo",
+      "year": 1899,
+      "title": "Pellervo-Seuran perustaminen",
+      "observation": "Pellervo-Seura syntyi edistämään osuustoimintaa. Käytännön oppaita ja mallisääntöjä valmistettiin yhteistoiminnan tueksi.",
+      "source": {
+        "name": "Pellervo: Osuustoimintaliikkeen alku 1899–1939",
+        "url": "https://pellervo.fi/tietopankki/digikirjasto/kirjat-eri-aikakausien-mukaan/osuustoimintaliikkeen-alku-lapimurto-ja-rakentuminen-1899-1939/"
+      },
+      "limit": "Liikkeen oma historia; ei estimaattia osuustoiminnan osuudesta talouskasvussa.",
+      "mechanism": "Osuustoiminta",
+      "hypothesis": "Yhteishankinta ja markkinoille pääsy voivat tehdä hajanaisesta tuotannosta kannattavaa.",
+      "test": "Jäsenten ansiot ja uudet palkalliset henkilötyövuodet; erotus omasta työstä.",
+      "actors": [
+        "ngo",
+        "cooperative"
+      ]
+    },
+    {
+      "id": "valio",
+      "year": 1905,
+      "title": "Maidontuottajien Valio",
+      "observation": "Maidontuottajat perustivat Valion vuonna 1905 osuustoiminnalliseen pohjaan. Tämä on esimerkki tuottajien yhteisestä tuotantorakenteesta.",
+      "source": {
+        "name": "Valio: vastuullisuuskatsaus 2025, historia",
+        "url": "https://cdn-wp.valio.fi/valio-fi/2026/04/Valio_vastuullisuuskatsaus_2025.pdf#page=3"
+      },
+      "limit": "Yhtiön oma historiakuvaus. Perustamisajan pääomapanosten määrä ei käy ilmi.",
+      "mechanism": "Osuustoiminta",
+      "hypothesis": "Tuotannon jalostus ja yhteinen myynti voivat laajentaa kysyntää.",
+      "test": "Jalostuksen lisäarvo, työpaikat ja tuottajan tulo erikseen.",
+      "actors": [
+        "cooperative",
+        "household"
+      ]
+    },
+    {
+      "id": "outokumpu",
+      "year": 1914,
+      "title": "Outokummun kuparituotannon organisointi",
+      "observation": "Vuonna 1914 perustettu Outokumpu Kopparverk oli aluksi valtion ja yksityisten tahojen yhteinen yritys. Toiminta siirtyi valtion omistukseen ja 1932 osakeyhtiöksi valtion säilyessä enemmistöomistajana.",
+      "source": {
+        "name": "Outokumpu: History",
+        "url": "https://www.outokumpu.com/en/about/history"
+      },
+      "limit": "Yhtiön historia; ei vastinuraa eri omistusmalleista eikä investointisummien vertailua.",
+      "mechanism": "Teollinen tuotanto",
+      "hypothesis": "Luonnonvaran hyödyntäminen vaatii pääomaa, osaamista ja tuotannon organisointia.",
+      "test": "Investointi, toimipaikkojen työpaikkavirrat ja vaihtoehtoinen työllisyys.",
+      "actors": [
+        "state",
+        "enterprise"
+      ]
+    },
+    {
+      "id": "event-1918",
+      "year": 1918,
+      "title": "Vuokra-alueiden lunastus",
+      "observation": "Lunastus avasi väylän itsenäiseen omistukseen; aiempi vuokrasuhde muuttui.",
+      "source": {
+        "name": "Finlex: laki vuokra-alueiden lunastamisesta 135-001/1918",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/1918/135-001"
+      },
+      "limit": "Omaisuusjärjestely, ei euromääräinen nettosäästö tai kaikkien tilojen velkarasite.",
+      "mechanism": "Omistus",
+      "hypothesis": "Maan hallinnan muuttuminen voi avata itsenäisen ansainnan väylän.",
+      "test": "Oman työn toimeentulo erotettava palkkatyöstä.",
+      "actors": [
+        "state",
+        "household"
+      ]
+    },
+    {
+      "id": "vtt",
+      "year": 1942,
+      "title": "Valtion teknillinen tutkimuslaitos",
+      "observation": "VTT perustettiin vuonna 1942 teknistä tutkimusta varten. Tutkimus ja testaus palvelivat myöhemmin jälleenrakentamisen tarpeita.",
+      "source": {
+        "name": "VTT: Historia",
+        "url": "https://www.vttresearch.com/fi/tietoa-meista/vttn-historia-korsukamiinoista-painettuun-alyyn"
+      },
+      "limit": "Tutkimuslaitoksen oma historiakuvaus; ei itsenäinen vaikutusarvio.",
+      "mechanism": "Tutkimus ja innovaatio",
+      "hypothesis": "Tutkimuskapasiteetti voi mahdollistaa myöhemmän tuotannon.",
+      "test": "Kaupallistaminen ja toteutuneet työpaikat, ei tutkimusmenojen suora muunnos.",
+      "actors": [
+        "state",
+        "research"
+      ]
+    },
+    {
+      "id": "event-1945",
+      "year": 1945,
+      "title": "Maanhankintalaki",
+      "observation": "Asutustiloja, hallintasopimuksia ja mahdollisuus valtion lainaan.",
+      "source": {
+        "name": "Kansallisarkisto: maanhankintalain toimeenpano",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/maanhankintalain-toimeenpano"
+      },
+      "limit": "Yhteiskunnallisen hyödyn (omistus ja toimeentulo) sekä verkon myöhempien kustannusten nettonykyarvo avoin.",
+      "mechanism": "Jälleenrakennus",
+      "hypothesis": "Maa ja asutus voivat yhdistää toimeentulon ja tuotannon edellytyksiä.",
+      "test": "Asutustilojen toimeentulo, rakentaminen ja muu vaihtoehtoinen työ.",
+      "actors": [
+        "state",
+        "household"
+      ]
+    },
+    {
+      "id": "sitra",
+      "year": 1967,
+      "title": "Sitran perustaminen",
+      "observation": "Eduskunta perusti Sitran 1967. Rahastosta rahoitettiin tutkimusta ja riskipääomaa uuden toiminnan kehittämiseen.",
+      "source": {
+        "name": "Sitra: Historia",
+        "url": "https://arkisto.sitra.fi/historia/"
+      },
+      "limit": "Rahaston oma historiakuvaus; rahoituksen lisäisyys ja yhteiskunnallinen nettovaikutus avoimia.",
+      "mechanism": "Tutkimus ja innovaatio",
+      "hypothesis": "Pitkäjänteinen rahoitus voi tukea kokeilua ja riskinjakoa.",
+      "test": "Rahoitetun toiminnan lisäisyys suhteessa rahoittamattomaan verrokkiin.",
+      "actors": [
+        "state"
+      ]
+    },
+    {
+      "id": "event-1972",
+      "year": 1972,
+      "title": "Kansanterveyslaki",
+      "observation": "Yhteinen lakisääteinen perusterveydenhuollon järjestämisrakenne.",
+      "source": {
+        "name": "Finlex: Kansanterveyslaki 66/1972",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1972/66"
+      },
+      "limit": "Palveluverkko ja palvelutarve muuttuvat eri tahtiin.",
+      "mechanism": "Palvelut",
+      "hypothesis": "Palvelujen järjestämisvastuu voi muuttaa tarpeen budjetoiduksi työksi.",
+      "test": "Palkatut henkilötyövuodet, saavutettavuus ja muualta siirtynyt työ.",
+      "actors": [
+        "state",
+        "municipality"
+      ]
+    },
+    {
+      "id": "tekes",
+      "year": 1983,
+      "title": "Tekesin perustaminen",
+      "observation": "Teknologian kehittämiskeskus Tekes perustettiin 1983. Julkinen T&K-rahoittaja tuki teknologian kehittämistä.",
+      "source": {
+        "name": "Business Finland ja SYKE: Kohti kestävämpää TKI-politiikkaa",
+        "url": "https://www.businessfinland.fi/palvelut/tieto-ja-neuvonta/tietopankki/blogit/2025/kohti-kestavampaa-tki-politiikkaa/"
+      },
+      "limit": "Asiantuntijakirjoitus, ei kausaalinen arvio Tekesin vaikutuksesta.",
+      "mechanism": "Tutkimus ja innovaatio",
+      "hypothesis": "Kehitysrahoitus voi tukea uutta tuotantoa tai olemassa olevan tehostamista.",
+      "test": "Tuottavuus, työpaikkojen synty ja häviäminen erillisinä.",
+      "actors": [
+        "state"
+      ]
+    },
+    {
+      "id": "aalto",
+      "year": 2010,
+      "title": "Aalto-yliopisto",
+      "observation": "Kolme korkeakoulua yhdistyi Aalto-yliopistoksi vuonna 2010. Tarkoitus oli yhdistää talouden, taiteen ja tekniikan osaamista.",
+      "source": {
+        "name": "Aalto-yliopisto: Historia",
+        "url": "https://www.aalto.fi/fi/aalto-yliopisto/historia"
+      },
+      "limit": "Yliopiston historia; yhdistymisen talous- tai innovaatiovaikutusta ei tästä päätellä.",
+      "mechanism": "Tutkimus ja innovaatio",
+      "hypothesis": "Osaamisen yhdistäminen voi parantaa uuden toiminnan käynnistymistä.",
+      "test": "Uudet yritykset, niiden eloonjäänti ja palkallinen työ.",
+      "actors": [
+        "research"
+      ]
+    },
+    {
+      "id": "event-2025",
+      "year": 2025,
+      "title": "TE-uudistus ja työttömyystukien rahoitus",
+      "observation": "Kuntien osarahoitus laajeni työmarkkinatuen ohella perus- ja ansiopäivärahaan.",
+      "source": {
+        "name": "Kela 2025: työttömyystukien rahoitusmuutos",
+        "url": "https://www.kela.fi/ajankohtaista/kela-laskuttaa-kuntia-nykyaan-kaikista-kolmesta-tyottomyystuesta-varmista-etta-maksat-laskut-oikeille-tileille"
+      },
+      "limit": "Vuoden 2025 laskutuksessa viivettä; kustannussiirto ei ole sama kuin työttömyyden muuttuminen.",
+      "mechanism": "Palvelut",
+      "hypothesis": "Työllisyyspalvelujen järjestäjän muutos voi vaikuttaa työn ja tekijän kohtaamiseen.",
+      "test": "Siirtymä työttömyydestä työhön ja aidosti uudet työpaikat erikseen.",
+      "actors": [
+        "municipality"
+      ]
+    }
+  ],
+  "actors": {
+    "state": {
+      "title": "Valtio ja julkiset rahoituselimet",
+      "capacity": "Lainsäädäntö, pitkäjänteinen rahoitus, valtakunnallinen koordinaatio"
+    },
+    "municipality": {
+      "title": "Kunnat ja työllisyysalueet",
+      "capacity": "Paikallinen järjestäminen, tilat, infrastruktuuri ja kohtaanto"
+    },
+    "county": {
+      "title": "Hyvinvointialueet",
+      "capacity": "Sote-palvelut, työkyky ja ehkäisevä tuki"
+    },
+    "insurance": {
+      "title": "Sosiaalivakuuttajat",
+      "capacity": "Yhteinen riskinjako ja toimeentulon turva"
+    },
+    "enterprise": {
+      "title": "Yritykset ja valtionyhtiöt",
+      "capacity": "Tuotanto, palkallinen työ, teknologia, investoinnit"
+    },
+    "cooperative": {
+      "title": "Osuuskunnat ja osuustoiminnalliset verkostot",
+      "capacity": "Jäsenomistus, yhteishankinnat ja yhteinen tuotanto"
+    },
+    "ngo": {
+      "title": "Järjestöt ja yhdistykset",
+      "capacity": "Vapaaehtoinen osallistuminen, yhteisöt ja tuki"
+    },
+    "household": {
+      "title": "Kotitaloudet ja paikallisyhteisöt",
+      "capacity": "Osaaminen, työ, aika, asuminen ja osallistuminen"
+    },
+    "research": {
+      "title": "Korkeakoulut, oppilaitokset ja tutkimuslaitokset",
+      "capacity": "Tieto, oppiminen, tutkimus ja kokeilut"
+    },
+    "finance": {
+      "title": "Yksityiset rahoittajat ja muut asiantuntijat",
+      "capacity": "Pääoma, välirahoitus ja talous- tai oikeudellinen asiantuntemus"
+    }
+  },
+  "metrics": [
+    {
+      "id": "employed",
+      "label": "Työlliset",
+      "unit": "henkilöä",
+      "source": "labour",
+      "values": {
+        "2024": 2602000,
+        "2025": 2590000
+      },
+      "note": "15–74-vuotiaat. 2024 laskettu julkaisun ilmoittamasta muutoksesta."
+    },
+    {
+      "id": "unemployed",
+      "label": "Työttömät",
+      "unit": "henkilöä",
+      "source": "labour",
+      "values": {
+        "2024": 239000,
+        "2025": 278000
+      },
+      "note": "15–74-vuotiaat. 2024 laskettu julkaisun ilmoittamasta muutoksesta."
+    },
+    {
+      "id": "employmentRate",
+      "label": "Työllisyysaste",
+      "unit": "%",
+      "source": "labour",
+      "values": {
+        "2024": 76.7,
+        "2025": 76
+      },
+      "note": "20–64-vuotiaat; 2024 lähteen aikasarjasta."
+    },
+    {
+      "id": "vacancies",
+      "label": "Avoimet työpaikat",
+      "unit": "paikkaa",
+      "source": "vacancies",
+      "values": {
+        "2024": 43700,
+        "2025": 34100
+      },
+      "note": "Neljännesvuosittaisten havaintojen vuosikeskiarvo."
+    },
+    {
+      "id": "starts",
+      "label": "Aloittaneet yritykset",
+      "unit": "yritystä",
+      "source": "firms",
+      "values": {
+        "2025": 43800
+      },
+      "note": "Vuoden tapahtumien lukumäärä."
+    },
+    {
+      "id": "ends",
+      "label": "Lopettaneet yritykset",
+      "unit": "yritystä",
+      "source": "firms",
+      "values": {
+        "2025": 52600
+      },
+      "note": "Vuoden tapahtumien lukumäärä."
+    },
+    {
+      "id": "growth",
+      "label": "Kasvuyritykset",
+      "unit": "yritystä",
+      "source": "growth",
+      "values": {
+        "2025": 2503
+      },
+      "note": "Vuoden 2025 julkaisun otos; lähteen mukaan 19 % vähemmän kuin vuotta aiemmin."
+    },
+    {
+      "id": "growthStaff",
+      "label": "Kasvuyritysten henkilöstö",
+      "unit": "henkilöä",
+      "source": "growth",
+      "values": {
+        "2025": 203600
+      },
+      "note": "Henkilöstön määrä, ei uusien työntekijöiden määrä."
+    },
+    {
+      "id": "businessStaff",
+      "label": "Yritysten henkilöstö",
+      "unit": "htv",
+      "source": "staff",
+      "values": {
+        "2025": 1500000
+      },
+      "note": "Noin 1,5 milj. htv, sisältää yrittäjät. Muutos +0,1 %."
+    }
+  ],
+  "historyContext": {
+    "source": "historic",
+    "finding": "1950–1990 alkutuotannon paino väheni ja teollisuus- sekä palvelutyön rakenne muuttui; 1960–70-luvuilla työvoimaa siirtyi maataloudesta muille aloille ja asutuskeskuksiin."
+  },
+  "industry": {
+    "source": "industry",
+    "from": 1990,
+    "to": 2010,
+    "creation": 7.9,
+    "destruction": 9.5
+  },
+  "ai": {
+    "source": "ai",
+    "exposedShare": 25,
+    "note": "Noin joka neljäs työntekijä maailmassa on ammatissa, jossa on jonkinasteista generatiivisen tekoälyn altistusta. Altistus ei ole toteutunut työpaikan menetys; ILO pitää tehtävien muutosta yleisempänä kuin täyttä korvaamista."
+  },
+  "routes": [
+    {
+      "id": "care",
+      "title": "Arkiapu ja yhteisökortteli",
+      "pilot": [
+        "S2",
+        "R2"
+      ],
+      "need": "Asiointi, yhteinen arkiapu ja saattaminen",
+      "buyer": "Kotitaloudet, kunta tai hyvinvointialue erikseen sopien",
+      "organizer": "Osuuskunta, yritys tai järjestön palkallinen yksikkö",
+      "risk": "Kysynnän jatkuvuus ja lakisääteisen hoivan rajaus",
+      "test": "Palkattu aika, avun saatavuus, läheisten kuormitus, siirtynyt työ"
+    },
+    {
+      "id": "repair",
+      "title": "Korjaus ja yhteiset välineet",
+      "pilot": [
+        "U1",
+        "R2"
+      ],
+      "need": "Tilojen ja tavaroiden huolto",
+      "buyer": "Kiinteistönomistajat, yritykset, asukkaat",
+      "organizer": "Paikallinen yritys tai osuuskunta",
+      "risk": "Tila, tilauskanta, kilpailu ja turvallisuus",
+      "test": "Lisätilaukset, nettotyöllisyys ja elinkaarikustannus"
+    },
+    {
+      "id": "energy",
+      "title": "Paikallinen energiapalvelu",
+      "pilot": [
+        "U2",
+        "U3"
+      ],
+      "need": "Energian tuotanto ja käytön optimointi",
+      "buyer": "Kiinteistöt ja energiayhteisöt",
+      "organizer": "Energia-alan yritykset, osuuskunnat",
+      "risk": "Investointi, sääntely ja toimitusvastuu",
+      "test": "Tuotettu energia, pysyvät htv ja syrjäytynyt tuotanto"
+    },
+    {
+      "id": "wood",
+      "title": "Puurakentamisen tuotantoverkko",
+      "pilot": [
+        "U3"
+      ],
+      "need": "Asuminen, korjausrakentaminen ja vientikysyntä",
+      "buyer": "Rakennuttajat ja markkina-asiakkaat",
+      "organizer": "Yritysten ja tutkimuksen verkosto",
+      "risk": "Tilaukset, pääoma ja suhdanne",
+      "test": "Lisätuotanto, kotimainen arvonlisä ja nettotyöllisyys"
+    },
+    {
+      "id": "skills",
+      "title": "Osaamisen ja kielen silta",
+      "pilot": [
+        "R3",
+        "R2"
+      ],
+      "need": "Työhön pääsyn ja osaamisen esteet",
+      "buyer": "Työnantajat tai julkinen tilaaja sovitusti",
+      "organizer": "Oppilaitokset, työnantajat ja työllisyysalueet",
+      "risk": "Koulutus ilman kysyntää ei takaa työpaikkaa",
+      "test": "Työhön siirtyminen, pysyvyys, työn laatu ja lisäisyys"
+    },
+    {
+      "id": "ai",
+      "title": "Tekoälyavusteiset palvelut",
+      "pilot": [
+        "U3",
+        "R3"
+      ],
+      "need": "Uusi palvelutarjonta tai aiemmin tekemättä jäänyt työ",
+      "buyer": "Maksava asiakas tai sopimustilaaja",
+      "organizer": "Yritys, osuuskunta tai julkinen yksikkö",
+      "risk": "Tehtävien korvautuminen, laadun ja tietosuojan varmistus",
+      "test": "Uusi kysyntä, työn väheneminen muualla, laatu ja palkallinen aika"
+    }
+  ],
+  "pilots": [
+    {
+      "id": "F1",
+      "title": "Yhteinen vaikutus- ja resurssitili",
+      "depends": []
+    },
+    {
+      "id": "S1",
+      "title": "Palvelujen saavutettavuuden turva",
+      "depends": []
+    },
+    {
+      "id": "R1",
+      "title": "Työkyvyn ja työn yhteinen palvelupolku",
+      "depends": []
+    },
+    {
+      "id": "U1",
+      "title": "Tila- ja välinepooli",
+      "depends": []
+    },
+    {
+      "id": "U2",
+      "title": "Paikallinen energiapooli",
+      "depends": []
+    },
+    {
+      "id": "S2",
+      "title": "Yhteisökortteli ja turvallinen arkiapu",
+      "depends": [
+        "S1",
+        "U1"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Perheiden varhainen tuki",
+      "depends": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "Palkallisen työn tehtäväpooli",
+      "depends": [
+        "R1"
+      ]
+    },
+    {
+      "id": "R3",
+      "title": "Osaamisen ja kielen silta",
+      "depends": [
+        "R1"
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "Uuden tuotannon kokeiluverkko",
+      "depends": [
+        "U1",
+        "R3"
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Ehdollinen tulosrahoitus",
+      "depends": [
+        "F1",
+        "R1"
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Keskinäisen kuittauksen kokeilu",
+      "depends": [
+        "F1"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "base",
+      "title": "Uusi palvelukysyntä",
+      "params": {
+        "needHours": 180000,
+        "paidShare": 0.8,
+        "productivity": 1.2,
+        "annualHours": 1600,
+        "funding": 4200000,
+        "nonlabour": 600000,
+        "labourCost": 48000,
+        "displacementShare": 0.25,
+        "otherLoss": 10,
+        "rampYears": 3,
+        "fundedYears": 5,
+        "continuationShare": 0.6
+      }
+    },
+    {
+      "id": "tight",
+      "title": "Rahoitus pullonkaulana",
+      "params": {
+        "needHours": 180000,
+        "paidShare": 0.8,
+        "productivity": 1.2,
+        "annualHours": 1600,
+        "funding": 2400000,
+        "nonlabour": 600000,
+        "labourCost": 48000,
+        "displacementShare": 0.25,
+        "otherLoss": 10,
+        "rampYears": 3,
+        "fundedYears": 5,
+        "continuationShare": 0.6
+      }
+    },
+    {
+      "id": "shift",
+      "title": "Pääosin työn siirtymistä",
+      "params": {
+        "needHours": 180000,
+        "paidShare": 0.8,
+        "productivity": 1.2,
+        "annualHours": 1600,
+        "funding": 4200000,
+        "nonlabour": 600000,
+        "labourCost": 48000,
+        "displacementShare": 0.8,
+        "otherLoss": 15,
+        "rampYears": 3,
+        "fundedYears": 5,
+        "continuationShare": 0.6
+      }
+    },
+    {
+      "id": "ai",
+      "title": "Tehostuva työ ja kasvava kysyntä",
+      "params": {
+        "needHours": 270000,
+        "paidShare": 0.8,
+        "productivity": 1.8,
+        "annualHours": 1600,
+        "funding": 4200000,
+        "nonlabour": 600000,
+        "labourCost": 48000,
+        "displacementShare": 0.25,
+        "otherLoss": 25,
+        "rampYears": 3,
+        "fundedYears": 5,
+        "continuationShare": 0.6
+      }
+    }
+  ],
+  "limitations": [
+    "Historiallisten tapausten mekanismit ovat hypoteeseja; lähteet eivät yksilöi syntyneitä nettotyöpaikkoja.",
+    "Aloittanut yritys, avoin työpaikka, palkattu henkilö, henkilötyövuosi ja työmarkkina-aseman siirtymä ovat eri suureita.",
+    "Kysyntä-, rahoitus-, siirtymä- ja jatkuvuusparametrit ovat kuvitteellisia, eivät Suomelle estimoituja.",
+    "Henkilötyövuodet ovat vuosittaisia työpanoksia; niiden summa on htv-vuosia, ei eri henkilöiden tai pysyvien työpaikkojen lukumäärä.",
+    "Palkaton työ ei ole vapaa resurssi; suostumus, kuormitus ja työn laatu arvioitava erikseen.",
+    "Kassameno ei ole yhteiskunnan kokonaiskustannus; veroja, tulonsiirtoja, investointeja tai kerrannaisvaikutuksia ei arvioida."
+  ]
+}

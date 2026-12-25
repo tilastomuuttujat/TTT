@@ -79,6 +79,7 @@ jobs:
           node observatorio/tests/success88.test.cjs
           node observatorio/tests/renewal89.test.cjs
           node observatorio/tests/actors90.test.cjs
+          node observatorio/tests/work91.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
