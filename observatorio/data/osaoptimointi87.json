@@ -1,0 +1,2048 @@
+{
+  "schema": 1,
+  "phase": 87,
+  "date": "2026-12-25",
+  "title": "Osaoptimointi ja yhteiskunnan kokonaisoptimointi",
+  "actors": {
+    "state": "Valtio",
+    "municipality": "Kunnat",
+    "county": "Hyvinvointialueet",
+    "insurance": "Sosiaalivakuutus",
+    "business": "Yritykset",
+    "ngo": "Järjestöt",
+    "household": "Kotitaloudet"
+  },
+  "publicActors": [
+    "state",
+    "municipality",
+    "county",
+    "insurance"
+  ],
+  "cases": [
+    {
+      "id": "work",
+      "title": "Työn tuottavuus ja ansaintakyky",
+      "actor": "business",
+      "metric": "Kohderyhmän palkallisten työtuntien suhteellinen muutos (%)",
+      "local": "Yrityksen nettomeno tai tuotos suhteessa käytettyyn työhön",
+      "whole": "Lisäinen tuotanto, työntekijäkohtaiset ansiot, työpanos ja julkisen talouden nettovirrat.",
+      "risk": "Tuottavuus voi kasvaa myös työtuntien supistuessa; ei automaattista työpaikkavaikutusta.",
+      "evidence": [
+        "ttt:55:1",
+        "ttt:56:1",
+        "ttt:58:1",
+        "reform:fi-pension-work"
+      ],
+      "locks": [
+        "production",
+        "renewal"
+      ],
+      "pilots": [
+        "R1",
+        "R2",
+        "R3",
+        "U3"
+      ],
+      "alternatives": [
+        {
+          "id": "local",
+          "title": "Työpanoksen vähentäminen",
+          "description": "Yrityksen oma kustannus pienenee, mutta ansaintakyvyn ja toimeentulon siirtymät otetaan mukaan.",
+          "actors": {
+            "state": {
+              "cash": -15,
+              "resource": -8,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": -12,
+              "resource": -10,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "county": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": -20,
+              "resource": -8,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": 100,
+              "resource": 70,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": -12,
+              "setupResource": -12
+            },
+            "ngo": {
+              "cash": -3,
+              "resource": -3,
+              "time": -0.25,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": -50,
+              "resource": -20,
+              "time": -1,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [
+            {
+              "from": "insurance",
+              "to": "household",
+              "amount": 15
+            }
+          ],
+          "outcome": -12,
+          "laterOutcome": 0,
+          "delay": 0,
+          "ramp": 1,
+          "guard": "unknown"
+        },
+        {
+          "id": "joint",
+          "title": "Uuden työn ja osaamisen yhdistäminen",
+          "description": "Säästön rinnalla työn organisointi, koulutus ja sopiva palkallinen työ.",
+          "actors": {
+            "state": {
+              "cash": -10,
+              "resource": -8,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": -12,
+              "resource": -12,
+              "time": 0,
+              "laterCash": 8,
+              "laterResource": 7,
+              "laterTime": 0,
+              "setupCash": -5,
+              "setupResource": -5
+            },
+            "county": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 15,
+              "laterResource": 2,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": 50,
+              "resource": 40,
+              "time": 0,
+              "laterCash": 15,
+              "laterResource": 20,
+              "laterTime": 0,
+              "setupCash": -25,
+              "setupResource": -25
+            },
+            "ngo": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": 5,
+              "resource": 5,
+              "time": 0,
+              "laterCash": 20,
+              "laterResource": 10,
+              "laterTime": 0.5,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [],
+          "outcome": 0,
+          "laterOutcome": 8,
+          "delay": 2,
+          "ramp": 3,
+          "guard": "unknown"
+        },
+        {
+          "id": "prevent",
+          "title": "Uuden tuotannon kokeilu",
+          "description": "Alussa investointeja, myöhemmin oletettu lisäinen nettotuotos ja työn synty.",
+          "actors": {
+            "state": {
+              "cash": -10,
+              "resource": -10,
+              "time": 0,
+              "laterCash": 15,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": -5,
+              "resource": -5,
+              "time": 0,
+              "laterCash": 8,
+              "laterResource": 4,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "county": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": -15,
+              "resource": -15,
+              "time": 0,
+              "laterCash": 45,
+              "laterResource": 65,
+              "laterTime": 0,
+              "setupCash": -30,
+              "setupResource": -30
+            },
+            "ngo": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 25,
+              "laterResource": 10,
+              "laterTime": 0.5,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [],
+          "outcome": 0,
+          "laterOutcome": 12,
+          "delay": 3,
+          "ramp": 4,
+          "guard": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "title": "Hoiva ja palvelurakenne",
+      "actor": "county",
+      "metric": "Tarpeeseen nähden toteutuvan palvelun suhteellinen muutos (%)",
+      "local": "Hyvinvointialueen nettomenon pieneneminen",
+      "whole": "Palvelutarve, toteutunut hoiva, läheisten aika, turvallisuus ja kaikkien toimijoiden resurssit.",
+      "risk": "Palvelun määrän vähennys voi kasvattaa hoivan tai saattamisen tarvetta muualla.",
+      "evidence": [
+        "reform:fi-sote-access",
+        "reform:fi-sote-cost",
+        "ttt:74:2",
+        "event:2006",
+        "event:2023"
+      ],
+      "locks": [
+        "health",
+        "responsibility"
+      ],
+      "pilots": [
+        "S1",
+        "S2",
+        "S3",
+        "F1"
+      ],
+      "alternatives": [
+        {
+          "id": "local",
+          "title": "Oman palvelubudjetin säästö",
+          "description": "Sama avun tarve jää osin toisten kannettavaksi. Menon aleneminen ei ole kokonaan resurssisäästöä.",
+          "actors": {
+            "state": {
+              "cash": -5,
+              "resource": -5,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": -20,
+              "resource": -20,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "county": {
+              "cash": 100,
+              "resource": 75,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": -15,
+              "resource": -10,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": -5,
+              "resource": -5,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": -10,
+              "resource": -10,
+              "time": -0.5,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": -25,
+              "resource": -25,
+              "time": -1,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [
+            {
+              "from": "household",
+              "to": "county",
+              "amount": 15
+            }
+          ],
+          "outcome": -8,
+          "laterOutcome": 0,
+          "delay": 0,
+          "ramp": 1,
+          "guard": "unknown"
+        },
+        {
+          "id": "joint",
+          "title": "Koordinoitu hoiva ja arkiapu",
+          "description": "Sovitetaan työ ja vastuu; lakisääteinen palvelu ei siirry vapaaehtoisille.",
+          "actors": {
+            "state": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": -8,
+              "resource": -8,
+              "time": 0,
+              "laterCash": 4,
+              "laterResource": 4,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "county": {
+              "cash": 45,
+              "resource": 40,
+              "time": 0,
+              "laterCash": 15,
+              "laterResource": 15,
+              "laterTime": 0,
+              "setupCash": -20,
+              "setupResource": -20
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 5,
+              "laterResource": 3,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": -4,
+              "resource": -4,
+              "time": 0.1,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": -3,
+              "resource": -3,
+              "time": 0.75,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [
+            {
+              "from": "county",
+              "to": "ngo",
+              "amount": 5
+            }
+          ],
+          "outcome": 3,
+          "laterOutcome": 3,
+          "delay": 1,
+          "ramp": 3,
+          "guard": "unknown"
+        },
+        {
+          "id": "prevent",
+          "title": "Ennaltaehkäisevä palvelu ja yhteisökortteli",
+          "description": "Alkukustannus ennen oletettua avuntarpeen ja läheisten kuorman vähenemistä.",
+          "actors": {
+            "state": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": -8,
+              "resource": -8,
+              "time": 0,
+              "laterCash": 12,
+              "laterResource": 12,
+              "laterTime": 0,
+              "setupCash": -10,
+              "setupResource": -10
+            },
+            "county": {
+              "cash": -25,
+              "resource": -25,
+              "time": 0,
+              "laterCash": 65,
+              "laterResource": 55,
+              "laterTime": 0,
+              "setupCash": -35,
+              "setupResource": -35
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": -5,
+              "resource": -5,
+              "time": 0,
+              "laterCash": 4,
+              "laterResource": 4,
+              "laterTime": 0.3,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": -2,
+              "resource": -2,
+              "time": 0,
+              "laterCash": 10,
+              "laterResource": 8,
+              "laterTime": 1.2,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [
+            {
+              "from": "county",
+              "to": "ngo",
+              "amount": 5
+            }
+          ],
+          "outcome": 0,
+          "laterOutcome": 12,
+          "delay": 3,
+          "ramp": 4,
+          "guard": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Julkinen talous ja toimeentulo",
+      "actor": "state",
+      "metric": "Riittävän toimeentulon kohderyhmäosuuden suhteellinen muutos (%)",
+      "local": "Valtion nettomenon tai alijäämän väheneminen",
+      "whole": "Etuuksien käytön sijasta avuntarve, työtulo ja palvelutarve; tulonsiirto ei ole reaalinen resurssi.",
+      "risk": "Yhden etuuden vähennys voi lisätä toista etuutta tai kotitalouden vajetta.",
+      "evidence": [
+        "reform:fi-pension-age",
+        "reform:fi-pension-work",
+        "ttt:73:3",
+        "ttt:74:3",
+        "ttt:75:2"
+      ],
+      "locks": [
+        "responsibility",
+        "renewal"
+      ],
+      "pilots": [
+        "R1",
+        "F1",
+        "F2"
+      ],
+      "alternatives": [
+        {
+          "id": "local",
+          "title": "Etuusmenon vähennys",
+          "description": "Pelkkä tulonsiirron vähennys: saajan rahamäärä vähenee ja maksajan kasvaa, ei suoraa resurssivapautusta.",
+          "actors": {
+            "state": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": -12,
+              "resource": -12,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "county": {
+              "cash": -15,
+              "resource": -15,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": -5,
+              "resource": -5,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": -8,
+              "resource": -8,
+              "time": -0.25,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [
+            {
+              "from": "household",
+              "to": "state",
+              "amount": 100
+            },
+            {
+              "from": "insurance",
+              "to": "household",
+              "amount": 20
+            }
+          ],
+          "outcome": -10,
+          "laterOutcome": 0,
+          "delay": 0,
+          "ramp": 1,
+          "guard": "unknown"
+        },
+        {
+          "id": "joint",
+          "title": "Yhteinen toimeentulo- ja työn polku",
+          "description": "Kohdennettu palvelu ja työn organisointi; ansiot ja etuudet seurataan erillään.",
+          "actors": {
+            "state": {
+              "cash": -10,
+              "resource": -10,
+              "time": 0,
+              "laterCash": 35,
+              "laterResource": 10,
+              "laterTime": 0,
+              "setupCash": -15,
+              "setupResource": -15
+            },
+            "municipality": {
+              "cash": -12,
+              "resource": -12,
+              "time": 0,
+              "laterCash": 12,
+              "laterResource": 8,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "county": {
+              "cash": -5,
+              "resource": -5,
+              "time": 0,
+              "laterCash": 10,
+              "laterResource": 9,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0.2,
+              "laterCash": 25,
+              "laterResource": 15,
+              "laterTime": 0.3,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [],
+          "outcome": 0,
+          "laterOutcome": 8,
+          "delay": 2,
+          "ramp": 3,
+          "guard": "unknown"
+        },
+        {
+          "id": "prevent",
+          "title": "Toimeentuloriskin ehkäisy",
+          "description": "Etupainotteinen kustannus ja erillinen oletettu myöhempi resurssivapautus.",
+          "actors": {
+            "state": {
+              "cash": -20,
+              "resource": -20,
+              "time": 0,
+              "laterCash": 50,
+              "laterResource": 10,
+              "laterTime": 0,
+              "setupCash": -25,
+              "setupResource": -25
+            },
+            "municipality": {
+              "cash": -5,
+              "resource": -5,
+              "time": 0,
+              "laterCash": 15,
+              "laterResource": 12,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "county": {
+              "cash": -8,
+              "resource": -8,
+              "time": 0,
+              "laterCash": 18,
+              "laterResource": 16,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 30,
+              "laterResource": 20,
+              "laterTime": 0.8,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [],
+          "outcome": 0,
+          "laterOutcome": 12,
+          "delay": 3,
+          "ramp": 4,
+          "guard": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "title": "Alueet, asuminen ja kotitalouksien toimintavara",
+      "actor": "municipality",
+      "metric": "Saavutettavien palvelujen kohderyhmäosuuden suhteellinen muutos (%)",
+      "local": "Kunnan palveluverkon ja kiinteistöjen menot",
+      "whole": "Palveluun pääsy, asumisen käyttöarvo, työpaikkaosumat, matkustamisen aika ja elinkaarikulut.",
+      "risk": "Menojen vähennys voi vähentää asuinpaikan käyttöarvoa tai lisätä matka-aikaa.",
+      "evidence": [
+        "reform:dk-local-cost",
+        "ttt:66:1",
+        "ttt:66:2",
+        "ttt:67:1",
+        "ttt:68:2"
+      ],
+      "locks": [
+        "housing",
+        "capital"
+      ],
+      "pilots": [
+        "U1",
+        "U2",
+        "R3"
+      ],
+      "alternatives": [
+        {
+          "id": "local",
+          "title": "Palveluverkon keskittäminen",
+          "description": "Kiinteistöistä vapautuva osa erotetaan kirjatuista menoista ja matkustamisen lisäkuluista.",
+          "actors": {
+            "state": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": 100,
+              "resource": 65,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": -15,
+              "setupResource": -15
+            },
+            "county": {
+              "cash": -10,
+              "resource": -10,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": -8,
+              "resource": -8,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": -5,
+              "resource": -5,
+              "time": -0.5,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": -25,
+              "resource": -25,
+              "time": -2,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [],
+          "outcome": -15,
+          "laterOutcome": 0,
+          "delay": 0,
+          "ramp": 1,
+          "guard": "unknown"
+        },
+        {
+          "id": "joint",
+          "title": "Yhteiskäyttö ja liikkuvat palvelut",
+          "description": "Käytettävissä olevat tilat ja liikkuvat palvelut koordinoidaan.",
+          "actors": {
+            "state": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": 40,
+              "resource": 38,
+              "time": 0,
+              "laterCash": 10,
+              "laterResource": 10,
+              "laterTime": 0,
+              "setupCash": -22,
+              "setupResource": -22
+            },
+            "county": {
+              "cash": -10,
+              "resource": -10,
+              "time": 0,
+              "laterCash": 8,
+              "laterResource": 8,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": -5,
+              "resource": -5,
+              "time": 0,
+              "laterCash": 6,
+              "laterResource": 6,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": -3,
+              "resource": -3,
+              "time": 0.1,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": 5,
+              "resource": 5,
+              "time": 0.5,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [],
+          "outcome": 2,
+          "laterOutcome": 4,
+          "delay": 2,
+          "ramp": 3,
+          "guard": "unknown"
+        },
+        {
+          "id": "prevent",
+          "title": "Asumisen ja työn yhteensovitus",
+          "description": "Käyttöasteen, työn saavutettavuuden ja liikkumisen kehittäminen ennen verkon supistamista.",
+          "actors": {
+            "state": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": -15,
+              "resource": -15,
+              "time": 0,
+              "laterCash": 40,
+              "laterResource": 35,
+              "laterTime": 0,
+              "setupCash": -30,
+              "setupResource": -30
+            },
+            "county": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 10,
+              "laterResource": 8,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": -8,
+              "resource": -8,
+              "time": 0,
+              "laterCash": 25,
+              "laterResource": 25,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": -5,
+              "resource": -5,
+              "time": 0,
+              "laterCash": 15,
+              "laterResource": 10,
+              "laterTime": 1.5,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [],
+          "outcome": 0,
+          "laterOutcome": 9,
+          "delay": 3,
+          "ramp": 4,
+          "guard": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "civil",
+      "title": "Kansalaisyhteiskunta ja yhteinen työ",
+      "actor": "municipality",
+      "metric": "Osallistujien toimintakykyisen osallistumisen suhteellinen muutos (%)",
+      "local": "Julkisen järjestäjän oman toiminnan nettomeno",
+      "whole": "Vapaaehtoisuus, palkallinen työ, osallistumisen pysyvyys, järjestöjen toimintakyky ja palveluoikeudet.",
+      "risk": "Talkootyön kasvu ei yksin ole hyöty, eikä vapaaehtoisuus korvaa lakisääteistä palvelua.",
+      "evidence": [
+        "ttt:74:2",
+        "ttt:75:1",
+        "ttt:76:1",
+        "ttt:77:1"
+      ],
+      "locks": [
+        "health",
+        "responsibility"
+      ],
+      "pilots": [
+        "R2",
+        "S2",
+        "U1",
+        "F1"
+      ],
+      "alternatives": [
+        {
+          "id": "local",
+          "title": "Kustannusvastuu järjestöille",
+          "description": "Julkisen järjestäjän kulu vähenee; palkaton aika ja järjestöjen kuormitus kasvavat.",
+          "actors": {
+            "state": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": 100,
+              "resource": 65,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "county": {
+              "cash": -12,
+              "resource": -12,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": -20,
+              "resource": -20,
+              "time": -2,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": -15,
+              "resource": -15,
+              "time": -1,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [
+            {
+              "from": "municipality",
+              "to": "ngo",
+              "amount": 5
+            }
+          ],
+          "outcome": -10,
+          "laterOutcome": 0,
+          "delay": 0,
+          "ramp": 1,
+          "guard": "unknown"
+        },
+        {
+          "id": "joint",
+          "title": "Palkallinen tehtäväpooli",
+          "description": "Sovitut tehtävät ja palkallinen työ; vapaaehtoisten aikaa ei oleteta ilmaiseksi.",
+          "actors": {
+            "state": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": 30,
+              "resource": 25,
+              "time": 0,
+              "laterCash": 10,
+              "laterResource": 10,
+              "laterTime": 0,
+              "setupCash": -10,
+              "setupResource": -10
+            },
+            "county": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": -5,
+              "resource": -5,
+              "time": 0,
+              "laterCash": 8,
+              "laterResource": 8,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": -8,
+              "resource": -8,
+              "time": 0.5,
+              "laterCash": 8,
+              "laterResource": 8,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": 10,
+              "resource": 5,
+              "time": 0.25,
+              "laterCash": 10,
+              "laterResource": 10,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [
+            {
+              "from": "municipality",
+              "to": "ngo",
+              "amount": 10
+            }
+          ],
+          "outcome": 3,
+          "laterOutcome": 5,
+          "delay": 2,
+          "ramp": 3,
+          "guard": "unknown"
+        },
+        {
+          "id": "prevent",
+          "title": "Osallisuuden ja yhteiskäytön vahvistaminen",
+          "description": "Alussa järjestämisresursseja, myöhemmin oletettu toimintakyvyn ja käyttöasteen parempi kehitys.",
+          "actors": {
+            "state": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "municipality": {
+              "cash": -15,
+              "resource": -15,
+              "time": 0,
+              "laterCash": 35,
+              "laterResource": 30,
+              "laterTime": 0,
+              "setupCash": -18,
+              "setupResource": -18
+            },
+            "county": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 10,
+              "laterResource": 8,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "insurance": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "business": {
+              "cash": 0,
+              "resource": 0,
+              "time": 0,
+              "laterCash": 0,
+              "laterResource": 0,
+              "laterTime": 0,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "ngo": {
+              "cash": -10,
+              "resource": -10,
+              "time": 0,
+              "laterCash": 12,
+              "laterResource": 10,
+              "laterTime": 0.5,
+              "setupCash": 0,
+              "setupResource": 0
+            },
+            "household": {
+              "cash": -3,
+              "resource": -3,
+              "time": 0,
+              "laterCash": 12,
+              "laterResource": 10,
+              "laterTime": 0.7,
+              "setupCash": 0,
+              "setupResource": 0
+            }
+          },
+          "transfers": [
+            {
+              "from": "municipality",
+              "to": "ngo",
+              "amount": 8
+            }
+          ],
+          "outcome": 0,
+          "laterOutcome": 10,
+          "delay": 3,
+          "ramp": 4,
+          "guard": "unknown"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ttt:55:1",
+      "kind": "registry",
+      "title": "Työpaikkojen arvonlisä ja palkkasumma",
+      "phase": 55,
+      "evidenceClass": "A",
+      "finding": "Neljä maata, toimialakohtaiset arvonlisän, palkkasumman ja työtuntien lähdeotokset.",
+      "limit": "Keskipalkka ei ole mediaani.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 455,
+        "endLine": 460
+      },
+      "fingerprint": "sha256:de03f310d9aca26fd36744067d4223c0e83538fea7b75900bb2ee8329c5ba70d",
+      "module": "tutkimussynteesi.html#record-ttt:55:1"
+    },
+    {
+      "id": "ttt:56:1",
+      "kind": "registry",
+      "title": "Tuottavuuseron hajotelma",
+      "phase": 56,
+      "evidenceClass": "C",
+      "finding": "Samanaikainen tasoero jaetaan toimialan sisäiseen eroon ja työpanososuuksien eroon.",
+      "limit": "Kirjanpidollinen hajotelma, ei kausaalinen kasvutilinpito.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 461,
+        "endLine": 466
+      },
+      "fingerprint": "sha256:76bdfe8fb69e7a457e5c8ba99ef7ccc5de212396c26f60f4c0a20525c79d25c6",
+      "module": "tutkimussynteesi.html#record-ttt:56:1"
+    },
+    {
+      "id": "ttt:58:1",
+      "kind": "registry",
+      "title": "Korvautumissuhde",
+      "phase": 58,
+      "evidenceClass": "C",
+      "finding": "Positiivisten ja negatiivisten toimialakontribuutioiden suhde kuvaa tuotannon rakenteellista vaihtumista.",
+      "limit": "Ei kausaalinen vaikutus eikä tuntituottavuus.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 475,
+        "endLine": 480
+      },
+      "fingerprint": "sha256:c5559b7f77a3f6a5874ed837d862a718a735b1ba5b7d93fe61e8d15a4e9cbc7b",
+      "module": "tutkimussynteesi.html#record-ttt:58:1"
+    },
+    {
+      "id": "ttt:66:1",
+      "kind": "registry",
+      "title": "Kuntien väestö ja työpaikat",
+      "phase": 66,
+      "evidenceClass": "A",
+      "finding": "308 kunnan väestötiedot 1990–2025; työpaikat 1987–2024.",
+      "limit": "Vuoden 2026 kuntajako; 2025 työpaikkarivi ei ole nolla.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 555,
+        "endLine": 565
+      },
+      "fingerprint": "sha256:a591e99adbba9904b12574ad1b97258f12bc1e8ee2cabd00aa93e609d060c291",
+      "module": "tutkimussynteesi.html#record-ttt:66:1"
+    },
+    {
+      "id": "ttt:66:2",
+      "kind": "registry",
+      "title": "Työpaikkaomavaraisuus",
+      "phase": 66,
+      "evidenceClass": "C",
+      "finding": "Työpaikat sijainnin mukaan jaettuna työllisillä asuinpaikan mukaan × 100.",
+      "limit": "Ei työllisyysaste eikä yksittäisen asukkaan työpaikka.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 555,
+        "endLine": 565
+      },
+      "fingerprint": "sha256:09053f3e0dc1e943c62872505153804be25c11baf929c8e4b55386e0d8db3939",
+      "module": "tutkimussynteesi.html#record-ttt:66:2"
+    },
+    {
+      "id": "ttt:67:1",
+      "kind": "registry",
+      "title": "Asuttamisen elinkaarikustannus",
+      "phase": 67,
+      "evidenceClass": "F",
+      "finding": "Synteettinen tieverkkolaskelma erottaa geometrisen väestömuutoksen ja verkon sopeutumisen.",
+      "limit": "Ei todellista verkon kustannusarviota.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 566,
+        "endLine": 576
+      },
+      "fingerprint": "sha256:abb437fbf6479fea64486f1d5c270eb5858a5af90a41b782202a88b6a23f41b4",
+      "module": "tutkimussynteesi.html#record-ttt:67:1"
+    },
+    {
+      "id": "ttt:68:2",
+      "kind": "registry",
+      "title": "Asuntoloukun herkkyys",
+      "phase": 68,
+      "evidenceClass": "F",
+      "finding": "Myynnin nettovarat ja uuden asunnon omarahoitus erotetaan.",
+      "limit": "Ei todellinen lainalupaus tai arvonmääritys.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 577,
+        "endLine": 584
+      },
+      "fingerprint": "sha256:2f20eced1a35c8038b9fcf473a68bc8de64fcf36d626239fd0c87995fee8810c",
+      "module": "tutkimussynteesi.html#record-ttt:68:2"
+    },
+    {
+      "id": "ttt:73:3",
+      "kind": "registry",
+      "title": "Julkinen ja yhteiskunnallinen säästö",
+      "phase": 73,
+      "evidenceClass": "F",
+      "finding": "Skenaario erottaa bruttomenon, resurssikustannuksen, palkattoman ajan ja laadun.",
+      "limit": "Ei toteutunut uudistusarvio.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 619,
+        "endLine": 628
+      },
+      "fingerprint": "sha256:9759e916ed433bd1fd398dd23527ef7365629fe23b414dbe381efe754c313219",
+      "module": "tutkimussynteesi.html#record-ttt:73:3"
+    },
+    {
+      "id": "ttt:74:2",
+      "kind": "registry",
+      "title": "Kotitaloustuotanto",
+      "phase": 74,
+      "evidenceClass": "A",
+      "finding": "StatFin 12qx, 2009–2022, kansantalouden tilinpidon ulkopuolinen tuotanto.",
+      "limit": "Metodimuutos 2022; ei suoraan käytettävissä oleva resurssi.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 629,
+        "endLine": 636
+      },
+      "fingerprint": "sha256:3cdf290f5b6600447e8b949865dc1cc225fc9a050ec1a3062cd17c8220ea3d1d",
+      "module": "tutkimussynteesi.html#record-ttt:74:2"
+    },
+    {
+      "id": "ttt:74:3",
+      "kind": "registry",
+      "title": "Sektorien nettovirrat",
+      "phase": 74,
+      "evidenceClass": "C",
+      "finding": "Rahamaksu vähennetään maksajalta ja lisätään saajalle.",
+      "limit": "Rahamaksu ei ole yhteiskunnan resurssikäyttö.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 629,
+        "endLine": 636
+      },
+      "fingerprint": "sha256:73f35d58360b5f886ab1742fff2784ebcbd75e361d86cac115db8c7e5dcd7d71",
+      "module": "tutkimussynteesi.html#record-ttt:74:3"
+    },
+    {
+      "id": "ttt:75:1",
+      "kind": "registry",
+      "title": "Neljän kyvyn kehys",
+      "phase": 75,
+      "evidenceClass": "D",
+      "finding": "Suojaava, palauttava, uudistava ja rahoittava kyky.",
+      "limit": "Laadullinen tutkimuskehys, ei kokonaisarvosana.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 637,
+        "endLine": 644
+      },
+      "fingerprint": "sha256:729df9076fa75c989a69cfafddad260065b2c0874ac7552d2eaafa6a4b12a0c4",
+      "module": "tutkimussynteesi.html#record-ttt:75:1"
+    },
+    {
+      "id": "ttt:75:2",
+      "kind": "registry",
+      "title": "Säästö, siirtymä ja ehkäisy",
+      "phase": 75,
+      "evidenceClass": "F",
+      "finding": "Kolme vaihtoehtoista kuvitteellista toimenpidettä suhteessa vertailupolkuun.",
+      "limit": "Ei ennuste, vältettävä kaksoislaskenta.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 637,
+        "endLine": 644
+      },
+      "fingerprint": "sha256:3eed9c2a17f3a65419edbe6076a6b158dfd2aaaeb2ab2a7f4914235f4420623a",
+      "module": "tutkimussynteesi.html#record-ttt:75:2"
+    },
+    {
+      "id": "ttt:76:1",
+      "kind": "registry",
+      "title": "Viisi voimavarapoolia",
+      "phase": 76,
+      "evidenceClass": "G",
+      "finding": "Energia, tilat, osaaminen ja työ, koneet ja välineet, hoiva ja arkiapu.",
+      "limit": "Pilottiehdotuksia; ei todistettuja hyötyjä.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 645,
+        "endLine": 652
+      },
+      "fingerprint": "sha256:dfa82b7fbc9567654407e1e2641314c2d2b8393409fabbf6147cf51207a7386a",
+      "module": "tutkimussynteesi.html#record-ttt:76:1"
+    },
+    {
+      "id": "ttt:77:1",
+      "kind": "registry",
+      "title": "Neljän kyvyn uudistumisohjelma",
+      "phase": 77,
+      "evidenceClass": "G",
+      "finding": "12 toimenpidettä neljällä ajanjaksolla, suojarajat, riippuvuudet ja arviointiehdot.",
+      "limit": "Tutkimusehdotus, ei hallitusohjelma eikä säästöennuste.",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 653,
+        "endLine": 655
+      },
+      "fingerprint": "sha256:3f17944ddf77e1033f088352aa079267e3e79cda9b8ad8e8c5573fdaec26a582",
+      "module": "tutkimussynteesi.html#record-ttt:77:1"
+    },
+    {
+      "id": "reform:fi-sote-access",
+      "kind": "reform",
+      "title": "Suomen sote: saatavuus ja yhdenvertaisuus",
+      "year": 2025,
+      "method": "review",
+      "finding": "Asiantuntija-arviossa palvelujen laatu ja yhdenvertaisuus paranivat, valtakunnallinen saatavuus pysyi pääosin ennallaan ja alueiden erot säilyivät.",
+      "scope": "Väliarvio 2023–2025, Suomen hyvinvointialueet; ei kontrolliryhmää.",
+      "limit": "Palvelutarve, jonot ja tulokset samalla määritelmällä alueittain.",
+      "external": {
+        "name": "Valtioneuvosto 10.12.2025: riippumaton väliarviointi",
+        "url": "https://valtioneuvosto.fi/en/-/1271139/interim-evaluation-wellbeing-services-county-reform-progressing-but-corrections-needed-to-achieve-objectives"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "fi-sote-access"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:fi-sote-cost",
+      "kind": "reform",
+      "title": "Suomen sote: kustannusvaikutus",
+      "year": 2025,
+      "method": "review",
+      "finding": "Rahoitusmallissa ja ohjauksessa korjaustarpeita; käynnistys kulutti resursseja. Pitkän aikavälin kausaalista nettosäästöä ei tässä arvioida.",
+      "scope": "Ei toteutunut säästö verrattuna uudistamattomaan kehitykseen.",
+      "limit": "Yhtenäinen vastinura menoista ja palvelujen tuloksista, myös kotitalouksien kustannukset.",
+      "external": {
+        "name": "Valtioneuvosto 10.12.2025: riippumaton väliarviointi",
+        "url": "https://valtioneuvosto.fi/en/-/1271139/interim-evaluation-wellbeing-services-county-reform-progressing-but-corrections-needed-to-achieve-objectives"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "fi-sote-cost"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:dk-local-cost",
+      "kind": "reform",
+      "title": "Tanskan kuntauudistus: menot",
+      "year": 2016,
+      "method": "causal",
+      "finding": "Kuntaliitosten tutkimuksessa hallinnon ja teiden ylläpidon säästöjä, mutta ei selvää kokonaismenojen nettosäästöä; menoja kohdentui muualle.",
+      "scope": "Liittyneet ja liittymättömät kunnat; erotusten erot, ei koko alue- ja tehtäväuudistus.",
+      "limit": "Palvelujen tuotokset, laatu ja siirtymäkulut; uudelleenkohdennus ei automaattisesti hukkaa.",
+      "external": {
+        "name": "Blom-Hansen ym. 2016, APSR: kuntaliitosten menovaikutukset",
+        "url": "https://doi.org/10.1017/S0003055416000320"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "dk-local-cost"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:fi-pension-age",
+      "kind": "reform",
+      "title": "Suomen eläkeuudistus: odote",
+      "year": 2025,
+      "method": "observed",
+      "finding": "Odotteen arvo 63,2 vuotta eli 0,8 vuotta yli tavoitteen.",
+      "scope": "25-vuotiaan työeläkevakuutetun eläkkeellesiirtymisiän odote, ei lakisääteinen ikäraja eikä todellinen työuran pituus.",
+      "limit": "Reformin oma vaikutus odotteeseen erotettava muista muutoksista.",
+      "external": {
+        "name": "ETK: Eläkkeellesiirtymisikä työeläkejärjestelmässä",
+        "url": "https://www.etk.fi/tutkimus-tilastot-ja-ennusteet/tilastot/elakkeensaajat-ja-elakemenot/elakkeellesiirtymisika-tyoelakejarjestelmassa/"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "fi-pension-age"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "reform:fi-pension-work",
+      "kind": "reform",
+      "title": "Suomen eläkeuudistus: työmarkkina-asema",
+      "year": 2025,
+      "method": "causal",
+      "finding": "Työllisyys +19 prosenttiyksikköä vanhan ja uuden alimman vanhuuseläkeiän välisellä jaksolla. Myös työttömyys, työvoiman ulkopuolisuus ja työkyvyttömyys yleistyivät.",
+      "scope": "Tutkitut kohortit, ikärajan muutos 63 → 63,5 vuotta; kuukausirekisterien erotusten erot. Ei koko väestön vaikutus.",
+      "limit": "Eri etuuksien, työpanoksen, ansioiden ja palveluiden kustannus koko työuran yli.",
+      "external": {
+        "name": "Nivalainen & Ilmakunnas 2025, JPEF",
+        "url": "https://doi.org/10.1017/S1474747225100036"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-uudistusvaikutusaineisto.js",
+        "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839",
+        "record": "fi-pension-work"
+      },
+      "module": "ansaintakyky.html#uudistusvaikutukset"
+    },
+    {
+      "id": "event:2006",
+      "kind": "event",
+      "title": "Omaishoidon tukilaki (2005)",
+      "year": 2006,
+      "method": "historiallinen tapahtumakuvaus",
+      "finding": "Omaishoitajan palkkiosta, vapaista ja hoidon järjestämisestä säädettiin.",
+      "scope": "Läheisten hoivatyö → Julkinen tuki ja läheinen hoitajana",
+      "limit": "Palkkio ei ole kokonaisarvo kaikesta hoivatyöstä; hoivatyö ei siirtynyt kokonaan julkiseksi.",
+      "external": {
+        "name": "Finlex: laki omaishoidon tuesta 937/2005",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2005/937"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-vastuu-aineisto.js",
+        "sha256": "96b8df42dac6eac516c6142a78e3cba69f55cc195fe91df4ef2bbc70a7e94cf7",
+        "record": "2006"
+      },
+      "module": "ansaintakyky.html#vastuunsiirtymat"
+    },
+    {
+      "id": "event:2023",
+      "kind": "event",
+      "title": "Sote ja pelastus hyvinvointialueille",
+      "year": 2023,
+      "method": "historiallinen tapahtumakuvaus",
+      "finding": "Budjettiesityksen siirtyviksi nettokustannuksiksi arvioitiin 21,2 mrd. € (2022 tasossa); verotulojen siirto 13,93 mrd. €.",
+      "scope": "Kunnat ja kuntayhtymät → Hyvinvointialueet / Helsinki; pääosin valtion rahoitus",
+      "limit": "Arvio rahoitus- ja tehtäväsiirrosta, ei toteutunut säästö. Helsinki ja HUS huomioitava rajauksissa.",
+      "external": {
+        "name": "VM: vuoden 2023 talousarvioesitys, luku 9.1",
+        "url": "https://budjetti.vm.fi/sisalto.jsp?lang=fi&maindoc=%2F2023%2Ftae%2FhallituksenEsitys%2FhallituksenEsitys.xml&opennode=0%3A1%3A3%3A79%3A81%3A&year=2023"
+      },
+      "provenance": {
+        "repo": "tilastomuuttujat/TTT",
+        "commit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "path": "observatorio/ansaintakyky-vastuu-aineisto.js",
+        "sha256": "96b8df42dac6eac516c6142a78e3cba69f55cc195fe91df4ef2bbc70a7e94cf7",
+        "record": "2023"
+      },
+      "module": "ansaintakyky.html#vastuunsiirtymat"
+    }
+  ],
+  "observations": {
+    "pension": {
+      "year": 2025,
+      "actual": 63.2,
+      "target": 62.4,
+      "source": "reform:fi-pension-age",
+      "unit": "vuotta",
+      "limit": "Eläkkeellesiirtymisiän odote, ei lakisääteinen eläkeikä eikä uudistuksen syyvaikutus."
+    },
+    "household": {
+      "year": 2022,
+      "combined": 58145,
+      "shareGDP": 21.8,
+      "gdp": 266124,
+      "extended": 324269,
+      "shareExtended": 17.931100413545543,
+      "unit": "milj. €",
+      "limit": "Satelliittitili, 2022 menetelmämuutos. 21,8 % tavallisesta BKT:sta; laajennetun BKT:n osuus laskettu erikseen. Ei vapaasti käytettävissä oleva resurssi."
+    },
+    "health": [
+      {
+        "country": "FI",
+        "value": 16.1,
+        "flag": "p"
+      },
+      {
+        "country": "SE",
+        "value": 13.09,
+        "flag": null
+      },
+      {
+        "country": "DK",
+        "value": 13.95,
+        "flag": null
+      },
+      {
+        "country": "NO",
+        "value": 14.08,
+        "flag": "p"
+      }
+    ],
+    "regions": [
+      {
+        "region": "Helsinki",
+        "population2025": 694392,
+        "change2015to2025": 10.53536408323358,
+        "age65Plus2025": 17.682231362112468
+      },
+      {
+        "region": "Rautavaara",
+        "population2025": 1398,
+        "change2015to2025": -19.516407599309154,
+        "age65Plus2025": 43.06151645207439
+      }
+    ],
+    "regionLimit": "Vaiheen 78 harkinnanvarainen otos. Kasvu ja ikärakenne eivät yksin osoita palvelukustannusta."
+  },
+  "locks": [
+    {
+      "id": "production",
+      "title": "Tuotannon korvautumisvaje"
+    },
+    {
+      "id": "housing",
+      "title": "Asumisen ja työpaikkojen kohtaantolukko"
+    },
+    {
+      "id": "health",
+      "title": "Ansainta ja palautumiskyky"
+    },
+    {
+      "id": "capital",
+      "title": "Sidotun pääoman ylläpitolukko"
+    },
+    {
+      "id": "responsibility",
+      "title": "Rahoituspaine ja vastuiden siirtyminen"
+    },
+    {
+      "id": "institutions",
+      "title": "Korjauskierrosten ja rahoituksen lukko"
+    },
+    {
+      "id": "renewal",
+      "title": "Uudistavan investoinnin ja ansainnan lukko"
+    }
+  ],
+  "pilots": [
+    {
+      "id": "F1",
+      "title": "Yhteinen vaikutus- ja resurssitili"
+    },
+    {
+      "id": "S1",
+      "title": "Palvelujen saavutettavuuden turva"
+    },
+    {
+      "id": "R1",
+      "title": "Työkyvyn ja työn yhteinen palvelupolku"
+    },
+    {
+      "id": "U1",
+      "title": "Tila- ja välinepooli"
+    },
+    {
+      "id": "U2",
+      "title": "Paikallinen energiapooli"
+    },
+    {
+      "id": "S2",
+      "title": "Yhteisökortteli ja turvallinen arkiapu"
+    },
+    {
+      "id": "S3",
+      "title": "Perheiden varhainen tuki"
+    },
+    {
+      "id": "R2",
+      "title": "Palkallisen työn tehtäväpooli"
+    },
+    {
+      "id": "R3",
+      "title": "Osaamisen ja kielen silta"
+    },
+    {
+      "id": "U3",
+      "title": "Uuden tuotannon kokeiluverkko"
+    },
+    {
+      "id": "F2",
+      "title": "Ehdollinen tulosrahoitus"
+    },
+    {
+      "id": "F3",
+      "title": "Keskinäisen kuittauksen kokeilu"
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/synteesi82.json",
+      "commit": "cf8bef9eb5f8b6701bbe8f6c8d0e6da3ea45f2b3",
+      "sha256": "65af51f2b8137bd62f3fd588590d478d9a9334cae8f9992312e7c1409909e697"
+    },
+    {
+      "path": "data/todentaminen84.json",
+      "commit": "cf8bef9eb5f8b6701bbe8f6c8d0e6da3ea45f2b3",
+      "sha256": "3685d3e2ee3de065a39efb319741150f2865eb636fdf6cb2775ea78086d5ec42"
+    },
+    {
+      "path": "data/lukkiutumat85.json",
+      "commit": "cf8bef9eb5f8b6701bbe8f6c8d0e6da3ea45f2b3",
+      "sha256": "68599b37cae71b3f6973ff4f59eec6ebeb88955ceb83d97b188830e9d459f6d8"
+    },
+    {
+      "path": "data/siirtymakyky86.json",
+      "commit": "cf8bef9eb5f8b6701bbe8f6c8d0e6da3ea45f2b3",
+      "sha256": "483dcff0957998cbd9977fdb5803ad3f692573a176d65cecfaf936c4cb3df228"
+    },
+    {
+      "path": "ansaintakyky-vastuu-tilastot.js",
+      "commit": "cf8bef9eb5f8b6701bbe8f6c8d0e6da3ea45f2b3",
+      "sha256": "dfe236930d30c801945c5fda9ece3ead98098b982b3b1736b671e4e0b2f6ff94"
+    }
+  ],
+  "defaults": {
+    "start": 2027,
+    "end": 2050,
+    "discount": 3,
+    "hourValue": 20,
+    "minOutcome": 0,
+    "protectHousehold": true,
+    "protectNgo": true
+  },
+  "limitations": [
+    "Kaikki 15 vaihtoehtoa ovat havainnollistavia oletuksia miljoonissa vakioeuroissa ja miljoonissa tunneissa, eivät toteutuneita tai ennustettuja vaikutusarvioita. Saman teeman vaihtoehtojen vertailupohja on yhteinen nollamuutos; eri teemojen lukuja ei summata.",
+    "Rahavirtatili kuvaa rajattujen toimijoiden budjettimuutoksia, ei kansantalouden tilinpidon täydellistä vastinsektoritiliä. Suorat budjettimuutokset eivät sisällä erikseen kirjattuja lisäsiirtoja; sisäiset siirrot kirjataan maksajalle miinuksena ja saajalle plussana. Etuuden leikkaus voidaan mallintaa vastakkaissuuntaisena siirtona.",
+    "Reaaliset resurssit ja palkaton aika syötetään erikseen. Resurssivapaus ei ole sama kuin menon lasku; palkaton aika ei saa sisältyä myös rahamääräiseen resurssiin. Uuden tuotannon resurssihyöty syötetään nettomääräisenä.",
+    "Palkattoman ajan arvostus on käyttäjän laskentaoletus, ei palkka, korvaus tai rahavirta. Ajan muutos positiivinen = aikaa vapautuu, negatiivinen = lisätyötä.",
+    "Laatu- tai tulosmittari pidetään prosenttimuutoksena erillään euroista. Viimeisen vuoden muutos, ei kaikkien vuosien summa. Ei oikeuksien, terveyden tai ihmisarvon rahallistamista.",
+    "Viiveellä kypsyvät vaikutukset oletetaan pysyviksi tarkastelujakson loppuun; ei jäännösarvoa, hiipumaa, samanaikaisia muita uudistuksia tai yleisen tasapainon vaikutuksia.",
+    "Vektoridominanssi tarkistaa viisi erillistä mittaria ilman yhdistelmäpisteitä. Ei hyvinvoinnin optimia eikä toteutuksen suositusta; arviointiehdot ovat oletuksia. Suojarajat: loppuvuoden tulos, molempien kotitalouksien/järjestöjen erilliset aika- ja rahavaikutukset sekä todentamaton oikeus- ja laatuehto.",
+    "Lähteet ovat aiempien vaiheiden lukittuja tutkimushavaintoja ja dokumentaatiota, eivät skenaarioiden parametrien empiirisiä estimaatteja. Ei riippumatonta tieteellistä validointia tai uutta tilastopoimintaa."
+  ]
+}
