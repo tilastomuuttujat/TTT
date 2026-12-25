@@ -1,0 +1,1601 @@
+{
+  "schema": 1,
+  "phase": 93,
+  "date": "2026-12-25",
+  "title": "Omistus yhteiskunnan toimeentulon ja uudistumisen välineenä 1850–2050",
+  "sources": {
+    "wealth": {
+      "title": "Tilastokeskus: Varakkaimman kymmenyksen osuus nettovarallisuudesta yli 50 % vuonna 2023",
+      "url": "https://stat.fi/fi/julkaisu/cm7z43lxi2mg907w2g2ks1399",
+      "limit": "Kotitaloudet järjestetty nettovarallisuudella. Otos; menetelmä- ja sisältömuutoksia aikasarjassa."
+    },
+    "wealth2": {
+      "title": "Tilastokeskus: Puolella kotitalouksista nettovarallisuutta yli 96 000 euroa 2023",
+      "url": "https://stat.fi/fi/julkaisu/cm1hek7m45vlf07vxdwvayu3c",
+      "limit": "Kotitalouskohtaiset nettovarat ja varallisuusosuudet; ei tulonjako."
+    },
+    "housingWealth": {
+      "title": "Tilastokeskus: Asuntovarallisuus vaikutti keskeisesti varallisuuden tasoon ja jakautumiseen 2023",
+      "url": "https://stat.fi/fi/julkaisu/cm7wwd3ud5dft07vzlx2g4xua",
+      "limit": "Mediaanit asumismuodoittain; ryhmien ikä, tulot, velat ja sijainti eroavat. Ei kausaalinen vaikutus."
+    },
+    "shares": {
+      "title": "Tilastokeskus: Pörssiosakkeita tai sijoitusrahastoja omisti 2,1 miljoonaa henkilöä 2025",
+      "url": "https://stat.fi/fi/julkaisu/cmf41enznb34q07uo8bo742hv",
+      "limit": "Henkilöitä, ei kotitalouksia. Kotimaassa noteeratut osakkeet ja osakesäästötilit sekä sijoitusrahastot. Yhteismäärä on unioni, ei lajien summa."
+    },
+    "tenure": {
+      "title": "Tilastokeskus: Vuokralla asuvien asuntokuntien määrä kasvoi 2025",
+      "url": "https://stat.fi/fi/julkaisu/cmjbb0wshg6pf07w11p5twph3",
+      "limit": "Asuntokuntia vuoden lopussa; muut hallintaperusteet eivät sisälly näihin kahteen sarjaan."
+    },
+    "nordic": {
+      "title": "Eurostat: ilc_lvho02, asuinolojen hallintaperuste",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?lang=en&geo=FI&geo=SE&geo=DK&geo=NO&time=2010&time=2011&time=2012&time=2013&time=2014&time=2015&time=2016&time=2017&time=2018&time=2019&time=2020&time=2021&time=2022&time=2023&time=2024&time=2025&freq=A&unit=PC&rskpovth=TOTAL&hhcomp=TOTAL",
+      "updated": "2026-12-16T23:00:00+0100",
+      "limit": "Osuus väestöstä (EU-SILC), ei asuntokunnista. Luokat owner ja rent yhteensä 100 %, alaluokat voivat pyöristyä. Lähdemerkinnät säilytetty."
+    },
+    "state": {
+      "title": "Valtioneuvosto: Valtion yhtiöomistusten arvo 2025",
+      "url": "https://valtioneuvosto.fi/en/-/value-of-state-holdings-reached-eur-38-billion-in-2025?languageId=fi_FI",
+      "limit": "Yhtiöomistukset, ei kaikki valtion omaisuus. Omaisuustuloissa myös pääomanpalautuksia; arvo ei ole kassavirta."
+    },
+    "risk": {
+      "title": "VM: Katsaus valtion taloudellisiin vastuisiin ja riskeihin, syksy 2026",
+      "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/8fe1e8dd-4aad-4157-ace6-7b79c5fb44ca/content#page=128",
+      "limit": "Valtion omistuksiin liittyy taloudellisia vastuita ja riskejä. Ei omistuksen nettotuotto koko yhteiskunnalle."
+    },
+    "coop": {
+      "title": "Pellervo: Osuustoiminta ja jäsenyydet (20.5.2026)",
+      "url": "https://pellervo.fi/sv/nakokulma/2026/05/20/pyorean-poydan-osuustoimintaritarit/",
+      "limit": "Toimialajärjestön kuvaus lähes seitsemästä miljoonasta jäsenyydestä, ei eri henkilöistä."
+    }
+  },
+  "historical": [
+    {
+      "id": "rail",
+      "year": 1862,
+      "title": "Julkinen infrastruktuuri",
+      "observation": "Säännöllinen liikenne ensimmäisellä rataosuudella alkoi vuonna 1862. Uusi kuljetusyhteys laajensi liikkumisen mahdollisuuksia.",
+      "question": "Kuka hallitsee yhteistä kuljetuskapasiteettia?",
+      "source": {
+        "name": "Kansallisarkisto: Rautatierakennukset",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/rautatierakennukset"
+      },
+      "limit": "Arkistokuvaus; rakentamisen yksityiskohtaista rahoitus- ja työnjakotietoa ei tässä poimittu."
+    },
+    {
+      "id": "pellervo",
+      "year": 1899,
+      "title": "Osuustoiminta",
+      "observation": "Pellervo-Seura syntyi edistämään osuustoimintaa. Käytännön oppaita ja mallisääntöjä valmistettiin yhteistoiminnan tueksi.",
+      "question": "Voiko hajautettu omistus yhdistää tuotannon ja markkinoille pääsyn?",
+      "source": {
+        "name": "Pellervo: Osuustoimintaliikkeen alku 1899–1939",
+        "url": "https://pellervo.fi/tietopankki/digikirjasto/kirjat-eri-aikakausien-mukaan/osuustoimintaliikkeen-alku-lapimurto-ja-rakentuminen-1899-1939/"
+      },
+      "limit": "Liikkeen oma historia; ei estimaattia osuustoiminnan osuudesta talouskasvussa."
+    },
+    {
+      "id": "valio",
+      "year": 1905,
+      "title": "Tuottajaomistus",
+      "observation": "Maidontuottajat perustivat Valion vuonna 1905 osuustoiminnalliseen pohjaan. Tämä on esimerkki tuottajien yhteisestä tuotantorakenteesta.",
+      "question": "Miten jalostuksen arvonlisä välittyy omistajille ja työntekijöille?",
+      "source": {
+        "name": "Valio: vastuullisuuskatsaus 2025, historia",
+        "url": "https://cdn-wp.valio.fi/valio-fi/2026/04/Valio_vastuullisuuskatsaus_2025.pdf#page=3"
+      },
+      "limit": "Yhtiön oma historiakuvaus. Perustamisajan pääomapanosten määrä ei käy ilmi."
+    },
+    {
+      "id": "outokumpu",
+      "year": 1914,
+      "title": "Teollinen omistus",
+      "observation": "Vuonna 1914 perustettu Outokumpu Kopparverk oli aluksi valtion ja yksityisten tahojen yhteinen yritys. Toiminta siirtyi valtion omistukseen ja 1932 osakeyhtiöksi valtion säilyessä enemmistöomistajana.",
+      "question": "Miten pääomariski ja teollisen tuotannon hyöty jakautuvat?",
+      "source": {
+        "name": "Outokumpu: History",
+        "url": "https://www.outokumpu.com/en/about/history"
+      },
+      "limit": "Yhtiön historia; ei vastinuraa eri omistusmalleista eikä investointisummien vertailua."
+    },
+    {
+      "id": "event-1918",
+      "year": 1918,
+      "title": "Maanomistus",
+      "observation": "Lunastus avasi väylän itsenäiseen omistukseen; aiempi vuokrasuhde muuttui.",
+      "question": "Mitä itsenäinen omistus mahdollistaa toimeentulolle?",
+      "source": {
+        "name": "Finlex: laki vuokra-alueiden lunastamisesta 135-001/1918",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/1918/135-001"
+      },
+      "limit": "Omaisuusjärjestely, ei euromääräinen nettosäästö tai kaikkien tilojen velkarasite."
+    },
+    {
+      "id": "event-1945",
+      "year": 1945,
+      "title": "Jälleenrakennus ja asutus",
+      "observation": "Asutustiloja, hallintasopimuksia ja mahdollisuus valtion lainaan.",
+      "question": "Kuinka asutus, maa ja rahoitus laajentavat toimintavaraa?",
+      "source": {
+        "name": "Kansallisarkisto: maanhankintalain toimeenpano",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/maanhankintalain-toimeenpano"
+      },
+      "limit": "Yhteiskunnallisen hyödyn (omistus ja toimeentulo) sekä verkon myöhempien kustannusten nettonykyarvo avoin."
+    },
+    {
+      "id": "event-1962",
+      "year": 1962,
+      "title": "Ansioperusteinen vanhuudenturva",
+      "observation": "Ansioperusteista vanhuuden toimeentuloturvaa laajennettiin.",
+      "question": "Eläkeoikeus ei ole sama kuin henkilökohtaisesti omistettava rahoitusvara.",
+      "source": {
+        "name": "ETK: TEL-LEL 1962",
+        "url": "https://www.etk.fi/suomen-elakejarjestelma/elakeuudistukset/aiemmat-uudistukset/tel-lel-jarjestelma-1962/"
+      },
+      "limit": "Eläkejärjestelmässä rahoitus jakautuu maksuihin ja rahastointiin; nykyiset sektorit eivät vastaa 1962 luokitusta."
+    },
+    {
+      "id": "sitra",
+      "year": 1967,
+      "title": "Yhteinen kehittämispääoma",
+      "observation": "Eduskunta perusti Sitran 1967. Rahastosta rahoitettiin tutkimusta ja riskipääomaa uuden toiminnan kehittämiseen.",
+      "question": "Kuinka pitkäjänteinen pääoma mahdollistaa kokeiluja?",
+      "source": {
+        "name": "Sitra: Historia",
+        "url": "https://arkisto.sitra.fi/historia/"
+      },
+      "limit": "Rahaston oma historiakuvaus; rahoituksen lisäisyys ja yhteiskunnallinen nettovaikutus avoimia."
+    },
+    {
+      "id": "tax1993",
+      "year": 1993,
+      "title": "Ansiotulojen ja pääomatulojen eriytys",
+      "observation": "Vuoden 1993 verouudistuksessa ansio- ja pääomatulot eriytettiin henkilöverotuksessa.",
+      "question": "Muuttiko tulolajien erilainen kohtelu tulojen ilmoitettua muotoa, omistuksen hyötyjä tai tulonsaajien verotusta?",
+      "source": {
+        "title": "Tilastokeskus: Tulo- ja varallisuustilasto 1993, johdanto",
+        "url": "https://otos.stat.fi/server/api/core/bitstreams/1362938d-5ffd-4489-8021-7ae77c85b390/content#page=4",
+        "limit": "Kuvaa verotuksen muutoksen, ei sen kausaalista vaikutusta."
+      },
+      "limit": "Kuvaa verotuksen muutoksen, ei sen kausaalista vaikutusta."
+    },
+    {
+      "id": "savings",
+      "year": 2020,
+      "title": "Osakesäästötili ja omistamisen väylät",
+      "observation": "Osakesäästötili otettiin käyttöön 2020. Kotimaisia pörssiosakkeita omistavien osuus on kasvanut vuoden 2019 jälkeen.",
+      "question": "Kuinka omistamisen yleistyminen näkyy varallisuuden määrässä ja jakautumisessa?",
+      "source": {
+        "title": "Tilastokeskus: Pörssiosakkeita tai sijoitusrahastoja omisti 2,1 miljoonaa henkilöä 2025",
+        "url": "https://stat.fi/fi/julkaisu/cmf41enznb34q07uo8bo742hv",
+        "limit": "Henkilöitä, ei kotitalouksia. Kotimaassa noteeratut osakkeet ja osakesäästötilit sekä sijoitusrahastot. Yhteismäärä on unioni, ei lajien summa."
+      },
+      "limit": "Ajallinen yhteys ei osoita yksittäisen uudistuksen kausaalista vaikutusta."
+    },
+    {
+      "id": "state2025",
+      "year": 2025,
+      "title": "Valtion yhtiöomistus",
+      "observation": "Yhtiöomistusten arvo oli noin 38 mrd. euroa vuonna 2025; omaisuustuloja 1,94 mrd. euroa.",
+      "question": "Miten strateginen toimintakyky, tulot, pääomariski ja pitkäjänteiset investoinnit sovitetaan yhteen?",
+      "source": {
+        "title": "Valtioneuvosto: Valtion yhtiöomistusten arvo 2025",
+        "url": "https://valtioneuvosto.fi/en/-/value-of-state-holdings-reached-eur-38-billion-in-2025?languageId=fi_FI",
+        "limit": "Yhtiöomistukset, ei kaikki valtion omaisuus. Omaisuustuloissa myös pääomanpalautuksia; arvo ei ole kassavirta."
+      },
+      "limit": "Yhtiöomistukset, ei kaikki valtion omaisuus. Omaisuustuloissa myös pääomanpalautuksia; arvo ei ole kassavirta."
+    }
+  ],
+  "nordic": [
+    {
+      "country": "DK",
+      "year": 2010,
+      "values": {
+        "OWN": 66.6,
+        "OWN_L": 52.7,
+        "OWN_NL": 13.9,
+        "RENT": 33.4
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2011,
+      "values": {
+        "OWN": 68.7,
+        "OWN_L": 53.9,
+        "OWN_NL": 14.8,
+        "RENT": 31.3
+      },
+      "flags": {
+        "OWN": "b",
+        "OWN_L": "b",
+        "OWN_NL": "b",
+        "RENT": "b"
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2012,
+      "values": {
+        "OWN": 66,
+        "OWN_L": 53.1,
+        "OWN_NL": 12.8,
+        "RENT": 34
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2013,
+      "values": {
+        "OWN": 64.5,
+        "OWN_L": 50.7,
+        "OWN_NL": 13.8,
+        "RENT": 35.5
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2014,
+      "values": {
+        "OWN": 63.3,
+        "OWN_L": 49.5,
+        "OWN_NL": 13.8,
+        "RENT": 36.7
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2015,
+      "values": {
+        "OWN": 62.7,
+        "OWN_L": 48.6,
+        "OWN_NL": 14.1,
+        "RENT": 37.3
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2016,
+      "values": {
+        "OWN": 61.7,
+        "OWN_L": 47.4,
+        "OWN_NL": 14.3,
+        "RENT": 38.3
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2017,
+      "values": {
+        "OWN": 62.2,
+        "OWN_L": 47.8,
+        "OWN_NL": 14.4,
+        "RENT": 37.8
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2018,
+      "values": {
+        "OWN": 60.5,
+        "OWN_L": 46.5,
+        "OWN_NL": 14,
+        "RENT": 39.5
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2019,
+      "values": {
+        "OWN": 60.8,
+        "OWN_L": 46.8,
+        "OWN_NL": 14,
+        "RENT": 39.2
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2020,
+      "values": {
+        "OWN": 59.3,
+        "OWN_L": 45.2,
+        "OWN_NL": 14.1,
+        "RENT": 40.7
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2021,
+      "values": {
+        "OWN": 59.2,
+        "OWN_L": 46.4,
+        "OWN_NL": 12.8,
+        "RENT": 40.8
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2022,
+      "values": {
+        "OWN": 59.6,
+        "OWN_L": 47.4,
+        "OWN_NL": 12.2,
+        "RENT": 40.4
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2023,
+      "values": {
+        "OWN": 60,
+        "OWN_L": 47.2,
+        "OWN_NL": 12.8,
+        "RENT": 40
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2024,
+      "values": {
+        "OWN": 60.9,
+        "OWN_L": 48.4,
+        "OWN_NL": 12.5,
+        "RENT": 39.1
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2025,
+      "values": {
+        "OWN": 58.4,
+        "OWN_L": 45.5,
+        "OWN_NL": 12.8,
+        "RENT": 41.6
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2010,
+      "values": {
+        "OWN": 74.3,
+        "OWN_L": 42,
+        "OWN_NL": 32.3,
+        "RENT": 25.7
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2011,
+      "values": {
+        "OWN": 74.1,
+        "OWN_L": 41.9,
+        "OWN_NL": 32.2,
+        "RENT": 25.9
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2012,
+      "values": {
+        "OWN": 73.9,
+        "OWN_L": 42.2,
+        "OWN_NL": 31.7,
+        "RENT": 26.1
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2013,
+      "values": {
+        "OWN": 73.6,
+        "OWN_L": 42.6,
+        "OWN_NL": 31,
+        "RENT": 26.4
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2014,
+      "values": {
+        "OWN": 73.2,
+        "OWN_L": 43,
+        "OWN_NL": 30.1,
+        "RENT": 26.8
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2015,
+      "values": {
+        "OWN": 72.7,
+        "OWN_L": 42.4,
+        "OWN_NL": 30.3,
+        "RENT": 27.3
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2016,
+      "values": {
+        "OWN": 71.6,
+        "OWN_L": 42,
+        "OWN_NL": 29.5,
+        "RENT": 28.4
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2017,
+      "values": {
+        "OWN": 71.4,
+        "OWN_L": 42.3,
+        "OWN_NL": 29.1,
+        "RENT": 28.6
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2018,
+      "values": {
+        "OWN": 71.6,
+        "OWN_L": 42,
+        "OWN_NL": 29.7,
+        "RENT": 28.4
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2019,
+      "values": {
+        "OWN": 71.1,
+        "OWN_L": 41.5,
+        "OWN_NL": 29.5,
+        "RENT": 28.9
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2020,
+      "values": {
+        "OWN": 70.7,
+        "OWN_L": 40.6,
+        "OWN_NL": 30.1,
+        "RENT": 29.3
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2021,
+      "values": {
+        "OWN": 70.3,
+        "OWN_L": 40.2,
+        "OWN_NL": 30.1,
+        "RENT": 29.7
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2022,
+      "values": {
+        "OWN": 69.5,
+        "OWN_L": 39.2,
+        "OWN_NL": 30.3,
+        "RENT": 30.5
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2023,
+      "values": {
+        "OWN": 69.2,
+        "OWN_L": 39.4,
+        "OWN_NL": 29.8,
+        "RENT": 30.8
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2024,
+      "values": {
+        "OWN": 68.1,
+        "OWN_L": 38.2,
+        "OWN_NL": 29.9,
+        "RENT": 31.9
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2025,
+      "values": {
+        "OWN": 66.9,
+        "OWN_L": 36.8,
+        "OWN_NL": 30.1,
+        "RENT": 33.1
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2010,
+      "values": {
+        "OWN": 67.3,
+        "OWN_L": 64.4,
+        "OWN_NL": 2.9,
+        "RENT": 32.7
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2011,
+      "values": {
+        "OWN": 65.7,
+        "OWN_L": 61.9,
+        "OWN_NL": 3.8,
+        "RENT": 34.3
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2012,
+      "values": {
+        "OWN": 66.1,
+        "OWN_L": 57.5,
+        "OWN_NL": 8.7,
+        "RENT": 33.9
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2013,
+      "values": {
+        "OWN": 66.3,
+        "OWN_L": 58,
+        "OWN_NL": 8.2,
+        "RENT": 33.7
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2014,
+      "values": {
+        "OWN": 65.6,
+        "OWN_L": 57.7,
+        "OWN_NL": 7.9,
+        "RENT": 34.4
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2015,
+      "values": {
+        "OWN": 66.2,
+        "OWN_L": 59.1,
+        "OWN_NL": 7.1,
+        "RENT": 33.8
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2016,
+      "values": {
+        "OWN": 65.2,
+        "OWN_L": 54.8,
+        "OWN_NL": 10.4,
+        "RENT": 34.8
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2017,
+      "values": {
+        "OWN": 65.2,
+        "OWN_L": 52.2,
+        "OWN_NL": 13,
+        "RENT": 34.8
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2018,
+      "values": {
+        "OWN": 64.1,
+        "OWN_L": 51.7,
+        "OWN_NL": 12.3,
+        "RENT": 35.9
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2019,
+      "values": {
+        "OWN": 63.6,
+        "OWN_L": 51.4,
+        "OWN_NL": 12.2,
+        "RENT": 36.4
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2020,
+      "values": {
+        "OWN": 64.5,
+        "OWN_L": 52.1,
+        "OWN_NL": 12.3,
+        "RENT": 35.5
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2021,
+      "values": {
+        "OWN": 64.9,
+        "OWN_L": 51.8,
+        "OWN_NL": 13.2,
+        "RENT": 35.1
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2022,
+      "values": {
+        "OWN": 64.2,
+        "OWN_L": 50.4,
+        "OWN_NL": 13.8,
+        "RENT": 35.8
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2023,
+      "values": {
+        "OWN": 64.9,
+        "OWN_L": 50.1,
+        "OWN_NL": 14.8,
+        "RENT": 35.1
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2024,
+      "values": {
+        "OWN": 64.8,
+        "OWN_L": 49.6,
+        "OWN_NL": 15.2,
+        "RENT": 35.2
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2025,
+      "values": {
+        "OWN": 64.6,
+        "OWN_L": 48.8,
+        "OWN_NL": 15.8,
+        "RENT": 35.4
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2010,
+      "values": {
+        "OWN": 82.9,
+        "OWN_L": 61.1,
+        "OWN_NL": 21.7,
+        "RENT": 17.1
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2011,
+      "values": {
+        "OWN": 84,
+        "OWN_L": 63.1,
+        "OWN_NL": 20.9,
+        "RENT": 16
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2012,
+      "values": {
+        "OWN": 84.8,
+        "OWN_L": 64.9,
+        "OWN_NL": 19.9,
+        "RENT": 15.2
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2013,
+      "values": {
+        "OWN": 83.5,
+        "OWN_L": 64.9,
+        "OWN_NL": 18.5,
+        "RENT": 16.5
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2014,
+      "values": {
+        "OWN": 84.4,
+        "OWN_L": 65.6,
+        "OWN_NL": 18.8,
+        "RENT": 15.6
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2015,
+      "values": {
+        "OWN": 82.8,
+        "OWN_L": 61.7,
+        "OWN_NL": 21.2,
+        "RENT": 17.2
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2016,
+      "values": {
+        "OWN": 82.9,
+        "OWN_L": 62.2,
+        "OWN_NL": 20.7,
+        "RENT": 17.1
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2017,
+      "values": {
+        "OWN": 81.5,
+        "OWN_L": 60.5,
+        "OWN_NL": 21,
+        "RENT": 18.5
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2018,
+      "values": {
+        "OWN": 81.3,
+        "OWN_L": 60.1,
+        "OWN_NL": 21.2,
+        "RENT": 18.7
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2019,
+      "values": {
+        "OWN": 80.3,
+        "OWN_L": 60.5,
+        "OWN_NL": 19.8,
+        "RENT": 19.7
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2020,
+      "values": {
+        "OWN": 80.8,
+        "OWN_L": 61.5,
+        "OWN_NL": 19.3,
+        "RENT": 19.2
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2021,
+      "values": {
+        "OWN": 78.3,
+        "OWN_L": 60.8,
+        "OWN_NL": 17.6,
+        "RENT": 21.7
+      },
+      "flags": {
+        "OWN": "b",
+        "OWN_L": "b",
+        "OWN_NL": "b",
+        "RENT": "b"
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2022,
+      "values": {
+        "OWN": 79.4,
+        "OWN_L": 61.2,
+        "OWN_NL": 18.2,
+        "RENT": 20.6
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2023,
+      "values": {
+        "OWN": 79.2,
+        "OWN_L": 59.8,
+        "OWN_NL": 19.4,
+        "RENT": 20.8
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2024,
+      "values": {
+        "OWN": 78.8,
+        "OWN_L": 61.9,
+        "OWN_NL": 16.9,
+        "RENT": 21.2
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2025,
+      "values": {
+        "OWN": 80,
+        "OWN_L": 61.6,
+        "OWN_NL": 18.4,
+        "RENT": 20
+      },
+      "flags": {
+        "OWN": null,
+        "OWN_L": null,
+        "OWN_NL": null,
+        "RENT": null
+      }
+    }
+  ],
+  "countries": {
+    "FI": "Suomi",
+    "SE": "Ruotsi",
+    "DK": "Tanska",
+    "NO": "Norja"
+  },
+  "wealth": {
+    "year": 2023,
+    "median": 96000,
+    "mean": 228700,
+    "top10": 52,
+    "top5": 37,
+    "bottom50": 4,
+    "topGross": 45,
+    "topFinancial": 62,
+    "topReal": 38,
+    "gini": 70.7,
+    "houseShareGross": 45,
+    "realShareGross": 69,
+    "houseOwnerShare": 64,
+    "stockFundHousehold": 48,
+    "tenureMedians": [
+      {
+        "label": "Velaton omistusasunto",
+        "value": 253400
+      },
+      {
+        "label": "Asuntovelkaiset omistusasujat",
+        "value": 143200
+      },
+      {
+        "label": "Vuokra-asunto",
+        "value": 2800
+      }
+    ],
+    "source": "wealth",
+    "tenureSource": "housingWealth"
+  },
+  "tenure": [
+    {
+      "year": 2005,
+      "owner": 1555972,
+      "rent": 771599
+    },
+    {
+      "year": 2006,
+      "owner": 1598638,
+      "rent": 763400
+    },
+    {
+      "year": 2007,
+      "owner": 1617787,
+      "rent": 764333
+    },
+    {
+      "year": 2008,
+      "owner": 1638732,
+      "rent": 764199
+    },
+    {
+      "year": 2009,
+      "owner": 1653291,
+      "rent": 762899
+    },
+    {
+      "year": 2010,
+      "owner": 1661480,
+      "rent": 772103
+    },
+    {
+      "year": 2011,
+      "owner": 1673443,
+      "rent": 777026
+    },
+    {
+      "year": 2012,
+      "owner": 1683409,
+      "rent": 786083
+    },
+    {
+      "year": 2013,
+      "owner": 1696096,
+      "rent": 795843
+    },
+    {
+      "year": 2014,
+      "owner": 1698803,
+      "rent": 823694
+    },
+    {
+      "year": 2015,
+      "owner": 1698102,
+      "rent": 837882
+    },
+    {
+      "year": 2016,
+      "owner": 1701613,
+      "rent": 853650
+    },
+    {
+      "year": 2017,
+      "owner": 1706303,
+      "rent": 877543
+    },
+    {
+      "year": 2018,
+      "owner": 1707990,
+      "rent": 900080
+    },
+    {
+      "year": 2019,
+      "owner": 1710877,
+      "rent": 922561
+    },
+    {
+      "year": 2020,
+      "owner": 1724116,
+      "rent": 952953
+    },
+    {
+      "year": 2021,
+      "owner": 1724182,
+      "rent": 983956
+    },
+    {
+      "year": 2022,
+      "owner": 1730041,
+      "rent": 997746
+    },
+    {
+      "year": 2023,
+      "owner": 1744734,
+      "rent": 1019958
+    },
+    {
+      "year": 2024,
+      "owner": 1749270,
+      "rent": 1029882
+    },
+    {
+      "year": 2025,
+      "owner": 1742541,
+      "rent": 1041030
+    }
+  ],
+  "holdings": [
+    {
+      "year": 2013,
+      "count": 1353318
+    },
+    {
+      "year": 2014,
+      "count": 1395848
+    },
+    {
+      "year": 2015,
+      "count": 1454648
+    },
+    {
+      "year": 2016,
+      "count": 1493636
+    },
+    {
+      "year": 2017,
+      "count": 1529643
+    },
+    {
+      "year": 2018,
+      "count": 1561247
+    },
+    {
+      "year": 2019,
+      "count": 1612229
+    },
+    {
+      "year": 2020,
+      "count": 1720382
+    },
+    {
+      "year": 2021,
+      "count": 1867039
+    },
+    {
+      "year": 2022,
+      "count": 1907095
+    },
+    {
+      "year": 2023,
+      "count": 1960759
+    },
+    {
+      "year": 2024,
+      "count": 2043647
+    },
+    {
+      "year": 2025,
+      "count": 2138095
+    }
+  ],
+  "holdingsFacts": {
+    "year": 2025,
+    "share": 38,
+    "fund": 32,
+    "stock": 17,
+    "adultDepositMedian": 5000,
+    "adultCombinedMedian": 8000,
+    "educationHigh": 64,
+    "educationBasic": 20
+  },
+  "state": {
+    "year": 2025,
+    "value": 38,
+    "previousValue": 30,
+    "propertyIncome": 1.94,
+    "previousIncome": 1.45,
+    "companies": 73,
+    "commercial": 41,
+    "unit": "mrd. €",
+    "source": "state"
+  },
+  "coop": {
+    "year": 2026,
+    "membershipsApprox": 7000000,
+    "source": "coop"
+  },
+  "groups": {
+    "top": "Varakkain 10 % (kotitaloudet)",
+    "rest": "Muut 90 % (kotitaloudet)",
+    "public": "Julkinen omistaja",
+    "coop": "Osuuskunta / yhteisö",
+    "foreign": "Ulkomainen omistaja"
+  },
+  "scenarios": [
+    {
+      "id": "concentrated",
+      "title": "Keskittynyt yksityinen omistus",
+      "shares": {
+        "top": 65,
+        "rest": 10,
+        "public": 0,
+        "coop": 0,
+        "foreign": 25
+      },
+      "params": {
+        "asset": 100,
+        "debtShare": 40,
+        "interest": 3,
+        "loanYears": 15,
+        "revenue": 15,
+        "operating": 7,
+        "replacement": 2,
+        "distribution": 80,
+        "shock": 30,
+        "shockYears": 3,
+        "useBenefit": 3,
+        "access": 80
+      }
+    },
+    {
+      "id": "broad",
+      "title": "Laaja kotitalousomistus",
+      "shares": {
+        "top": 25,
+        "rest": 60,
+        "public": 0,
+        "coop": 0,
+        "foreign": 15
+      },
+      "params": {
+        "asset": 100,
+        "debtShare": 40,
+        "interest": 3,
+        "loanYears": 15,
+        "revenue": 15,
+        "operating": 7,
+        "replacement": 2,
+        "distribution": 80,
+        "shock": 30,
+        "shockYears": 3,
+        "useBenefit": 3,
+        "access": 80
+      }
+    },
+    {
+      "id": "cooperative",
+      "title": "Osuustoiminnallinen omistus",
+      "shares": {
+        "top": 5,
+        "rest": 15,
+        "public": 10,
+        "coop": 70,
+        "foreign": 0
+      },
+      "params": {
+        "asset": 100,
+        "debtShare": 40,
+        "interest": 3,
+        "loanYears": 15,
+        "revenue": 15,
+        "operating": 7,
+        "replacement": 2,
+        "distribution": 80,
+        "shock": 30,
+        "shockYears": 3,
+        "useBenefit": 3,
+        "access": 80
+      }
+    },
+    {
+      "id": "public",
+      "title": "Julkinen strateginen omistus",
+      "shares": {
+        "top": 10,
+        "rest": 10,
+        "public": 70,
+        "coop": 10,
+        "foreign": 0
+      },
+      "params": {
+        "asset": 100,
+        "debtShare": 40,
+        "interest": 3,
+        "loanYears": 15,
+        "revenue": 15,
+        "operating": 7,
+        "replacement": 2,
+        "distribution": 80,
+        "shock": 30,
+        "shockYears": 3,
+        "useBenefit": 3,
+        "access": 80
+      }
+    },
+    {
+      "id": "mixed",
+      "title": "Yhteinen tuotantopääoma",
+      "shares": {
+        "top": 15,
+        "rest": 25,
+        "public": 25,
+        "coop": 25,
+        "foreign": 10
+      },
+      "params": {
+        "asset": 100,
+        "debtShare": 40,
+        "interest": 3,
+        "loanYears": 15,
+        "revenue": 15,
+        "operating": 7,
+        "replacement": 2,
+        "distribution": 80,
+        "shock": 30,
+        "shockYears": 3,
+        "useBenefit": 3,
+        "access": 80
+      }
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "ansaintakyky-asuntoloukkuaineisto.js",
+      "sha256": "a63a424723f2003af0c212f1edf0e58e29d9dc7cf023ff2947b00c440ec23892"
+    },
+    {
+      "path": "data/uudistumistoimijat90.json",
+      "sha256": "a2a83ff8c0ff299f569d7ef091a22579588b27838a69fde99cbe2d84474331a3"
+    },
+    {
+      "path": "data/toimeentulo92.json",
+      "sha256": "27e88263ea852620009800ee27c217ad1e7c5884ad46ae0f2ba6e9c12a437efb"
+    }
+  ],
+  "limitations": [
+    "Historiallinen kartasto on valikoitu. Ei yhtenäistä 1850–2025 varallisuussarjaa eikä kausaaliarviota.",
+    "Nettovarallisuus = varat − velat. Varallisuusosuudet eivät ole pääomatulo-osuuksia. Henkilöt, kotitaloudet, asuntokunnat ja jäsenyydet ovat eri havaintoyksiköitä.",
+    "Pohjoismaiset asumisluvut ovat väestöosuuksia, Suomen asuntokuntaluvut erillinen otos. Puuttuvat arvot säilytetään.",
+    "Valtion omistusten arvo on kanta, omaisuustulot virta. Pääomanpalautus ei ole sama kuin osinko; ei tuottoprosenttia näiden suhdelukuna.",
+    "Laskuri on kuvitteellinen hanketalous milj. kiinteähintaista laskentayksikköä. Ei sijoitussuositus, Suomen ennuste tai toteutuneen hankkeen arvio.",
+    "Omistusosuudet määräävät mallin oman pääoman sijoituksen, jaetun kassavirran ja lisäpääomatarpeen; todellinen äänivalta, rajattu vastuu ja sopimukset voivat poiketa.",
+    "Osuuskunnan ja julkisen omistajan saama tulo ei ole suoraan kotitalouksien rahatulona. Ryhmien sisäistä jakaumaa, veroja tai omistuksen muutosta ei lasketa.",
+    "Lainakorko ja tasalyhennys, vuosittainen korvausmeno ja jakamatta jäävä kassavirta erotetaan. Ei verotusta, konkurssia, arvonmuutosta, loppuarvoa tai todellista kannattavuuslaskelmaa. Lisäpääoma on ehdollinen rahoitustarve, ei velvoite.",
+    "Käyttöhyöty on annettu erillinen arvio eikä kassavirtaa tai lisäarvoa, sitä ei lasketa yhteen rahatulon kanssa. Käynnistysjaksolla käyttöhyödyn oletetaan alenevan samassa suhteessa kuin hankkeen tulot."
+  ]
+}
