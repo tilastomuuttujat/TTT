@@ -1,387 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Suomen yhteiskunnan rakennemuutos 1850–2050</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suomi 1850–2050 · Miten ratkaisut muuttuivat rakenteiksi | TTT</title>
+<meta name="description" content="Suomen väestö ja ikärakenne 1850–2075 Tilastokeskuksen aineistoista, seitsemän historiallista jaksoa ja kaksitoista testattavaa teesiä lähteineen.">
+<meta property="og:title" content="Suomi 1850–2050 · Miten ratkaisut muuttuivat rakenteiksi">
+<meta property="og:description" content="Väestö, ikärakenne ja seitsemän jaksoa lähteineen. Jokainen luku on jäljitettävissä.">
+<meta property="og:image" content="/og-image.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="site-nav" id="site-nav">
-    <div class="nav-inner">
-      <a class="nav-brand" href="#intro">1850→2050</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Avaa valikko" aria-expanded="false">☰</button>
-      <ul class="nav-links" id="nav-links" role="menubar">
-        <li role="none"><a role="menuitem" href="#aikajana">Aikajana</a></li>
-        <li role="none"><a role="menuitem" href="#kaanne">Käännekohdat</a></li>
-        <li role="none"><a role="menuitem" href="#paradox">Paradoksi</a></li>
-        <li role="none"><a role="menuitem" href="#capabilities">Neljä kykyä</a></li>
-        <li role="none"><a role="menuitem" href="#ennuste">2050</a></li>
-      </ul>
+<a class="skip" href="#sisalto">Siirry sisältöön</a>
+<header class="top">
+ <nav aria-label="Päävalikko">
+  <a class="brand" href="../">TTT</a>
+  <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Valikko</button>
+  <ul id="nav-links">
+   <li><a href="#vaesto">Väestö</a></li>
+   <li><a href="#jaksot">Seitsemän jaksoa</a></li>
+   <li><a href="#teesit">Teesit</a></li>
+   <li><a href="#naytto">Näytön taso</a></li>
+   <li><a href="#lahteet">Lähteet</a></li>
+   <li><a href="../observatorio/synteesi82.html">Observatorio →</a></li>
+  </ul>
+ </nav>
+</header>
+
+<main id="sisalto">
+ <section class="hero">
+  <p class="kicker">Taakka · Totuus · Teko</p>
+  <h1>Suomi 1850–2050</h1>
+  <p class="subtitle">Miten aikansa ratkaisut muuttuivat pysyviksi rakenteiksi</p>
+  <p class="lead">Torpparivapautus, siirtoasutus, kuntapohjaiset palvelut ja ansiosidonnainen turva olivat aikansa vastauksia aikansa ongelmiin. Tämä sivu kokoaa, mitä niistä voidaan mitata, mitä vasta oletetaan ja mikä kumoaisi oletuksen.</p>
+  <div id="keyfigures" class="keyfigures" aria-live="polite"></div>
+  <p id="status" class="status" role="status">Ladataan aineistoja…</p>
+ </section>
+
+ <section id="vaesto" class="band">
+  <div class="wrap">
+   <p class="eyebrow">01 · Mitattu</p>
+   <h2>Väestö ja ikärakenne</h2>
+   <p id="pop-reading" class="reading"></p>
+   <figure class="chart">
+    <div class="chart-head">
+     <figcaption>Väkiluku 31.12. ja ikäryhmien osuudet. Yhtenäinen viiva on toteutunut, katkoviiva Tilastokeskuksen väestöennuste 2024.</figcaption>
+     <div class="legend" aria-hidden="true"><span class="lg pop">Väkiluku</span><span class="lg old">65 vuotta täyttäneet</span><span class="lg kid">Alle 15-vuotiaat</span></div>
     </div>
-  </nav>
+    <div id="chart" class="chart-body"></div>
+    <p id="readout" class="readout" aria-live="polite">Vie osoitin kuvaajan päälle tai käytä nuolinäppäimiä nähdäksesi vuoden luvut.</p>
+   </figure>
+   <details class="table-details"><summary>Näytä luvut taulukkona (joka viides vuosi)</summary><div class="tablewrap" id="pop-table"></div></details>
+   <p id="pop-notes" class="note"></p>
+  </div>
+ </section>
 
-  <header class="hero" id="intro">
-    <div class="hero-inner">
-      <p class="hero-eyebrow">Suomen yhteiskunta 200 vuotta</p>
-      <h1>Maatalousvaltiosta<br>tietoyhteiskuntaan<br>ja kohti kestävää tulevaisuutta</h1>
-      <p class="hero-lede">Kuusi sukupolvea. Yhdeksän peräkkäistä rakennemuutosta. Tämä aikajana esittää Suomen keskeisimmän yhteiskunnallisen kehityksen vuosina 1850–2050 selkeästi yhdessä näkymässä.</p>
-      <div class="hero-stats">
-        <div class="hero-stat"><span class="hero-stat-n">1,7 M</span><span class="hero-stat-l">asukasta 1850</span></div>
-        <div class="hero-stat"><span class="hero-stat-n">5,5 M</span><span class="hero-stat-l">asukasta 2050*</span></div>
-        <div class="hero-stat"><span class="hero-stat-n">7</span><span class="hero-stat-l">pääjaksoa</span></div>
-        <div class="hero-stat"><span class="hero-stat-n">4</span><span class="hero-stat-l">yhteiskunnan kykyä</span></div>
-      </div>
-      <p class="hero-note">* Tilastokeskuksen väestöennuste 2050, noin 5,4–5,6 M. Päivitetty joulukuu 2026.</p>
-    </div>
-  </header>
+ <section id="jaksot">
+  <div class="wrap">
+   <p class="eyebrow">02 · Tulkittu</p>
+   <h2>Seitsemän jaksoa</h2>
+   <p class="reading">Jaksojen rajat ovat tutkimuksellisia valintoja, eivät mitattuja murroskohtia. Jokaisen jakson väestöluvut tulevat yllä olevasta aineistosta, kuvaukset ja tapahtumat TTT:n tutkimussynteesistä (vaihe 82).</p>
+   <ol id="eras" class="eras"></ol>
+  </div>
+ </section>
 
-  <section class="section timeline-section" id="aikajana">
-    <div class="container">
-      <h2 class="section-title">Aikajana 1850–2050</h2>
-      <p class="section-lead">Seitsemän pääjaksoa muodostavat Suomen yhteiskunnallisen kehityksen vuosikymmenien yli. Klikkaa jaksoa nähdäksesi lisää.</p>
-      <div class="timeline" role="list">
-        <article class="timeline-item" role="listitem" data-era="1">
-          <div class="tl-mark"></div>
-          <div class="tl-card">
-            <div class="tl-head"><span class="tl-years">1850–1899</span><span class="tl-tag">I</span></div>
-            <h3>Maatalousyhteiskunnan murros ja teollistumisen kynnyksellä</h3>
-            <p>Suomi oli vielä maatalousvaltainen, mutta ensimmäiset teollisuuslaitokset, rautatie ja höyryvoima alkoivat muokata yhteiskuntaa.</p>
-            <ul class="tl-facts">
-              <li>Väkiluku noin 1,7 M (1850)</li>
-              <li>Maatalous työllisti yli 70 % väestöstä</li>
-              <li>Ensimmäinen rata: Helsinki–Hämeenlinna (1862)</li>
-              <li>Ruukkiteollisuus, höyrysahojen läpimurto</li>
-            </ul>
-            <p class="tl-source">Lähteet: Tilastokeskus, Suomen murrosvaiheet -atlas (repo).</p>
-          </div>
-        </article>
+ <section id="teesit" class="band">
+  <div class="wrap">
+   <p class="eyebrow">03 · Testattava</p>
+   <h2>Kaksitoista teesiä ja mikä ne kumoaisi</h2>
+   <p class="reading">Teesit ovat tutkimuksen työhypoteeseja, eivät todennettuja päätelmiä. Jokaisella on ehto, joka heikentäisi sitä, ja vähintään yksi kilpaileva selitys.</p>
+   <div class="filters" role="group" aria-label="Rajaa teesit kyvyn mukaan" id="ability-filter"></div>
+   <p id="thesis-count" class="count" role="status"></p>
+   <div id="theses" class="theses"></div>
+  </div>
+ </section>
 
-        <article class="timeline-item" role="listitem" data-era="2">
-          <div class="tl-mark"></div>
-          <div class="tl-card">
-            <div class="tl-head"><span class="tl-years">1900–1939</span><span class="tl-tag">II</span></div>
-            <h3>Itsenäistymisen ja kansallisen valtion synty</h3>
-            <p>Venäjän sortovaiheet, itsenäistyminen, sisällissota ja nuori tasavalta rakensivat oman valtion ja kansallisen identiteetin.</p>
-            <ul class="tl-facts">
-              <li>Itsenäisyys: 6.12.1917</li>
-              <li>Yleinen ja yhtäläinen äänioikeus (1906)</li>
-              <li>Sisällissota 1918</li>
-              <li>Väkiluku noin 3,7 M (1939)</li>
-            </ul>
-            <p class="tl-source">Lähteet: Tilastokeskus, Suomen murrosvaiheet -atlas (repo).</p>
-          </div>
-        </article>
+ <section id="naytto">
+  <div class="wrap">
+   <p class="eyebrow">04 · Rehellinen tilannekuva</p>
+   <h2>Kuinka vahvaa näyttö on?</h2>
+   <p id="evidence-reading" class="reading"></p>
+   <div id="evidence" class="evidence"></div>
+   <p class="note">Luokitus on TTT:n tutkimusrekisterin oma (vaiheet 78–81). Julkaisukuvaukset ja tarkistamattomat vanhat merkinnät on jätetty pois, koska ne eivät ole tutkimushavaintoja.</p>
+  </div>
+ </section>
 
-        <article class="timeline-item" role="listitem" data-era="3">
-          <div class="tl-mark"></div>
-          <div class="tl-card">
-            <div class="tl-head"><span class="tl-years">1940–1969</span><span class="tl-tag">III</span></div>
-            <h3>Jälleenrakennus ja sosiaalisten oikeuksien laajeneminen</h3>
-            <p>Sodan tuhojen jälkeen Suomi nousi kestävällä taloudella. Työväestön asema, koulutus ja terveydenhuolto paranivat nopeasti.</p>
-            <ul class="tl-facts">
-              <li>Väestö noin 4,0 M (1950)</li>
-              <li>Sosiaalivakuutusjärjestelmän laajeneminen</li>
-              <li>Peruskoulu 1970-luvulla</li>
-              <li>Teollisuuden tuotanto yli kaksinkertaistui 1950-luvulla</li>
-            </ul>
-            <p class="tl-source">Lähteet: Tilastokeskus, Suomen murrosvaiheet -atlas (repo).</p>
-          </div>
-        </article>
+ <section id="lahteet" class="band">
+  <div class="wrap">
+   <p class="eyebrow">05 · Jäljitettävä</p>
+   <h2>Lähteet ja menetelmä</h2>
+   <div class="cols">
+    <div><h3>Tilastoaineistot</h3><ul id="sources" class="sources"></ul></div>
+    <div><h3>Tutkimusaineistot</h3><ul id="research-sources" class="sources"></ul></div>
+   </div>
+   <h3>Rajaukset</h3>
+   <ul id="limits" class="limits"></ul>
+   <p class="downloads"><a href="data/vaesto.json" download>Lataa väestöaineisto (JSON)</a> <a href="../observatorio/data/synteesi82.json" download>Lataa tutkimussynteesi (JSON)</a></p>
+  </div>
+ </section>
+</main>
 
-        <article class="timeline-item" role="listitem" data-era="4">
-          <div class="tl-mark"></div>
-          <div class="tl-card">
-            <div class="tl-head"><span class="tl-years">1970–1999</span><span class="tl-tag">IV</span></div>
-            <h3>Hyvinvointivaltion kulta-aika ja sen uudelleenmäärittely</h3>
-            <p>Laaja julkinen sektori, koulutus ja terveydenhuolto luovat pohjan. Samanaikaisesti 1990-luvun lama koettelee taloutta.</p>
-            <ul class="tl-facts">
-              <li>Työllisyys noin 90 % (1989–1991)</li>
-              <li>1990-luvun lama: työttömyys nousi yli 15 %:iin</li>
-              <li>EU-jäsenyys 1995</li>
-              <li>Informaatioyhteiskunnan alkua</li>
-            </ul>
-            <p class="tl-source">Lähteet: Tilastokeskus, Suomen murrosvaiheet -atlas (repo).</p>
-          </div>
-        </article>
-
-        <article class="timeline-item" role="listitem" data-era="5">
-          <div class="tl-mark"></div>
-          <div class="tl-card">
-            <div class="tl-head"><span class="tl-years">2000–2024</span><span class="tl-tag">V</span></div>
-            <h3>Digitalisaation ja globaalistumisen valtakaudet</h3>
-            <p>Matkapuhelimet, internet ja sosiaalinen media muuttavat yhteiskuntaa, työtä ja viestintää perusteellisesti.</p>
-            <ul class="tl-facts">
-              <li>Nokia nousu ja lasku (1990-luvun lopulta 2010-luvulle)</li>
-              <li>Älypuhelinten yleistyminen</li>
-              <li>Digitaalisten palvelujen kasvu</li>
-              <li>Suomi Digitalisaation kärkimaa</li>
-            </ul>
-            <p class="tl-source">Lähteet: Tilastokeskus, Suomen murrosvaiheet -atlas (repo).</p>
-          </div>
-        </article>
-
-        <article class="timeline-item" role="listitem" data-era="6">
-          <div class="tl-mark"></div>
-          <div class="tl-card">
-            <div class="tl-head"><span class="tl-years">2025–2035</span><span class="tl-tag">VI</span></div>
-            <h3>Monikriisien aikakausi ja uudistusvelvoite</h3>
-            <p>Ilmastonmuutos, digitaalisuus, väestömuutos ja globaalit jännitteet vaativat uusia institutionaalisia ratkaisuja.</p>
-            <ul class="tl-facts">
-              <li>Väestö noin 5,4 M (Tilastokeskuksen ennuste 2035)</li>
-              <li>Ikärakenne syvenee: yli 65-vuotiaiden osuus noin 30 %</li>
-              <li>Ilmastotavoitteet: hiilineutraalisuus 2035</li>
-              <li>Sähköinen asiointi, tekoäly jokapäiväisessä elämässä</li>
-            </ul>
-            <p class="tl-source">*Vuosilukujen tarkkuus: 2035 on Tilastokeskuksen virallinen ennustevuosi. Lähteet: Tilastokeskus, Suomen murrosvaiheet -atlas (repo).</p>
-          </div>
-        </article>
-
-        <article class="timeline-item" role="listitem" data-era="7">
-          <div class="tl-mark"></div>
-          <div class="tl-card">
-            <div class="tl-head"><span class="tl-years">2035–2050</span><span class="tl-tag">VII</span></div>
-            <h3>Kestävän tulevaisuuden haasteet ja mahdollisuudet</h3>
-            <p>Vuoteen 2050 mennessä Suomi on muutosten keskellä: demografiset, teknologiset ja ekologiset muutokset vaativat uusia ratkaisuja.</p>
-            <ul class="tl-facts">
-              <li>Väkiluku noin 5,5 M (ennuste 2050)</li>
-              <li>Syntyvyys matala: syntyneiden määrä alle 40 000/vuosi (arvio)</li>
-              <li>Päästöt vähenevät: hiilineutraalisuus 2035, negatiivisuus 2050</li>
-              <li>Kestävä metsä- ja biotalous kasvattaa osuutta</li>
-            </ul>
-            <p class="tl-source">*2050-luvun arvot ovat Tilastokeskuksen ja hallituksen strategioiden perusteella tehtyjä projisointeja. Lähteet: Tilastokeskus, Suomen murrosvaiheet -atlas (repo).</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="chart-wrap">
-        <h3 class="chart-title">Väkiluvun kehitys 1850–2050</h3>
-        <p class="chart-caption">Tilastokeskuksen historian arviot ja ennusteet. 1850–1940: historialliset luvut. 1950–2035: Tilastokeskuksen viralliset luvut. 2040–2050: projisointi. Lähteet: Tilastokeskus, Suomen murrosvaiheet -atlas.</p>
-        <div class="chart" id="pop-chart" role="img" aria-label="Pylväsdiagrammi Suomen väkiluvusta vuosina 1850, 1900, 1950, 2000, 2025, 2035 ja 2050"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt-section" id="kaanne">
-    <div class="container">
-      <h2 class="section-title">Suomen tärkeimmät käännekohdat</h2>
-      <p class="section-lead">Nämä vaiheet muuttivat Suomen yhteiskunnan radikaalisti. Jokainen oli edeltäjänsä loppu ja seuraajansa alkupyörä.</p>
-      <div class="turns">
-        <div class="turn">
-          <div class="turn-year">1808–1812</div>
-          <div class="turn-body">
-            <h3>Suomen sota ja autonomian synty</h3>
-            <p>Suomi irtautui Ruotsista ja sai oman autonomisen hallinnon. Se loi institutionaalisen pohjan itsenäisyydelle.</p>
-          </div>
-        </div>
-        <div class="turn">
-          <div class="turn-year">1850–1880</div>
-          <div class="turn-body">
-            <h3>Teollistumisen kynnyksellä</h3>
-            <p>Höyryvoima, rautatie, metsäteollisuus ja kunnallishallinto alkoivat muuttaa maatalousyhteiskuntaa.</p>
-          </div>
-        </div>
-        <div class="turn">
-          <div class="turn-year">1917–1918</div>
-          <div class="turn-body">
-            <h3>Itsenäistymisen valtavuosi</h3>
-            <p>Ensimmäinen maailmansota horjutti imperiumia, ja Suomi sai oman valtion.</p>
-          </div>
-        </div>
-        <div class="turn">
-          <div class="turn-year">1940-luvun jälkeinen jälleenrakennus</div>
-          <div class="turn-body">
-            <h3>Sosiaalisten oikeuksien laajeneminen</h3>
-            <p>Sodan jälkeen Suomi rakensi koulutus-, terveys- ja sosiaaliturvajärjestelmää, joka loi hyvinvointiyhteiskunnan.</p>
-          </div>
-        </div>
-        <div class="turn">
-          <div class="turn-year">1995</div>
-          <div class="turn-body">
-            <h3>EU-jäsenyys ja globaalistuminen</h3>
-            <p>Suomen talous, sääntely ja yhteiskunta integroituivat Eurooppaan ja globaaleihin markkinoihin.</p>
-          </div>
-        </div>
-        <div class="turn">
-          <div class="turn-year">2030-luvulla</div>
-          <div class="turn-body">
-            <h3>Ilmasto- ja digitaalinen murros</h3>
-            <p>Hiilineutraalisuuden tavoite, tekoäly ja väestömuutos vaativat uusia institutionaalisia ratkaisuja.</p>
-          </div>
-        </div>
-      </div>
-      <p class="turns-source">Lähteet: Tilastokeskus, Suomen murrosvaiheet -atlas (repo), yleinen historiallinen tieto.</p>
-    </div>
-  </section>
-
-  <section class="section paradox-section" id="paradox">
-    <div class="container">
-      <h2 class="section-title">Osaoptimoinnin paradoksi</h2>
-      <p class="section-lead">Kun jokainen osa on mahdollisimman tehokas, kokonaisuus voi heiketä. Tämä ilmiö näkyy toistuvasti Suomen yhteiskunnassa.</p>
-      <div class="paradox-grid">
-        <div class="paradox-card">
-          <div class="paradox-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="4" y="14" width="12" height="12" rx="2" fill="#b56a34"/>
-              <rect x="18" y="14" width="12" height="12" rx="2" fill="#b56a34" opacity="0.7"/>
-              <rect x="32" y="14" width="12" height="12" rx="2" fill="#b56a34" opacity="0.4"/>
-            </svg>
-          </div>
-          <h3>Järjestelmän eriytyminen</h3>
-          <p>Kun koulutus, terveys ja sosiaalipalvelut optimoidaan erikseen, yhteistyö ja kokonaisvaltainen palveluketju heikkenevät.</p>
-        </div>
-        <div class="paradox-card">
-          <div class="paradox-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-              <circle cx="20" cy="20" r="14" fill="none" stroke="#1f4642" stroke-width="2"/>
-              <path d="M20 6 A14 14 0 0 1 34 20" fill="none" stroke="#b56a34" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Talouskasvun riippuvuus</h3>
-          <p>Teollisuus oli kilpailukykyistä, mutta kun globaalit markkinat muuttuivat, yksityiskohtainen osaaminen ei riittänyt. Esimerkiksi Nokia 2000-luvulla.</p>
-        </div>
-        <div class="paradox-card">
-          <div class="paradox-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="6" y="8" width="10" height="24" rx="2" fill="#3a6b64"/>
-              <rect x="18" y="16" width="10" height="16" rx="2" fill="#3a6b64" opacity="0.7"/>
-              <rect x="30" y="22" width="10" height="10" rx="2" fill="#3a6b64" opacity="0.4"/>
-            </svg>
-          </div>
-          <h3>Hierarkian tiivistyminen</h3>
-          <p>Kun organisaatiot kasvavat, ne usein tiivistyvät päätöksenteossa. Tämä voi nopeuttaa lyhyessä tähtäimessä, mutta tekee järjestelmästä herkän muutoksille.</p>
-        </div>
-        <div class="paradox-card">
-          <div class="paradox-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M20 4 L36 14 L36 30 L20 36 L4 30 L4 14 Z" fill="none" stroke="#e2dcce" stroke-width="2"/>
-              <path d="M20 4 L36 14 L20 20 L4 14 Z" fill="#f4f0e6" stroke="none"/>
-              <circle cx="20" cy="20" r="4" fill="#b56a34"/>
-            </svg>
-          </div>
-          <h3>Resilienssin kustannukset</h3>
-          <p>Kun järjestelmä on erittäin optimoitu, sen kyky sopeutua muutoksiin heikkenee. Kriisit paljastavat tämän.</p>
-        </div>
-      </div>
-      <div class="paradox-lesson">
-        <h3>Miten Suomi on selvinnyt?</h3>
-        <p>Suomi on säilyttänyt kyvyn uudistua juuri siksi, että se on pystynyt yhdistämään osien tehokkuutta kokonaisuuden järjestelmällisyyteen. Esimerkiksi koulutus-, terveys- ja sosiaaliturvajärjestelmien yhteistyö on usein kriisien kynnyksellä koetellut.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section capabilities-section" id="capabilities">
-    <div class="container">
-      <h2 class="section-title">Yhteiskunnan neljä kykyä</h2>
-      <p class="section-lead">Kestävällä yhteiskunnalla on neljä peruskykyä: suojaava, palauttava, uudistava ja rahoittava. Suomen historia on esimerkki kaikista neljästä.</p>
-      <div class="caps-grid">
-        <div class="cap-card">
-          <div class="cap-num">01</div>
-          <h3>Suojaava kyky</h3>
-          <p class="cap-en">Protective</p>
-          <p>Yhteiskunta kykenee suojelemaan heikkoja, järjestämään turvallisuutta ja vastaamaan kriiseihin.</p>
-          <ul class="cap-examples">
-            <li>Kansanterveysjärjestelmä</li>
-            <li>Kriisinhallinta ja pelastustoimi</li>
-            <li>Sosiaaliturva ja köyhyyden torjunta</li>
-            <li>Puolustus ja ulkosuhteet</li>
-          </ul>
-        </div>
-        <div class="cap-card">
-          <div class="cap-num">02</div>
-          <h3>Palauttava kyky</h3>
-          <p class="cap-en">Restorative</p>
-          <p>Kun järjestelmä hajoaa, se pystyy palauttamaan toimintakyvyn ja oppimaan kriiseistä.</p>
-          <ul class="cap-examples">
-            <li>Jälleenrakennus 1940-luvulta</li>
-            <li>1990-luvun lama ja talouden palautuminen</li>
-            <li>Koulutusjärjestelmän sopeutuvuus</li>
-            <li>Luonnonvarojen kestävän käytön kehitys</li>
-          </ul>
-        </div>
-        <div class="cap-card">
-          <div class="cap-num">03</div>
-          <h3>Uudistava kyky</h3>
-          <p class="cap-en">Innovative / Adaptive</p>
-          <p>Uudet olosuhteet vaativat uusia ratkaisuja. Suomi on pystynyt tekniikasta yhteiskuntapolitiikkaan.</p>
-          <ul class="cap-examples">
-            <li>Digitalisaation nopea omaksuminen</li>
-            <li>Metsä- ja biotalouden kehitys</li>
-            <li>Uusiutuvan energian investoinnit</li>
-            <li>Koulutusjärjestelmän uudistukset</li>
-          </ul>
-        </div>
-        <div class="cap-card">
-          <div class="cap-num">04</div>
-          <h3>Rahoittava kyky</h3>
-          <p class="cap-en">Financing / Resource Mobilizing</p>
-          <p>Yhteiskunta kykenee keräämään resursseja ja ohjaamaan niitä kestävään kehitykseen pitkällä aikavälillä.</p>
-          <ul class="cap-examples">
-            <li>Julkinen talous ja verotusjärjestelmä</li>
-            <li>Eläke- ja sosiaaliturvajärjestelmien kestävyys</li>
-            <li>Julkiset investoinnit infraan</li>
-            <li>Pääomamarkkinoiden ja teknologiarakenteen ylläpito</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section future-section" id="ennuste">
-    <div class="container">
-      <h2 class="section-title">Suomen tulevaisuus 2050: kolme skenaariota</h2>
-      <p class="section-lead">Vuoteen 2050 mennessä Suomi on kohdannut useita merkittäviä haasteita. Alla kolme mahdollista tulevaisuuden polkua.</p>
-      <div class="scenarios">
-        <div class="scenario scenario-optimistic">
-          <div class="scenario-badge">Skenaario A</div>
-          <h3>Kestävän kehityksen menestys</h3>
-          <p>Ilmastotavoitteet saavutetaan ajoissa. Tekoäly ja digitalisaatio tekevät työstä ihmiskeskeistä. Väestörakenteen muutos hallitain uusilla kotouttamispolitiikoilla.</p>
-          <ul>
-            <li>Hiilineutraalisuus toteutuu vuoteen 2035 mennessä</li>
-            <li>Eläkejärjestelmä pysyy kannattavana</li>
-            <li>Luonnonvarojen kestävän käytön malli globaalina esimerkkinä</li>
-          </ul>
-        </div>
-        <div class="scenario scenario-base">
-          <div class="scenario-badge">Skenaario B</div>
-          <h3>Rakenteellinen sopeutuminen</h3>
-          <p>Muutokset tapahtuvat, mutta hitaammin ja kustannuksella. Järjestelmät sopeutuvat ajan myötä, mutta jännitteet kasvavat.</p>
-          <ul>
-            <li>Osa-alueiden kestävää kehitystä, osa jäljessä</li>
-            <li>Sosiaaliturvajärjestelmän paineet kasvavat</li>
-            <li>Uusiutuva energia korvaa fossiilit, mutta hitaammin</li>
-          </ul>
-        </div>
-        <div class="scenario scenario-caution">
-          <div class="scenario-badge">Skenaario C</div>
-          <h3>Kriisien kumuloituminen</h3>
-          <p>Ilmastonmuutos, taloudelliset shokit ja väestömuutos koettelevat järjestelmiä samanaikaisesti.</p>
-          <ul>
-            <li>Osa-alueiden heikkeneminen vaatii valtiollisia toimenpiteitä</li>
-            <li>Eriyttyminen alueiden ja väestöryhmien välillä kasvaa</li>
-            <li>Uudistusvelvoite nousee painopisteeksi</li>
-          </ul>
-        </div>
-      </div>
-      <p class="scenarios-source">* Skenaariot perustuvat Tilastokeskuksen ennusteisiin, Suomen hallituksen strategioihin ja yleiseen historialliseen tietoon. Ne ovat arvioita, eivät tulevaisuuden ennusteita. Lähteet: Tilastokeskus, Suomen murrosvaiheet -atlas (repo).</p>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div>
-          <p class="footer-title">Suomen yhteiskunnan rakennemuutos 1850–2050</p>
-          <p class="footer-sub">Tietopohja: Suomen murrosvaiheet -atlas (repo), Tilastokeskus, yleinen historiallinen tieto.</p>
-        </div>
-        <div class="footer-right">
-          <p>Päivitetty: joulukuu 2026</p>
-          <p>Tämä sovellus on täysin itsenäinen. Ei ulkoisia riippuvuuksia.</p>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
+<footer class="foot"><div class="wrap"><p>TTT · Taakka – Totuus – Teko. Väestöaineisto päivitetään komennolla <code>node suomi-1850-2050/tools/build-vaesto.cjs</code>. Sivun luvut lasketaan selaimessa julkaistuista JSON-tiedostoista.</p></div></footer>
+<noscript><p class="wrap">Sivu tarvitsee JavaScriptin lukujen laskemiseen. Aineistot ovat ladattavissa suoraan: <a href="data/vaesto.json">vaesto.json</a>.</p></noscript>
+<script src="suomi-malli.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>

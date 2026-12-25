@@ -1,0 +1,1573 @@
+{
+ "schema": "ttt-suomi-1850-2050-vaesto/1",
+ "generated": "2026-12-25",
+ "sources": [
+  {
+   "id": "11rb",
+   "title": "Väkiluku ja väestömäärän muutos sukupuolen mukaan, 1750–2025",
+   "publisher": "Tilastokeskus",
+   "url": "https://pxdata.stat.fi/PXWeb/pxweb/fi/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px",
+   "use": "Väkiluku 31.12. vuosina 1850–2025"
+  },
+  {
+   "id": "11rc",
+   "title": "Väestö iän (5-v.) ja sukupuolen mukaan, 1865–2025",
+   "publisher": "Tilastokeskus",
+   "url": "https://pxdata.stat.fi/PXWeb/pxweb/fi/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rc.px",
+   "use": "Ikäryhmien osuudet vuodesta 1865"
+  },
+  {
+   "id": "128t",
+   "title": "Väestö iän ja sukupuolen mukaan eri vuosien väestöennusteissa, koko maa (ennuste 2024)",
+   "publisher": "Tilastokeskus",
+   "url": "https://pxdata.stat.fi/PXWeb/pxweb/fi/StatFin/StatFin__vaenn/statfin_vaenn_pxt_128t.px",
+   "use": "Väestöennuste 2024, vuodet 2026–2075"
+  }
+ ],
+ "notes": [
+  "Ennen vuotta 1865 ikärakennetta ei ole tässä aineistossa; osuudet puuttuvat eikä niitä ole arvioitu.",
+  "Väestöennuste 2024 on laskelma, joka olettaa viime vuosien syntyvyyden, kuolevuuden ja muuttoliikkeen jatkuvan. Se ei ole tavoite eikä ennustus politiikan vaikutuksista. Tilastokeskuksen mukaan väkiluvun kasvu ennusteessa perustuu nykyisen tasoiseen nettomaahanmuuttoon.",
+  "Ennusteen lähtövuosi poikkeaa toteutuneesta: ennuste 2024 arvioi vuoden 2025 väkiluvuksi 5 670 224, toteutunut oli 5 652 881."
+ ],
+ "observed": [
+  {
+   "year": 1850,
+   "population": 1636900
+  },
+  {
+   "year": 1851,
+   "population": 1657600
+  },
+  {
+   "year": 1852,
+   "population": 1662800
+  },
+  {
+   "year": 1853,
+   "population": 1669200
+  },
+  {
+   "year": 1854,
+   "population": 1685500
+  },
+  {
+   "year": 1855,
+   "population": 1688700
+  },
+  {
+   "year": 1856,
+   "population": 1693300
+  },
+  {
+   "year": 1857,
+   "population": 1694400
+  },
+  {
+   "year": 1858,
+   "population": 1706800
+  },
+  {
+   "year": 1859,
+   "population": 1726000
+  },
+  {
+   "year": 1860,
+   "population": 1746700
+  },
+  {
+   "year": 1861,
+   "population": 1770600
+  },
+  {
+   "year": 1862,
+   "population": 1786200
+  },
+  {
+   "year": 1863,
+   "population": 1797400
+  },
+  {
+   "year": 1864,
+   "population": 1827000
+  },
+  {
+   "year": 1865,
+   "population": 1843200,
+   "age0_14": 34.97,
+   "age15_64": 60.45,
+   "age65plus": 4.58
+  },
+  {
+   "year": 1866,
+   "population": 1837500,
+   "age0_14": 34.76,
+   "age15_64": 60.77,
+   "age65plus": 4.47
+  },
+  {
+   "year": 1867,
+   "population": 1824200,
+   "age0_14": 34.55,
+   "age15_64": 61.09,
+   "age65plus": 4.36
+  },
+  {
+   "year": 1868,
+   "population": 1727500,
+   "age0_14": 34.33,
+   "age15_64": 61.42,
+   "age65plus": 4.26
+  },
+  {
+   "year": 1869,
+   "population": 1739600,
+   "age0_14": 34.1,
+   "age15_64": 61.75,
+   "age65plus": 4.15
+  },
+  {
+   "year": 1870,
+   "population": 1768800,
+   "age0_14": 33.88,
+   "age15_64": 62.08,
+   "age65plus": 4.04
+  },
+  {
+   "year": 1871,
+   "population": 1803800,
+   "age0_14": 34.01,
+   "age15_64": 61.98,
+   "age65plus": 4.01
+  },
+  {
+   "year": 1872,
+   "population": 1834600,
+   "age0_14": 34.13,
+   "age15_64": 61.88,
+   "age65plus": 3.99
+  },
+  {
+   "year": 1873,
+   "population": 1860000,
+   "age0_14": 34.24,
+   "age15_64": 61.78,
+   "age65plus": 3.97
+  },
+  {
+   "year": 1874,
+   "population": 1886100,
+   "age0_14": 34.36,
+   "age15_64": 61.69,
+   "age65plus": 3.95
+  },
+  {
+   "year": 1875,
+   "population": 1912600,
+   "age0_14": 34.47,
+   "age15_64": 61.6,
+   "age65plus": 3.94
+  },
+  {
+   "year": 1876,
+   "population": 1942700,
+   "age0_14": 34.49,
+   "age15_64": 61.55,
+   "age65plus": 3.95
+  },
+  {
+   "year": 1877,
+   "population": 1971400,
+   "age0_14": 34.51,
+   "age15_64": 61.51,
+   "age65plus": 3.97
+  },
+  {
+   "year": 1878,
+   "population": 1994600,
+   "age0_14": 34.41,
+   "age15_64": 61.6,
+   "age65plus": 3.98
+  },
+  {
+   "year": 1879,
+   "population": 2032700,
+   "age0_14": 34.43,
+   "age15_64": 61.52,
+   "age65plus": 4.05
+  },
+  {
+   "year": 1880,
+   "population": 2060800,
+   "age0_14": 34.61,
+   "age15_64": 61.28,
+   "age65plus": 4.11
+  },
+  {
+   "year": 1881,
+   "population": 2082600,
+   "age0_14": 34.79,
+   "age15_64": 61.02,
+   "age65plus": 4.18
+  },
+  {
+   "year": 1882,
+   "population": 2113300,
+   "age0_14": 35.18,
+   "age15_64": 60.51,
+   "age65plus": 4.31
+  },
+  {
+   "year": 1883,
+   "population": 2146400,
+   "age0_14": 35.87,
+   "age15_64": 59.72,
+   "age65plus": 4.41
+  },
+  {
+   "year": 1884,
+   "population": 2180500,
+   "age0_14": 35.96,
+   "age15_64": 59.57,
+   "age65plus": 4.46
+  },
+  {
+   "year": 1885,
+   "population": 2208500,
+   "age0_14": 35.75,
+   "age15_64": 59.7,
+   "age65plus": 4.54
+  },
+  {
+   "year": 1886,
+   "population": 2238600,
+   "age0_14": 35.63,
+   "age15_64": 59.72,
+   "age65plus": 4.65
+  },
+  {
+   "year": 1887,
+   "population": 2278100,
+   "age0_14": 35.83,
+   "age15_64": 59.47,
+   "age65plus": 4.7
+  },
+  {
+   "year": 1888,
+   "population": 2314200,
+   "age0_14": 35.96,
+   "age15_64": 59.26,
+   "age65plus": 4.78
+  },
+  {
+   "year": 1889,
+   "population": 2347700,
+   "age0_14": 35.87,
+   "age15_64": 59.28,
+   "age65plus": 4.86
+  },
+  {
+   "year": 1890,
+   "population": 2380100,
+   "age0_14": 35.77,
+   "age15_64": 59.26,
+   "age65plus": 4.96
+  },
+  {
+   "year": 1891,
+   "population": 2408300,
+   "age0_14": 35.69,
+   "age15_64": 59.31,
+   "age65plus": 5
+  },
+  {
+   "year": 1892,
+   "population": 2422500,
+   "age0_14": 35.64,
+   "age15_64": 59.32,
+   "age65plus": 5.04
+  },
+  {
+   "year": 1893,
+   "population": 2436700,
+   "age0_14": 35.61,
+   "age15_64": 59.3,
+   "age65plus": 5.09
+  },
+  {
+   "year": 1894,
+   "population": 2465700,
+   "age0_14": 35.5,
+   "age15_64": 59.39,
+   "age65plus": 5.11
+  },
+  {
+   "year": 1895,
+   "population": 2499900,
+   "age0_14": 35.39,
+   "age15_64": 59.45,
+   "age65plus": 5.16
+  },
+  {
+   "year": 1896,
+   "population": 2530900,
+   "age0_14": 35.31,
+   "age15_64": 59.5,
+   "age65plus": 5.19
+  },
+  {
+   "year": 1897,
+   "population": 2567500,
+   "age0_14": 35.21,
+   "age15_64": 59.58,
+   "age65plus": 5.21
+  },
+  {
+   "year": 1898,
+   "population": 2610300,
+   "age0_14": 35.1,
+   "age15_64": 59.66,
+   "age65plus": 5.24
+  },
+  {
+   "year": 1899,
+   "population": 2635300,
+   "age0_14": 35.09,
+   "age15_64": 59.61,
+   "age65plus": 5.29
+  },
+  {
+   "year": 1900,
+   "population": 2655900,
+   "age0_14": 35.05,
+   "age15_64": 59.61,
+   "age65plus": 5.34
+  },
+  {
+   "year": 1901,
+   "population": 2678500,
+   "age0_14": 34.94,
+   "age15_64": 59.73,
+   "age65plus": 5.33
+  },
+  {
+   "year": 1902,
+   "population": 2693900,
+   "age0_14": 34.94,
+   "age15_64": 59.71,
+   "age65plus": 5.36
+  },
+  {
+   "year": 1903,
+   "population": 2717100,
+   "age0_14": 34.86,
+   "age15_64": 59.73,
+   "age65plus": 5.4
+  },
+  {
+   "year": 1904,
+   "population": 2751900,
+   "age0_14": 34.99,
+   "age15_64": 59.58,
+   "age65plus": 5.44
+  },
+  {
+   "year": 1905,
+   "population": 2773000,
+   "age0_14": 35.09,
+   "age15_64": 59.41,
+   "age65plus": 5.5
+  },
+  {
+   "year": 1906,
+   "population": 2803700,
+   "age0_14": 35.13,
+   "age15_64": 59.31,
+   "age65plus": 5.56
+  },
+  {
+   "year": 1907,
+   "population": 2838700,
+   "age0_14": 35.29,
+   "age15_64": 59.1,
+   "age65plus": 5.61
+  },
+  {
+   "year": 1908,
+   "population": 2883000,
+   "age0_14": 35.35,
+   "age15_64": 59.02,
+   "age65plus": 5.63
+  },
+  {
+   "year": 1909,
+   "population": 2914800,
+   "age0_14": 35.61,
+   "age15_64": 58.72,
+   "age65plus": 5.67
+  },
+  {
+   "year": 1910,
+   "population": 2943400,
+   "age0_14": 35.65,
+   "age15_64": 58.59,
+   "age65plus": 5.76
+  },
+  {
+   "year": 1911,
+   "population": 2980000,
+   "age0_14": 35.65,
+   "age15_64": 58.58,
+   "age65plus": 5.76
+  },
+  {
+   "year": 1912,
+   "population": 3015500,
+   "age0_14": 35.69,
+   "age15_64": 58.56,
+   "age65plus": 5.75
+  },
+  {
+   "year": 1913,
+   "population": 3035800,
+   "age0_14": 35.61,
+   "age15_64": 58.6,
+   "age65plus": 5.79
+  },
+  {
+   "year": 1914,
+   "population": 3069500,
+   "age0_14": 35.42,
+   "age15_64": 58.75,
+   "age65plus": 5.83
+  },
+  {
+   "year": 1915,
+   "population": 3096300,
+   "age0_14": 35.2,
+   "age15_64": 58.98,
+   "age65plus": 5.83
+  },
+  {
+   "year": 1916,
+   "population": 3114200,
+   "age0_14": 34.85,
+   "age15_64": 59.27,
+   "age65plus": 5.88
+  },
+  {
+   "year": 1917,
+   "population": 3134300,
+   "age0_14": 34.51,
+   "age15_64": 59.65,
+   "age65plus": 5.84
+  },
+  {
+   "year": 1918,
+   "population": 3115300,
+   "age0_14": 34.49,
+   "age15_64": 59.65,
+   "age65plus": 5.86
+  },
+  {
+   "year": 1919,
+   "population": 3118000,
+   "age0_14": 33.67,
+   "age15_64": 60.41,
+   "age65plus": 5.92
+  },
+  {
+   "year": 1920,
+   "population": 3147600,
+   "age0_14": 33.39,
+   "age15_64": 60.63,
+   "age65plus": 5.98
+  },
+  {
+   "year": 1921,
+   "population": 3193200,
+   "age0_14": 32.94,
+   "age15_64": 61.08,
+   "age65plus": 5.98
+  },
+  {
+   "year": 1922,
+   "population": 3227800,
+   "age0_14": 32.45,
+   "age15_64": 61.61,
+   "age65plus": 5.94
+  },
+  {
+   "year": 1923,
+   "population": 3258600,
+   "age0_14": 32.07,
+   "age15_64": 61.95,
+   "age65plus": 5.97
+  },
+  {
+   "year": 1924,
+   "population": 3286200,
+   "age0_14": 31.53,
+   "age15_64": 62.5,
+   "age65plus": 5.98
+  },
+  {
+   "year": 1925,
+   "population": 3322100,
+   "age0_14": 31.06,
+   "age15_64": 62.91,
+   "age65plus": 6.03
+  },
+  {
+   "year": 1926,
+   "population": 3355200,
+   "age0_14": 30.62,
+   "age15_64": 63.28,
+   "age65plus": 6.1
+  },
+  {
+   "year": 1927,
+   "population": 3380600,
+   "age0_14": 30.16,
+   "age15_64": 63.72,
+   "age65plus": 6.12
+  },
+  {
+   "year": 1928,
+   "population": 3412100,
+   "age0_14": 29.87,
+   "age15_64": 63.96,
+   "age65plus": 6.17
+  },
+  {
+   "year": 1929,
+   "population": 3435300,
+   "age0_14": 29.58,
+   "age15_64": 64.18,
+   "age65plus": 6.24
+  },
+  {
+   "year": 1930,
+   "population": 3462700,
+   "age0_14": 29.41,
+   "age15_64": 64.32,
+   "age65plus": 6.27
+  },
+  {
+   "year": 1931,
+   "population": 3489600,
+   "age0_14": 29.25,
+   "age15_64": 64.61,
+   "age65plus": 6.14
+  },
+  {
+   "year": 1932,
+   "population": 3516000,
+   "age0_14": 28.98,
+   "age15_64": 64.97,
+   "age65plus": 6.06
+  },
+  {
+   "year": 1933,
+   "population": 3536600,
+   "age0_14": 28.63,
+   "age15_64": 65.48,
+   "age65plus": 5.89
+  },
+  {
+   "year": 1934,
+   "population": 3561600,
+   "age0_14": 28.63,
+   "age15_64": 65.43,
+   "age65plus": 5.94
+  },
+  {
+   "year": 1935,
+   "population": 3589600,
+   "age0_14": 28.17,
+   "age15_64": 65.78,
+   "age65plus": 6.04
+  },
+  {
+   "year": 1936,
+   "population": 3612400,
+   "age0_14": 27.79,
+   "age15_64": 66.11,
+   "age65plus": 6.1
+  },
+  {
+   "year": 1937,
+   "population": 3640200,
+   "age0_14": 27.53,
+   "age15_64": 66.32,
+   "age65plus": 6.15
+  },
+  {
+   "year": 1938,
+   "population": 3672100,
+   "age0_14": 27.28,
+   "age15_64": 66.5,
+   "age65plus": 6.21
+  },
+  {
+   "year": 1939,
+   "population": 3699700,
+   "age0_14": 27.19,
+   "age15_64": 66.51,
+   "age65plus": 6.3
+  },
+  {
+   "year": 1940,
+   "population": 3695617,
+   "age0_14": 26.94,
+   "age15_64": 66.68,
+   "age65plus": 6.38
+  },
+  {
+   "year": 1941,
+   "population": 3707815,
+   "age0_14": 27.27,
+   "age15_64": 66.28,
+   "age65plus": 6.45
+  },
+  {
+   "year": 1942,
+   "population": 3708801,
+   "age0_14": 26.97,
+   "age15_64": 66.47,
+   "age65plus": 6.56
+  },
+  {
+   "year": 1943,
+   "population": 3732532,
+   "age0_14": 26.87,
+   "age15_64": 66.51,
+   "age65plus": 6.63
+  },
+  {
+   "year": 1944,
+   "population": 3737096,
+   "age0_14": 26.92,
+   "age15_64": 66.36,
+   "age65plus": 6.72
+  },
+  {
+   "year": 1945,
+   "population": 3778890,
+   "age0_14": 27.13,
+   "age15_64": 66.12,
+   "age65plus": 6.75
+  },
+  {
+   "year": 1946,
+   "population": 3833072,
+   "age0_14": 27.65,
+   "age15_64": 65.6,
+   "age65plus": 6.75
+  },
+  {
+   "year": 1947,
+   "population": 3885284,
+   "age0_14": 28.25,
+   "age15_64": 65.01,
+   "age65plus": 6.74
+  },
+  {
+   "year": 1948,
+   "population": 3937840,
+   "age0_14": 28.93,
+   "age15_64": 64.33,
+   "age65plus": 6.74
+  },
+  {
+   "year": 1949,
+   "population": 3987996,
+   "age0_14": 29.51,
+   "age15_64": 63.81,
+   "age65plus": 6.68
+  },
+  {
+   "year": 1950,
+   "population": 4029803,
+   "age0_14": 30,
+   "age15_64": 63.39,
+   "age65plus": 6.62
+  },
+  {
+   "year": 1951,
+   "population": 4064727,
+   "age0_14": 30.26,
+   "age15_64": 63.04,
+   "age65plus": 6.69
+  },
+  {
+   "year": 1952,
+   "population": 4116228,
+   "age0_14": 30.47,
+   "age15_64": 62.76,
+   "age65plus": 6.77
+  },
+  {
+   "year": 1953,
+   "population": 4162609,
+   "age0_14": 30.54,
+   "age15_64": 62.63,
+   "age65plus": 6.83
+  },
+  {
+   "year": 1954,
+   "population": 4211191,
+   "age0_14": 30.55,
+   "age15_64": 62.56,
+   "age65plus": 6.88
+  },
+  {
+   "year": 1955,
+   "population": 4258571,
+   "age0_14": 30.83,
+   "age15_64": 62.26,
+   "age65plus": 6.92
+  },
+  {
+   "year": 1956,
+   "population": 4304832,
+   "age0_14": 30.56,
+   "age15_64": 62.43,
+   "age65plus": 7.01
+  },
+  {
+   "year": 1957,
+   "population": 4343190,
+   "age0_14": 30.86,
+   "age15_64": 62.07,
+   "age65plus": 7.07
+  },
+  {
+   "year": 1958,
+   "population": 4376314,
+   "age0_14": 30.79,
+   "age15_64": 62.08,
+   "age65plus": 7.13
+  },
+  {
+   "year": 1959,
+   "population": 4413046,
+   "age0_14": 30.67,
+   "age15_64": 62.1,
+   "age65plus": 7.23
+  },
+  {
+   "year": 1960,
+   "population": 4446222,
+   "age0_14": 30.14,
+   "age15_64": 62.49,
+   "age65plus": 7.37
+  },
+  {
+   "year": 1961,
+   "population": 4475787,
+   "age0_14": 29.42,
+   "age15_64": 63.09,
+   "age65plus": 7.49
+  },
+  {
+   "year": 1962,
+   "population": 4507098,
+   "age0_14": 28.72,
+   "age15_64": 63.72,
+   "age65plus": 7.56
+  },
+  {
+   "year": 1963,
+   "population": 4539519,
+   "age0_14": 28.03,
+   "age15_64": 64.23,
+   "age65plus": 7.74
+  },
+  {
+   "year": 1964,
+   "population": 4557567,
+   "age0_14": 27.43,
+   "age15_64": 64.63,
+   "age65plus": 7.94
+  },
+  {
+   "year": 1965,
+   "population": 4569896,
+   "age0_14": 26.87,
+   "age15_64": 65.01,
+   "age65plus": 8.12
+  },
+  {
+   "year": 1966,
+   "population": 4591842,
+   "age0_14": 26.42,
+   "age15_64": 65.28,
+   "age65plus": 8.3
+  },
+  {
+   "year": 1967,
+   "population": 4619645,
+   "age0_14": 25.9,
+   "age15_64": 65.62,
+   "age65plus": 8.48
+  },
+  {
+   "year": 1968,
+   "population": 4633292,
+   "age0_14": 25.44,
+   "age15_64": 65.89,
+   "age65plus": 8.67
+  },
+  {
+   "year": 1969,
+   "population": 4614277,
+   "age0_14": 24.91,
+   "age15_64": 66.08,
+   "age65plus": 9
+  },
+  {
+   "year": 1970,
+   "population": 4598336,
+   "age0_14": 24.33,
+   "age15_64": 66.38,
+   "age65plus": 9.3
+  },
+  {
+   "year": 1971,
+   "population": 4625912,
+   "age0_14": 23.69,
+   "age15_64": 66.76,
+   "age65plus": 9.55
+  },
+  {
+   "year": 1972,
+   "population": 4653401,
+   "age0_14": 23.12,
+   "age15_64": 67.04,
+   "age65plus": 9.85
+  },
+  {
+   "year": 1973,
+   "population": 4678761,
+   "age0_14": 22.62,
+   "age15_64": 67.24,
+   "age65plus": 10.14
+  },
+  {
+   "year": 1974,
+   "population": 4702387,
+   "age0_14": 22.19,
+   "age15_64": 67.35,
+   "age65plus": 10.46
+  },
+  {
+   "year": 1975,
+   "population": 4720492,
+   "age0_14": 21.83,
+   "age15_64": 67.4,
+   "age65plus": 10.77
+  },
+  {
+   "year": 1976,
+   "population": 4730836,
+   "age0_14": 21.5,
+   "age15_64": 67.42,
+   "age65plus": 11.08
+  },
+  {
+   "year": 1977,
+   "population": 4746967,
+   "age0_14": 21.18,
+   "age15_64": 67.42,
+   "age65plus": 11.4
+  },
+  {
+   "year": 1978,
+   "population": 4758088,
+   "age0_14": 20.8,
+   "age15_64": 67.55,
+   "age65plus": 11.65
+  },
+  {
+   "year": 1979,
+   "population": 4771292,
+   "age0_14": 20.46,
+   "age15_64": 67.65,
+   "age65plus": 11.9
+  },
+  {
+   "year": 1980,
+   "population": 4787778,
+   "age0_14": 20.16,
+   "age15_64": 67.78,
+   "age65plus": 12.06
+  },
+  {
+   "year": 1981,
+   "population": 4812150,
+   "age0_14": 19.88,
+   "age15_64": 67.95,
+   "age65plus": 12.17
+  },
+  {
+   "year": 1982,
+   "population": 4841715,
+   "age0_14": 19.66,
+   "age15_64": 68.04,
+   "age65plus": 12.3
+  },
+  {
+   "year": 1983,
+   "population": 4869858,
+   "age0_14": 19.51,
+   "age15_64": 68.08,
+   "age65plus": 12.4
+  },
+  {
+   "year": 1984,
+   "population": 4893748,
+   "age0_14": 19.44,
+   "age15_64": 68.17,
+   "age65plus": 12.39
+  },
+  {
+   "year": 1985,
+   "population": 4910664,
+   "age0_14": 19.38,
+   "age15_64": 68.04,
+   "age65plus": 12.58
+  },
+  {
+   "year": 1986,
+   "population": 4925644,
+   "age0_14": 19.32,
+   "age15_64": 67.9,
+   "age65plus": 12.78
+  },
+  {
+   "year": 1987,
+   "population": 4938602,
+   "age0_14": 19.3,
+   "age15_64": 67.76,
+   "age65plus": 12.94
+  },
+  {
+   "year": 1988,
+   "population": 4954359,
+   "age0_14": 19.38,
+   "age15_64": 67.48,
+   "age65plus": 13.14
+  },
+  {
+   "year": 1989,
+   "population": 4974383,
+   "age0_14": 19.34,
+   "age15_64": 67.35,
+   "age65plus": 13.3
+  },
+  {
+   "year": 1990,
+   "population": 4998478,
+   "age0_14": 19.29,
+   "age15_64": 67.25,
+   "age65plus": 13.46
+  },
+  {
+   "year": 1991,
+   "population": 5029002,
+   "age0_14": 19.2,
+   "age15_64": 67.18,
+   "age65plus": 13.62
+  },
+  {
+   "year": 1992,
+   "population": 5054982,
+   "age0_14": 19.15,
+   "age15_64": 67.09,
+   "age65plus": 13.75
+  },
+  {
+   "year": 1993,
+   "population": 5077912,
+   "age0_14": 19.12,
+   "age15_64": 66.98,
+   "age65plus": 13.91
+  },
+  {
+   "year": 1994,
+   "population": 5098754,
+   "age0_14": 19.07,
+   "age15_64": 66.82,
+   "age65plus": 14.12
+  },
+  {
+   "year": 1995,
+   "population": 5116826,
+   "age0_14": 18.99,
+   "age15_64": 66.69,
+   "age65plus": 14.31
+  },
+  {
+   "year": 1996,
+   "population": 5132320,
+   "age0_14": 18.87,
+   "age15_64": 66.65,
+   "age65plus": 14.48
+  },
+  {
+   "year": 1997,
+   "population": 5147349,
+   "age0_14": 18.68,
+   "age15_64": 66.7,
+   "age65plus": 14.62
+  },
+  {
+   "year": 1998,
+   "population": 5159646,
+   "age0_14": 18.43,
+   "age15_64": 66.86,
+   "age65plus": 14.71
+  },
+  {
+   "year": 1999,
+   "population": 5171302,
+   "age0_14": 18.24,
+   "age15_64": 66.93,
+   "age65plus": 14.84
+  },
+  {
+   "year": 2000,
+   "population": 5181115,
+   "age0_14": 18.07,
+   "age15_64": 66.93,
+   "age65plus": 15
+  },
+  {
+   "year": 2001,
+   "population": 5194901,
+   "age0_14": 17.93,
+   "age15_64": 66.91,
+   "age65plus": 15.16
+  },
+  {
+   "year": 2002,
+   "population": 5206295,
+   "age0_14": 17.81,
+   "age15_64": 66.86,
+   "age65plus": 15.34
+  },
+  {
+   "year": 2003,
+   "population": 5219732,
+   "age0_14": 17.63,
+   "age15_64": 66.79,
+   "age65plus": 15.58
+  },
+  {
+   "year": 2004,
+   "population": 5236611,
+   "age0_14": 17.46,
+   "age15_64": 66.67,
+   "age65plus": 15.87
+  },
+  {
+   "year": 2005,
+   "population": 5255580,
+   "age0_14": 17.26,
+   "age15_64": 66.74,
+   "age65plus": 16.01
+  },
+  {
+   "year": 2006,
+   "population": 5276955,
+   "age0_14": 17.08,
+   "age15_64": 66.46,
+   "age65plus": 16.46
+  },
+  {
+   "year": 2007,
+   "population": 5300484,
+   "age0_14": 16.88,
+   "age15_64": 66.61,
+   "age65plus": 16.51
+  },
+  {
+   "year": 2008,
+   "population": 5326314,
+   "age0_14": 16.73,
+   "age15_64": 66.52,
+   "age65plus": 16.75
+  },
+  {
+   "year": 2009,
+   "population": 5351427,
+   "age0_14": 16.6,
+   "age15_64": 66.39,
+   "age65plus": 17.01
+  },
+  {
+   "year": 2010,
+   "population": 5375276,
+   "age0_14": 16.51,
+   "age15_64": 65.98,
+   "age65plus": 17.51
+  },
+  {
+   "year": 2011,
+   "population": 5401267,
+   "age0_14": 16.46,
+   "age15_64": 65.4,
+   "age65plus": 18.14
+  },
+  {
+   "year": 2012,
+   "population": 5426674,
+   "age0_14": 16.43,
+   "age15_64": 64.81,
+   "age65plus": 18.76
+  },
+  {
+   "year": 2013,
+   "population": 5451270,
+   "age0_14": 16.42,
+   "age15_64": 64.2,
+   "age65plus": 19.38
+  },
+  {
+   "year": 2014,
+   "population": 5471753,
+   "age0_14": 16.39,
+   "age15_64": 63.67,
+   "age65plus": 19.95
+  },
+  {
+   "year": 2015,
+   "population": 5487308,
+   "age0_14": 16.33,
+   "age15_64": 63.2,
+   "age65plus": 20.47
+  },
+  {
+   "year": 2016,
+   "population": 5503297,
+   "age0_14": 16.25,
+   "age15_64": 62.86,
+   "age65plus": 20.9
+  },
+  {
+   "year": 2017,
+   "population": 5513130,
+   "age0_14": 16.15,
+   "age15_64": 62.46,
+   "age65plus": 21.39
+  },
+  {
+   "year": 2018,
+   "population": 5517919,
+   "age0_14": 15.99,
+   "age15_64": 62.18,
+   "age65plus": 21.83
+  },
+  {
+   "year": 2019,
+   "population": 5525292,
+   "age0_14": 15.76,
+   "age15_64": 61.95,
+   "age65plus": 22.28
+  },
+  {
+   "year": 2020,
+   "population": 5533793,
+   "age0_14": 15.56,
+   "age15_64": 61.75,
+   "age65plus": 22.7
+  },
+  {
+   "year": 2021,
+   "population": 5548241,
+   "age0_14": 15.35,
+   "age15_64": 61.59,
+   "age65plus": 23.05
+  },
+  {
+   "year": 2022,
+   "population": 5563970,
+   "age0_14": 15.1,
+   "age15_64": 61.63,
+   "age65plus": 23.27
+  },
+  {
+   "year": 2023,
+   "population": 5603851,
+   "age0_14": 14.85,
+   "age15_64": 61.78,
+   "age65plus": 23.37
+  },
+  {
+   "year": 2024,
+   "population": 5635971,
+   "age0_14": 14.55,
+   "age15_64": 61.87,
+   "age65plus": 23.58
+  },
+  {
+   "year": 2025,
+   "population": 5652881,
+   "age0_14": 14.29,
+   "age15_64": 61.87,
+   "age65plus": 23.84
+  }
+ ],
+ "projected": [
+  {
+   "year": 2026,
+   "population": 5694785,
+   "age0_14": 13.97,
+   "age15_64": 62.06,
+   "age65plus": 23.97
+  },
+  {
+   "year": 2027,
+   "population": 5719048,
+   "age0_14": 13.69,
+   "age15_64": 62.13,
+   "age65plus": 24.18
+  },
+  {
+   "year": 2028,
+   "population": 5742996,
+   "age0_14": 13.43,
+   "age15_64": 62.17,
+   "age65plus": 24.4
+  },
+  {
+   "year": 2029,
+   "population": 5766603,
+   "age0_14": 13.2,
+   "age15_64": 62.21,
+   "age65plus": 24.59
+  },
+  {
+   "year": 2030,
+   "population": 5789834,
+   "age0_14": 12.99,
+   "age15_64": 62.25,
+   "age65plus": 24.75
+  },
+  {
+   "year": 2031,
+   "population": 5812631,
+   "age0_14": 12.83,
+   "age15_64": 62.27,
+   "age65plus": 24.9
+  },
+  {
+   "year": 2032,
+   "population": 5834984,
+   "age0_14": 12.72,
+   "age15_64": 62.26,
+   "age65plus": 25.02
+  },
+  {
+   "year": 2033,
+   "population": 5856950,
+   "age0_14": 12.65,
+   "age15_64": 62.23,
+   "age65plus": 25.12
+  },
+  {
+   "year": 2034,
+   "population": 5878470,
+   "age0_14": 12.62,
+   "age15_64": 62.25,
+   "age65plus": 25.12
+  },
+  {
+   "year": 2035,
+   "population": 5899586,
+   "age0_14": 12.58,
+   "age15_64": 62.31,
+   "age65plus": 25.11
+  },
+  {
+   "year": 2036,
+   "population": 5920285,
+   "age0_14": 12.48,
+   "age15_64": 62.46,
+   "age65plus": 25.05
+  },
+  {
+   "year": 2037,
+   "population": 5940582,
+   "age0_14": 12.47,
+   "age15_64": 62.56,
+   "age65plus": 24.97
+  },
+  {
+   "year": 2038,
+   "population": 5960452,
+   "age0_14": 12.48,
+   "age15_64": 62.67,
+   "age65plus": 24.85
+  },
+  {
+   "year": 2039,
+   "population": 5979959,
+   "age0_14": 12.49,
+   "age15_64": 62.69,
+   "age65plus": 24.82
+  },
+  {
+   "year": 2040,
+   "population": 5999124,
+   "age0_14": 12.49,
+   "age15_64": 62.67,
+   "age65plus": 24.84
+  },
+  {
+   "year": 2041,
+   "population": 6017961,
+   "age0_14": 12.5,
+   "age15_64": 62.62,
+   "age65plus": 24.88
+  },
+  {
+   "year": 2042,
+   "population": 6036526,
+   "age0_14": 12.5,
+   "age15_64": 62.59,
+   "age65plus": 24.92
+  },
+  {
+   "year": 2043,
+   "population": 6054829,
+   "age0_14": 12.49,
+   "age15_64": 62.55,
+   "age65plus": 24.96
+  },
+  {
+   "year": 2044,
+   "population": 6072912,
+   "age0_14": 12.48,
+   "age15_64": 62.52,
+   "age65plus": 25.01
+  },
+  {
+   "year": 2045,
+   "population": 6090802,
+   "age0_14": 12.46,
+   "age15_64": 62.47,
+   "age65plus": 25.07
+  },
+  {
+   "year": 2046,
+   "population": 6108484,
+   "age0_14": 12.43,
+   "age15_64": 62.4,
+   "age65plus": 25.16
+  },
+  {
+   "year": 2047,
+   "population": 6125985,
+   "age0_14": 12.4,
+   "age15_64": 62.29,
+   "age65plus": 25.31
+  },
+  {
+   "year": 2048,
+   "population": 6143250,
+   "age0_14": 12.36,
+   "age15_64": 62.16,
+   "age65plus": 25.48
+  },
+  {
+   "year": 2049,
+   "population": 6160287,
+   "age0_14": 12.3,
+   "age15_64": 62.04,
+   "age65plus": 25.66
+  },
+  {
+   "year": 2050,
+   "population": 6177141,
+   "age0_14": 12.24,
+   "age15_64": 61.95,
+   "age65plus": 25.82
+  },
+  {
+   "year": 2051,
+   "population": 6193807,
+   "age0_14": 12.17,
+   "age15_64": 61.87,
+   "age65plus": 25.97
+  },
+  {
+   "year": 2052,
+   "population": 6210257,
+   "age0_14": 12.08,
+   "age15_64": 61.79,
+   "age65plus": 26.13
+  },
+  {
+   "year": 2053,
+   "population": 6226566,
+   "age0_14": 12,
+   "age15_64": 61.65,
+   "age65plus": 26.35
+  },
+  {
+   "year": 2054,
+   "population": 6242757,
+   "age0_14": 11.9,
+   "age15_64": 61.51,
+   "age65plus": 26.59
+  },
+  {
+   "year": 2055,
+   "population": 6258808,
+   "age0_14": 11.81,
+   "age15_64": 61.32,
+   "age65plus": 26.87
+  },
+  {
+   "year": 2056,
+   "population": 6274845,
+   "age0_14": 11.71,
+   "age15_64": 61.14,
+   "age65plus": 27.15
+  },
+  {
+   "year": 2057,
+   "population": 6290810,
+   "age0_14": 11.61,
+   "age15_64": 60.93,
+   "age65plus": 27.46
+  },
+  {
+   "year": 2058,
+   "population": 6306871,
+   "age0_14": 11.51,
+   "age15_64": 60.75,
+   "age65plus": 27.74
+  },
+  {
+   "year": 2059,
+   "population": 6322984,
+   "age0_14": 11.42,
+   "age15_64": 60.54,
+   "age65plus": 28.04
+  },
+  {
+   "year": 2060,
+   "population": 6339178,
+   "age0_14": 11.33,
+   "age15_64": 60.34,
+   "age65plus": 28.33
+  },
+  {
+   "year": 2061,
+   "population": 6355514,
+   "age0_14": 11.24,
+   "age15_64": 60.15,
+   "age65plus": 28.61
+  },
+  {
+   "year": 2062,
+   "population": 6371931,
+   "age0_14": 11.17,
+   "age15_64": 59.96,
+   "age65plus": 28.87
+  },
+  {
+   "year": 2063,
+   "population": 6388451,
+   "age0_14": 11.1,
+   "age15_64": 59.78,
+   "age65plus": 29.12
+  },
+  {
+   "year": 2064,
+   "population": 6404993,
+   "age0_14": 11.03,
+   "age15_64": 59.58,
+   "age65plus": 29.39
+  },
+  {
+   "year": 2065,
+   "population": 6421557,
+   "age0_14": 10.98,
+   "age15_64": 59.37,
+   "age65plus": 29.65
+  },
+  {
+   "year": 2066,
+   "population": 6437962,
+   "age0_14": 10.93,
+   "age15_64": 59.16,
+   "age65plus": 29.91
+  },
+  {
+   "year": 2067,
+   "population": 6454133,
+   "age0_14": 10.89,
+   "age15_64": 58.94,
+   "age65plus": 30.17
+  },
+  {
+   "year": 2068,
+   "population": 6469963,
+   "age0_14": 10.85,
+   "age15_64": 58.7,
+   "age65plus": 30.44
+  },
+  {
+   "year": 2069,
+   "population": 6485283,
+   "age0_14": 10.82,
+   "age15_64": 58.44,
+   "age65plus": 30.74
+  },
+  {
+   "year": 2070,
+   "population": 6500114,
+   "age0_14": 10.8,
+   "age15_64": 58.18,
+   "age65plus": 31.02
+  },
+  {
+   "year": 2071,
+   "population": 6514264,
+   "age0_14": 10.78,
+   "age15_64": 57.9,
+   "age65plus": 31.32
+  },
+  {
+   "year": 2072,
+   "population": 6527745,
+   "age0_14": 10.76,
+   "age15_64": 57.63,
+   "age65plus": 31.62
+  },
+  {
+   "year": 2073,
+   "population": 6540462,
+   "age0_14": 10.74,
+   "age15_64": 57.34,
+   "age65plus": 31.91
+  },
+  {
+   "year": 2074,
+   "population": 6552405,
+   "age0_14": 10.73,
+   "age15_64": 57.06,
+   "age65plus": 32.22
+  },
+  {
+   "year": 2075,
+   "population": 6563535,
+   "age0_14": 10.71,
+   "age15_64": 56.77,
+   "age65plus": 32.52
+  }
+ ]
+}
