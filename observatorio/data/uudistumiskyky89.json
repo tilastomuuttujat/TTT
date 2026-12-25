@@ -1,0 +1,1906 @@
+{
+  "schema": 1,
+  "phase": 89,
+  "date": "2026-12-25",
+  "title": "Yhteiskunnan uudistumiskyvyn historiallinen vertailu 1850–2050",
+  "modes": {
+    "repair": {
+      "title": "Korjaaminen",
+      "description": "Olemassa olevan tehtävän oikeuksien, saavutettavuuden, toiminnan tai kestävyyden korjaus."
+    },
+    "optimize": {
+      "title": "Tehostaminen",
+      "description": "Pääosin ennallaan olevan tehtävän rahoituksen, vastuutahon, mittakaavan tai työnjaon muutos. Ei oletus toteutuneesta säästöstä."
+    },
+    "build": {
+      "title": "Uuden rakentaminen",
+      "description": "Uusi institutionaalinen kyky, palvelu-, turva-, tuotanto- tai vaihtomalli. Uusi nimi tai hallinnollinen yksikkö ei yksin riitä."
+    }
+  },
+  "cases": [
+    {
+      "id": "event-1852",
+      "origin": "history",
+      "country": "FI",
+      "name": "Vaivaishoitoasetus",
+      "year": 1852,
+      "status": "implemented",
+      "theme": "care",
+      "mode": "repair",
+      "alternate": "build",
+      "rationale": "Olemassa olevan paikallisen avun sääntely; institutionaalisen järjestäytymisen näkökulmasta myös uuden rakentamista.",
+      "linkCase": "services",
+      "description": "Paikallinen avunanto säädeltiin ja avunsaajia luokiteltiin työkyvyn mukaan.",
+      "scope": "Ei universaali sosiaaliturva; omatoimisuus, holhous ja perhevastuu säilyivät.",
+      "source": {
+        "name": "Tampereen yliopisto: työ ja köyhyysturva 1852–2022",
+        "url": "https://projects.tuni.fi/koyhyyskansalaisuus/news/tyonteko-ja-pohjimmainen-koyhyysturva-suomessa/"
+      },
+      "event": {
+        "year": 1852,
+        "theme": "care",
+        "name": "Vaivaishoitoasetus",
+        "from": "Kotitalous ja paikallisyhteisö",
+        "to": "Seurakunta / järjestäytynyt paikallinen vaivaishoito",
+        "type": "responsibility",
+        "effect": "Paikallinen avunanto säädeltiin ja avunsaajia luokiteltiin työkyvyn mukaan.",
+        "limit": "Ei universaali sosiaaliturva; omatoimisuus, holhous ja perhevastuu säilyivät.",
+        "source": "poor1852"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "event-1865",
+      "origin": "history",
+      "country": "FI",
+      "name": "Kunnallishallinnon eriytyminen",
+      "year": 1865,
+      "status": "implemented",
+      "theme": "care",
+      "mode": "build",
+      "alternate": "optimize",
+      "rationale": "Kunnallinen järjestämisrakenne syntyi erillään seurakunnasta; jos tarkastellaan vain avun tehtävää, kyse on vastuun uudelleenjaosta.",
+      "linkCase": "services",
+      "description": "Köyhäinhoidon järjestämisen institutionaalinen vastuu siirtyi kunnille.",
+      "scope": "Ei todennettu menojen määrän väheneminen.",
+      "source": {
+        "name": "Kansallisarkisto: autonomian ajan viranomaiset",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/autonomian-ajan-viranomaiset"
+      },
+      "event": {
+        "year": 1865,
+        "theme": "care",
+        "name": "Kunnallishallinnon eriytyminen",
+        "from": "Seurakunnat",
+        "to": "Kunnat (kaupungeissa 1873)",
+        "type": "responsibility",
+        "effect": "Köyhäinhoidon järjestämisen institutionaalinen vastuu siirtyi kunnille.",
+        "limit": "Ei todennettu menojen määrän väheneminen.",
+        "source": "autonomy"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "event-1879",
+      "origin": "history",
+      "country": "FI",
+      "name": "Vaivaishoitoasetuksen muutos",
+      "year": 1879,
+      "status": "implemented",
+      "theme": "care",
+      "mode": "repair",
+      "alternate": null,
+      "rationale": "Avunsaannin ehtojen ja velvoitteiden muutos olemassa olevan vaivaishoidon sisällä.",
+      "linkCase": "services",
+      "description": "Työkyvyttömien avustaminen velvoittavaa; työkykyisten apu harkinnanvaraista.",
+      "scope": "Tiukentunut oikeus ei osoita avuntarpeen vähenemistä.",
+      "source": {
+        "name": "Tampereen yliopisto: työ ja köyhyysturva 1852–2022",
+        "url": "https://projects.tuni.fi/koyhyyskansalaisuus/news/tyonteko-ja-pohjimmainen-koyhyysturva-suomessa/"
+      },
+      "event": {
+        "year": 1879,
+        "theme": "care",
+        "name": "Vaivaishoitoasetuksen muutos",
+        "from": "Paikallinen avunanto",
+        "to": "Kunnat, työkykyiset hakijat",
+        "type": "responsibility",
+        "effect": "Työkyvyttömien avustaminen velvoittavaa; työkykyisten apu harkinnanvaraista.",
+        "limit": "Tiukentunut oikeus ei osoita avuntarpeen vähenemistä.",
+        "source": "poor1852"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "event-1918",
+      "origin": "history",
+      "country": "FI",
+      "name": "Vuokra-alueiden lunastus",
+      "year": 1918,
+      "status": "implemented",
+      "theme": "assets",
+      "mode": "build",
+      "alternate": "repair",
+      "rationale": "Uusi itsenäisen omistuksen väylä; myös vuokra-aseman epäkohtien korjaus.",
+      "linkCase": "settlement",
+      "description": "Lunastus avasi väylän itsenäiseen omistukseen; aiempi vuokrasuhde muuttui.",
+      "scope": "Omaisuusjärjestely, ei euromääräinen nettosäästö tai kaikkien tilojen velkarasite.",
+      "source": {
+        "name": "Finlex: laki vuokra-alueiden lunastamisesta 135-001/1918",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/1918/135-001"
+      },
+      "event": {
+        "year": 1918,
+        "theme": "assets",
+        "name": "Vuokra-alueiden lunastus",
+        "from": "Maanomistaja",
+        "to": "Lunastava vuokraaja",
+        "type": "asset",
+        "effect": "Lunastus avasi väylän itsenäiseen omistukseen; aiempi vuokrasuhde muuttui.",
+        "limit": "Omaisuusjärjestely, ei euromääräinen nettosäästö tai kaikkien tilojen velkarasite.",
+        "source": "tenant"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "event-1923",
+      "origin": "history",
+      "country": "FI",
+      "name": "Köyhäinhoitolaki (1922)",
+      "year": 1923,
+      "status": "implemented",
+      "theme": "care",
+      "mode": "repair",
+      "alternate": "build",
+      "rationale": "Huoltovelvoitteen ja köyhäinhoidon järjestämisen täsmentäminen; uusi lautakuntarakenne myös institutionaalinen uudistus.",
+      "linkCase": "services",
+      "description": "Kunnille huoltovelvollisuus ja köyhäinhoitolautakunta.",
+      "scope": "Järjestöt täydensivät virallista toimintaa; ei kattavaa historiallista työaikatilastoa.",
+      "source": {
+        "name": "Kansallisarkisto: vaivaishoito",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/vaivaishoito"
+      },
+      "event": {
+        "year": 1923,
+        "theme": "care",
+        "name": "Köyhäinhoitolaki (1922)",
+        "from": "Paikallinen hajautunut apu",
+        "to": "Kunnat, valtion valvonta",
+        "type": "responsibility",
+        "effect": "Kunnille huoltovelvollisuus ja köyhäinhoitolautakunta.",
+        "limit": "Järjestöt täydensivät virallista toimintaa; ei kattavaa historiallista työaikatilastoa.",
+        "source": "poor"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "event-1937",
+      "origin": "history",
+      "country": "FI",
+      "name": "Kansaneläkelaki ja Kela",
+      "year": 1937,
+      "status": "implemented",
+      "theme": "income",
+      "mode": "build",
+      "alternate": null,
+      "rationale": "Uusi eläkevakuutuksen riskinjakorakenne ja Kela.",
+      "linkCase": "employment",
+      "description": "Riskiä jaettiin eläkevakuutuksen kautta; Kela perustettiin vuonna 1937.",
+      "scope": "Ensimmäiset eläkkeet maksettiin myöhemmin; ei oleteta koko toimeentulon siirtyneen.",
+      "source": {
+        "name": "Kelan historia",
+        "url": "https://www.kela.fi/historia"
+      },
+      "event": {
+        "year": 1937,
+        "theme": "income",
+        "name": "Kansaneläkelaki ja Kela",
+        "from": "Kotitalouksien oma turva / paikallinen köyhäinhoito",
+        "to": "Valtakunnallinen eläkevakuutus",
+        "type": "finance",
+        "effect": "Riskiä jaettiin eläkevakuutuksen kautta; Kela perustettiin vuonna 1937.",
+        "limit": "Ensimmäiset eläkkeet maksettiin myöhemmin; ei oleteta koko toimeentulon siirtyneen.",
+        "source": "kela"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "event-1945",
+      "origin": "history",
+      "country": "FI",
+      "name": "Maanhankintalaki",
+      "year": 1945,
+      "status": "implemented",
+      "theme": "assets",
+      "mode": "build",
+      "alternate": "repair",
+      "rationale": "Asutuksen ja rahoituksen järjestämisen uusi laaja toteutus; myös sodan aiheuttaman asuntotarpeen korjaus.",
+      "linkCase": "settlement",
+      "description": "Asutustiloja, hallintasopimuksia ja mahdollisuus valtion lainaan.",
+      "scope": "Yhteiskunnallisen hyödyn (omistus ja toimeentulo) sekä verkon myöhempien kustannusten nettonykyarvo avoin.",
+      "source": {
+        "name": "Kansallisarkisto: maanhankintalain toimeenpano",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/maanhankintalain-toimeenpano"
+      },
+      "event": {
+        "year": 1945,
+        "theme": "assets",
+        "name": "Maanhankintalaki",
+        "from": "Valtio ja maanluovuttajat",
+        "to": "Siirtoväki ja muut oikeutetut",
+        "type": "asset",
+        "effect": "Asutustiloja, hallintasopimuksia ja mahdollisuus valtion lainaan.",
+        "limit": "Yhteiskunnallisen hyödyn (omistus ja toimeentulo) sekä verkon myöhempien kustannusten nettonykyarvo avoin.",
+        "source": "land",
+        "extra": "landLoan"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "event-1962",
+      "origin": "history",
+      "country": "FI",
+      "name": "Työeläkelait TEL ja LEL",
+      "year": 1962,
+      "status": "implemented",
+      "theme": "income",
+      "mode": "build",
+      "alternate": null,
+      "rationale": "Ansioperusteisen työeläketurvan järjestämisen uusi kyky.",
+      "linkCase": "employment",
+      "description": "Ansioperusteista vanhuuden toimeentuloturvaa laajennettiin.",
+      "scope": "Eläkejärjestelmässä rahoitus jakautuu maksuihin ja rahastointiin; nykyiset sektorit eivät vastaa 1962 luokitusta.",
+      "source": {
+        "name": "ETK: TEL-LEL 1962",
+        "url": "https://www.etk.fi/suomen-elakejarjestelma/elakeuudistukset/aiemmat-uudistukset/tel-lel-jarjestelma-1962/"
+      },
+      "event": {
+        "year": 1962,
+        "theme": "income",
+        "name": "Työeläkelait TEL ja LEL",
+        "from": "Työntekijän oma varautuminen, aikaisempi perusturva",
+        "to": "Työeläkevakuutus, työnantajat ja vakuutus",
+        "type": "finance",
+        "effect": "Ansioperusteista vanhuuden toimeentuloturvaa laajennettiin.",
+        "limit": "Eläkejärjestelmässä rahoitus jakautuu maksuihin ja rahastointiin; nykyiset sektorit eivät vastaa 1962 luokitusta.",
+        "source": "pensions"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "se-school",
+      "origin": "nordic",
+      "country": "SE",
+      "name": "Yhtenäinen peruskoulu",
+      "year": 1962,
+      "status": "implemented",
+      "theme": "school",
+      "mode": "build",
+      "alternate": null,
+      "rationale": "Yhtenäisen peruskoulun rakentaminen.",
+      "linkCase": "school",
+      "description": "Kokeilut tuottivat tietoa ennen päätöstä. Tässä otoksessa ei varmennettua jälkivaikutusarviota tai lopullista valmistumisvuotta.",
+      "scope": "Koulukomiteat, kokeilu ja kansallinen päätös. Kokeilu ei ole sama kuin valtakunnallinen aloitus.",
+      "source": {
+        "name": "Historiallinen arviointikuvaus",
+        "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/utvardera-for-utveckling-om-utvardering-av_h2b312/html/"
+      },
+      "outcomes": [
+        {
+          "id": "se-school-mobility",
+          "case": "se-school",
+          "dimension": "equity",
+          "goalYear": 1950,
+          "goal": "Pidempi yhteinen koulutus ja varhaisen valikoinnin vähentäminen.",
+          "goalSource": "seSchoolGoal",
+          "year": 2005,
+          "method": "causal",
+          "status": "mixed",
+          "result": "Koulutus ja ansiot lisääntyivät vähän koulutettujen isien lapsilla; koulutettujen vanhempien lasten ansiot alenivat, mutta kokonaisvaikutus oli tutkimuksessa myönteinen.",
+          "source": "seSchoolStudy",
+          "scope": "1950-luvun kokeilu ja uudistus; alueittainen vertailu. Ei sama mittari kuin Suomen tulojousto.",
+          "persistence": "Pitkän aikavälin ansiohavainto tutkituilla kohorteilla, ei uusiin kohortteihin yleistettävä.",
+          "gap": "Sama tuloliikkuvuusmittari, kohortit, tulojen mittausikä ja sukupuoli.",
+          "sourceLink": {
+            "name": "Meghir & Palme 2005, American Economic Review",
+            "url": "https://doi.org/10.1257/0002828053828671"
+          },
+          "goalLink": {
+            "name": "SOU 2014:12, peruskoulukokeilun historia",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/utvardera-for-utveckling-om-utvardering-av_h2b312/html/"
+          }
+        }
+      ],
+      "timing": {
+        "start": 1940,
+        "altStart": 1946,
+        "law": 1962,
+        "launch": 1962,
+        "rollout": null,
+        "evaluation": null,
+        "terminated": null,
+        "events": [
+          {
+            "year": 1940,
+            "stage": "valmistelu",
+            "description": "Kouluselvitys",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/utvardera-for-utveckling-om-utvardering-av_h2b312/html/"
+          },
+          {
+            "year": 1946,
+            "stage": "uusi valmistelu",
+            "description": "Koulukomissio",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/utvardera-for-utveckling-om-utvardering-av_h2b312/html/"
+          },
+          {
+            "year": 1950,
+            "stage": "kokeilu",
+            "description": "Kokeilukoulut",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/utvardera-for-utveckling-om-utvardering-av_h2b312/html/"
+          },
+          {
+            "year": 1957,
+            "stage": "arviointi",
+            "description": "Kokeilun arviointi",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/utvardera-for-utveckling-om-utvardering-av_h2b312/html/"
+          },
+          {
+            "year": 1962,
+            "stage": "päätös ja toimeenpano",
+            "description": "Kansallinen peruskoulupäätös",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/utvardera-for-utveckling-om-utvardering-av_h2b312/html/"
+          },
+          {
+            "year": 1972,
+            "stage": "suunnitelma",
+            "description": "Suunniteltu kymmenvuotinen siirtymä, toteutumisvuotta ei tässä varmennettu",
+            "url": "https://www.scb.se/contentassets/a6927a2a0cbb4a5da11c119cf5cb7cea/elever-i-icke-obligatoriska-skolor-1864-1970.pdf#page=109"
+          }
+        ]
+      }
+    },
+    {
+      "id": "event-1972",
+      "origin": "history",
+      "country": "FI",
+      "name": "Kansanterveyslaki",
+      "year": 1972,
+      "status": "implemented",
+      "theme": "care",
+      "mode": "build",
+      "alternate": "repair",
+      "rationale": "Yhteinen lakisääteinen perusterveydenhuollon järjestämisrakenne; olemassa olleiden palvelujen kattavuuden korjaus on toinen rajaus.",
+      "linkCase": "services",
+      "description": "Yhteinen lakisääteinen perusterveydenhuollon järjestämisrakenne.",
+      "scope": "Palveluverkko ja palvelutarve muuttuvat eri tahtiin.",
+      "source": {
+        "name": "Finlex: Kansanterveyslaki 66/1972",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1972/66"
+      },
+      "event": {
+        "year": 1972,
+        "theme": "care",
+        "name": "Kansanterveyslaki",
+        "from": "Hajautetut terveyspalvelut",
+        "to": "Kunnallinen kansanterveystyö",
+        "type": "responsibility",
+        "effect": "Yhteinen lakisääteinen perusterveydenhuollon järjestämisrakenne.",
+        "limit": "Palveluverkko ja palvelutarve muuttuvat eri tahtiin.",
+        "source": "health1972"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "fi-school",
+      "origin": "nordic",
+      "country": "FI",
+      "name": "Peruskoulu-uudistus",
+      "year": 1972,
+      "status": "implemented",
+      "theme": "school",
+      "mode": "build",
+      "alternate": null,
+      "rationale": "Yhtenäinen peruskoulun toimintamalli aiemman rinnakkaiskoulujärjestelmän sijaan.",
+      "linkCase": "school",
+      "description": "Tutkittujen 1960–66 syntyneiden miesten sukupolvien välinen tulojousto laski 0,30:stä 0,23:een. Ei rahamääräinen reformin viivekustannus.",
+      "scope": "Pitkä yhtenäiskouluhistoria ja alueittainen käyttöönotto.",
+      "source": {
+        "name": "Luonnolliseen koeasetelmaan perustuva tutkimus",
+        "url": "https://doi.org/10.1016/j.jpubeco.2009.04.006"
+      },
+      "outcomes": [
+        {
+          "id": "fi-school-mobility",
+          "case": "fi-school",
+          "dimension": "equity",
+          "goalYear": 1968,
+          "goal": "Yhtenäinen peruskoulu ja tasa-arvoisemmat koulutusmahdollisuudet.",
+          "goalSource": "fiSchoolGoal",
+          "year": 2009,
+          "method": "causal",
+          "status": "direction",
+          "result": "Isän ja pojan tulojen sukupolvijousto 0,30 → 0,23, noin 23 % pienempi; suurempi tuloliikkuvuus.",
+          "source": "fiSchoolStudy",
+          "scope": "1960–1966 syntyneet miehet; alueittainen käyttöönotto 1972–1977, erotusten erot. Ei prosenttiyksikkömuutos työllisyydessä.",
+          "persistence": "Tulot mitattu 2000, pitkä seuranta tutkitulle sukupolvelle; ei kaikkien kohorttien tai nykyisen järjestelmän estimaatti.",
+          "gap": "Naiset, myöhemmät kohortit, työkyky ja elinkaarikustannukset.",
+          "sourceLink": {
+            "name": "Pekkarinen, Uusitalo & Kerr 2009, Journal of Public Economics",
+            "url": "https://doi.org/10.1016/j.jpubeco.2009.04.006"
+          },
+          "goalLink": {
+            "name": "Peruskoulujärjestelmän historia, valtioneuvoston julkaisu",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/2b49a14a-c299-4cb0-8371-7199ab25071e/content#page=11"
+          }
+        }
+      ],
+      "timing": {
+        "start": 1946,
+        "altStart": 1956,
+        "law": 1968,
+        "launch": 1972,
+        "rollout": 1977,
+        "evaluation": 2009,
+        "terminated": null,
+        "events": [
+          {
+            "year": 1946,
+            "stage": "valmistelu",
+            "description": "Komitea ehdotti kahdeksanvuotista koulua",
+            "url": "https://academic.oup.com/book/42635/chapter/358101849"
+          },
+          {
+            "year": 1956,
+            "stage": "uusi valmistelu",
+            "description": "Uusi komitea",
+            "url": "https://academic.oup.com/book/42635/chapter/358101849"
+          },
+          {
+            "year": 1963,
+            "stage": "päätös",
+            "description": "Eduskunnan periaatepäätös",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/2b49a14a-c299-4cb0-8371-7199ab25071e/content#page=11"
+          },
+          {
+            "year": 1968,
+            "stage": "laki",
+            "description": "Koulujärjestelmälaki",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/2b49a14a-c299-4cb0-8371-7199ab25071e/content#page=11"
+          },
+          {
+            "year": 1972,
+            "stage": "toimeenpano",
+            "description": "Alueittainen siirtymä alkaa",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/2b49a14a-c299-4cb0-8371-7199ab25071e/content#page=11"
+          },
+          {
+            "year": 1977,
+            "stage": "vaihe",
+            "description": "Alueellinen siirtymä valmis",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/2b49a14a-c299-4cb0-8371-7199ab25071e/content#page=11"
+          },
+          {
+            "year": 2009,
+            "stage": "tutkimus",
+            "description": "Sukupolvien tuloliikkuvuus",
+            "url": "https://doi.org/10.1016/j.jpubeco.2009.04.006"
+          }
+        ]
+      }
+    },
+    {
+      "id": "se-pension",
+      "origin": "nordic",
+      "country": "SE",
+      "name": "Uusi eläkejärjestelmä",
+      "year": 1999,
+      "status": "implemented",
+      "theme": "pension",
+      "mode": "build",
+      "alternate": "repair",
+      "rationale": "ATP-mallin tilalle uudet ansaintasäännöt ja siirtymä; myös olemassa olevan eläketurvan kestävyyden korjaus.",
+      "linkCase": "employment",
+      "description": "Uusi selvitys ei ole alkuperäisen reformin viiveen kustannusarvio.",
+      "scope": "ATP-järjestelmän uudistus. 1999 ansaintasäännöt; siirtymä jatkui sukupolvittain.",
+      "source": {
+        "name": "Järjestelmäselvitys",
+        "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/pensionsnivaer-och-pensionsavgiften_hdb341/html/"
+      },
+      "outcomes": [
+        {
+          "id": "se-pension-balance",
+          "case": "se-pension",
+          "dimension": "finance",
+          "goalYear": 1998,
+          "goal": "Väestö- ja talousmuutoksia kestävä rahoitus.",
+          "goalSource": "sePensionGoal",
+          "year": 2026,
+          "method": "observed",
+          "status": "direction",
+          "result": "Tuloperusteisen inkomstpension-järjestelmän suhdeluku 1,1695 vuodelle 2026 (vuoden 2024 lopun varat ja velat). Alle yhden arvo käynnistää tasapainotusmekanismin.",
+          "source": "sePensionActual",
+          "scope": "Järjestelmän laskennallinen varojen ja velkojen suhde, sisältää tulevien maksujen laskennallista arvoa; ei rahastointiaste eikä koko julkinen talous.",
+          "persistence": "Mekanismi edelleen käytössä; tasapaino voi edellyttää eläkkeiden indeksikorotusten pienentämistä.",
+          "follow": "sePensionReview",
+          "gap": "Eläkkeiden riittävyys, sukupolvet, tulonjako; ei kausaalista säästöarviota.",
+          "sourceLink": {
+            "name": "Pensionsmyndigheten, Orange rapport 2024, luku 4",
+            "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2024/4-balanstalet.html"
+          },
+          "goalLink": {
+            "name": "OECD Economic Surveys: Sweden 1998, eläkeuudistus",
+            "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/1998/02/oecd-economic-surveys-sweden-1998_g1ghg571/eco_surveys-swe-1998-en.pdf#page=72"
+          }
+        }
+      ],
+      "timing": {
+        "start": 1984,
+        "altStart": 1991,
+        "law": 1998,
+        "launch": 1999,
+        "rollout": 2003,
+        "evaluation": null,
+        "terminated": null,
+        "events": [
+          {
+            "year": 1984,
+            "stage": "valmistelu",
+            "description": "Ensimmäinen komitea",
+            "url": "https://www.pensionsmyndigheten.se/forsta-din-pension/om-pensionssystemet/det-gamla-atp-systemet"
+          },
+          {
+            "year": 1991,
+            "stage": "uusi valmistelu",
+            "description": "Eläketyöryhmä",
+            "url": "https://www.pensionsmyndigheten.se/forsta-din-pension/om-pensionssystemet/det-gamla-atp-systemet"
+          },
+          {
+            "year": 1994,
+            "stage": "sopimus",
+            "description": "Periaatepäätös",
+            "url": "https://www.pensionsmyndigheten.se/forsta-din-pension/om-pensionssystemet/det-gamla-atp-systemet"
+          },
+          {
+            "year": 1998,
+            "stage": "laki",
+            "description": "Yksityiskohtaiset lait",
+            "url": "https://www.pensionsmyndigheten.se/forsta-din-pension/om-pensionssystemet/det-gamla-atp-systemet"
+          },
+          {
+            "year": 1999,
+            "stage": "toimeenpano",
+            "description": "Uudet ansaintasäännöt",
+            "url": "https://www.pensionsmyndigheten.se/forsta-din-pension/om-pensionssystemet/det-gamla-atp-systemet"
+          },
+          {
+            "year": 2001,
+            "stage": "toimeenpano",
+            "description": "Eläkkeiden maksu uusilla säännöillä",
+            "url": "https://www.pensionsmyndigheten.se/forsta-din-pension/om-pensionssystemet/det-gamla-atp-systemet"
+          },
+          {
+            "year": 2003,
+            "stage": "vaihe",
+            "description": "Uudistuksen kaikki osat voimassa; ikäluokkasiirtymä jatkui",
+            "url": "https://www.pensionsmyndigheten.se/forsta-din-pension/om-pensionssystemet/det-gamla-atp-systemet"
+          },
+          {
+            "year": 2025,
+            "stage": "jatkoarvio",
+            "description": "Eläketasoja ja maksuja koskeva selvitys",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/pensionsnivaer-och-pensionsavgiften_hdb341/html/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "event-2006",
+      "origin": "history",
+      "country": "FI",
+      "name": "Omaishoidon tukilaki (2005)",
+      "year": 2006,
+      "status": "implemented",
+      "theme": "care",
+      "mode": "repair",
+      "alternate": "build",
+      "rationale": "Omaishoidon tuen, vapaan ja hoidonjärjestämisen sääntöjen vahvistaminen; uusi lakisääteinen toimintakehys toisena rajauksena.",
+      "linkCase": "services",
+      "description": "Omaishoitajan palkkiosta, vapaista ja hoidon järjestämisestä säädettiin.",
+      "scope": "Palkkio ei ole kokonaisarvo kaikesta hoivatyöstä; hoivatyö ei siirtynyt kokonaan julkiseksi.",
+      "source": {
+        "name": "Finlex: laki omaishoidon tuesta 937/2005",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2005/937"
+      },
+      "event": {
+        "year": 2006,
+        "theme": "care",
+        "name": "Omaishoidon tukilaki (2005)",
+        "from": "Läheisten hoivatyö",
+        "to": "Julkinen tuki ja läheinen hoitajana",
+        "type": "work",
+        "effect": "Omaishoitajan palkkiosta, vapaista ja hoidon järjestämisestä säädettiin.",
+        "limit": "Palkkio ei ole kokonaisarvo kaikesta hoivatyöstä; hoivatyö ei siirtynyt kokonaan julkiseksi.",
+        "source": "carers"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "dk-local",
+      "origin": "nordic",
+      "country": "DK",
+      "name": "Kunta- ja alueuudistus",
+      "year": 2007,
+      "status": "implemented",
+      "theme": "services",
+      "mode": "optimize",
+      "alternate": "build",
+      "rationale": "Kuntien mittakaava ja alueiden tehtävänjako muuttui; alueiden uusi rakenne vaihtoehtoisena tulkintana.",
+      "linkCase": "services",
+      "description": "Kuntaliitoksista ei löytynyt yhteenlaskettujen kuntamenojen selvää nettosäästöä; ei arvio koko alueuudistuksesta.",
+      "scope": "Kunnat ja alueet, tehtävien uudelleenjako. Ei sama tehtäväkokonaisuus kuin Suomen sotessa.",
+      "source": {
+        "name": "Vertaileva empiirinen tutkimus",
+        "url": "https://doi.org/10.1017/S0003055416000320"
+      },
+      "outcomes": [
+        {
+          "id": "dk-local-cost",
+          "case": "dk-local",
+          "dimension": "finance",
+          "goalYear": 2007,
+          "goal": "Taloudellisesti ja ammatillisesti vahvemmat kunnat.",
+          "goalSource": "dkLocalGoal",
+          "year": 2016,
+          "method": "causal",
+          "status": "mixed",
+          "result": "Kuntaliitosten tutkimuksessa hallinnon ja teiden ylläpidon säästöjä, mutta ei selvää kokonaismenojen nettosäästöä; menoja kohdentui muualle.",
+          "source": "dkLocalStudy",
+          "scope": "Liittyneet ja liittymättömät kunnat; erotusten erot, ei koko alue- ja tehtäväuudistus.",
+          "persistence": "Jälkiarvio 9 kalenterivuotta käyttöönotosta; koko myöhempi elinkaari tuntematon.",
+          "follow": "dkLocalCosts",
+          "gap": "Palvelujen tuotokset, laatu ja siirtymäkulut; uudelleenkohdennus ei automaattisesti hukkaa.",
+          "sourceLink": {
+            "name": "Blom-Hansen ym. 2016, APSR: kuntaliitosten menovaikutukset",
+            "url": "https://doi.org/10.1017/S0003055416000320"
+          },
+          "goalLink": {
+            "name": "Tanskan sisäministeriö: vuoden 2007 kuntauudistus",
+            "url": "https://www.skim.dk/indenrigs-ressortomlagt/kommunal-og-regionaloekonomi/kommunale-opgaver-og-struktur/kommunalreformen-i-2007"
+          }
+        },
+        {
+          "id": "dk-local-struct",
+          "case": "dk-local",
+          "dimension": "structure",
+          "goalYear": 2007,
+          "goal": "Suuremmat kunnat ja uusi aluejako.",
+          "goalSource": "dkLocalGoal",
+          "year": 2007,
+          "method": "observed",
+          "status": "implemented",
+          "result": "271 kunnasta 98 kuntaan ja 14 läänistä viiteen alueeseen.",
+          "source": "dkLocalGoal",
+          "scope": "Hallinnollinen tuotos, ei hyvinvointivaikutus.",
+          "persistence": "98 kunnan rakenne; tehtäväjakoa muutettiin myöhemmin.",
+          "gap": "Palveluyksikköjen ja hallinnon erottelu.",
+          "sourceLink": {
+            "name": "Tanskan sisäministeriö: vuoden 2007 kuntauudistus",
+            "url": "https://www.skim.dk/indenrigs-ressortomlagt/kommunal-og-regionaloekonomi/kommunale-opgaver-og-struktur/kommunalreformen-i-2007"
+          },
+          "goalLink": {
+            "name": "Tanskan sisäministeriö: vuoden 2007 kuntauudistus",
+            "url": "https://www.skim.dk/indenrigs-ressortomlagt/kommunal-og-regionaloekonomi/kommunale-opgaver-og-struktur/kommunalreformen-i-2007"
+          }
+        }
+      ],
+      "timing": {
+        "start": 2002,
+        "altStart": null,
+        "law": 2005,
+        "launch": 2007,
+        "rollout": 2007,
+        "evaluation": 2013,
+        "terminated": null,
+        "events": [
+          {
+            "year": 2002,
+            "stage": "valmistelu",
+            "description": "Rakennekomissio asetettiin",
+            "url": "https://www.skim.dk/indenrigs-ressortomlagt/kommunal-og-regionaloekonomi/kommunale-opgaver-og-struktur/kommunalreformen-i-2007/strukturkommissionen-2002-2004"
+          },
+          {
+            "year": 2004,
+            "stage": "sopimus",
+            "description": "Poliittinen sopimus",
+            "url": "https://www.bm.dk/arbejdsomraader/politiske-aftaler/politiske-aftaler/2004/kommunalreform"
+          },
+          {
+            "year": 2005,
+            "stage": "laki",
+            "description": "Lakipaketti",
+            "url": "https://www.skim.dk/indenrigs-ressortomlagt/kommunal-og-regionaloekonomi/kommunale-opgaver-og-struktur/kommunalreformen-i-2007/oversigt-over-love-til-udmoentning-af-kommunalreformen"
+          },
+          {
+            "year": 2007,
+            "stage": "toimeenpano",
+            "description": "271 kunnasta 98 kuntaan, 14 läänistä viiteen alueeseen",
+            "url": "https://www.skim.dk/indenrigs-ressortomlagt/kommunal-og-regionaloekonomi/kommunale-opgaver-og-struktur/kommunalreformen-i-2007"
+          },
+          {
+            "year": 2013,
+            "stage": "arviointi",
+            "description": "Arviointi ja uudistuksen tarkistukset",
+            "url": "https://www.skim.dk/indenrigs-ressortomlagt/kommunal-og-regionaloekonomi/kommunale-opgaver-og-struktur/kommunalreformen-i-2007/justering-af-kommunalreformen-i-2013"
+          },
+          {
+            "year": 2016,
+            "stage": "tutkimus",
+            "description": "Kuntaliitosten kokonaismenojen vaikutustutkimus",
+            "url": "https://doi.org/10.1017/S0003055416000320"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-pension",
+      "origin": "nordic",
+      "country": "NO",
+      "name": "Eläkeuudistus 2011",
+      "year": 2011,
+      "status": "implemented",
+      "theme": "pension",
+      "mode": "build",
+      "alternate": "repair",
+      "rationale": "Vanhuuseläkemallin ja joustavan eläkkeelle siirtymisen uusi toimintatapa; myös turvan kestävyyden korjaus.",
+      "linkCase": "employment",
+      "description": "Arviossa myönteinen julkistaloudellinen vaikutus alkoi 2021; aluksi aikaisempi eläkkeen nosto lisäsi menoja. Ei suoraan havaittu kausaalinen vaikutus.",
+      "scope": "Uusi vanhuuseläkemalli ja joustava eläkkeelle siirtyminen.",
+      "source": {
+        "name": "Mallipohjainen julkistalousarvio",
+        "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-2-20242025/id3100887/?ch=2"
+      },
+      "outcomes": [
+        {
+          "id": "no-pension-fiscal",
+          "case": "no-pension",
+          "dimension": "finance",
+          "goalYear": 2010,
+          "goal": "Pitkän aikavälin taloudellinen ja sosiaalinen kestävyys sekä työssä jatkamisen kannustimet.",
+          "goalSource": "noPensionGoal",
+          "year": 2025,
+          "method": "model",
+          "status": "mixed",
+          "result": "Budjettimallissa reformin julkistaloudellinen nettovaikutus muuttui myönteiseksi 2021; ensimmäisten kymmenen vuoden aikana joustava eläkkeen nosto lisäsi menoja.",
+          "source": "noPensionReview",
+          "scope": "Mallivertailu suhteessa vaihtoehtoiseen kehitykseen, ei suoraan tilastosta havaittu säästö.",
+          "persistence": "Elinaikakorjauksen vaikutus kasvaa mallissa; sosiaalista profiilia on myös ehdotettu vahvistettavaksi.",
+          "follow": "noPensionNext",
+          "gap": "Toteutuneet kohorttivaikutukset ja mallin herkkyydet.",
+          "sourceLink": {
+            "name": "Norjan tarkistettu kansallinen budjetti 2025, luku 2",
+            "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-2-20242025/id3100887/?ch=2"
+          },
+          "goalLink": {
+            "name": "Norjan budjettiesitys 2011: eläkeuudistuksen tavoitteet",
+            "url": "https://www.regjeringen.no/no/dokumenter/prop-1-s-20102011/id618088/?ch=1"
+          }
+        }
+      ],
+      "timing": {
+        "start": 2001,
+        "altStart": null,
+        "law": 2009,
+        "launch": 2011,
+        "rollout": null,
+        "evaluation": 2025,
+        "terminated": null,
+        "events": [
+          {
+            "year": 2001,
+            "stage": "valmistelu",
+            "description": "Eläkekomissio asetettiin",
+            "url": "https://www.regjeringen.no/no/tema/pensjon-trygd-og-sosiale-tjenester/pensjonsreform/Milepaler-for-pensjonsreformen/id752762/"
+          },
+          {
+            "year": 2005,
+            "stage": "sopimus",
+            "description": "Poliittinen kompromissi",
+            "url": "https://www.regjeringen.no/no/tema/pensjon-trygd-og-sosiale-tjenester/pensjonsreform/Milepaler-for-pensjonsreformen/id752762/"
+          },
+          {
+            "year": 2007,
+            "stage": "sopimus",
+            "description": "Toinen kompromissi",
+            "url": "https://www.regjeringen.no/no/tema/pensjon-trygd-og-sosiale-tjenester/pensjonsreform/Milepaler-for-pensjonsreformen/id752762/"
+          },
+          {
+            "year": 2009,
+            "stage": "laki",
+            "description": "Uusi laki",
+            "url": "https://www.regjeringen.no/no/tema/pensjon-trygd-og-sosiale-tjenester/pensjonsreform/Milepaler-for-pensjonsreformen/id752762/"
+          },
+          {
+            "year": 2011,
+            "stage": "toimeenpano",
+            "description": "Uudistus voimaan",
+            "url": "https://www.regjeringen.no/no/tema/pensjon-trygd-og-sosiale-tjenester/pensjonsreform/Milepaler-for-pensjonsreformen/id752762/"
+          },
+          {
+            "year": 2025,
+            "stage": "arviointi",
+            "description": "Julkistalouden mallinnettu vaikutus",
+            "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-2-20242025/id3100887/?ch=2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "event-2017",
+      "origin": "history",
+      "country": "FI",
+      "name": "Perustoimeentulotuki Kelaan",
+      "year": 2017,
+      "status": "implemented",
+      "theme": "income",
+      "mode": "optimize",
+      "alternate": "repair",
+      "rationale": "Perustoimeentulotuen käsittely siirtyi Kelalle; myös yhdenvertaisen hakemisen ehtojen korjaus.",
+      "linkCase": "employment",
+      "description": "Yhdenmukaisempi käsittely; tutkimuksessa Helsingissä useampi oikeutettu haki ja sai tukea, mutta kesto lyheni.",
+      "scope": "Helsingin tutkimustulos ei ole koko Suomen kustannusvaikutus. Täydentävä ja ehkäisevä tuki sittemmin hyvinvointialueille.",
+      "source": {
+        "name": "Kela 2024: toimeentulotuen hakeminen ja kesto Helsingissä",
+        "url": "https://www.kela.fi/ajankohtaista/tutkimus-perustoimeentulotuen-siirto-kelaan-lisasi-hakijoiden-ja-saajien-maaraa-helsingissa-mutta-tuen-kesto-lyheni"
+      },
+      "event": {
+        "year": 2017,
+        "theme": "income",
+        "name": "Perustoimeentulotuki Kelaan",
+        "from": "Kunnan sosiaalitoimi",
+        "to": "Kela; muut tukimuodot silloisille kunnille",
+        "type": "responsibility",
+        "effect": "Yhdenmukaisempi käsittely; tutkimuksessa Helsingissä useampi oikeutettu haki ja sai tukea, mutta kesto lyheni.",
+        "limit": "Helsingin tutkimustulos ei ole koko Suomen kustannusvaikutus. Täydentävä ja ehkäisevä tuki sittemmin hyvinvointialueille.",
+        "source": "kela2024",
+        "extra": "kela2017"
+      },
+      "outcomes": [],
+      "timing": null
+    },
+    {
+      "id": "fi-pension",
+      "origin": "nordic",
+      "country": "FI",
+      "name": "Eläkeuudistus 2017",
+      "year": 2017,
+      "status": "implemented",
+      "theme": "pension",
+      "mode": "repair",
+      "alternate": "optimize",
+      "rationale": "Eläkeiän ja ansaintasääntöjen muutos olemassa olevassa työeläkejärjestelmässä.",
+      "linkCase": "employment",
+      "description": "Työllisyys kasvoi noin 19 prosenttiyksikköä vanhan ja uuden alimman vanhuuseläkeiän välisellä ikäjaksolla tutkituissa kohorteissa; myös työttömyys, työvoiman ulkopuolisuus ja työkyvyttömyys lisääntyivät. Ei koko väestön vaikutus.",
+      "scope": "Vuoden 2017 eläkeuudistus; ei eläkejärjestelmän koko aiempi historia.",
+      "source": {
+        "name": "Vaikutustutkimus",
+        "url": "https://doi.org/10.1017/S1474747225100036"
+      },
+      "outcomes": [
+        {
+          "id": "fi-pension-age",
+          "case": "fi-pension",
+          "dimension": "employment",
+          "goalYear": 2014,
+          "goal": "Eläkkeellesiirtymisiän odote vähintään 62,4 vuotta vuonna 2025 (alun perin 2009 sovittu tavoite).",
+          "goalSource": "fiPensionGoal",
+          "year": 2025,
+          "method": "observed",
+          "status": "matched",
+          "result": "Odotteen arvo 63,2 vuotta eli 0,8 vuotta yli tavoitteen.",
+          "source": "fiPensionActual",
+          "scope": "25-vuotiaan työeläkevakuutetun eläkkeellesiirtymisiän odote, ei lakisääteinen ikäraja eikä todellinen työuran pituus.",
+          "persistence": "2021 62,4; 2022 62,2; 2024 63,1; 2025 63,2. Tavoite ei pysynyt saavutettuna jokaisena vuonna.",
+          "follow": "fiPension2022",
+          "gap": "Reformin oma vaikutus odotteeseen erotettava muista muutoksista.",
+          "target": {
+            "year": 2025,
+            "value": 62.4,
+            "actualYear": 2025,
+            "actual": 63.2,
+            "unit": "vuotta",
+            "direction": "min",
+            "kind": "tulostavoite"
+          },
+          "sourceLink": {
+            "name": "ETK: Eläkkeellesiirtymisikä työeläkejärjestelmässä",
+            "url": "https://www.etk.fi/tutkimus-tilastot-ja-ennusteet/tilastot/elakkeensaajat-ja-elakemenot/elakkeellesiirtymisika-tyoelakejarjestelmassa/"
+          },
+          "goalLink": {
+            "name": "Sopimus vuoden 2017 työeläkeuudistuksesta, 2014",
+            "url": "https://www.etk.fi/wp-content/uploads/2020/05/sopimus-vuoden-2017-tyoelakeuudistukseksi.pdf"
+          }
+        },
+        {
+          "id": "fi-pension-work",
+          "case": "fi-pension",
+          "dimension": "employment",
+          "goalYear": 2014,
+          "goal": "Pidemmät työurat ja parempi työllisyys.",
+          "goalSource": "fiPensionGoal",
+          "year": 2025,
+          "method": "causal",
+          "status": "mixed",
+          "result": "Työllisyys +19 prosenttiyksikköä vanhan ja uuden alimman vanhuuseläkeiän välisellä jaksolla. Myös työttömyys, työvoiman ulkopuolisuus ja työkyvyttömyys yleistyivät.",
+          "source": "fiPensionStudy",
+          "scope": "Tutkitut kohortit, ikärajan muutos 63 → 63,5 vuotta; kuukausirekisterien erotusten erot. Ei koko väestön vaikutus.",
+          "persistence": "Lyhyen ikäikkunan estimaatti; pitkäaikaisvaikutus ei seuraa luvusta.",
+          "gap": "Eri etuuksien, työpanoksen, ansioiden ja palveluiden kustannus koko työuran yli.",
+          "sourceLink": {
+            "name": "Nivalainen & Ilmakunnas 2025, JPEF",
+            "url": "https://doi.org/10.1017/S1474747225100036"
+          },
+          "goalLink": {
+            "name": "Sopimus vuoden 2017 työeläkeuudistuksesta, 2014",
+            "url": "https://www.etk.fi/wp-content/uploads/2020/05/sopimus-vuoden-2017-tyoelakeuudistukseksi.pdf"
+          }
+        },
+        {
+          "id": "fi-pension-fiscal",
+          "case": "fi-pension",
+          "dimension": "finance",
+          "goalYear": 2014,
+          "goal": "Sopimus arvioi kestävyysvajeen pienenevän 1,1 prosenttiyksikköä.",
+          "goalSource": "fiPensionGoal",
+          "year": null,
+          "method": "missing",
+          "status": "open",
+          "result": "Samaa määritelmää ja vastinuraa käyttävää toteutunutta kausaalista kestävyysvaje-estimaattia ei poimittu.",
+          "source": null,
+          "scope": "Ennakkoarvio ei ole havaittu julkistalouden rahoitusjäämä tai toteutunut säästö.",
+          "persistence": "Avoin tietotarve.",
+          "gap": "Vertailukelpoinen ex ante / ex post -malliajo samoilla taustaoletuksilla.",
+          "sourceLink": null,
+          "goalLink": {
+            "name": "Sopimus vuoden 2017 työeläkeuudistuksesta, 2014",
+            "url": "https://www.etk.fi/wp-content/uploads/2020/05/sopimus-vuoden-2017-tyoelakeuudistukseksi.pdf"
+          }
+        }
+      ],
+      "timing": {
+        "start": 2009,
+        "altStart": null,
+        "law": 2015,
+        "launch": 2017,
+        "rollout": null,
+        "evaluation": 2025,
+        "terminated": null,
+        "events": [
+          {
+            "year": 2009,
+            "stage": "valmistelu",
+            "description": "Eläkeratkaisua valmistelevat työryhmät",
+            "url": "https://www.etk.fi/suomen-elakejarjestelma/elakeuudistukset/aiemmat-uudistukset/elakeuudistus-2017/"
+          },
+          {
+            "year": 2014,
+            "stage": "sopimus",
+            "description": "Työmarkkinajärjestöjen sopimus",
+            "url": "https://www.etk.fi/suomen-elakejarjestelma/elakeuudistukset/aiemmat-uudistukset/elakeuudistus-2017/"
+          },
+          {
+            "year": 2015,
+            "stage": "laki",
+            "description": "Eduskunta hyväksyi lait",
+            "url": "https://www.etk.fi/suomen-elakejarjestelma/elakeuudistukset/aiemmat-uudistukset/elakeuudistus-2017/"
+          },
+          {
+            "year": 2017,
+            "stage": "toimeenpano",
+            "description": "Uudistus voimaan",
+            "url": "https://www.etk.fi/suomen-elakejarjestelma/elakeuudistukset/aiemmat-uudistukset/elakeuudistus-2017/"
+          },
+          {
+            "year": 2025,
+            "stage": "tutkimus",
+            "description": "Työllisyysvaikutuksen tutkimus",
+            "url": "https://doi.org/10.1017/S1474747225100036"
+          }
+        ]
+      }
+    },
+    {
+      "id": "se-region",
+      "origin": "nordic",
+      "country": "SE",
+      "name": "Suurempien läänien hanke",
+      "year": 2017,
+      "status": "terminated",
+      "theme": "services",
+      "mode": "optimize",
+      "alternate": "build",
+      "rationale": "Ehdotus suuremmista lääneistä, ei toteutunut. Uuden alueinstituution näkökulma toinen luokittelu.",
+      "linkCase": "services",
+      "description": "Ei toteutumis- eikä vaikutushavaintoa. Suunnitelmavuosi ei ole toimeenpanovuosi.",
+      "scope": "Vuoden 2015 aluejakoaloite. Keskeytetty; ei toteutunutta alueiden yhdistymistä tässä hankkeessa.",
+      "source": {
+        "name": "Keskeytetty hanke",
+        "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2018/03/sou-201810/"
+      },
+      "outcomes": [
+        {
+          "id": "se-region-plan",
+          "case": "se-region",
+          "dimension": "structure",
+          "goalYear": 2015,
+          "goal": "Vähemmän läänejä ja alueita, toiminnallisesti tarkoituksenmukainen rakenne.",
+          "goalSource": "seRegionGoal",
+          "year": 2017,
+          "method": "observed",
+          "status": "cancelled",
+          "result": "Kolmen uuden läänin suunnitelma ei toteutunut; aluejakotoimeksianto päättyi kesäkuussa 2017.",
+          "source": "seRegionEnd",
+          "scope": "Ei toteutuneen reformin vaikutusta; ei nolla-arvoa säästöille.",
+          "persistence": "Keskeytys tässä hankkeessa, ei väite ettei aluehallinto myöhemmin muuttuisi.",
+          "gap": "Keskeytyksen kustannus ja vaihtoehtoisen rakenteen vaikutus eivät ole tiedossa.",
+          "sourceLink": {
+            "name": "SOU 2018:10, toimeksiannon päättyminen",
+            "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2018/03/sou-201810/"
+          },
+          "goalLink": {
+            "name": "Ruotsin hallituksen komiteadirektiivi 2015:77",
+            "url": "https://rkrattsdb.gov.se/KOMdoc/15/150077.PDF"
+          }
+        }
+      ],
+      "timing": {
+        "start": 2015,
+        "altStart": null,
+        "law": null,
+        "launch": null,
+        "rollout": null,
+        "evaluation": null,
+        "terminated": 2017,
+        "events": [
+          {
+            "year": 2015,
+            "stage": "valmistelu",
+            "description": "Aluejakokomitean toimeksianto",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/kommittedirektiv/ny-indelning-av-lan-och-landsting_h3b177/"
+          },
+          {
+            "year": 2016,
+            "stage": "suunnitelma",
+            "description": "Kolmen uuden läänin ehdotus vuodelle 2018",
+            "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2018/03/sou-201810/"
+          },
+          {
+            "year": 2017,
+            "stage": "keskeytys",
+            "description": "Aluejakoehdotuksen toimeksianto peruttiin",
+            "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2018/03/sou-201810/"
+          },
+          {
+            "year": 2018,
+            "stage": "raportti",
+            "description": "Komitean loppuraportti muista tehtävistä",
+            "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2018/03/sou-201810/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dk-pension",
+      "origin": "nordic",
+      "country": "DK",
+      "name": "Vanhuuseläkeiän nosto",
+      "year": 2019,
+      "status": "implemented",
+      "theme": "pension",
+      "mode": "repair",
+      "alternate": "optimize",
+      "rationale": "Vanhuuseläkeiän nosto olemassa olevassa järjestelmässä.",
+      "linkCase": "employment",
+      "description": "Suunniteltu siirtymä 2024 aikaistui vuoteen 2019. Tämä ei ole näyttö viiden vuoden vältettävissä olleesta päätösviiveestä.",
+      "scope": "2006 sopimuksen vanhuuseläkeiän nosto, aikaistettu 2011. Varhaiseläkeiän nosto alkoi eri aikaan.",
+      "source": {
+        "name": "Aikataulumuutos",
+        "url": "https://regeringen.dk/media/ga0pbwai/det_nationale_reformprogram_-_danmark_2012_.pdf#page=50"
+      },
+      "outcomes": [
+        {
+          "id": "dk-pension-age",
+          "case": "dk-pension",
+          "dimension": "structure",
+          "goalYear": 2011,
+          "goal": "Lakisääteinen vanhuuseläkeikä nousee 67 vuoteen vuoteen 2022 mennessä.",
+          "goalSource": "dkPensionGoal",
+          "year": 2022,
+          "method": "observed",
+          "status": "matched",
+          "result": "67 vuoden ikäraja saavutettiin 2022.",
+          "source": "dkPensionActual",
+          "scope": "Lakisääteinen ikäraja, ei odotettu eläkkeellesiirtymisikä tai työllisyys.",
+          "persistence": "Ikäraja pysyi ennallaan 2023; myöhemmät ikäkorotukset erillisiä.",
+          "gap": "Työkyky ja todellinen työssäkäynti ikäluokittain.",
+          "target": {
+            "year": 2022,
+            "value": 67,
+            "actualYear": 2022,
+            "actual": 67,
+            "unit": "vuotta",
+            "direction": "min",
+            "kind": "toimeenpanotavoite"
+          },
+          "sourceLink": {
+            "name": "Danmarks Statistik 2026: vanhuuseläkkeensaajat ja ikäraja",
+            "url": "https://www.dst.dk/da/Statistik/udgivelser/NytHtml?cid=53904"
+          },
+          "goalLink": {
+            "name": "Tanskan työministeriö: eläkesopimus 2011",
+            "url": "https://www.bm.dk/arbejdsomraader/politiske-aftaler/politiske-aftaler/2011/tilbagetraekningsreform"
+          }
+        },
+        {
+          "id": "dk-pension-work",
+          "case": "dk-pension",
+          "dimension": "employment",
+          "goalYear": 2011,
+          "goal": "Myöhäisempi työmarkkinoilta poistuminen.",
+          "goalSource": "dkPensionGoal",
+          "year": 2024,
+          "method": "observed",
+          "status": "direction",
+          "result": "OECD:n katsauksessa muutosten kohteena olleiden kohorttien työllisyysaste nousi yli 6 prosenttiyksikköä samanaikaisesti varhaiseläkeuudistusten kanssa.",
+          "source": "dkPensionReview",
+          "scope": "Samanaikainen kehitys, useita politiikkamuutoksia; ei vertailukelpoinen Suomen +19 %-yks. estimaatin kanssa.",
+          "persistence": "Uusia varhaisempia eläkejärjestelyjä 2020 ja 2022; ei todistettua pysyvyysastetta.",
+          "follow": "dkPensionOther",
+          "gap": "Etuussiirtymien, ikäryhmien ja työpanoksen yhdenmukainen vaikutusarvio.",
+          "sourceLink": {
+            "name": "OECD Economic Surveys: Denmark 2024",
+            "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-denmark-2024_d5c6f307-en/full-report/component-5.html"
+          },
+          "goalLink": {
+            "name": "Tanskan työministeriö: eläkesopimus 2011",
+            "url": "https://www.bm.dk/arbejdsomraader/politiske-aftaler/politiske-aftaler/2011/tilbagetraekningsreform"
+          }
+        }
+      ],
+      "timing": {
+        "start": 2003,
+        "altStart": 2011,
+        "law": 2011,
+        "launch": 2019,
+        "rollout": 2022,
+        "evaluation": null,
+        "terminated": null,
+        "events": [
+          {
+            "year": 2003,
+            "stage": "valmistelu",
+            "description": "Hyvinvointikomissio",
+            "url": "https://stm.dk/presse/pressemeddelelser/foer-2019/anders-fogh-rasmussen-2001-2009/afr-velfaerdskommission/"
+          },
+          {
+            "year": 2006,
+            "stage": "sopimus",
+            "description": "Hyvinvointisopimus; vanhuuseläkeiän nosto suunniteltu 2024 alkaen",
+            "url": "https://www.bm.dk/arbejdsomraader/politiske-aftaler/politiske-aftaler/2006/aftale-om-fremtidens-velfaerd"
+          },
+          {
+            "year": 2011,
+            "stage": "laki",
+            "description": "Eläkesopimus aikaisti aikataulua viidellä vuodella",
+            "url": "https://www.bm.dk/arbejdsomraader/politiske-aftaler/politiske-aftaler/2011/tilbagetraekningsreform"
+          },
+          {
+            "year": 2014,
+            "stage": "vaihe",
+            "description": "Varhaiseläkeiän nosto alkaa",
+            "url": "https://regeringen.dk/media/ga0pbwai/det_nationale_reformprogram_-_danmark_2012_.pdf#page=50"
+          },
+          {
+            "year": 2019,
+            "stage": "toimeenpano",
+            "description": "Vanhuuseläkeiän nosto alkaa",
+            "url": "https://www.retsinformation.dk/eli/lta/2019/983"
+          },
+          {
+            "year": 2022,
+            "stage": "vaihe",
+            "description": "67 vuoden eläkeikä saavutetaan tässä nostovaiheessa",
+            "url": "https://www.retsinformation.dk/eli/lta/2019/983"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-local",
+      "origin": "nordic",
+      "country": "NO",
+      "name": "Kuntauudistus",
+      "year": 2020,
+      "status": "implemented",
+      "theme": "services",
+      "mode": "optimize",
+      "alternate": null,
+      "rationale": "Olemassa olevien kuntien yhdistäminen; myöhemmät jakautumiset eivät poista toteutunutta liitosaaltoa.",
+      "linkCase": "services",
+      "description": "Peruutukset osoittavat korjaustarpeen mahdollisuuden. 795,2 milj. NOK korvauksia jakoihin (myös läänit), ei nettomenoarvio.",
+      "scope": "Kuntaliitosten pääaalto 2020; ensimmäisiä liitoksia aiemmin. Ei kaikkien palvelujen uudistus.",
+      "source": {
+        "name": "Hallinnollinen tieto",
+        "url": "https://www.regjeringen.no/no/aktuelt/nye-kommunar-og-fylkeskommunar-fra-1.-januar-2024/id3020489/"
+      },
+      "outcomes": [
+        {
+          "id": "no-local-service",
+          "case": "no-local",
+          "dimension": "access",
+          "goalYear": 2014,
+          "goal": "Vahvemmat kunnat, paremmat palvelut ja paikallinen kehitys.",
+          "goalSource": "noLocalGoal",
+          "year": 2024,
+          "method": "observed",
+          "status": "open",
+          "result": "Kuntamäärä 428 (2014), 356 (2020) ja 357 (2024). Pelkkä rakenne ei mittaa palvelujen laatua.",
+          "source": "noCount",
+          "scope": "Kuntamäärä 1.1., ei palvelujen vaikutusarvio.",
+          "persistence": "Ålesundin ja kolmen läänin jakamisista myönnettiin yhteensä 795,2 milj. NOK kertakulujen kompensaatiota (ei toteutunut nettokustannus).",
+          "follow": "noSplit",
+          "gap": "Laatu, kustannukset ja saavutettavuus ennen ja jälkeen väestörakenteeseen suhteutettuina.",
+          "sourceLink": {
+            "name": "Norjan hallitus: kuntamäärät",
+            "url": "https://www.regjeringen.no/no/tema/kommuner-og-regioner/kommunestruktur/historisk-informasjon-om-kommune-og-fylkesinndelingen/utviklingen-av-den-norske-kommunestruktu/id751352/"
+          },
+          "goalLink": {
+            "name": "KS: Norjan kuntauudistuksen tavoitteet",
+            "url": "https://www.ks.no/om-ks/ks-in-english/local-government-reforms-in-norway"
+          }
+        }
+      ],
+      "timing": {
+        "start": 2014,
+        "altStart": null,
+        "law": 2017,
+        "launch": 2020,
+        "rollout": null,
+        "evaluation": null,
+        "terminated": null,
+        "events": [
+          {
+            "year": 2014,
+            "stage": "valmistelu",
+            "description": "Kuntauudistuksen käynnistys",
+            "url": "https://www.ks.no/om-ks/ks-in-english/local-government-reforms-in-norway"
+          },
+          {
+            "year": 2017,
+            "stage": "päätös",
+            "description": "Keskeiset liitospäätökset",
+            "url": "https://www.regjeringen.no/no/dokumenter/prop.-88-s-20172018/id2601105/?ch=3"
+          },
+          {
+            "year": 2018,
+            "stage": "kustannus",
+            "description": "43 liitokselle lähes 1,3 mrd. NOK kertakulujen avustusta; ei toteutunut kustannus",
+            "url": "https://www.regjeringen.no/no/dokumenter/prop.-88-s-20172018/id2601105/?ch=3"
+          },
+          {
+            "year": 2020,
+            "stage": "toimeenpano",
+            "description": "Pääaalto; 428 kunnasta 356 kuntaan (2014–2020)",
+            "url": "https://www.ks.no/om-ks/ks-in-english/local-government-reforms-in-norway"
+          },
+          {
+            "year": 2024,
+            "stage": "korjaus",
+            "description": "Ålesundin ja kolmen läänin jakautumiset",
+            "url": "https://www.regjeringen.no/no/aktuelt/nye-kommunar-og-fylkeskommunar-fra-1.-januar-2024/id3020489/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fi-sote",
+      "origin": "nordic",
+      "country": "FI",
+      "name": "Sote-järjestämisvastuu",
+      "year": 2023,
+      "status": "implemented",
+      "theme": "services",
+      "mode": "optimize",
+      "alternate": "build",
+      "rationale": "Palvelujen järjestämisvastuu vaihtui, mutta perustehtävä säilyi; uusi hyvinvointialueinstituutio on laajempi rajaus.",
+      "linkCase": "services",
+      "description": "Arviointi on toimeenpanon jälkeinen tilannekuva, ei uudistuksen nettonykyarvon tai menetettyjen vuosien kausaaliestimaatti.",
+      "scope": "Uudistusperhe 2005–2023; myöhempi rajaus 2019 alkaneeseen toteutuneeseen malliin. Paras-hanke toteutui osittain jo aiemmin.",
+      "source": {
+        "name": "Väliarviointi",
+        "url": "https://julkaisut.valtioneuvosto.fi/items/26bcaa1e-38b4-4111-868e-2e4c092c8ae0"
+      },
+      "outcomes": [
+        {
+          "id": "fi-sote-access",
+          "case": "fi-sote",
+          "dimension": "access",
+          "goalYear": 2020,
+          "goal": "Yhdenvertainen palvelujen saatavuus koko maassa.",
+          "goalSource": "fiSoteGoal",
+          "year": 2025,
+          "method": "review",
+          "status": "mixed",
+          "result": "Asiantuntija-arviossa palvelujen laatu ja yhdenvertaisuus paranivat, valtakunnallinen saatavuus pysyi pääosin ennallaan ja alueiden erot säilyivät.",
+          "source": "fiSoteReview",
+          "scope": "Väliarvio 2023–2025, Suomen hyvinvointialueet; ei kontrolliryhmää.",
+          "persistence": "Ensimmäinen arvio joulukuussa 2025, englanninkielinen raportti 2026.",
+          "follow": "fiSoteReport",
+          "gap": "Palvelutarve, jonot ja tulokset samalla määritelmällä alueittain.",
+          "sourceLink": {
+            "name": "Valtioneuvosto 10.12.2025: riippumaton väliarviointi",
+            "url": "https://valtioneuvosto.fi/en/-/1271139/interim-evaluation-wellbeing-services-county-reform-progressing-but-corrections-needed-to-achieve-objectives"
+          },
+          "goalLink": {
+            "name": "Valtioneuvosto 2020: sote-uudistuksen tavoitteet",
+            "url": "https://valtioneuvosto.fi/-/1271139/sote-ministerit-uudistuksesta-toimiva-rakenne-luo-turvaa-tulevaisuudelle-1"
+          }
+        },
+        {
+          "id": "fi-sote-cost",
+          "case": "fi-sote",
+          "dimension": "finance",
+          "goalYear": 2020,
+          "goal": "Hillitä menojen kasvua pitkällä aikavälillä.",
+          "goalSource": "fiSoteGoal",
+          "year": 2025,
+          "method": "review",
+          "status": "open",
+          "result": "Rahoitusmallissa ja ohjauksessa korjaustarpeita; käynnistys kulutti resursseja. Pitkän aikavälin kausaalista nettosäästöä ei tässä arvioida.",
+          "source": "fiSoteReview",
+          "scope": "Ei toteutunut säästö verrattuna uudistamattomaan kehitykseen.",
+          "persistence": "Vuonna 2026 työryhmä esitti rahoitusmallin kokonaisuudistusta vuoteen 2030 mennessä; ei vielä toteuma.",
+          "follow": "fiSoteNext",
+          "gap": "Yhtenäinen vastinura menoista ja palvelujen tuloksista, myös kotitalouksien kustannukset.",
+          "sourceLink": {
+            "name": "Valtioneuvosto 10.12.2025: riippumaton väliarviointi",
+            "url": "https://valtioneuvosto.fi/en/-/1271139/interim-evaluation-wellbeing-services-county-reform-progressing-but-corrections-needed-to-achieve-objectives"
+          },
+          "goalLink": {
+            "name": "Valtioneuvosto 2020: sote-uudistuksen tavoitteet",
+            "url": "https://valtioneuvosto.fi/-/1271139/sote-ministerit-uudistuksesta-toimiva-rakenne-luo-turvaa-tulevaisuudelle-1"
+          }
+        }
+      ],
+      "timing": {
+        "start": 2005,
+        "altStart": 2019,
+        "law": 2021,
+        "launch": 2023,
+        "rollout": 2023,
+        "evaluation": 2026,
+        "terminated": null,
+        "events": [
+          {
+            "year": 2005,
+            "stage": "valmistelu",
+            "description": "Kunta- ja palvelurakennehankkeen valmistelu",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/a98f97a6-a9f2-413b-ad89-a7b18cac2536/content#page=128"
+          },
+          {
+            "year": 2007,
+            "stage": "aiempi toteutus",
+            "description": "Paras-hanke ja puitelaki",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/a98f97a6-a9f2-413b-ad89-a7b18cac2536/content#page=128"
+          },
+          {
+            "year": 2011,
+            "stage": "valmistelu",
+            "description": "Kuntauudistus ja sote-yritykset",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/a98f97a6-a9f2-413b-ad89-a7b18cac2536/content#page=128"
+          },
+          {
+            "year": 2014,
+            "stage": "valmistelu",
+            "description": "Yhteistoiminta-alueiden mallit; perustuslakiongelmia",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/a98f97a6-a9f2-413b-ad89-a7b18cac2536/content#page=128"
+          },
+          {
+            "year": 2015,
+            "stage": "valmistelu",
+            "description": "Laaja maakunta- ja sote-malli; ei toteutunut",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/a98f97a6-a9f2-413b-ad89-a7b18cac2536/content#page=128"
+          },
+          {
+            "year": 2019,
+            "stage": "uusi valmistelu",
+            "description": "Sittemmin toteutuneen sote-mallin valmistelu",
+            "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/a98f97a6-a9f2-413b-ad89-a7b18cac2536/content#page=128"
+          },
+          {
+            "year": 2021,
+            "stage": "laki",
+            "description": "Sote-lait vahvistettiin",
+            "url": "https://valtioneuvosto.fi/-/1271139/sote-uudistuksen-lait-on-vahvistettu-ensimmaiset-voimaan-1.heinakuuta-2021"
+          },
+          {
+            "year": 2023,
+            "stage": "toimeenpano",
+            "description": "Järjestämisvastuu siirtyi",
+            "url": "https://julkaisut.valtioneuvosto.fi/items/26bcaa1e-38b4-4111-868e-2e4c092c8ae0"
+          },
+          {
+            "year": 2026,
+            "stage": "arviointi",
+            "description": "Väliarviointi 2023–2025",
+            "url": "https://julkaisut.valtioneuvosto.fi/items/26bcaa1e-38b4-4111-868e-2e4c092c8ae0"
+          }
+        ]
+      },
+      "event": {
+        "year": 2023,
+        "theme": "care",
+        "name": "Sote ja pelastus hyvinvointialueille",
+        "from": "Kunnat ja kuntayhtymät",
+        "to": "Hyvinvointialueet / Helsinki; pääosin valtion rahoitus",
+        "type": "responsibility",
+        "effect": "Budjettiesityksen siirtyviksi nettokustannuksiksi arvioitiin 21,2 mrd. € (2022 tasossa); verotulojen siirto 13,93 mrd. €.",
+        "limit": "Arvio rahoitus- ja tehtäväsiirrosta, ei toteutunut säästö. Helsinki ja HUS huomioitava rajauksissa.",
+        "source": "soteBudget"
+      },
+      "eventSource": {
+        "name": "VM: vuoden 2023 talousarvioesitys, luku 9.1",
+        "url": "https://budjetti.vm.fi/sisalto.jsp?lang=fi&maindoc=%2F2023%2Ftae%2FhallituksenEsitys%2FhallituksenEsitys.xml&opennode=0%3A1%3A3%3A79%3A81%3A&year=2023"
+      }
+    },
+    {
+      "id": "event-2025",
+      "origin": "history",
+      "country": "FI",
+      "name": "TE-uudistus ja työttömyystukien rahoitus",
+      "year": 2025,
+      "status": "implemented",
+      "theme": "income",
+      "mode": "optimize",
+      "alternate": "repair",
+      "rationale": "Työllisyyspalvelujen järjestämis- ja työttömyysturvan rahoitusvastuun muutos; tavoite voi olla palvelun toimivuuden korjaus.",
+      "linkCase": "employment",
+      "description": "Kuntien osarahoitus laajeni työmarkkinatuen ohella perus- ja ansiopäivärahaan.",
+      "scope": "Vuoden 2025 laskutuksessa viivettä; kustannussiirto ei ole sama kuin työttömyyden muuttuminen.",
+      "source": {
+        "name": "Kela 2025: työttömyystukien rahoitusmuutos",
+        "url": "https://www.kela.fi/ajankohtaista/kela-laskuttaa-kuntia-nykyaan-kaikista-kolmesta-tyottomyystuesta-varmista-etta-maksat-laskut-oikeille-tileille"
+      },
+      "event": {
+        "year": 2025,
+        "theme": "income",
+        "name": "TE-uudistus ja työttömyystukien rahoitus",
+        "from": "Valtio / työttömyysturvan aiempi rahoitus",
+        "to": "Kunnat (laajentunut palvelu- ja osarahoitusvastuu)",
+        "type": "finance",
+        "effect": "Kuntien osarahoitus laajeni työmarkkinatuen ohella perus- ja ansiopäivärahaan.",
+        "limit": "Vuoden 2025 laskutuksessa viivettä; kustannussiirto ei ole sama kuin työttömyyden muuttuminen.",
+        "source": "jobs2025",
+        "extra": "jobsBill"
+      },
+      "outcomes": [],
+      "timing": null
+    }
+  ],
+  "eras": [
+    {
+      "id": "e1",
+      "from": 1850,
+      "to": 1917,
+      "title": "Paikallisesta vastuusta kunnalliseen rakenteeseen",
+      "reading": "Vaivaishoito ja kunnallishallinto järjestivät paikallista vastuuta. Perhevastuu ja harkinnanvaraisuus säilyivät.",
+      "question": "Kuinka paljon järjestäminen muutti avun määrää ja kuinka paljon vastuunjakoa?",
+      "events": [
+        1852,
+        1865,
+        1879
+      ],
+      "phases": [
+        20,
+        37,
+        42,
+        74
+      ]
+    },
+    {
+      "id": "e2",
+      "from": 1918,
+      "to": 1944,
+      "title": "Omistus, toimeentulo ja yhteinen riskinjako",
+      "reading": "Torpparilunastus ja kansaneläkevakuutus loivat erilaisia väyliä itsenäisempään omistukseen ja toimeentulon turvaamiseen.",
+      "question": "Keiden käytännön toimintavara laajeni, ja kenelle kustannukset tai velvoitteet jäivät?",
+      "events": [
+        1918,
+        1923,
+        1937
+      ],
+      "phases": [
+        37,
+        42,
+        74
+      ]
+    },
+    {
+      "id": "e3",
+      "from": 1945,
+      "to": 1969,
+      "title": "Jälleenrakentaminen ja ansiosidonnainen turva",
+      "reading": "Asuttaminen ja ansioeläketurva kytkivät omistus- ja toimeentuloratkaisuja pitkäaikaiseen rahoitukseen.",
+      "question": "Miten asutuksen ja turvan hyödyt, ylläpito ja rahoitus jakautuivat?",
+      "events": [
+        1945,
+        1962
+      ],
+      "phases": [
+        37,
+        42,
+        67,
+        74
+      ]
+    },
+    {
+      "id": "e4",
+      "from": 1970,
+      "to": 1985,
+      "title": "Palveluverkot ja koulutuksellinen mahdollisuus",
+      "reading": "Kansanterveystyö laajensi kuntien lakisääteistä tehtävää; peruskoulun vaikutustutkimukset tarjoavat rajattua näyttöä koulutus- ja tuloliikkuvuudesta.",
+      "question": "Miten paikallinen saavutettavuus, koulutus ja elämänkaaren ansaintakyky liittyvät toisiinsa?",
+      "events": [
+        1972
+      ],
+      "phases": [
+        37,
+        70,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "id": "e5",
+      "from": 1986,
+      "to": 2007,
+      "title": "Rahoitus, markkinamuutos ja työn uudelleenjärjestyminen",
+      "reading": "Rahoitus- ja järjestelmämuutos on vaiheen 37 tutkimusikkuna; valuutta-, teollisuus- ja työpanosrakenteet tarjoavat testattavia rinnakkaisia mekanismeja.",
+      "question": "Mikä osuus muutoksesta liittyy instituutioihin, toimialashokkeihin tai kansainväliseen kehitykseen?",
+      "events": [
+        2006
+      ],
+      "phases": [
+        37,
+        47,
+        56,
+        69,
+        71,
+        74
+      ]
+    },
+    {
+      "id": "e6",
+      "from": 2008,
+      "to": 2025,
+      "title": "Uudistumisvaje, vastuut ja rahoituspohja",
+      "reading": "Työpanoksen, arvonlisän, pääoman ja palvelujen eritahtisuutta voidaan tutkia aiemmista tilastopoiminnoista. Vastuun siirtyminen näkyy myös sote- ja TE-rakenteissa.",
+      "question": "Onko rahoitusepätasapaino ennen kaikkea tuottavuus-, työpanos-, jakautumis- vai kustannusongelma?",
+      "events": [
+        2017,
+        2023,
+        2025
+      ],
+      "phases": [
+        46,
+        49,
+        51,
+        54,
+        57,
+        58,
+        60,
+        64,
+        66,
+        70,
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "id": "e7",
+      "from": 2026,
+      "to": 2050,
+      "title": "Ehdollinen uudistumisen tutkimuspolku",
+      "reading": "Neljän kyvyn ohjelma, voimavarapoolit ja paikalliset pilotit ovat ehdotuksia, joiden hyödyt pitää todentaa ennen mahdollista laajentamista.",
+      "question": "Millä ehdoilla vapautuu todellisia voimavaroja eikä vastuu vain vaihda kantajaa?",
+      "events": [],
+      "phases": [
+        53,
+        75,
+        76,
+        77
+      ],
+      "scenario": true
+    }
+  ],
+  "paths": [
+    {
+      "id": "settlement",
+      "title": "Pienviljely ja koko maan asuttaminen"
+    },
+    {
+      "id": "services",
+      "title": "Kuntapohjainen palvelurakenne"
+    },
+    {
+      "id": "housing",
+      "title": "Omistusasuminen ja varallisuuden muodostuminen"
+    },
+    {
+      "id": "currency",
+      "title": "Valuuttakurssi ja kilpailukyvyn sopeutuminen"
+    },
+    {
+      "id": "employment",
+      "title": "Työsuhteeseen kytketty toimeentulo ja turva"
+    },
+    {
+      "id": "optimization",
+      "title": "Tuottavuuden ja budjettien optimointi"
+    },
+    {
+      "id": "school",
+      "title": "Peruskoulu ja koulutuksellinen mahdollisuus"
+    },
+    {
+      "id": "consensus",
+      "title": "Neuvottelurakenteet ja yhteinen riskinjako"
+    }
+  ],
+  "pilots": [
+    {
+      "id": "F1",
+      "title": "Yhteinen vaikutus- ja resurssitili",
+      "ability": "finance",
+      "depends": [],
+      "mode": "build",
+      "rationale": "Yhteinen vaikutustili luo uuden toimijarajat ylittävän mittauskyvyn.",
+      "metric": "Täsmäytettyjen toimijakohtaisten kustannusten osuus; puuttuva tieto näkyviin",
+      "guard": "Ei henkilötietoja julkiseen aineistoon; ei laskennallisia hyötyjä rahaksi ilman näyttöä",
+      "evaluation": "Menetelmäauditointi ja koetäsmäytys"
+    },
+    {
+      "id": "S1",
+      "title": "Palvelujen saavutettavuuden turva",
+      "ability": "protect",
+      "depends": [],
+      "mode": "repair",
+      "rationale": "Nykyinen palveluoikeus ja saavutettavuus turvataan.",
+      "metric": "Tarpeeseen nähden toteutunut palvelu; odotusaika ja tavoittamattomat asiakkaat",
+      "guard": "Yhdenvertaisuus, oikeudet ja palvelutarve; ei pelkkää käyntimäärän vähennystä",
+      "evaluation": "Ennakolta valitut verrokkialueet ja tarvevakiointi"
+    },
+    {
+      "id": "R1",
+      "title": "Työkyvyn ja työn yhteinen palvelupolku",
+      "ability": "restore",
+      "depends": [],
+      "mode": "repair",
+      "rationale": "Työkyvyn ja työn nykyisen palvelupolun toimivuutta korjataan.",
+      "metric": "Palkalliset työpäivät 12 ja 24 kk; työssä pysyminen",
+      "guard": "Työkyky, vapaaehtoisuus, etuusturva ja hoidon jatkuvuus",
+      "evaluation": "Vertailukelpoinen palveluryhmä; satunnaistaminen jos eettisesti ja käytännössä mahdollinen"
+    },
+    {
+      "id": "U1",
+      "title": "Tila- ja välinepooli",
+      "ability": "renew",
+      "depends": [],
+      "mode": "build",
+      "rationale": "Yhteinen tilojen ja välineiden käyttömalli.",
+      "metric": "Lisäiset tilatunnit ja käyttökerrat; vältetty todennettu elinkaarikulu",
+      "guard": "Esteettömyys, vakuutukset, huolto ja syrjäytysvaikutukset",
+      "evaluation": "Ennen–jälkeen ja soveltuvat vertailutilat; ostojen todentaminen"
+    },
+    {
+      "id": "U2",
+      "title": "Paikallinen energiapooli",
+      "ability": "renew",
+      "depends": [],
+      "mode": "build",
+      "rationale": "Uusi paikallinen energiapooli.",
+      "metric": "Lisäisesti hyödynnetyt kWh; elinkaarikulu ja päästöt erikseen",
+      "guard": "Verkkoehdot, turvallisuus ja jakautuva hyöty",
+      "evaluation": "Mittaridata, sääkorjaus ja vertailukehitys"
+    },
+    {
+      "id": "S2",
+      "title": "Yhteisökortteli ja turvallinen arkiapu",
+      "ability": "protect",
+      "depends": [
+        "S1",
+        "U1"
+      ],
+      "mode": "build",
+      "rationale": "Uusi asumisen ja arjen tuen yhteisöllinen toimintamalli.",
+      "metric": "Toimintakyky, yksinäisyys, avuntarve sekä läheisten aika",
+      "guard": "Suostumus, turvallisuus, palvelujen laatu ja kuormitus; ei uusrakentamisen budjettia",
+      "evaluation": "Vastaavat asuinalueet; palvelutarpeen ja osallistujavalikoitumisen seuranta"
+    },
+    {
+      "id": "S3",
+      "title": "Perheiden varhainen tuki",
+      "ability": "protect",
+      "depends": [
+        "S1"
+      ],
+      "mode": "repair",
+      "rationale": "Perheiden varhaisen tuen saatavuutta korjataan.",
+      "metric": "Tarpeeseen vastattu ajoissa; osallistujien toimintakyky",
+      "guard": "Lapsen etu, palveluoikeus, saavutettavuus; ilmoitusten väheneminen ei yksin ole hyöty",
+      "evaluation": "Vaiheistettu käyttöönotto, tarvevakioitu verrokki"
+    },
+    {
+      "id": "R2",
+      "title": "Palkallisen työn tehtäväpooli",
+      "ability": "restore",
+      "depends": [
+        "R1"
+      ],
+      "mode": "build",
+      "rationale": "Uusi palkallisen työn organisoinnin tapa.",
+      "metric": "Lisäiset palkalliset tunnit, ansiot ja 12 kk työsuhteet",
+      "guard": "Työehdot, toimeentulo, ei olemassa olevan palkkatyön korvaamista",
+      "evaluation": "Työnantaja- ja osallistujaverrokit; syrjäytysvaikutuksen arviointi"
+    },
+    {
+      "id": "R3",
+      "title": "Osaamisen ja kielen silta",
+      "ability": "restore",
+      "depends": [
+        "R1"
+      ],
+      "mode": "repair",
+      "rationale": "Osaamisen ja kielen välittymisen esteitä korjataan.",
+      "metric": "Koulutuksen jälkeinen työllistyminen, ansiot, pysyvyys",
+      "guard": "Ei pelkkää suoritemäärää; yhdenvertaisuus ja työn laatu",
+      "evaluation": "Ennalta määrätyt verrokit; eri ryhmien tulokset erikseen"
+    },
+    {
+      "id": "U3",
+      "title": "Uuden tuotannon kokeiluverkko",
+      "ability": "renew",
+      "depends": [
+        "U1",
+        "R3"
+      ],
+      "mode": "build",
+      "rationale": "Uuden nettotuotannon kokeiluverkko.",
+      "metric": "Lisäinen arvonlisä, pysyvät työpaikat ja yksityinen jatkorahoitus",
+      "guard": "Ei panosten tai myynnin laskemista nettotuotokseksi; ympäristövaikutukset",
+      "evaluation": "Vertailu hakukelpoisiin hankkeisiin; tuotannon ja työpanoksen erittely"
+    },
+    {
+      "id": "F2",
+      "title": "Ehdollinen tulosrahoitus",
+      "ability": "finance",
+      "depends": [
+        "F1",
+        "R1"
+      ],
+      "mode": "optimize",
+      "rationale": "Olemassa olevan rahoituksen kohdentamisen ja ehdollisuuden kehittäminen.",
+      "metric": "Toteutunut julkinen netto, reaalinen netto ja operaattorin kassavaje",
+      "guard": "Ei etuuksien tai palveluoikeuden rajoittamista; kannustin- ja valikointiriski",
+      "evaluation": "Ennalta määritelty vastemuuttuja, verrokki, kustannusauditointi"
+    },
+    {
+      "id": "F3",
+      "title": "Keskinäisen kuittauksen kokeilu",
+      "ability": "finance",
+      "depends": [
+        "F1"
+      ],
+      "mode": "build",
+      "rationale": "Uusi keskinäisen vaihdannan ja kuittauksen kokeilu.",
+      "metric": "Bruttovelvoitteet, nettoselvitys ja maksuhäiriöt",
+      "guard": "Vero- ja kirjanpitokäsittely, ulkoisen rahan tarve, luottoriski",
+      "evaluation": "Kirjanpidollinen täsmäytys ennen–jälkeen; ei väitettä uudesta arvonlisästä"
+    }
+  ],
+  "countries": {
+    "FI": "Suomi",
+    "SE": "Ruotsi",
+    "DK": "Tanska",
+    "NO": "Norja"
+  },
+  "conditions": [
+    {
+      "id": "need",
+      "title": "Tavoite ja uusi tarve",
+      "question": "Mikä nykyisestä toimintamallista puuttuu? Voidaanko puute korjata nykyisessä järjestelmässä?",
+      "measure": "Toteutumaton tarve ja tavoitteen saavuttamisen mittari."
+    },
+    {
+      "id": "capacity",
+      "title": "Tekijät ja voimavarat",
+      "question": "Onko käytettävissä työpanos, osaaminen, tilat, pääoma ja yhteisöllinen toimintakyky?",
+      "measure": "Käyttöaste, tehtävät, osaamisvaje ja vaihtoehtoiskustannus."
+    },
+    {
+      "id": "finance",
+      "title": "Rahoitus ja siirtymä",
+      "question": "Kuka maksaa pilotin ja siirtymän, kun vanha järjestelmä edelleen toimii?",
+      "measure": "Lisärahoitus, siirtymäkustannus, vastuut ja rahoitusraja."
+    },
+    {
+      "id": "governance",
+      "title": "Päätöksenteko ja vastuu",
+      "question": "Kuka voi käynnistää kokeilun ja kuka vastaa kokonaisvaikutuksesta?",
+      "measure": "Toimivalta, hyväksyntä, riippuvuudet ja keskeytysmahdollisuus."
+    },
+    {
+      "id": "effects",
+      "title": "Vaikutus ja suojarajat",
+      "question": "Vapautuuko voimia vai siirtyykö kustannus; säilyvätkö oikeudet ja laatu?",
+      "measure": "Vaiheen 87 kokonaisresurssit, palkaton aika ja tulos; ryhmäkohtaiset vaikutukset."
+    },
+    {
+      "id": "scale",
+      "title": "Pysyvyys ja laajennus",
+      "question": "Toimiiko ratkaisu eri ympäristöissä ja säilyykö tulos pilotin jälkeen?",
+      "measure": "Arvioinnin toisto, siirrettävyys, pysyvyys, nettokulut."
+    }
+  ],
+  "sources": [
+    {
+      "path": "ansaintakyky-vastuu-aineisto.js",
+      "commit": "82ef6b0dbb091e3f1cf468297a4fc5143ae0a045",
+      "sha256": "96b8df42dac6eac516c6142a78e3cba69f55cc195fe91df4ef2bbc70a7e94cf7"
+    },
+    {
+      "path": "ansaintakyky-uudistusviiveaineisto.js",
+      "commit": "82ef6b0dbb091e3f1cf468297a4fc5143ae0a045",
+      "sha256": "5e5b826dea39c1c0e55b864ec1bece749978a9b172a072842c16f500bb9ba88f"
+    },
+    {
+      "path": "ansaintakyky-uudistusvaikutusaineisto.js",
+      "commit": "82ef6b0dbb091e3f1cf468297a4fc5143ae0a045",
+      "sha256": "49208463883538e817d7cee1be7c06182ba5c708439c89b20868b2fd10a2e839"
+    },
+    {
+      "path": "data/menestyslukot88.json",
+      "commit": "82ef6b0dbb091e3f1cf468297a4fc5143ae0a045",
+      "sha256": "8e887e29c5905433eced5147eeddf179b031ac25c7892f92c9a5ecace0cb9943"
+    },
+    {
+      "path": "data/siirtymakyky86.json",
+      "commit": "82ef6b0dbb091e3f1cf468297a4fc5143ae0a045",
+      "sha256": "483dcff0957998cbd9977fdb5803ad3f692573a176d65cecfaf936c4cb3df228"
+    },
+    {
+      "path": "siirtymakyky86-malli.js",
+      "commit": "82ef6b0dbb091e3f1cf468297a4fc5143ae0a045",
+      "sha256": "28e210ce4f88f2f01d97b1f72328a4ff4434362895479cef0cf7c9509bfb4fba"
+    }
+  ],
+  "limitations": [
+    "22 tarkoituksellisesti valittua tapausta: 12 Suomen historiallista tapahtumaa ja 10 pohjoismaista uudistusta. Suomen sote on yhdistetty yhdeksi tapaukseksi. Otos ei ole edustava eikä kata kaikkia päätöksiä; eri aikakausien lukumäärät eivät mittaa kansallista uudistumiskykyä.",
+    "Luokitus on toimituksellinen tulkinta pääasiallisesta toimintamuutoksesta, ei alkuperäisten tavoitteiden täydellinen luettelo tai vaikuttavuusarvio. Vaihtoehtoinen luokka kuvaa hyväksyttävää vaihtoehtoista rajausta, ei tilastollista epävarmuusväliä. Luokitus ei oleta uutta paremmaksi kuin vanhan korjaus.",
+    "Historiallinen tapahtumavuosi voi olla lain säätämisen tai voimaantulon vuosi. Pohjoismaisesta otoksesta käytetään ensimmäistä varsinaista toimeenpanovuotta, keskeytetystä keskeytysvuotta. Ei täyden toteutuksen tai tarkkaa kestoa; puuttuva tieto on null.",
+    "Toteutuneiden ja keskeytyneiden hankkeiden määrät pidetään erillisinä. Vaikutusnäyttö on tavoitekohtaista, eikä määrää yhdistetä arvosanaksi. Suomen historialliset tapahtumat eivät ole pohjoismaisen vertailuotoksen osa.",
+    "Vuodet 2027–2050: vaiheen 86 12 pilotin ehdollinen suunnitelma. Pilottien luokat eivät ole mitattuja vaikutuksia. Kustannukset ovat aiemman mallin havainnollistavia vakiohintaisia oletuksia (M€), eivät kansallisen uudistusohjelman rahoitusarvioita. Porttien hyväksyntä on skenaario-oletus eikä toteutusvaltuus.",
+    "Ei uutta aineistopoimintaa, kattavaa historiallista päätösrekisteriä, riippumatonta tieteellistä validointia eikä päätelmää uudistumisen kyvyn tosiasiallisesta katoamisesta."
+  ]
+}

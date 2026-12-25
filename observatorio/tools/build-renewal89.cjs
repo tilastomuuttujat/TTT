@@ -1,0 +1,53 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),load=f=>JSON.parse(read(f)),commit='82ef6b0dbb091e3f1cf468297a4fc5143ae0a045',ctx=vm.createContext({});
+const files=['ansaintakyky-vastuu-aineisto.js','ansaintakyky-uudistusviiveaineisto.js','ansaintakyky-uudistusvaikutusaineisto.js'];
+for(const f of files)vm.runInContext(read(f),ctx);
+const history=vm.runInContext('ATLAS_EARNINGS_RESPONSIBILITY_DATA',ctx),delays=vm.runInContext('ATLAS_EARNINGS_DELAY_DATA',ctx),impacts=vm.runInContext('ATLAS_EARNINGS_IMPACT_DATA',ctx),prior=load('data/menestyslukot88.json'),trans=load('data/siirtymakyky86.json');
+const modes={repair:{title:'Korjaaminen',description:'Olemassa olevan tehtävän oikeuksien, saavutettavuuden, toiminnan tai kestävyyden korjaus.'},optimize:{title:'Tehostaminen',description:'Pääosin ennallaan olevan tehtävän rahoituksen, vastuutahon, mittakaavan tai työnjaon muutos. Ei oletus toteutuneesta säästöstä.'},build:{title:'Uuden rakentaminen',description:'Uusi institutionaalinen kyky, palvelu-, turva-, tuotanto- tai vaihtomalli. Uusi nimi tai hallinnollinen yksikkö ei yksin riitä.'}};
+const hist={
+1852:['repair','build','Olemassa olevan paikallisen avun sääntely; institutionaalisen järjestäytymisen näkökulmasta myös uuden rakentamista.','services'],
+1865:['build','optimize','Kunnallinen järjestämisrakenne syntyi erillään seurakunnasta; jos tarkastellaan vain avun tehtävää, kyse on vastuun uudelleenjaosta.','services'],
+1879:['repair',null,'Avunsaannin ehtojen ja velvoitteiden muutos olemassa olevan vaivaishoidon sisällä.','services'],
+1918:['build','repair','Uusi itsenäisen omistuksen väylä; myös vuokra-aseman epäkohtien korjaus.','settlement'],
+1923:['repair','build','Huoltovelvoitteen ja köyhäinhoidon järjestämisen täsmentäminen; uusi lautakuntarakenne myös institutionaalinen uudistus.','services'],
+1937:['build',null,'Uusi eläkevakuutuksen riskinjakorakenne ja Kela.','employment'],
+1945:['build','repair','Asutuksen ja rahoituksen järjestämisen uusi laaja toteutus; myös sodan aiheuttaman asuntotarpeen korjaus.','settlement'],
+1962:['build',null,'Ansioperusteisen työeläketurvan järjestämisen uusi kyky.','employment'],
+1972:['build','repair','Yhteinen lakisääteinen perusterveydenhuollon järjestämisrakenne; olemassa olleiden palvelujen kattavuuden korjaus on toinen rajaus.','services'],
+2006:['repair','build','Omaishoidon tuen, vapaan ja hoidonjärjestämisen sääntöjen vahvistaminen; uusi lakisääteinen toimintakehys toisena rajauksena.','services'],
+2017:['optimize','repair','Perustoimeentulotuen käsittely siirtyi Kelalle; myös yhdenvertaisen hakemisen ehtojen korjaus.','employment'],
+2025:['optimize','repair','Työllisyyspalvelujen järjestämis- ja työttömyysturvan rahoitusvastuun muutos; tavoite voi olla palvelun toimivuuden korjaus.','employment']
+};
+const nord={
+'fi-sote':['optimize','build','Palvelujen järjestämisvastuu vaihtui, mutta perustehtävä säilyi; uusi hyvinvointialueinstituutio on laajempi rajaus.','services'],
+'dk-local':['optimize','build','Kuntien mittakaava ja alueiden tehtävänjako muuttui; alueiden uusi rakenne vaihtoehtoisena tulkintana.','services'],
+'no-local':['optimize',null,'Olemassa olevien kuntien yhdistäminen; myöhemmät jakautumiset eivät poista toteutunutta liitosaaltoa.','services'],
+'se-region':['optimize','build','Ehdotus suuremmista lääneistä, ei toteutunut. Uuden alueinstituution näkökulma toinen luokittelu.','services'],
+'fi-pension':['repair','optimize','Eläkeiän ja ansaintasääntöjen muutos olemassa olevassa työeläkejärjestelmässä.','employment'],
+'se-pension':['build','repair','ATP-mallin tilalle uudet ansaintasäännöt ja siirtymä; myös olemassa olevan eläketurvan kestävyyden korjaus.','employment'],
+'no-pension':['build','repair','Vanhuuseläkemallin ja joustavan eläkkeelle siirtymisen uusi toimintatapa; myös turvan kestävyyden korjaus.','employment'],
+'dk-pension':['repair','optimize','Vanhuuseläkeiän nosto olemassa olevassa järjestelmässä.','employment'],
+'fi-school':['build',null,'Yhtenäinen peruskoulun toimintamalli aiemman rinnakkaiskoulujärjestelmän sijaan.','school'],
+'se-school':['build',null,'Yhtenäisen peruskoulun rakentaminen.','school']
+};
+const historical=history.events.filter(e=>e.year!==2023).map(e=>{const [mode,alternate,rationale,linkCase]=hist[e.year];return {id:'event-'+e.year,origin:'history',country:'FI',name:e.name,year:e.year,status:'implemented',theme:e.theme,mode,alternate,rationale,linkCase,description:e.effect,scope:e.limit,source:{name:history.sources[e.source][0],url:history.sources[e.source][1]},event:e,outcomes:[],timing:null};});
+const comparative=delays.cases.map(c=>{const [mode,alternate,rationale,linkCase]=nord[c.id],outcomes=impacts.outcomes.filter(e=>e.case===c.id).map(e=>({...e,sourceLink:impacts.sources[e.source]?{name:impacts.sources[e.source][0],url:impacts.sources[e.source][1]}:null,goalLink:impacts.sources[e.goalSource]?{name:impacts.sources[e.goalSource][0],url:impacts.sources[e.goalSource][1]}:null}));const ev=c.events.map(([year,stage,description,source])=>({year,stage,description,url:delays.sources[source]}));const h=c.id==='fi-sote'?history.events.find(e=>e.year===2023):null;return {id:c.id,origin:'nordic',country:c.country,name:c.name,year:c.launch??c.terminated,status:c.status,theme:c.theme,mode,alternate,rationale,linkCase,description:c.assessment.text,scope:c.scope,source:{name:c.assessment.type,url:delays.sources[c.assessment.source]},outcomes,timing:{start:c.start,altStart:c.altStart??null,law:c.law??null,launch:c.launch??null,rollout:c.rollout??null,evaluation:c.evaluation??null,terminated:c.terminated??null,events:ev},...(h?{event:h,eventSource:{name:history.sources[h.source][0],url:history.sources[h.source][1]}}:{})};});
+const pilotModes={F1:['build','Yhteinen vaikutustili luo uuden toimijarajat ylittävän mittauskyvyn.'],S1:['repair','Nykyinen palveluoikeus ja saavutettavuus turvataan.'],R1:['repair','Työkyvyn ja työn nykyisen palvelupolun toimivuutta korjataan.'],U1:['build','Yhteinen tilojen ja välineiden käyttömalli.'],U2:['build','Uusi paikallinen energiapooli.'],S2:['build','Uusi asumisen ja arjen tuen yhteisöllinen toimintamalli.'],S3:['repair','Perheiden varhaisen tuen saatavuutta korjataan.'],R2:['build','Uusi palkallisen työn organisoinnin tapa.'],R3:['repair','Osaamisen ja kielen välittymisen esteitä korjataan.'],U3:['build','Uuden nettotuotannon kokeiluverkko.'],F2:['optimize','Olemassa olevan rahoituksen kohdentamisen ja ehdollisuuden kehittäminen.'],F3:['build','Uusi keskinäisen vaihdannan ja kuittauksen kokeilu.']};
+const pilots=trans.actions.map(a=>({id:a.id,title:a.title,ability:a.ability,depends:a.depends,mode:pilotModes[a.id][0],rationale:pilotModes[a.id][1],metric:a.metric,guard:a.guard,evaluation:a.evaluation}));
+const data={schema:1,phase:89,date:'2026-12-25',title:'Yhteiskunnan uudistumiskyvyn historiallinen vertailu 1850–2050',modes,cases:[...historical,...comparative].sort((a,b)=>a.year-b.year||a.id.localeCompare(b.id)),eras:prior.eras,paths:prior.cases.map(c=>({id:c.id,title:c.title})),pilots,countries:{FI:'Suomi',SE:'Ruotsi',DK:'Tanska',NO:'Norja'},conditions:[
+{id:'need',title:'Tavoite ja uusi tarve',question:'Mikä nykyisestä toimintamallista puuttuu? Voidaanko puute korjata nykyisessä järjestelmässä?',measure:'Toteutumaton tarve ja tavoitteen saavuttamisen mittari.'},
+{id:'capacity',title:'Tekijät ja voimavarat',question:'Onko käytettävissä työpanos, osaaminen, tilat, pääoma ja yhteisöllinen toimintakyky?',measure:'Käyttöaste, tehtävät, osaamisvaje ja vaihtoehtoiskustannus.'},
+{id:'finance',title:'Rahoitus ja siirtymä',question:'Kuka maksaa pilotin ja siirtymän, kun vanha järjestelmä edelleen toimii?',measure:'Lisärahoitus, siirtymäkustannus, vastuut ja rahoitusraja.'},
+{id:'governance',title:'Päätöksenteko ja vastuu',question:'Kuka voi käynnistää kokeilun ja kuka vastaa kokonaisvaikutuksesta?',measure:'Toimivalta, hyväksyntä, riippuvuudet ja keskeytysmahdollisuus.'},
+{id:'effects',title:'Vaikutus ja suojarajat',question:'Vapautuuko voimia vai siirtyykö kustannus; säilyvätkö oikeudet ja laatu?',measure:'Vaiheen 87 kokonaisresurssit, palkaton aika ja tulos; ryhmäkohtaiset vaikutukset.'},
+{id:'scale',title:'Pysyvyys ja laajennus',question:'Toimiiko ratkaisu eri ympäristöissä ja säilyykö tulos pilotin jälkeen?',measure:'Arvioinnin toisto, siirrettävyys, pysyvyys, nettokulut.'}
+],sources:[...files,'data/menestyslukot88.json','data/siirtymakyky86.json','siirtymakyky86-malli.js'].map(f=>({path:f,commit,sha256:crypto.createHash('sha256').update(read(f)).digest('hex')})),limitations:[
+'22 tarkoituksellisesti valittua tapausta: 12 Suomen historiallista tapahtumaa ja 10 pohjoismaista uudistusta. Suomen sote on yhdistetty yhdeksi tapaukseksi. Otos ei ole edustava eikä kata kaikkia päätöksiä; eri aikakausien lukumäärät eivät mittaa kansallista uudistumiskykyä.',
+'Luokitus on toimituksellinen tulkinta pääasiallisesta toimintamuutoksesta, ei alkuperäisten tavoitteiden täydellinen luettelo tai vaikuttavuusarvio. Vaihtoehtoinen luokka kuvaa hyväksyttävää vaihtoehtoista rajausta, ei tilastollista epävarmuusväliä. Luokitus ei oleta uutta paremmaksi kuin vanhan korjaus.',
+'Historiallinen tapahtumavuosi voi olla lain säätämisen tai voimaantulon vuosi. Pohjoismaisesta otoksesta käytetään ensimmäistä varsinaista toimeenpanovuotta, keskeytetystä keskeytysvuotta. Ei täyden toteutuksen tai tarkkaa kestoa; puuttuva tieto on null.',
+'Toteutuneiden ja keskeytyneiden hankkeiden määrät pidetään erillisinä. Vaikutusnäyttö on tavoitekohtaista, eikä määrää yhdistetä arvosanaksi. Suomen historialliset tapahtumat eivät ole pohjoismaisen vertailuotoksen osa.',
+'Vuodet 2027–2050: vaiheen 86 12 pilotin ehdollinen suunnitelma. Pilottien luokat eivät ole mitattuja vaikutuksia. Kustannukset ovat aiemman mallin havainnollistavia vakiohintaisia oletuksia (M€), eivät kansallisen uudistusohjelman rahoitusarvioita. Porttien hyväksyntä on skenaario-oletus eikä toteutusvaltuus.',
+'Ei uutta aineistopoimintaa, kattavaa historiallista päätösrekisteriä, riippumatonta tieteellistä validointia eikä päätelmää uudistumisen kyvyn tosiasiallisesta katoamisesta.'
+]};
+const dest=path.join(root,'data','uudistumiskyky89.json'),out=JSON.stringify(data,null,2)+'\n';if(process.argv.includes('--check')){if(fs.readFileSync(dest,'utf8')!==out)throw Error('Vaiheen 89 aineisto ei toistu');}else fs.writeFileSync(dest,out);console.log(data.cases.length+' tapausta; '+comparative.length+' pohjoismaista; '+comparative.reduce((s,c)=>s+c.outcomes.length,0)+' tavoitearviointia; '+pilots.length+' pilottia.');
