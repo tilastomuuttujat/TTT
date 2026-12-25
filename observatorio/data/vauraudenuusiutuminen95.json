@@ -1,0 +1,2596 @@
+{
+  "schema": 1,
+  "phase": 95,
+  "date": "2026-12-25",
+  "title": "Yhteiskunnan vaurauden uusiutumiskyky 1850–2050",
+  "dimensions": [
+    {
+      "id": "produced",
+      "title": "Tuotannollinen pääoma",
+      "stock": "Rakennukset, infrastruktuuri, koneet ja aineeton tuotettu pääoma.",
+      "renewal": "Investoinnit, kunnossapito, käyttökelpoisuuden palauttaminen.",
+      "loss": "Kuluminen, vanheneminen, käyttökelvottomuus.",
+      "measure": "Kiinteä nettopääomakanta, nettoinvestoinnit ja käyttöaste.",
+      "question": "Riittävätkö investoinnit kulumisen korvaamiseen ja uuden kapasiteetin luomiseen?"
+    },
+    {
+      "id": "human",
+      "title": "Inhimillinen pääoma",
+      "stock": "Osaaminen, terveys ja toimintakyky.",
+      "renewal": "Oppiminen, terveyden ylläpito, työpaikalla tapahtuva oppiminen.",
+      "loss": "Osaamisen vanheneminen, sairaus, käyttämättömyys ja poistuma.",
+      "measure": "Eri-ikäisten osaaminen, terveys ja osallistumismahdollisuudet.",
+      "question": "Siirtyykö osaaminen uusille ikäluokille ja pääseekö se käyttöön?"
+    },
+    {
+      "id": "natural",
+      "title": "Luontopääoma",
+      "stock": "Ekosysteemit, luonnonvarat ja niiden toimintakyky.",
+      "renewal": "Luonnollinen uusiutuminen, ennallistaminen, kuormituksen vähentäminen.",
+      "loss": "Ylikäyttö, päästöt, elinympäristöjen heikkeneminen.",
+      "measure": "Fyysiset varannot, kasvu ja poistuma, hiilitase ja luonnon monimuotoisuus erikseen.",
+      "question": "Säilyvätkö ekosysteemien uusiutumisedellytykset?"
+    },
+    {
+      "id": "social",
+      "title": "Sosiaalinen pääoma",
+      "stock": "Luottamus, vastavuoroiset suhteet ja yhteisölliset verkostot.",
+      "renewal": "Yhteinen toiminta, osallisuus, vastavuoroisuus ja kohtaamiset.",
+      "loss": "Eristäytyminen, ylikuormitus, verkostojen katkeaminen.",
+      "measure": "Luottamus toisiin ihmisiin, osallistuminen, avun antaminen ja saaminen.",
+      "question": "Kasvaako yhteisöjen kyky toimia vai kasautuuko niille vastuuta?"
+    },
+    {
+      "id": "institutional",
+      "title": "Institutionaalinen toimintakyky",
+      "stock": "Toimivat säännöt, oikeusturva, oppivat organisaatiot ja yhteistyökyky.",
+      "renewal": "Palaute, kokeilu, vaikuttaminen, avoin arviointi ja osaava hallinto.",
+      "loss": "Lukkiutuminen, vastuun hajautuminen, legitimiteetin heikentyminen.",
+      "measure": "Luottamus instituutioihin, koettu vaikutusmahdollisuus, uudistusten tuloksellisuus.",
+      "question": "Pystyykö järjestelmä oppimaan ja korjaamaan omia toimintatapojaan?"
+    }
+  ],
+  "rows": [
+    {
+      "country": "FI",
+      "year": 1995,
+      "gdp": 102544.7,
+      "investment": 19788.4,
+      "depreciation": 18535.4,
+      "volumeStock": 568338.5,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 1996,
+      "gdp": 104034.1,
+      "investment": 21352.2,
+      "depreciation": 18682.4,
+      "volumeStock": 573284.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 1997,
+      "gdp": 111990,
+      "investment": 23932,
+      "depreciation": 19384.2,
+      "volumeStock": 581417.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 1998,
+      "gdp": 119690.6,
+      "investment": 26592.5,
+      "depreciation": 20113.6,
+      "volumeStock": 592459.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 1999,
+      "gdp": 126888,
+      "investment": 28485,
+      "depreciation": 21381,
+      "volumeStock": 604013.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2000,
+      "gdp": 136386,
+      "investment": 31460,
+      "depreciation": 23105,
+      "volumeStock": 616834.6,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2001,
+      "gdp": 144613,
+      "investment": 33084,
+      "depreciation": 24652,
+      "volumeStock": 629146.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2002,
+      "gdp": 148440,
+      "investment": 32076,
+      "depreciation": 25409,
+      "volumeStock": 639069.3,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2003,
+      "gdp": 151714,
+      "investment": 33056,
+      "depreciation": 26150,
+      "volumeStock": 649332.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2004,
+      "gdp": 158741,
+      "investment": 35336,
+      "depreciation": 27436,
+      "volumeStock": 660828.6,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2005,
+      "gdp": 164666,
+      "investment": 37743,
+      "depreciation": 29004,
+      "volumeStock": 672813.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2006,
+      "gdp": 172861,
+      "investment": 39358,
+      "depreciation": 30430,
+      "volumeStock": 684786.3,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2007,
+      "gdp": 187059,
+      "investment": 45263,
+      "depreciation": 32464,
+      "volumeStock": 701156.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2008,
+      "gdp": 194253,
+      "investment": 47583,
+      "depreciation": 34829,
+      "volumeStock": 716587.6,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2009,
+      "gdp": 181735,
+      "investment": 41720,
+      "depreciation": 35494,
+      "volumeStock": 724284.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2010,
+      "gdp": 188147,
+      "investment": 42937,
+      "depreciation": 35307,
+      "volumeStock": 732524.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2011,
+      "gdp": 197655,
+      "investment": 45280,
+      "depreciation": 36569,
+      "volumeStock": 742918.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2012,
+      "gdp": 200378,
+      "investment": 46718,
+      "depreciation": 38285,
+      "volumeStock": 752660.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2013,
+      "gdp": 203497,
+      "investment": 45444,
+      "depreciation": 39064,
+      "volumeStock": 759915.6,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2014,
+      "gdp": 205855,
+      "investment": 44705,
+      "depreciation": 39403,
+      "volumeStock": 765995.3,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2015,
+      "gdp": 210192,
+      "investment": 45023,
+      "depreciation": 39798,
+      "volumeStock": 772032.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2016,
+      "gdp": 215717,
+      "investment": 49728,
+      "depreciation": 40360,
+      "volumeStock": 782367.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2017,
+      "gdp": 224706,
+      "investment": 53231,
+      "depreciation": 41475,
+      "volumeStock": 795454.5,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2018,
+      "gdp": 231905,
+      "investment": 57033,
+      "depreciation": 43156,
+      "volumeStock": 810044.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2019,
+      "gdp": 238518,
+      "investment": 58248,
+      "depreciation": 45323,
+      "volumeStock": 822557.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2020,
+      "gdp": 236387,
+      "investment": 58284,
+      "depreciation": 46528,
+      "volumeStock": 834286,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2021,
+      "gdp": 248764,
+      "investment": 60750,
+      "depreciation": 48235,
+      "volumeStock": 846415,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2022,
+      "gdp": 265669,
+      "investment": 65640,
+      "depreciation": 52133,
+      "volumeStock": 858619.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2023,
+      "gdp": 272735,
+      "investment": 63879,
+      "depreciation": 55624,
+      "volumeStock": 865882.5,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2024,
+      "gdp": 276317,
+      "investment": 61099,
+      "depreciation": 56871,
+      "volumeStock": 869316.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "FI",
+      "year": 2025,
+      "gdp": 281714,
+      "investment": 60985,
+      "depreciation": 57624,
+      "volumeStock": 873143,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 1995,
+      "gdp": 204133.2,
+      "investment": 39897.1,
+      "depreciation": 27520.4,
+      "volumeStock": 900065.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 1996,
+      "gdp": 229933.4,
+      "investment": 46044.4,
+      "depreciation": 31894.3,
+      "volumeStock": 921870.3,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 1997,
+      "gdp": 236737,
+      "investment": 46656.4,
+      "depreciation": 33414.4,
+      "volumeStock": 947235.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 1998,
+      "gdp": 241537.8,
+      "investment": 49665.2,
+      "depreciation": 34793.9,
+      "volumeStock": 966530.5,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 1999,
+      "gdp": 257340.7,
+      "investment": 54437.4,
+      "depreciation": 38183.3,
+      "volumeStock": 991370.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2000,
+      "gdp": 285224.2,
+      "investment": 62017.5,
+      "depreciation": 43424,
+      "volumeStock": 1016937,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2001,
+      "gdp": 270638.2,
+      "investment": 60029.1,
+      "depreciation": 42676.3,
+      "volumeStock": 1040073,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2002,
+      "gdp": 284182.8,
+      "investment": 61573.7,
+      "depreciation": 45314.5,
+      "volumeStock": 1063678.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2003,
+      "gdp": 296070.9,
+      "investment": 62468.2,
+      "depreciation": 46372,
+      "volumeStock": 1086295.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2004,
+      "gdp": 309720.9,
+      "investment": 66116.6,
+      "depreciation": 47767.8,
+      "volumeStock": 1106169.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2005,
+      "gdp": 315348.4,
+      "investment": 67830.6,
+      "depreciation": 48927.7,
+      "volumeStock": 1127999.5,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2006,
+      "gdp": 336866.7,
+      "investment": 75989,
+      "depreciation": 51517.7,
+      "volumeStock": 1151434.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2007,
+      "gdp": 358064.8,
+      "investment": 84180.3,
+      "depreciation": 54460.9,
+      "volumeStock": 1179024.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2008,
+      "gdp": 352761.6,
+      "investment": 84646.6,
+      "depreciation": 56884.4,
+      "volumeStock": 1213085.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2009,
+      "gdp": 313033.6,
+      "investment": 69075.5,
+      "depreciation": 53883.6,
+      "volumeStock": 1245038.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2010,
+      "gdp": 372381.5,
+      "investment": 82098.1,
+      "depreciation": 60219.2,
+      "volumeStock": 1262933.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2011,
+      "gdp": 410287.8,
+      "investment": 91931.9,
+      "depreciation": 64612.7,
+      "volumeStock": 1283585,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2012,
+      "gdp": 427901.2,
+      "investment": 95241,
+      "depreciation": 69256.2,
+      "volumeStock": 1310321.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2013,
+      "gdp": 439805.4,
+      "investment": 96606.3,
+      "depreciation": 71374.3,
+      "volumeStock": 1334116.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2014,
+      "gdp": 435639.5,
+      "investment": 98860.5,
+      "depreciation": 70765.3,
+      "volumeStock": 1357212.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2015,
+      "gdp": 452337.2,
+      "investment": 105127.9,
+      "depreciation": 72211.9,
+      "volumeStock": 1381607.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2016,
+      "gdp": 463918.8,
+      "investment": 110744,
+      "depreciation": 74094.8,
+      "volumeStock": 1408362.6,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2017,
+      "gdp": 474838.2,
+      "investment": 116721.3,
+      "depreciation": 77027.1,
+      "volumeStock": 1442459.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2018,
+      "gdp": 465753.3,
+      "investment": 114639.7,
+      "depreciation": 76775.1,
+      "volumeStock": 1475685.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2019,
+      "gdp": 474202.9,
+      "investment": 113055.4,
+      "depreciation": 77694.7,
+      "volumeStock": 1509442,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2020,
+      "gdp": 478106.9,
+      "investment": 117292.1,
+      "depreciation": 81176.5,
+      "volumeStock": 1541118.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2021,
+      "gdp": 533953.6,
+      "investment": 134106.7,
+      "depreciation": 89395.3,
+      "volumeStock": 1572714.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2022,
+      "gdp": 547190.4,
+      "investment": 140030.4,
+      "depreciation": 96495.8,
+      "volumeStock": 1608237.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2023,
+      "gdp": 535176.8,
+      "investment": 135998.8,
+      "depreciation": 97031.9,
+      "volumeStock": 1640692.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2024,
+      "gdp": 563572.2,
+      "investment": 139497.1,
+      "depreciation": 103426.5,
+      "volumeStock": null,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "SE",
+      "year": 2025,
+      "gdp": 600991.6,
+      "investment": 151407.6,
+      "depreciation": 112439.8,
+      "volumeStock": null,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 1995,
+      "gdp": 141320.3,
+      "investment": 27495.3,
+      "depreciation": 23305,
+      "volumeStock": null,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 1996,
+      "gdp": 147724.2,
+      "investment": 28938.7,
+      "depreciation": 24022.9,
+      "volumeStock": null,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 1997,
+      "gdp": 152890.7,
+      "investment": 31793.3,
+      "depreciation": 25220.4,
+      "volumeStock": null,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 1998,
+      "gdp": 158043.8,
+      "investment": 34034,
+      "depreciation": 26164.3,
+      "volumeStock": null,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 1999,
+      "gdp": 166899.4,
+      "investment": 34869.3,
+      "depreciation": 27683.6,
+      "volumeStock": null,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2000,
+      "gdp": 177893.5,
+      "investment": 38175.2,
+      "depreciation": 28850.6,
+      "volumeStock": 811361.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2001,
+      "gdp": 184146.3,
+      "investment": 39156.5,
+      "depreciation": 30700.3,
+      "volumeStock": 823316,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2002,
+      "gdp": 189957.5,
+      "investment": 39106.8,
+      "depreciation": 32290.2,
+      "volumeStock": 832837.6,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2003,
+      "gdp": 193641.7,
+      "investment": 40079.3,
+      "depreciation": 33644.7,
+      "volumeStock": 842059.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2004,
+      "gdp": 202915.9,
+      "investment": 41918.3,
+      "depreciation": 34965.2,
+      "volumeStock": 851491.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2005,
+      "gdp": 213381.8,
+      "investment": 45178,
+      "depreciation": 35963.9,
+      "volumeStock": 863574.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2006,
+      "gdp": 225930.8,
+      "investment": 52584.9,
+      "depreciation": 37454.3,
+      "volumeStock": 882999.3,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2007,
+      "gdp": 233960.3,
+      "investment": 54976.9,
+      "depreciation": 39924.9,
+      "volumeStock": 900864.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2008,
+      "gdp": 242720.1,
+      "investment": 55678.5,
+      "depreciation": 43892.3,
+      "volumeStock": 914403.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2009,
+      "gdp": 232270,
+      "investment": 46691.9,
+      "depreciation": 42088.7,
+      "volumeStock": 921041.3,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2010,
+      "gdp": 243429.9,
+      "investment": 43802.6,
+      "depreciation": 43062.7,
+      "volumeStock": 922488.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2011,
+      "gdp": 248105,
+      "investment": 45024.9,
+      "depreciation": 43518.4,
+      "volumeStock": 923911.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2012,
+      "gdp": 254300.7,
+      "investment": 47805.1,
+      "depreciation": 44649.7,
+      "volumeStock": 927604.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2013,
+      "gdp": 259530.9,
+      "investment": 48808.8,
+      "depreciation": 44701.1,
+      "volumeStock": 932369.5,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2014,
+      "gdp": 265635.7,
+      "investment": 51358.7,
+      "depreciation": 44796,
+      "volumeStock": 939977.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2015,
+      "gdp": 272193,
+      "investment": 53902.1,
+      "depreciation": 45330.9,
+      "volumeStock": 949364.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2016,
+      "gdp": 282265.1,
+      "investment": 59233,
+      "depreciation": 46857.8,
+      "volumeStock": 962729,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2017,
+      "gdp": 294355,
+      "investment": 62492.7,
+      "depreciation": 48197.7,
+      "volumeStock": 977915.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2018,
+      "gdp": 301017.3,
+      "investment": 65510.2,
+      "depreciation": 49920.6,
+      "volumeStock": 994307.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2019,
+      "gdp": 308546.2,
+      "investment": 65885.1,
+      "depreciation": 52706.4,
+      "volumeStock": 1007679.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2020,
+      "gdp": 312118.3,
+      "investment": 69241.6,
+      "depreciation": 54343.7,
+      "volumeStock": 1022781.3,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2021,
+      "gdp": 343318.6,
+      "investment": 79671.3,
+      "depreciation": 57327.2,
+      "volumeStock": 1049567.5,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2022,
+      "gdp": 380567.4,
+      "investment": 87872,
+      "depreciation": 60876.8,
+      "volumeStock": 1156836.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2023,
+      "gdp": 373287.5,
+      "investment": 87984.7,
+      "depreciation": 65606.7,
+      "volumeStock": 1188535.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2024,
+      "gdp": 400267.4,
+      "investment": 98116.5,
+      "depreciation": 69490.7,
+      "volumeStock": 1197487.5,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "DK",
+      "year": 2025,
+      "gdp": 417844.1,
+      "investment": 95928.3,
+      "depreciation": 71356.5,
+      "volumeStock": 1201446.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 1995,
+      "gdp": 115517.7,
+      "investment": 25024.4,
+      "depreciation": 19632.4,
+      "volumeStock": 643889.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 1996,
+      "gdp": 127812.1,
+      "investment": 28151.2,
+      "depreciation": 20807.7,
+      "volumeStock": 656053.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 1997,
+      "gdp": 141151.8,
+      "investment": 33608,
+      "depreciation": 22503.9,
+      "volumeStock": 673405.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 1998,
+      "gdp": 136319.6,
+      "investment": 36513.1,
+      "depreciation": 22972.4,
+      "volumeStock": 693278.3,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 1999,
+      "gdp": 151382.2,
+      "investment": 35846.5,
+      "depreciation": 25391.2,
+      "volumeStock": 710600.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2000,
+      "gdp": 185108.4,
+      "investment": 36947.6,
+      "depreciation": 28157.1,
+      "volumeStock": 723797.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2001,
+      "gdp": 193936.4,
+      "investment": 38212.7,
+      "depreciation": 29958.1,
+      "volumeStock": 735524.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2002,
+      "gdp": 207723.8,
+      "investment": 40838.5,
+      "depreciation": 32845.9,
+      "volumeStock": 745213.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2003,
+      "gdp": 202757.6,
+      "investment": 38571,
+      "depreciation": 31523.2,
+      "volumeStock": 755592.6,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2004,
+      "gdp": 213960,
+      "investment": 42879.1,
+      "depreciation": 31487.7,
+      "volumeStock": 770895.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2005,
+      "gdp": 250500.2,
+      "investment": 51190.8,
+      "depreciation": 34882,
+      "volumeStock": 792467.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2006,
+      "gdp": 278755.5,
+      "investment": 59061.4,
+      "depreciation": 37627,
+      "volumeStock": 818052.6,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2007,
+      "gdp": 298195.2,
+      "investment": 71498.3,
+      "depreciation": 42040.7,
+      "volumeStock": 849846.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2008,
+      "gdp": 323749.7,
+      "investment": 75191.8,
+      "depreciation": 45505.4,
+      "volumeStock": 879446,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2009,
+      "gdp": 285072.6,
+      "investment": 67474.5,
+      "depreciation": 46475.7,
+      "volumeStock": 901464.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2010,
+      "gdp": 332350.4,
+      "investment": 69693.5,
+      "depreciation": 53087.1,
+      "volumeStock": 917030.1,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2011,
+      "gdp": 368828.4,
+      "investment": 80579,
+      "depreciation": 57690.9,
+      "volumeStock": 936833.5,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2012,
+      "gdp": 408646,
+      "investment": 92857.6,
+      "depreciation": 63617.9,
+      "volumeStock": 961325.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2013,
+      "gdp": 406481.2,
+      "investment": 96563.6,
+      "depreciation": 64155.4,
+      "volumeStock": 988604.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2014,
+      "gdp": 389086.7,
+      "investment": 94042.2,
+      "depreciation": 64731.2,
+      "volumeStock": 1011626.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2015,
+      "gdp": 361028.8,
+      "investment": 87217.4,
+      "depreciation": 64446.1,
+      "volumeStock": 1031472.8,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2016,
+      "gdp": 346542.3,
+      "investment": 89371.4,
+      "depreciation": 63717.3,
+      "volumeStock": 1053430.6,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2017,
+      "gdp": 368640.5,
+      "investment": 92286.7,
+      "depreciation": 65291.1,
+      "volumeStock": 1076472.9,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2018,
+      "gdp": 385198.6,
+      "investment": 94173.5,
+      "depreciation": 67190.3,
+      "volumeStock": 1099749.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2019,
+      "gdp": 378978.5,
+      "investment": 104182,
+      "depreciation": 69504.5,
+      "volumeStock": 1129095.7,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2020,
+      "gdp": 335661,
+      "investment": 95274.5,
+      "depreciation": 69105.3,
+      "volumeStock": 1152275.4,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2021,
+      "gdp": 440848.6,
+      "investment": 105782.7,
+      "depreciation": 78034.3,
+      "volumeStock": 1173966.2,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2022,
+      "gdp": 587476,
+      "investment": 113978.2,
+      "depreciation": 84606.5,
+      "volumeStock": 1195157.3,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2023,
+      "gdp": 464330.3,
+      "investment": 104840.7,
+      "depreciation": 80943.6,
+      "volumeStock": null,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2024,
+      "gdp": 467704.9,
+      "investment": 110907.6,
+      "depreciation": 85098.9,
+      "volumeStock": null,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    },
+    {
+      "country": "NO",
+      "year": 2025,
+      "gdp": 476640.9,
+      "investment": 113548.4,
+      "depreciation": 88697.6,
+      "volumeStock": null,
+      "flags": {
+        "gdp": null,
+        "investment": null,
+        "depreciation": null,
+        "volumeStock": null
+      }
+    }
+  ],
+  "pisa": [
+    {
+      "year": 2000,
+      "math": null,
+      "reading": 546,
+      "science": null,
+      "source": "pisa"
+    },
+    {
+      "year": 2003,
+      "math": 544,
+      "reading": 543,
+      "science": null,
+      "source": "pisa"
+    },
+    {
+      "year": 2006,
+      "math": 548,
+      "reading": 547,
+      "science": 563,
+      "source": "pisa"
+    },
+    {
+      "year": 2009,
+      "math": 541,
+      "reading": 536,
+      "science": 554,
+      "source": "pisa"
+    },
+    {
+      "year": 2012,
+      "math": 519,
+      "reading": 524,
+      "science": 545,
+      "source": "pisa"
+    },
+    {
+      "year": 2015,
+      "math": 511,
+      "reading": 526,
+      "science": 531,
+      "source": "pisa"
+    },
+    {
+      "year": 2018,
+      "math": 507,
+      "reading": 520,
+      "science": 522,
+      "source": "pisa"
+    },
+    {
+      "year": 2022,
+      "math": 484,
+      "reading": 490,
+      "science": 511,
+      "source": "pisa"
+    }
+  ],
+  "nordic": [
+    {
+      "country": "FI",
+      "piaac": {
+        "year": 2023,
+        "literacy": 296,
+        "numeracy": 294,
+        "problem": 276,
+        "litChange": 15,
+        "numChange": 17,
+        "source": "piaac"
+      },
+      "trust": {
+        "year": 2023,
+        "government": 47,
+        "govChange": -14,
+        "people": 78,
+        "voice": 21,
+        "source": "FI"
+      }
+    },
+    {
+      "country": "SE",
+      "piaac": {
+        "year": 2023,
+        "literacy": 284,
+        "numeracy": 285,
+        "problem": 273,
+        "litChange": 5,
+        "numChange": 6,
+        "source": "piaac"
+      },
+      "trust": {
+        "year": 2023,
+        "government": 43,
+        "govChange": 4,
+        "people": 62,
+        "voice": 30,
+        "source": "SE"
+      }
+    },
+    {
+      "country": "DK",
+      "piaac": {
+        "year": 2023,
+        "literacy": 273,
+        "numeracy": 279,
+        "problem": 264,
+        "litChange": 9,
+        "numChange": 8,
+        "source": "piaac"
+      },
+      "trust": {
+        "year": 2023,
+        "government": 44,
+        "govChange": -5,
+        "people": 75,
+        "voice": 44,
+        "source": "DK"
+      }
+    },
+    {
+      "country": "NO",
+      "piaac": {
+        "year": 2023,
+        "literacy": 281,
+        "numeracy": 285,
+        "problem": 271,
+        "litChange": 4,
+        "numChange": 8,
+        "source": "piaac"
+      },
+      "trust": {
+        "year": 2023,
+        "government": 48,
+        "govChange": -16,
+        "people": 76,
+        "voice": 35,
+        "source": "NO"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "forest-stock",
+      "dimension": "natural",
+      "period": "2019–2023",
+      "title": "Puuston tilavuus metsä- ja kitumaalla",
+      "value": 2.5,
+      "qualifier": "yli",
+      "unit": "mrd. m³",
+      "source": "forest",
+      "limit": "VMI13; puuston tilavuus ei ole koko luontopääoman määrä."
+    },
+    {
+      "id": "forest-growth",
+      "dimension": "natural",
+      "period": "2019–2023",
+      "title": "Puuston vuotuinen kasvu",
+      "value": 103,
+      "unit": "milj. m³/v",
+      "source": "forest",
+      "limit": "Inventointijakson kasvu, ei vuodelta 2025."
+    },
+    {
+      "id": "forest-drain",
+      "dimension": "natural",
+      "period": "2025",
+      "title": "Puuston kokonaispoistuma",
+      "value": 90.17,
+      "unit": "milj. m³/v",
+      "source": "drain",
+      "limit": "Vuoden 2025 kasvuhavainto puuttuu tässä taulukossa. Ei vähennetä eri jakson kasvusta."
+    },
+    {
+      "id": "lulucf",
+      "dimension": "natural",
+      "period": "2025",
+      "title": "Maankäyttösektorin nettopäästöt",
+      "value": 8.8,
+      "unit": "milj. t CO₂-ekv.",
+      "source": "climate",
+      "flag": "ennakko",
+      "limit": "Positiivinen = nettopäästölähde. Ei puustotilavuuden vastinpari; ei koko luonnon tila."
+    },
+    {
+      "id": "help",
+      "dimension": "social",
+      "period": "2020–2021",
+      "title": "Toista kotitaloutta auttaneet",
+      "value": 60,
+      "unit": "%",
+      "source": "volunteer",
+      "limit": "Julkaisun sanamuoto yli 15-vuotiaista; edeltävät neljä viikkoa, ilmaiseksi tai pientä korvausta vastaan. Pandemia-aika."
+    },
+    {
+      "id": "responsibility",
+      "dimension": "social",
+      "period": "2020–2021",
+      "title": "Vastuu- tai luottamustehtävissä",
+      "value": 18,
+      "unit": "%",
+      "source": "volunteer",
+      "limit": "15 vuotta täyttäneet, yhdistyksissä tai muualla. Ei vapaaehtoistyötuntien määrä."
+    },
+    {
+      "id": "innovation",
+      "dimension": "institutional",
+      "period": "2023",
+      "title": "Odottaa julkisen sektorin hyödyntävän innovaatioita palvelujen parantamisessa",
+      "value": 36,
+      "unit": "%",
+      "source": "FI",
+      "limit": "Koettu odotus, ei toteutuneiden innovaatioiden määrä."
+    },
+    {
+      "id": "young-trust",
+      "dimension": "institutional",
+      "period": "2023",
+      "title": "Nuoret 18–29: luottamus kansalliseen hallitukseen",
+      "value": 32,
+      "unit": "%",
+      "source": "FI",
+      "limit": "Vastaus 6–10 asteikolla 0–10; ei luottamusta kaikkiin instituutioihin."
+    },
+    {
+      "id": "older-trust",
+      "dimension": "institutional",
+      "period": "2023",
+      "title": "50 vuotta täyttäneet: luottamus kansalliseen hallitukseen",
+      "value": 52,
+      "unit": "%",
+      "source": "FI",
+      "limit": "Vastaus 6–10 asteikolla 0–10; ryhmäero, ei ikääntymisen syyvaikutus."
+    }
+  ],
+  "historical": [
+    {
+      "id": "event-1852",
+      "year": 1852,
+      "title": "Vaivaishoitoasetus",
+      "observation": "Paikallinen avunanto säädeltiin ja avunsaajia luokiteltiin työkyvyn mukaan.",
+      "limit": "Ei universaali sosiaaliturva; omatoimisuus, holhous ja perhevastuu säilyivät.",
+      "source": {
+        "name": "Tampereen yliopisto: työ ja köyhyysturva 1852–2022",
+        "url": "https://projects.tuni.fi/koyhyyskansalaisuus/news/tyonteko-ja-pohjimmainen-koyhyysturva-suomessa/"
+      },
+      "dimensions": [
+        "social",
+        "institutional"
+      ]
+    },
+    {
+      "id": "rail",
+      "year": 1862,
+      "title": "Julkinen infrastruktuuri",
+      "observation": "Säännöllinen liikenne ensimmäisellä rataosuudella alkoi vuonna 1862. Uusi kuljetusyhteys laajensi liikkumisen mahdollisuuksia.",
+      "question": "Kuka hallitsee yhteistä kuljetuskapasiteettia?",
+      "source": {
+        "name": "Kansallisarkisto: Rautatierakennukset",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/rautatierakennukset"
+      },
+      "limit": "Arkistokuvaus; rakentamisen yksityiskohtaista rahoitus- ja työnjakotietoa ei tässä poimittu.",
+      "dimensions": [
+        "produced",
+        "institutional"
+      ]
+    },
+    {
+      "id": "event-1865",
+      "year": 1865,
+      "title": "Kunnallishallinnon eriytyminen",
+      "observation": "Köyhäinhoidon järjestämisen institutionaalinen vastuu siirtyi kunnille.",
+      "limit": "Ei todennettu menojen määrän väheneminen.",
+      "source": {
+        "name": "Kansallisarkisto: autonomian ajan viranomaiset",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/autonomian-ajan-viranomaiset"
+      },
+      "dimensions": [
+        "institutional",
+        "social"
+      ]
+    },
+    {
+      "id": "pellervo",
+      "year": 1899,
+      "title": "Osuustoiminta",
+      "observation": "Pellervo-Seura syntyi edistämään osuustoimintaa. Käytännön oppaita ja mallisääntöjä valmistettiin yhteistoiminnan tueksi.",
+      "question": "Voiko hajautettu omistus yhdistää tuotannon ja markkinoille pääsyn?",
+      "source": {
+        "name": "Pellervo: Osuustoimintaliikkeen alku 1899–1939",
+        "url": "https://pellervo.fi/tietopankki/digikirjasto/kirjat-eri-aikakausien-mukaan/osuustoimintaliikkeen-alku-lapimurto-ja-rakentuminen-1899-1939/"
+      },
+      "limit": "Liikkeen oma historia; ei estimaattia osuustoiminnan osuudesta talouskasvussa.",
+      "dimensions": [
+        "social",
+        "produced"
+      ]
+    },
+    {
+      "id": "event-1918",
+      "year": 1918,
+      "title": "Vuokra-alueiden lunastus",
+      "observation": "Lunastus avasi väylän itsenäiseen omistukseen; aiempi vuokrasuhde muuttui.",
+      "limit": "Omaisuusjärjestely, ei euromääräinen nettosäästö tai kaikkien tilojen velkarasite.",
+      "source": {
+        "name": "Finlex: laki vuokra-alueiden lunastamisesta 135-001/1918",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/1918/135-001"
+      },
+      "dimensions": [
+        "produced",
+        "social"
+      ]
+    },
+    {
+      "id": "event-1937",
+      "year": 1937,
+      "title": "Kansaneläkelaki ja Kela",
+      "observation": "Riskiä jaettiin eläkevakuutuksen kautta; Kela perustettiin vuonna 1937.",
+      "limit": "Ensimmäiset eläkkeet maksettiin myöhemmin; ei oleteta koko toimeentulon siirtyneen.",
+      "source": {
+        "name": "Kelan historia",
+        "url": "https://www.kela.fi/historia"
+      },
+      "dimensions": [
+        "institutional",
+        "human"
+      ]
+    },
+    {
+      "id": "event-1945",
+      "year": 1945,
+      "title": "Maanhankintalaki",
+      "observation": "Asutustiloja, hallintasopimuksia ja mahdollisuus valtion lainaan.",
+      "limit": "Yhteiskunnallisen hyödyn (omistus ja toimeentulo) sekä verkon myöhempien kustannusten nettonykyarvo avoin.",
+      "source": {
+        "name": "Kansallisarkisto: maanhankintalain toimeenpano",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/maanhankintalain-toimeenpano"
+      },
+      "dimensions": [
+        "produced",
+        "social"
+      ]
+    },
+    {
+      "id": "sitra",
+      "year": 1967,
+      "title": "Yhteinen kehittämispääoma",
+      "observation": "Eduskunta perusti Sitran 1967. Rahastosta rahoitettiin tutkimusta ja riskipääomaa uuden toiminnan kehittämiseen.",
+      "question": "Kuinka pitkäjänteinen pääoma mahdollistaa kokeiluja?",
+      "source": {
+        "name": "Sitra: Historia",
+        "url": "https://arkisto.sitra.fi/historia/"
+      },
+      "limit": "Rahaston oma historiakuvaus; rahoituksen lisäisyys ja yhteiskunnallinen nettovaikutus avoimia.",
+      "dimensions": [
+        "produced",
+        "institutional",
+        "human"
+      ]
+    },
+    {
+      "id": "event-1972",
+      "year": 1972,
+      "title": "Kansanterveyslaki",
+      "observation": "Yhteinen lakisääteinen perusterveydenhuollon järjestämisrakenne.",
+      "limit": "Palveluverkko ja palvelutarve muuttuvat eri tahtiin.",
+      "source": {
+        "name": "Finlex: Kansanterveyslaki 66/1972",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1972/66"
+      },
+      "dimensions": [
+        "human",
+        "institutional"
+      ]
+    },
+    {
+      "id": "fi-school",
+      "year": 1972,
+      "title": "Peruskoulu-uudistus",
+      "observation": "Tutkittujen 1960–66 syntyneiden miesten sukupolvien välinen tulojousto laski 0,30:stä 0,23:een. Ei rahamääräinen reformin viivekustannus.",
+      "limit": "Pitkä yhtenäiskouluhistoria ja alueittainen käyttöönotto.",
+      "source": {
+        "name": "Luonnolliseen koeasetelmaan perustuva tutkimus",
+        "url": "https://doi.org/10.1016/j.jpubeco.2009.04.006"
+      },
+      "dimensions": [
+        "human",
+        "institutional"
+      ]
+    },
+    {
+      "id": "event-2006",
+      "year": 2006,
+      "title": "Omaishoidon tukilaki (2005)",
+      "observation": "Omaishoitajan palkkiosta, vapaista ja hoidon järjestämisestä säädettiin.",
+      "limit": "Palkkio ei ole kokonaisarvo kaikesta hoivatyöstä; hoivatyö ei siirtynyt kokonaan julkiseksi.",
+      "source": {
+        "name": "Finlex: laki omaishoidon tuesta 937/2005",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2005/937"
+      },
+      "dimensions": [
+        "human",
+        "social"
+      ]
+    },
+    {
+      "id": "fi-sote",
+      "year": 2023,
+      "title": "Sote-järjestämisvastuu",
+      "observation": "Arviointi on toimeenpanon jälkeinen tilannekuva, ei uudistuksen nettonykyarvon tai menetettyjen vuosien kausaaliestimaatti.",
+      "limit": "Uudistusperhe 2005–2023; myöhempi rajaus 2019 alkaneeseen toteutuneeseen malliin. Paras-hanke toteutui osittain jo aiemmin.",
+      "source": {
+        "name": "Väliarviointi",
+        "url": "https://julkaisut.valtioneuvosto.fi/items/26bcaa1e-38b4-4111-868e-2e4c092c8ae0"
+      },
+      "dimensions": [
+        "institutional",
+        "human"
+      ]
+    },
+    {
+      "id": "forest-century",
+      "year": 2024,
+      "title": "Metsävarojen pitkän aikavälin muutos",
+      "observation": "VMI13:n mukaan puuston tilavuus oli 1,8-kertainen sadan vuoden takaiseen verrattuna, mutta kasvu oli viime aikoina hidastunut.",
+      "limit": "Puuston tilavuus ei mittaa monimuotoisuutta tai kaikkia ekosysteemipalveluja.",
+      "source": {
+        "title": "Luonnonvarakeskus, VMI13 (2019–2023), 14.11.2024",
+        "url": "https://www.luke.fi/en/news/data-on-forest-resources-the-volume-of-the-growing-stock-continues-to-increase-even-though-the-annual-increment-has-decelerated"
+      },
+      "dimensions": [
+        "natural",
+        "produced"
+      ]
+    },
+    {
+      "id": "event-2025",
+      "year": 2025,
+      "title": "TE-uudistus ja työttömyystukien rahoitus",
+      "observation": "Kuntien osarahoitus laajeni työmarkkinatuen ohella perus- ja ansiopäivärahaan.",
+      "limit": "Vuoden 2025 laskutuksessa viivettä; kustannussiirto ei ole sama kuin työttömyyden muuttuminen.",
+      "source": {
+        "name": "Kela 2025: työttömyystukien rahoitusmuutos",
+        "url": "https://www.kela.fi/ajankohtaista/kela-laskuttaa-kuntia-nykyaan-kaikista-kolmesta-tyottomyystuesta-varmista-etta-maksat-laskut-oikeille-tileille"
+      },
+      "dimensions": [
+        "human",
+        "institutional"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "maintenance",
+      "title": "Ylläpito",
+      "params": {
+        "produced": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "erosion",
+      "title": "Hidas rapautuminen",
+      "params": {
+        "produced": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "production",
+      "title": "Tuotanto edellä",
+      "params": {
+        "produced": {
+          "renewal": 6,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "balanced",
+      "title": "Kaikkien kykyjen uusintaminen",
+      "params": {
+        "produced": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "shock",
+      "title": "Kertashokki 2030, pelkkä ylläpito",
+      "params": {
+        "produced": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 20,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 10,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 25,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "recovery",
+      "title": "Kertashokki 2030 ja vahvistettu uusintaminen",
+      "params": {
+        "produced": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 20,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 10,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 25,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        }
+      }
+    }
+  ],
+  "sources": {
+    "gdp": {
+      "dataset": "nama_10_gdp",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&freq=A&geo=FI&geo=SE&geo=DK&geo=NO&time=1995&time=1996&time=1997&time=1998&time=1999&time=2000&time=2001&time=2002&time=2003&time=2004&time=2005&time=2006&time=2007&time=2008&time=2009&time=2010&time=2011&time=2012&time=2013&time=2014&time=2015&time=2016&time=2017&time=2018&time=2019&time=2020&time=2021&time=2022&time=2023&time=2024&time=2025&unit=CP_MEUR&na_item=B1G&na_item=B1GQ&na_item=P51G&na_item=P5G",
+      "updated": "2026-12-23T11:00:00+0100",
+      "labels": {
+        "freq": {
+          "A": "Annual"
+        },
+        "unit": {
+          "CP_MEUR": "Current prices, million euro"
+        },
+        "na_item": {
+          "B1G": "Value added, gross",
+          "B1GQ": "Gross domestic product at market prices",
+          "P5G": "Gross capital formation",
+          "P51G": "Gross fixed capital formation"
+        }
+      }
+    },
+    "dep": {
+      "dataset": "nama_10_a64",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?lang=en&freq=A&geo=FI&geo=SE&geo=DK&geo=NO&time=1995&time=1996&time=1997&time=1998&time=1999&time=2000&time=2001&time=2002&time=2003&time=2004&time=2005&time=2006&time=2007&time=2008&time=2009&time=2010&time=2011&time=2012&time=2013&time=2014&time=2015&time=2016&time=2017&time=2018&time=2019&time=2020&time=2021&time=2022&time=2023&time=2024&time=2025&unit=CP_MEUR&nace_r2=TOTAL&na_item=P51C",
+      "updated": "2026-12-18T11:00:00+0100",
+      "labels": {
+        "freq": {
+          "A": "Annual"
+        },
+        "unit": {
+          "CP_MEUR": "Current prices, million euro"
+        },
+        "nace_r2": {
+          "TOTAL": "Total - all NACE activities"
+        },
+        "na_item": {
+          "P51C": "Consumption of fixed capital"
+        }
+      }
+    },
+    "stock": {
+      "dataset": "nama_10_nfa_st",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_nfa_st?lang=en&freq=A&geo=FI&geo=SE&geo=DK&geo=NO&time=1995&time=1996&time=1997&time=1998&time=1999&time=2000&time=2001&time=2002&time=2003&time=2004&time=2005&time=2006&time=2007&time=2008&time=2009&time=2010&time=2011&time=2012&time=2013&time=2014&time=2015&time=2016&time=2017&time=2018&time=2019&time=2020&time=2021&time=2022&time=2023&time=2024&time=2025&nace_r2=TOTAL&nace_r2=A&nace_r2=B-E&nace_r2=F&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=L&nace_r2=M_N&nace_r2=O-Q&nace_r2=R-U&unit=CRC_MEUR&unit=CLV20_MEUR&asset10=N11N",
+      "updated": "2026-12-11T23:00:00+0100",
+      "labels": {
+        "freq": {
+          "A": "Annual"
+        },
+        "unit": {
+          "CLV20_MEUR": "Chain linked volumes (2020), million euro",
+          "CRC_MEUR": "Current replacement costs, million euro"
+        },
+        "nace_r2": {
+          "TOTAL": "Total - all NACE activities",
+          "A": "Agriculture, forestry and fishing",
+          "B-E": "Industry (except construction)",
+          "F": "Construction",
+          "G-I": "Wholesale and retail trade, transport, accommodation and food service activities",
+          "J": "Information and communication",
+          "K": "Financial and insurance activities",
+          "L": "Real estate activities",
+          "M_N": "Professional, scientific and technical activities; administrative and support service activities",
+          "O-Q": "Public administration, defence, education, human health and social work activities",
+          "R-U": "Arts, entertainment and recreation; other service activities; activities of household and extra-territorial organizations and bodies"
+        },
+        "asset10": {
+          "N11N": "Total fixed assets (net)"
+        }
+      }
+    },
+    "pisa": {
+      "title": "OECD PISA 2022, Suomen kehitys 2000–2022, taulukot I.B1.5.4–6",
+      "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/overview-of-performance-trends_ae540546.html"
+    },
+    "piaac": {
+      "title": "OECD Survey of Adult Skills 2023, Insights and Interpretations, taulukko s. 5",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/support-materials/2024/12/survey-of-adult-skills-2023_1ab54c9e/PIAAC2024_InsightsInterpretations_FULL.pdf#page=5"
+    },
+    "FI": {
+      "title": "OECD Trust Survey 2024: Suomi",
+      "url": "https://www.oecd.org/en/publications/oecd-survey-on-drivers-of-trust-in-public-institutions-2024-results-country-notes_a8004759-en/finland_596ba5da-en.html"
+    },
+    "SE": {
+      "title": "OECD Trust Survey 2024: Ruotsi",
+      "url": "https://www.oecd.org/en/publications/oecd-survey-on-drivers-of-trust-in-public-institutions-2024-results-country-notes_a8004759-en/sweden_11ca1946-en.html"
+    },
+    "DK": {
+      "title": "OECD Trust Survey 2024: Tanska",
+      "url": "https://www.oecd.org/en/publications/oecd-survey-on-drivers-of-trust-in-public-institutions-2024-results-country-notes_a8004759-en/denmark_ac5b6973-en.html"
+    },
+    "NO": {
+      "title": "OECD Trust Survey 2024: Norja",
+      "url": "https://www.oecd.org/en/publications/oecd-survey-on-drivers-of-trust-in-public-institutions-2024-results-country-notes_a8004759-en/norway_d9a67b9b-en.html"
+    },
+    "forest": {
+      "title": "Luonnonvarakeskus, VMI13 (2019–2023), 14.11.2024",
+      "url": "https://www.luke.fi/en/news/data-on-forest-resources-the-volume-of-the-growing-stock-continues-to-increase-even-though-the-annual-increment-has-decelerated"
+    },
+    "drain": {
+      "title": "Luke, Puuston kasvu ja poistuma 1918–, 0500_hakker (23.4.2026)",
+      "url": "https://statdb.luke.fi/PxWeb/pxweb/en/LUKE/LUKE__met__hakker/0500_hakker.px/"
+    },
+    "climate": {
+      "title": "Tilastokeskus, Kasvihuonekaasut 2025, ennakko 11.12.2026",
+      "url": "https://stat.fi/en/publication/cmg0dvhx85uvh07t75d6w345i"
+    },
+    "volunteer": {
+      "title": "Tilastokeskus, Ajankäyttö 2020–2021, 8.6.2022",
+      "url": "https://stat.fi/fi/julkaisu/ckto91uso1j1f0b00cvkof626"
+    },
+    "cwon": {
+      "title": "World Bank, Changing Wealth of Nations 2024",
+      "url": "https://www.worldbank.org/en/publication/the-changing-wealth-of-nations"
+    }
+  },
+  "sourceFiles": [
+    {
+      "file": "data/arvonmuodostus94.json",
+      "sha256": "78137f1fbe61357f7ced302c767a7374734de5c49ad69fab38a9ed770dfba70b"
+    },
+    {
+      "file": "data/uudistumiskyky89.json",
+      "sha256": "cf5d1106235a24ca4cde7b266d24c56ea7219aea3ca8cf7207a6cc52e10eada9"
+    },
+    {
+      "file": "data/omistus93.json",
+      "sha256": "097392649a9939264c647a0d526530405823a8f211d3da2852c7d42d5c130874"
+    }
+  ],
+  "limitations": [
+    "Historialliset esimerkit ovat valikoituja; eivät osoita vaikutusten suuruutta tai yksiselitteistä syy-yhteyttä.",
+    "PISA 2022 ja PIAAC 2023 mittaavat eri väestöä, eri asteikoilla; tuloksia ei yhdistetä eikä niiden välistä eroa vähennetä. PISA-otos päättyy vuoteen 2022.",
+    "PIAAC-muutokset ensimmäisestä tutkimuskierroksesta ovat OECD:n julkaistuja pyöristettyjä arvioita; muutosten merkitsevyyttä ei arvioida tässä.",
+    "Luottamuksen kyselymittarit (6–10 asteikolla 0–10) kuvaavat käsityksiä, eivät institutionaalisen tai sosiaalisen pääoman varantoa.",
+    "Luontopääoman mittarit ovat osittaisia, eri yksiköissä. Eri inventointijakson kasvua ja vuosipoistumaa ei netoteta.",
+    "Eurostat-sarjat ovat vaiheen 94 aiempia poimintoja. Puuttuvat solut säilyvät. Ei uusia koko kansantalouden tase-estimaatteja.",
+    "Viiden pääomalajin laskuri on kalibroimaton indeksimalli (2026=100), ei ennuste. Indeksejä ei summata, eikä raja-arvoilla ole empiiristä tai ekologista normiasemaa. Rahoitus, kustannukset, riippuvuudet ja väestömuutos eivät sisälly."
+  ]
+}
