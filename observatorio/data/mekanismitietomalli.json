@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "generatedAt": "2025-12-25T00:00:00.000Z",
+  "mechanismTypes": [
+    {
+      "id": "rakenteellinen",
+      "title": "Rakenteellinen mekanismi"
+    },
+    {
+      "id": "kausaalinen",
+      "title": "Kausaalinen vaikutus"
+    },
+    {
+      "id": "epäsymmetria",
+      "title": "Epäsymmetria"
+    },
+    {
+      "id": "feedback",
+      "title": "Takaisinkytkentä"
+    },
+    {
+      "id": "siirtymä",
+      "title": "Siirtymä / murros"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "mek-001",
+      "type": "rakenteellinen",
+      "title": "Maahan perustuva hyvinvointijärjestelmä",
+      "theme": "asuminen",
+      "timeframe": {
+        "from": 1860,
+        "to": 2050
+      },
+      "currentPhase": "murros",
+      "longEffect": "Asumisen hintapaineet ja jakautuminen",
+      "feedbackLoop": true,
+      "confidence": "kohtalainen",
+      "sources": [
+        "ttt:markka-1860"
+      ],
+      "dependencies": [],
+      "measurableIndicators": [
+        "alueellinen-talous: housing_price_index"
+      ]
+    },
+    {
+      "id": "mek-002",
+      "type": "rakenteellinen",
+      "title": "Palvelurakenteen kuntapohjaisuus",
+      "theme": "palvelut",
+      "timeframe": {
+        "from": 1865,
+        "to": 2050
+      },
+      "currentPhase": "murros",
+      "longEffect": "Palvelujen saavutettavuus",
+      "feedbackLoop": true,
+      "confidence": "kohtalainen",
+      "sources": [
+        "ttt:hyvinvointivaltion-perustaminen-1940"
+      ],
+      "dependencies": [
+        "mek-001"
+      ],
+      "measurableIndicators": [
+        "alueellinen-vaesto: service_access_index"
+      ]
+    },
+    {
+      "id": "mek-003",
+      "type": "epäsymmetria",
+      "title": "Arvoketjun epätasainen jakaantuminen",
+      "theme": "talous",
+      "timeframe": {
+        "from": 1950,
+        "to": 2050
+      },
+      "currentPhase": "vakautuminen",
+      "longEffect": "Pääomien keskittyminen",
+      "feedbackLoop": false,
+      "confidence": "kohtalainen",
+      "sources": [
+        "ttt:devalvaatiotalous-1950"
+      ],
+      "dependencies": [
+        "mek-001",
+        "mek-002"
+      ],
+      "measurableIndicators": [
+        "alueellinen-talous: gini_coefficient"
+      ]
+    },
+    {
+      "id": "mek-004",
+      "type": "kausaalinen",
+      "title": "Uudistusviive ja vaihtoehtoiskustannukset",
+      "theme": "hallinto",
+      "timeframe": {
+        "from": 1990,
+        "to": 2025
+      },
+      "currentPhase": "tutkimusvaihe",
+      "longEffect": "Uudistuksen viive kasvattaa kustannuksia",
+      "feedbackLoop": false,
+      "confidence": "heikko",
+      "sources": [
+        "ttt:nkolap-probistiikki-1990-luvulla"
+      ],
+      "dependencies": [
+        "mek-002"
+      ],
+      "measurableIndicators": []
+    },
+    {
+      "id": "mek-005",
+      "type": "feedback",
+      "title": "Korporatismi-konsensus-silmukka",
+      "theme": "yhteiskunta",
+      "timeframe": {
+        "from": 1850,
+        "to": 2050
+      },
+      "currentPhase": "vakautuminen",
+      "longEffect": "Uudistumiskyvyn vaihtelu",
+      "feedbackLoop": true,
+      "confidence": "kohtalainen",
+      "sources": [
+        "ttt:hyvinvointivaltion-perustaminen-1940"
+      ],
+      "dependencies": [
+        "mek-002"
+      ],
+      "measurableIndicators": [
+        "alueellinen-vaesto: civic_participation_rate"
+      ]
+    },
+    {
+      "id": "mek-006",
+      "type": "siirtymä",
+      "title": "Neljän kyvyn murros 2027–2050",
+      "theme": "uudistus",
+      "timeframe": {
+        "from": 2027,
+        "to": 2050
+      },
+      "currentPhase": "ehdotus",
+      "longEffect": "Rahoitus-, sopeutumis-, luovuus- ja yhteisökyky",
+      "feedbackLoop": true,
+      "confidence": "tarkistettava",
+      "sources": [
+        "ttt:neljan-kyvyn-ohjelma-2027"
+      ],
+      "dependencies": [
+        "mek-001",
+        "mek-002",
+        "mek-003",
+        "mek-004",
+        "mek-005"
+      ],
+      "measurableIndicators": [
+        "alueellinen-talous: wellbeing_tech_export"
+      ]
+    }
+  ],
+  "dependencyGraph": {
+    "mek-001": [
+      "mek-002",
+      "mek-003"
+    ],
+    "mek-002": [
+      "mek-003",
+      "mek-004",
+      "mek-005"
+    ],
+    "mek-003": [],
+    "mek-004": [],
+    "mek-005": [
+      "mek-006"
+    ],
+    "mek-006": []
+  }
+}

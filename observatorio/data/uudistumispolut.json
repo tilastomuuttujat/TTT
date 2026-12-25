@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "generatedAt": "2025-12-25T00:00:00.000Z",
+  "description": "Alueelliset uudistumispolut ja pilottikunnat. Jokainen polku sisältää kontekstin, toimenpiteen, odotetun vaikutuksen ja seurantamittarin.",
+  "paths": [
+    {
+      "id": "up-helsinki-01",
+      "region": "helsinki",
+      "title": "Helsinki: asuntotuotannon nopeutus ja omistajasuunnan ohjaus",
+      "context": "Pääkaupunkiseudun asuntovirheet ja hintapaineet",
+      "intervention": "Kaavoitusprosessin tiivistäminen, vuokraoikeuksien laajentaminen, osaomistajamallit",
+      "expectedEffect": "Asuntojen hinnannousun hidastuminen ja väestökadon pysähtyminen",
+      "indicator": "alueellinen-talous: housing_price_index",
+      "baselineYear": 2025,
+      "targetYear": 2030,
+      "status": "ehdotettu",
+      "confidence": "kohtalainen",
+      "sources": ["alueellinen-talous.json", "alueellinen-ennusteet.json"],
+      "dependencies": ["up-esp-01", "up-vantaa-01"]
+    },
+    {
+      "id": "up-esp-01",
+      "region": "espoo",
+      "title": "Espoo: kehitysalueiden palvelurakenteen vahvistaminen",
+      "context": "Kehitysalueiden väestönkasvu ja palvelujen kasvukynnys",
+      "intervention": "Ennakkovalmiusjärjestelmä kouluille ja terveysasemille",
+      "expectedEffect": "Palvelujen käyttöaste paranee ja väestö pysyy",
+      "indicator": "alueellinen-vaesto: service_access_index",
+      "baselineYear": 2025,
+      "targetYear": 2030,
+      "status": "ehdotettu",
+      "confidence": "heikko",
+      "sources": ["alueellinen-vaesto.json"],
+      "dependencies": []
+    },
+    {
+      "id": "up-vantaa-01",
+      "region": "vantaa",
+      "title": "Vantaa: työpaikka-alueiden monipuolistaminen ja etätyöinfrastruktuuri",
+      "context": "Yksipuolinen matkustusmuotoisuus ja työpaikkakeskittymä",
+      "intervention": "Etätyökeskusten verkon laajentus, liikevälityksen logistiikkainvestointi",
+      "expectedEffect": "Työpaikkojen määrä kasvaa ja työmatkojen pituus laskee",
+      "indicator": "alueellinen-tyo: employment_density",
+      "baselineYear": 2025,
+      "targetYear": 2030,
+      "status": "ehdotettu",
+      "confidence": "heikko",
+      "sources": ["alueellinen-tyo.json"],
+      "dependencies": []
+    },
+    {
+      "id": "up-turku-01",
+      "region": "turku",
+      "title": "Turku: meriteollisuuden siirtymä ja koulutusosaamisen linjaus",
+      "context": "Perinteisen meriteollisuuden supistuminen ja uuden osaamisen tarve",
+      "intervention": "Koulutus ja yritysten yhteistyöohjelma, meriteknologian osaamisklusteri",
+      "expectedEffect": "Uudet työpaikat syntyvät ja koulutusvastetta alenee",
+      "indicator": "alueellinen-tyo: skill_mismatch_index",
+      "baselineYear": 2025,
+      "targetYear": 2030,
+      "status": "ehdotettu",
+      "confidence": "heikko",
+      "sources": ["alueellinen-tyo.json"],
+      "dependencies": []
+    },
+    {
+      "id": "up-tampere-01",
+      "region": "tampere",
+      "title": "Tampere: terveys- ja hyvinvointiteknologian kasvuympäristö",
+      "context": "Terveysalan kasvu ja koulutuksen vastaavuus",
+      "intervention": "Terveysklusterin laajennus, osaamiskeskittymän vahvistaminen",
+      "expectedEffect": "Hyvinvointiteknologian vienti kasvaa ja työllisyys paranee",
+      "indicator": "alueellinen-talous: wellbeing_tech_export",
+      "baselineYear": 2025,
+      "targetYear": 2030,
+      "status": "ehdotettu",
+      "confidence": "heikko",
+      "sources": ["alueellinen-talous.json"],
+      "dependencies": []
+    },
+    {
+      "id": "up-oulu-01",
+      "region": "oulu",
+      "title": "Oulu: digitaalisen infrastruktuurin ja koulutuksen yhteensovittaminen",
+      "context": "Teknologia-alan koulutusvastetta ja digitaalinen eriytyminen",
+      "intervention": "Laajakaistainvestoinnit, koulutusohjelmien digitaalistaminen, yritys-yhteistyö",
+      "expectedEffect": "Digitaalinen osaaminen paranee ja yritysten tuottavuus kasvaa",
+      "indicator": "alueellinen-talous: digital_infrastructure_index",
+      "baselineYear": 2025,
+      "targetYear": 2030,
+      "status": "ehdotettu",
+      "confidence": "heikko",
+      "sources": ["alueellinen-talous.json"],
+      "dependencies": []
+    }
+  ],
+  "pilotRegions": [
+    {"id": "helsinki", "name": "Helsinki", "population2025": 650000, "priority": 1},
+    {"id": "espoo", "name": "Espoo", "population2025": 300000, "priority": 2},
+    {"id": "vantaa", "name": "Vantaa", "population2025": 250000, "priority": 2},
+    {"id": "turku", "name": "Turku", "population2025": 200000, "priority": 3},
+    {"id": "tampere", "name": "Tampere", "population2025": 250000, "priority": 3},
+    {"id": "oulu", "name": "Oulu", "population2025": 200000, "priority": 3}
+  ],
+  "regionalComparison": {
+    "description": "Alueiden vertailu nykyisellä aineistolla",
+    "note": "Pilottialueiden tulokset vertaillaan kansalliseen keskiarvoon",
+    "referenceYear": 2025
+  }
+}

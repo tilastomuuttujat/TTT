@@ -1,0 +1,218 @@
+{
+  "schema": 2,
+  "version": "1.0.0",
+  "generatedAt": "2025-12-25",
+  "description": "Tutkimushavaintojen rekisteri",
+  "fingerprintAlgorithm": "sha256",
+  "records": [
+    {
+      "id": "ttt:torppari-1800",
+      "type": "havainto",
+      "evidenceLevel": "lähteetodistettu",
+      "confidence": "kohtalainen",
+      "status": "julkaistu",
+      "title": "Torpparijärjestelmän jännite",
+      "sourceId": "murrosatlas:torppari-1800",
+      "description": "Maaseudun väestö ja maan keskittyminen",
+      "provenance": {
+        "sourceRepo": "TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "murrosatlas.json",
+        "exportRun": 1
+      },
+      "revisionHistory": [
+        {
+          "date": "2025-12-25T00:00:00.000Z",
+          "author": "tilastomuuttujat",
+          "change": "Rekisterin luonti"
+        }
+      ],
+      "fingerprint": "sha256:placeholder"
+    },
+    {
+      "id": "ttt:markka-1860",
+      "type": "havainto",
+      "evidenceLevel": "mitattu",
+      "confidence": "korkea",
+      "status": "julkaistu",
+      "title": "Markan käyttöönotto",
+      "sourceId": "murrosatlas:markka-1860",
+      "description": "Yhtenäinen rahajärjestelmä",
+      "provenance": {
+        "sourceRepo": "TTT",
+        "sourceCommit": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd",
+        "sourcePath": "neon-ilmiot.json",
+        "exportRun": 1
+      },
+      "revisionHistory": [
+        {
+          "date": "2025-12-25T00:00:00.000Z",
+          "author": "tilastomuuttujat",
+          "change": "Rekisterin luonti"
+        }
+      ],
+      "fingerprint": "sha256:placeholder"
+    },
+    {
+      "id": "ttt:osakeyhtiot-1864",
+      "type": "havainto",
+      "evidenceLevel": "mitattu",
+      "confidence": "korkea",
+      "status": "julkaistu",
+      "title": "Osakeyhtiölaki",
+      "sourceId": "murrosatlas:osakeyhtiot-1864",
+      "description": "Pääoman kokoamisen mahdollistaminen",
+      "provenance": {
+        "sourceRepo": "TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "murrosatlas.json",
+        "exportRun": 1
+      },
+      "revisionHistory": [
+        {
+          "date": "2025-12-25T00:00:00.000Z",
+          "author": "tilastomuuttujat",
+          "change": "Rekisterin luonti"
+        }
+      ],
+      "fingerprint": "sha256:placeholder"
+    },
+    {
+      "id": "ttt:hyvinvointivaltio-1940",
+      "type": "havainto",
+      "evidenceLevel": "lähteetodistettu",
+      "confidence": "kohtalainen",
+      "status": "julkaistu",
+      "title": "Hyvinvointivaltion perustaminen",
+      "sourceId": "murrosatlas:hyvinvointivaltio-1940",
+      "description": "Sosiaaliturvan laajentuminen",
+      "provenance": {
+        "sourceRepo": "TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "murrosatlas.json",
+        "exportRun": 1
+      },
+      "revisionHistory": [
+        {
+          "date": "2025-12-25T00:00:00.000Z",
+          "author": "tilastomuuttujat",
+          "change": "Rekisterin luonti"
+        }
+      ],
+      "fingerprint": "sha256:placeholder"
+    },
+    {
+      "id": "ttt:devalvaatiotalous-1950",
+      "type": "havainto",
+      "evidenceLevel": "mitattu",
+      "confidence": "korkea",
+      "status": "julkaistu",
+      "title": "Devalvaatiotalous",
+      "sourceId": "murrosatlas:devalvaatiotalous-1950",
+      "description": "Kilpailukyvyn sopeutus",
+      "provenance": {
+        "sourceRepo": "TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "murrosatlas.json",
+        "exportRun": 1
+      },
+      "revisionHistory": [
+        {
+          "date": "2025-12-25T00:00:00.000Z",
+          "author": "tilastomuuttujat",
+          "change": "Rekisterin luonti"
+        }
+      ],
+      "fingerprint": "sha256:placeholder"
+    },
+    {
+      "id": "ttt:eu-jasenys-1995",
+      "type": "havainto",
+      "evidenceLevel": "mitattu",
+      "confidence": "korkea",
+      "status": "julkaistu",
+      "title": "EU-jäsenyys",
+      "sourceId": "murrosatlas:eu-jasenys-1995",
+      "description": "Taloudellinen sopeutuminen",
+      "provenance": {
+        "sourceRepo": "TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "murrosatlas.json",
+        "exportRun": 1
+      },
+      "revisionHistory": [
+        {
+          "date": "2025-12-25T00:00:00.000Z",
+          "author": "tilastomuuttujat",
+          "change": "Rekisterin luonti"
+        }
+      ],
+      "fingerprint": "sha256:placeholder"
+    },
+    {
+      "id": "ttt:uudistusviive-1990",
+      "type": "hypoteesi",
+      "evidenceLevel": "hypoteesi",
+      "confidence": "tarkistettava",
+      "status": "tarkistettava",
+      "title": "Uudistusviive ja vaihtoehtoiskustannukset",
+      "sourceId": "murrosatlas:uudistusviive-1990",
+      "description": "Pohjoismaiset viiveet",
+      "provenance": {
+        "sourceRepo": "TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "murrosatlas.json",
+        "exportRun": 1
+      },
+      "revisionHistory": [
+        {
+          "date": "2025-12-25T00:00:00.000Z",
+          "author": "tilastomuuttujat",
+          "change": "Rekisterin luonti"
+        }
+      ],
+      "fingerprint": "sha256:placeholder"
+    },
+    {
+      "id": "ttt:neljan-kyvyn-ohjelma-2027",
+      "type": "paatelma",
+      "evidenceLevel": "looginen",
+      "confidence": "tarkistettava",
+      "status": "tarkistettava",
+      "title": "Neljän kyvyn uudistumisohjelma",
+      "sourceId": "murrosatlas:neljan-kyvyn-ohjelma-2027",
+      "description": "Rahoitus-, sopeutumis-, luovuus- ja yhteisökyky",
+      "provenance": {
+        "sourceRepo": "TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "murrosatlas.json",
+        "exportRun": 1
+      },
+      "revisionHistory": [
+        {
+          "date": "2025-12-25T00:00:00.000Z",
+          "author": "tilastomuuttujat",
+          "change": "Rekisterin luonti"
+        }
+      ],
+      "fingerprint": "sha256:placeholder"
+    }
+  ],
+  "statistics": {
+    "totalRecords": 8,
+    "byType": {
+      "havainto": 6,
+      "hypoteesi": 1,
+      "paatelma": 1,
+      "lahde": 0,
+      "julkaisu": 0
+    },
+    "byEvidenceLevel": {
+      "mitattu": 4,
+      "lahteetodistettu": 2,
+      "looginen": 1,
+      "hypoteesi": 1,
+      "tarkistettava": 0
+    }
+  }
+}
