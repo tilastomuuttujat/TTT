@@ -1,0 +1,925 @@
+{
+  "schema": 1,
+  "phase": 96,
+  "date": "2026-12-25",
+  "title": "Yhteiskunnan pääomalajien keskinäiset riippuvuudet ja korvattavuuden rajat 1850–2050",
+  "dimensions": [
+    {
+      "id": "produced",
+      "title": "Tuotannollinen pääoma"
+    },
+    {
+      "id": "human",
+      "title": "Inhimillinen pääoma"
+    },
+    {
+      "id": "natural",
+      "title": "Luontopääoma"
+    },
+    {
+      "id": "social",
+      "title": "Sosiaalinen pääoma"
+    },
+    {
+      "id": "institutional",
+      "title": "Institutionaalinen toimintakyky"
+    }
+  ],
+  "types": {
+    "complement": {
+      "title": "Täydentää",
+      "description": "Voimavara helpottaa toisen käyttöä; ei välttämättä korvaa sitä."
+    },
+    "partial": {
+      "title": "Osittainen korvaaminen",
+      "description": "Tehtävän rajattu osa voi korvautua; tulos, laatu ja kustannus on testattava."
+    },
+    "burden": {
+      "title": "Kuormituksen siirtymä",
+      "description": "Tehtävä tai riski siirtyy toiselle voimavaralle; nettovaikutus avoin."
+    },
+    "limit": {
+      "title": "Korvattavuuden raja",
+      "description": "Kriittinen toiminto voi edellyttää tiettyä voimavaraa; korvaavuus ei ole rajaton."
+    }
+  },
+  "relations": [
+    {
+      "id": "produced-human",
+      "from": "produced",
+      "to": "human",
+      "type": "partial",
+      "mechanism": "Tekoäly avustaa asiakaspalvelua, mutta työntekijä vastaa tuloksesta.",
+      "test": "Ratkaistut asiat/tunti, laatu, itsenäinen osaaminen ilman työkalua.",
+      "source": "ai",
+      "evidence": "yksittäisen yrityksen vaikutustutkimus",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "human-produced",
+      "from": "human",
+      "to": "produced",
+      "type": "complement",
+      "mechanism": "Osaaminen, koulutus ja organisaation kyky omaksua teknologia mahdollistavat sen käytön.",
+      "test": "Käyttöönotto, osaaminen ja todennettu tuottavuus.",
+      "source": "skill",
+      "evidence": "OECD:n tutkimussynteesi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "natural-produced",
+      "from": "natural",
+      "to": "produced",
+      "type": "complement",
+      "mechanism": "Pölytys tukee maataloustuotantoa; tulvasuoja voi hyödyntää ekosysteemien toimintaa.",
+      "test": "Tuotoksen laatu ja määrä sekä ekosysteemien tila.",
+      "source": "pollination",
+      "evidence": "kansainvälinen arviointi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "produced-natural",
+      "from": "produced",
+      "to": "natural",
+      "type": "limit",
+      "mechanism": "Tekniikka voi vähentää kuormitusta tai korvata rajattua ekosysteemipalvelua, muttei automaattisesti ekosysteemiä.",
+      "test": "Fyysiset varannot, lajisto, kuormitus, korvaavan toiminnon laatu.",
+      "source": "cwon",
+      "evidence": "menetelmällinen arvio",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "social-human",
+      "from": "social",
+      "to": "human",
+      "type": "complement",
+      "mechanism": "Sosiaalinen tuki ja osallistuminen voivat vahvistaa hyvinvointia ja toimintakykyä.",
+      "test": "Avun saanti, koettu yksinäisyys ja terveys erikseen.",
+      "source": "social",
+      "evidence": "OECD:n tutkimussynteesi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "human-social",
+      "from": "human",
+      "to": "social",
+      "type": "burden",
+      "mechanism": "Runsas epävirallinen hoiva voi rajoittaa auttajan työssäkäyntiä ja jaksamista.",
+      "test": "Hoivatunnit, auttajan työaika, terveys ja palveluvaje.",
+      "source": "care",
+      "evidence": "OECD:n tutkimussynteesi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "institutional-social",
+      "from": "institutional",
+      "to": "social",
+      "type": "burden",
+      "mechanism": "Palvelun tehtäviä voidaan siirtää yhteisöille; vapaaehtoisuus ei takaa jatkuvaa hoivakapasiteettia.",
+      "test": "Tehtävien siirto, vapaaehtoisten määrä ja kuormitus, palvelun laatu.",
+      "source": "volunteer",
+      "evidence": "OECD:n tutkimussynteesi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "social-institutional",
+      "from": "social",
+      "to": "institutional",
+      "type": "complement",
+      "mechanism": "Osallistuminen ja koettu vaikutusmahdollisuus liittyvät luottamukseen; suunta ei yksin selviä kyselystä.",
+      "test": "Osallisuus, luottamus ja toteutuneet palautekanavat.",
+      "source": "trust",
+      "evidence": "kysely-yhteys",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "institutional-human",
+      "from": "institutional",
+      "to": "human",
+      "type": "complement",
+      "mechanism": "Koulutuksen ja jatkuvan oppimisen järjestelyt tukevat teknologian edellyttämää osaamista.",
+      "test": "Koulutukseen pääsy ja osaaminen, ei vain osallistujamäärä.",
+      "source": "skill",
+      "evidence": "OECD:n tutkimussynteesi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "human-institutional",
+      "from": "human",
+      "to": "institutional",
+      "type": "limit",
+      "mechanism": "Digitaalinen asiointi edellyttää käyttöosaamista tai saavutettavaa vaihtoehtoa.",
+      "test": "Asioinnin onnistuminen eri väestöryhmissä ja vaihtoehtoinen kanava.",
+      "source": "digital",
+      "evidence": "OECD:n kuvaileva vertailu",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "produced-institutional",
+      "from": "produced",
+      "to": "institutional",
+      "type": "partial",
+      "mechanism": "Digitaaliset työvälineet voivat tehostaa hallinnon tehtäviä, mutta eivät itsessään luo legitimiteettiä.",
+      "test": "Palvelun laatu, koettu vaikutusmahdollisuus, asioinnin saavutettavuus.",
+      "source": "digital",
+      "evidence": "mekanismihypoteesi lähteen pohjalta",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "institutional-produced",
+      "from": "institutional",
+      "to": "produced",
+      "type": "complement",
+      "mechanism": "Koulutus- ja käyttöönottopolitiikka voi tukea teknologian omaksumista.",
+      "test": "Yritysten käyttöönotto, todellinen tuottavuus ja oppiminen.",
+      "source": "skill",
+      "evidence": "OECD:n tutkimussynteesi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "natural-human",
+      "from": "natural",
+      "to": "human",
+      "type": "limit",
+      "mechanism": "Luonnon ruokaturvaa ja muita elinehtoja tukevia toimintoja ei voida olettaa täysin korvattaviksi.",
+      "test": "Ravinnon saatavuus, ekosysteemipalvelut ja terveys.",
+      "source": "pollination",
+      "evidence": "kansainvälinen arviointi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "human-natural",
+      "from": "human",
+      "to": "natural",
+      "type": "complement",
+      "mechanism": "Asiantuntemus auttaa toteuttamaan ja arvioimaan luonnonpohjaisia ratkaisuja.",
+      "test": "Ennallistamisen tulokset ja toimivuus eri olosuhteissa.",
+      "source": "flood",
+      "evidence": "toteutusohjeen pohjalta tehty hypoteesi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "natural-institutional",
+      "from": "natural",
+      "to": "institutional",
+      "type": "complement",
+      "mechanism": "Ekosysteemien tulvasuoja voi tukea julkista varautumista osana riskienhallintaa.",
+      "test": "Suojaustaso, ylläpito ja epävarmuus.",
+      "source": "flood",
+      "evidence": "toteutusohje",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "institutional-natural",
+      "from": "institutional",
+      "to": "natural",
+      "type": "complement",
+      "mechanism": "Riskienhallinnan, seurannan ja suunnittelun järjestelmät voivat tukea luonnonpohjaisten toimenpiteiden onnistumista.",
+      "test": "Seuratut fyysiset vaikutukset ja ylläpidon jatkuvuus.",
+      "source": "flood",
+      "evidence": "toteutusohje",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "produced-social",
+      "from": "produced",
+      "to": "social",
+      "type": "partial",
+      "mechanism": "Yhteydenpitoväline voi mahdollistaa vuorovaikutusta, mutta ei takaa läheistä suhdetta.",
+      "test": "Kohtaamiset, koettu tuki ja yksinäisyys, ei pelkkä käyttöaika.",
+      "source": "social",
+      "evidence": "mekanismihypoteesi lähteen pohjalta",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "social-produced",
+      "from": "social",
+      "to": "produced",
+      "type": "complement",
+      "mechanism": "Vapaaehtoinen paikallinen toiminta voi tukea aluekehitystä ja palvelujen käyttöä.",
+      "test": "Käyttöaste, toiminnan jatkuvuus, palkattoman työn kuormitus.",
+      "source": "volunteer",
+      "evidence": "OECD:n tutkimussynteesi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "natural-social",
+      "from": "natural",
+      "to": "social",
+      "type": "complement",
+      "mechanism": "Paikalliset luonnonpohjaiset ratkaisut voivat tuoda ympäristö- ja yhteisöhyötyjä.",
+      "test": "Saavutettavuus, osallistuminen ja paikallisesti mitattu hyöty.",
+      "source": "flood",
+      "evidence": "toteutusohjeen pohjalta tehty hypoteesi",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    },
+    {
+      "id": "social-natural",
+      "from": "social",
+      "to": "natural",
+      "type": "complement",
+      "mechanism": "Paikallinen yhteistoiminta voi tukea luonnonhoitoa ja ympäristötoimia.",
+      "test": "Osallistuminen, hoidon jatkuvuus ja ekologiset tulokset.",
+      "source": "volunteer",
+      "evidence": "mekanismihypoteesi lähteen pohjalta",
+      "limit": "Suunta on tarkasteltava mekanismi, ei todistettu yleinen syyvaikutus. Ei korvaussuhteen estimaattia."
+    }
+  ],
+  "facts": [
+    {
+      "id": "ai-n",
+      "title": "Tutkitut asiakaspalvelutyöntekijät",
+      "value": 5172,
+      "unit": "henkilöä",
+      "source": "ai",
+      "scope": "Yhden yrityksen vaiheistettu käyttöönotto, QJE:n vuoden 2025 julkaistu versio."
+    },
+    {
+      "id": "ai-productivity",
+      "title": "Tekoälyavun tuottavuusvaikutus",
+      "value": 15,
+      "unit": "%",
+      "source": "ai",
+      "scope": "Ratkaistut asiat tunnissa keskimäärin; vaikutukset vaihtelivat kokemuksen mukaan. Ei osoita koko työpanoksen korvaamista."
+    },
+    {
+      "id": "informal",
+      "title": "Vain epävirallista hoivaa saaneiden osuus",
+      "value": 60,
+      "unit": "%",
+      "source": "care",
+      "scope": "Noin 60 % tarkasteltujen 19 OECD-maan vanhemmista ihmisistä tutkimuksessa. Ei Suomen tai kaikkien ikääntyneiden estimaatti."
+    },
+    {
+      "id": "formal",
+      "title": "Pitkäaikaishoidon palkatut työntekijät 2021",
+      "value": 5.7,
+      "unit": "henkilöä / 100 yli 64-vuotiasta",
+      "source": "paidcare",
+      "scope": "23 OECD-maan keskimääräinen työntekijämäärä, ei työtunnit tai sama otos kuin epävirallisessa hoidossa."
+    },
+    {
+      "id": "pollination",
+      "title": "Pölytyksestä ainakin osin riippuvat ruokakasvityypit",
+      "value": 75,
+      "qualifier": "yli",
+      "unit": "%",
+      "source": "pollination",
+      "scope": "Maailman ruokakasvityypit, ei 75 % ruoan tonnimäärästä tai Suomen tuotannosta."
+    },
+    {
+      "id": "trust-voice",
+      "title": "Hallitusluottamuksen ero koetun poliittisen vaikutusvallan mukaan",
+      "value": 38,
+      "unit": "prosenttiyksikköä",
+      "source": "trust",
+      "scope": "Suomi 2023, kysely-yhteys; ei koeasetelma tai uudistuksen kausaalinen vaikutus."
+    },
+    {
+      "id": "loneliness",
+      "title": "Useimmiten tai koko ajan yksinäisyyttä kokeneet",
+      "value": 6,
+      "unit": "%",
+      "source": "social",
+      "scope": "OECD:n vuoden 2025 raportin keskimääräinen havainto neljän edeltävän viikon ajalta, ei Suomen luku."
+    },
+    {
+      "id": "volunteer",
+      "title": "Vapaaehtoistyö järjestössä viime kuukauden aikana",
+      "value": 22,
+      "unit": "%",
+      "source": "volunteer",
+      "scope": "OECD 2022/23, raportin keskimääräinen osuus. Ei vapaaehtoisten hoivan tuntimäärä."
+    }
+  ],
+  "histories": [
+    {
+      "id": "event-1852",
+      "year": 1852,
+      "title": "Vaivaishoitoasetus",
+      "observation": "Paikallinen avunanto säädeltiin ja avunsaajia luokiteltiin työkyvyn mukaan.",
+      "limit": "Ei universaali sosiaaliturva; omatoimisuus, holhous ja perhevastuu säilyivät.",
+      "source": {
+        "name": "Tampereen yliopisto: työ ja köyhyysturva 1852–2022",
+        "url": "https://projects.tuni.fi/koyhyyskansalaisuus/news/tyonteko-ja-pohjimmainen-koyhyysturva-suomessa/"
+      },
+      "dimensions": [
+        "social",
+        "institutional"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "rail",
+      "year": 1862,
+      "title": "Julkinen infrastruktuuri",
+      "observation": "Säännöllinen liikenne ensimmäisellä rataosuudella alkoi vuonna 1862. Uusi kuljetusyhteys laajensi liikkumisen mahdollisuuksia.",
+      "question": "Kuka hallitsee yhteistä kuljetuskapasiteettia?",
+      "source": {
+        "name": "Kansallisarkisto: Rautatierakennukset",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/rautatierakennukset"
+      },
+      "limit": "Arkistokuvaus; rakentamisen yksityiskohtaista rahoitus- ja työnjakotietoa ei tässä poimittu.",
+      "dimensions": [
+        "produced",
+        "institutional"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-1865",
+      "year": 1865,
+      "title": "Kunnallishallinnon eriytyminen",
+      "observation": "Köyhäinhoidon järjestämisen institutionaalinen vastuu siirtyi kunnille.",
+      "limit": "Ei todennettu menojen määrän väheneminen.",
+      "source": {
+        "name": "Kansallisarkisto: autonomian ajan viranomaiset",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/autonomian-ajan-viranomaiset"
+      },
+      "dimensions": [
+        "institutional",
+        "social"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "pellervo",
+      "year": 1899,
+      "title": "Osuustoiminta",
+      "observation": "Pellervo-Seura syntyi edistämään osuustoimintaa. Käytännön oppaita ja mallisääntöjä valmistettiin yhteistoiminnan tueksi.",
+      "question": "Voiko hajautettu omistus yhdistää tuotannon ja markkinoille pääsyn?",
+      "source": {
+        "name": "Pellervo: Osuustoimintaliikkeen alku 1899–1939",
+        "url": "https://pellervo.fi/tietopankki/digikirjasto/kirjat-eri-aikakausien-mukaan/osuustoimintaliikkeen-alku-lapimurto-ja-rakentuminen-1899-1939/"
+      },
+      "limit": "Liikkeen oma historia; ei estimaattia osuustoiminnan osuudesta talouskasvussa.",
+      "dimensions": [
+        "social",
+        "produced"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-1918",
+      "year": 1918,
+      "title": "Vuokra-alueiden lunastus",
+      "observation": "Lunastus avasi väylän itsenäiseen omistukseen; aiempi vuokrasuhde muuttui.",
+      "limit": "Omaisuusjärjestely, ei euromääräinen nettosäästö tai kaikkien tilojen velkarasite.",
+      "source": {
+        "name": "Finlex: laki vuokra-alueiden lunastamisesta 135-001/1918",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/1918/135-001"
+      },
+      "dimensions": [
+        "produced",
+        "social"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-1937",
+      "year": 1937,
+      "title": "Kansaneläkelaki ja Kela",
+      "observation": "Riskiä jaettiin eläkevakuutuksen kautta; Kela perustettiin vuonna 1937.",
+      "limit": "Ensimmäiset eläkkeet maksettiin myöhemmin; ei oleteta koko toimeentulon siirtyneen.",
+      "source": {
+        "name": "Kelan historia",
+        "url": "https://www.kela.fi/historia"
+      },
+      "dimensions": [
+        "institutional",
+        "human"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-1945",
+      "year": 1945,
+      "title": "Maanhankintalaki",
+      "observation": "Asutustiloja, hallintasopimuksia ja mahdollisuus valtion lainaan.",
+      "limit": "Yhteiskunnallisen hyödyn (omistus ja toimeentulo) sekä verkon myöhempien kustannusten nettonykyarvo avoin.",
+      "source": {
+        "name": "Kansallisarkisto: maanhankintalain toimeenpano",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/maanhankintalain-toimeenpano"
+      },
+      "dimensions": [
+        "produced",
+        "social"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "sitra",
+      "year": 1967,
+      "title": "Yhteinen kehittämispääoma",
+      "observation": "Eduskunta perusti Sitran 1967. Rahastosta rahoitettiin tutkimusta ja riskipääomaa uuden toiminnan kehittämiseen.",
+      "question": "Kuinka pitkäjänteinen pääoma mahdollistaa kokeiluja?",
+      "source": {
+        "name": "Sitra: Historia",
+        "url": "https://arkisto.sitra.fi/historia/"
+      },
+      "limit": "Rahaston oma historiakuvaus; rahoituksen lisäisyys ja yhteiskunnallinen nettovaikutus avoimia.",
+      "dimensions": [
+        "produced",
+        "institutional",
+        "human"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-1972",
+      "year": 1972,
+      "title": "Kansanterveyslaki",
+      "observation": "Yhteinen lakisääteinen perusterveydenhuollon järjestämisrakenne.",
+      "limit": "Palveluverkko ja palvelutarve muuttuvat eri tahtiin.",
+      "source": {
+        "name": "Finlex: Kansanterveyslaki 66/1972",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1972/66"
+      },
+      "dimensions": [
+        "human",
+        "institutional"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "fi-school",
+      "year": 1972,
+      "title": "Peruskoulu-uudistus",
+      "observation": "Tutkittujen 1960–66 syntyneiden miesten sukupolvien välinen tulojousto laski 0,30:stä 0,23:een. Ei rahamääräinen reformin viivekustannus.",
+      "limit": "Pitkä yhtenäiskouluhistoria ja alueittainen käyttöönotto.",
+      "source": {
+        "name": "Luonnolliseen koeasetelmaan perustuva tutkimus",
+        "url": "https://doi.org/10.1016/j.jpubeco.2009.04.006"
+      },
+      "dimensions": [
+        "human",
+        "institutional"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-2006",
+      "year": 2006,
+      "title": "Omaishoidon tukilaki (2005)",
+      "observation": "Omaishoitajan palkkiosta, vapaista ja hoidon järjestämisestä säädettiin.",
+      "limit": "Palkkio ei ole kokonaisarvo kaikesta hoivatyöstä; hoivatyö ei siirtynyt kokonaan julkiseksi.",
+      "source": {
+        "name": "Finlex: laki omaishoidon tuesta 937/2005",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2005/937"
+      },
+      "dimensions": [
+        "human",
+        "social"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "fi-sote",
+      "year": 2023,
+      "title": "Sote-järjestämisvastuu",
+      "observation": "Arviointi on toimeenpanon jälkeinen tilannekuva, ei uudistuksen nettonykyarvon tai menetettyjen vuosien kausaaliestimaatti.",
+      "limit": "Uudistusperhe 2005–2023; myöhempi rajaus 2019 alkaneeseen toteutuneeseen malliin. Paras-hanke toteutui osittain jo aiemmin.",
+      "source": {
+        "name": "Väliarviointi",
+        "url": "https://julkaisut.valtioneuvosto.fi/items/26bcaa1e-38b4-4111-868e-2e4c092c8ae0"
+      },
+      "dimensions": [
+        "institutional",
+        "human"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "forest-century",
+      "year": 2024,
+      "title": "Metsävarojen pitkän aikavälin muutos",
+      "observation": "VMI13:n mukaan puuston tilavuus oli 1,8-kertainen sadan vuoden takaiseen verrattuna, mutta kasvu oli viime aikoina hidastunut.",
+      "limit": "Puuston tilavuus ei mittaa monimuotoisuutta tai kaikkia ekosysteemipalveluja.",
+      "source": {
+        "title": "Luonnonvarakeskus, VMI13 (2019–2023), 14.11.2024",
+        "url": "https://www.luke.fi/en/news/data-on-forest-resources-the-volume-of-the-growing-stock-continues-to-increase-even-though-the-annual-increment-has-decelerated"
+      },
+      "dimensions": [
+        "natural",
+        "produced"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-2025",
+      "year": 2025,
+      "title": "TE-uudistus ja työttömyystukien rahoitus",
+      "observation": "Kuntien osarahoitus laajeni työmarkkinatuen ohella perus- ja ansiopäivärahaan.",
+      "limit": "Vuoden 2025 laskutuksessa viivettä; kustannussiirto ei ole sama kuin työttömyyden muuttuminen.",
+      "source": {
+        "name": "Kela 2025: työttömyystukien rahoitusmuutos",
+        "url": "https://www.kela.fi/ajankohtaista/kela-laskuttaa-kuntia-nykyaan-kaikista-kolmesta-tyottomyystuesta-varmista-etta-maksat-laskut-oikeille-tileille"
+      },
+      "dimensions": [
+        "human",
+        "institutional"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "balanced",
+      "title": "Tasapainoinen esimerkkitoiminto",
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "floors": [
+        80,
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "id": "care",
+      "title": "Hoivan ja arjen tuen esimerkkitoiminto",
+      "weights": [
+        1,
+        3,
+        1,
+        3,
+        2
+      ],
+      "floors": [
+        60,
+        85,
+        50,
+        85,
+        75
+      ]
+    },
+    {
+      "id": "industry",
+      "title": "Tuotannon esimerkkitoiminto",
+      "weights": [
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "floors": [
+        80,
+        80,
+        75,
+        60,
+        65
+      ]
+    },
+    {
+      "id": "ecology",
+      "title": "Luonnonpohjaisen tulvasuojan esimerkkitoiminto",
+      "weights": [
+        2,
+        1,
+        4,
+        1,
+        2
+      ],
+      "floors": [
+        70,
+        60,
+        90,
+        60,
+        75
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "maintenance",
+      "title": "Ylläpito",
+      "params": {
+        "produced": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "erosion",
+      "title": "Hidas rapautuminen",
+      "params": {
+        "produced": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "production",
+      "title": "Tuotanto edellä",
+      "params": {
+        "produced": {
+          "renewal": 6,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "balanced",
+      "title": "Kaikkien kykyjen uusintaminen",
+      "params": {
+        "produced": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "shock",
+      "title": "Kertashokki 2030, pelkkä ylläpito",
+      "params": {
+        "produced": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 20,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 10,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 25,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "recovery",
+      "title": "Kertashokki 2030 ja vahvistettu uusintaminen",
+      "params": {
+        "produced": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 20,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 10,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 25,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        }
+      }
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "data/vauraudenuusiutuminen95.json",
+      "sha256": "7a29d1c2d3982a00007c7908c74073ecfc88729b4e8e71306fee8d32cae07218"
+    },
+    {
+      "file": "vauraudenuusiutuminen95-malli.js",
+      "sha256": "d08a7c97b0fe8b44d36d8d30e04ea69f72e5640c97db47d6e5c662eb5fd6ce64"
+    }
+  ],
+  "sources": {
+    "cwon": {
+      "title": "World Bank, The Changing Wealth of Nations 2024: limited substitutability",
+      "url": "https://www.worldbank.org/en/publication/the-changing-wealth-of-nations"
+    },
+    "ai": {
+      "title": "Brynjolfsson, Li & Raymond (2025), Generative AI at Work, QJE 140(2)",
+      "url": "https://doi.org/10.1093/qje/qjae044"
+    },
+    "skill": {
+      "title": "OECD Employment Outlook 2023: Skill needs and policies in the age of AI",
+      "url": "https://www.oecd.org/en/publications/2023/07/oecd-employment-outlook-2023_904bcef3/full-report/skill-needs-and-policies-in-the-age-of-artificial-intelligence_fe530fbf.html"
+    },
+    "digital": {
+      "title": "OECD Health at a Glance 2023: Digital health at a glance",
+      "url": "https://www.oecd.org/en/publications/health-at-a-glance-2023_7a7afb35-en/full-report/digital-health-at-a-glance_86518984.html"
+    },
+    "care": {
+      "title": "OECD Health at a Glance 2023: Informal carers",
+      "url": "https://www.oecd.org/en/publications/health-at-a-glance-2023_7a7afb35-en/full-report/informal-carers_d9627891.html"
+    },
+    "paidcare": {
+      "title": "OECD Health at a Glance 2023: Long-term care workers",
+      "url": "https://www.oecd.org/en/publications/health-at-a-glance-2023_7a7afb35-en/full-report/long-term-care-workers_7a171b49.html"
+    },
+    "volunteer": {
+      "title": "OECD (2024), Unleashing the Potential of Volunteering for Local Development",
+      "url": "https://doi.org/10.1787/deab71bd-en"
+    },
+    "trust": {
+      "title": "OECD Trust Survey 2024: Suomi",
+      "url": "https://www.oecd.org/en/publications/oecd-survey-on-drivers-of-trust-in-public-institutions-2024-results-country-notes_a8004759-en/finland_596ba5da-en.html"
+    },
+    "pollination": {
+      "title": "IPBES (2016), Pollinators Vital to Our Food Supply Under Threat",
+      "url": "https://www.ipbes.net/article/press-release-pollinators-vital-our-food-supply-under-threat"
+    },
+    "flood": {
+      "title": "World Bank (2017), Implementing nature-based flood protection",
+      "url": "https://documents1.worldbank.org/curated/en/099625205272225327/pdf/P166074035c3610460b5450723707f2d04a.pdf"
+    },
+    "social": {
+      "title": "OECD (2025), Social Connections and Loneliness in OECD Countries",
+      "url": "https://doi.org/10.1787/6df2d6a0-en"
+    },
+    "household": {
+      "title": "Tilastokeskus, Ajankäyttö 2020–2021, 8.6.2022",
+      "url": "https://stat.fi/fi/julkaisu/ckto91uso1j1f0b00cvkof626"
+    }
+  },
+  "limitations": [
+    "20 suunnattua yhteyttä ovat lähteiden pohjalta jäsennettyjä tutkimushypoteeseja, eivät mitattu kausaaliverkko tai voimakkuusjärjestys.",
+    "Empiiriset havainnot ovat eri tutkimuksista, eri maista, ryhmistä ja yksiköissä. Niitä ei summata eikä käytetä simulaattorin kertoimina.",
+    "Historia on vaiheen 95 valikoitu lähteistetty otos, ei kattava aikasarja.",
+    "Vaiheen 95 varantourat siirtyvät sellaisinaan; riippuvuudet kohdistuvat kuvitteellisen toiminnon palvelukykyyn, eivät uuden pääoman varannon uusiutumisyhtälöihin. Ei dynaamista palautekytkentää.",
+    "Korvattavuuslaskurin indeksit 2026=100 ovat kalibroimattomia oletuksia; niitä tulkitaan yhden kuvitteellisen toiminnon normalisoituina panoksina, ei euroina tai pääomalajien yhteisarvona. Painot ja alarajat ovat käyttäjän muokattavia eikä niillä ole empiiristä normiasemaa.",
+    "Aritmeettinen, geometrinen, harmoninen ja minimi ovat vaihtoehtoisia toimintokyvyn funktioita. Alarajojen alitus on erillinen varoitus, ei todistettu kriittinen luonnonraja tai ennuste."
+  ]
+}
