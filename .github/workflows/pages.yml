@@ -70,6 +70,7 @@ jobs:
           node observatorio/tests/luokittelu.test.cjs
           node observatorio/tests/mekanismitietomalli.test.cjs
           node observatorio/tests/research-synthesis.test.cjs
+          node observatorio/tests/synthesis82.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs
