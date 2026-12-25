@@ -74,6 +74,7 @@ jobs:
           node observatorio/tests/imbalance83.test.cjs
           node observatorio/tests/verification84.test.cjs
           node observatorio/tests/lockin85.test.cjs
+          node observatorio/tests/transition86.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs

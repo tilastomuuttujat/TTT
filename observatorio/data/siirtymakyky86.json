@@ -1,0 +1,695 @@
+{
+  "schema": 1,
+  "phase": 86,
+  "date": "2026-12-25",
+  "title": "Uudistusten järjestys ja yhteiskunnan siirtymäkyky 2027–2050",
+  "actions": [
+    {
+      "id": "F1",
+      "ability": "finance",
+      "title": "Yhteinen vaikutus- ja resurssitili",
+      "pilot": "Sovitaan yhteismitalliset lähtötasot, kustannusrajat ja tietojen omistajat.",
+      "actors": "VM, kunta, hyvinvointialue, riippumaton arvioija",
+      "funding": "Yhteinen käynnistysmääräraha",
+      "metric": "Täsmäytettyjen toimijakohtaisten kustannusten osuus; puuttuva tieto näkyviin",
+      "guard": "Ei henkilötietoja julkiseen aineistoon; ei laskennallisia hyötyjä rahaksi ilman näyttöä",
+      "evaluation": "Menetelmäauditointi ja koetäsmäytys",
+      "sourceIds": [
+        "fiscal",
+        "thl"
+      ],
+      "depends": [],
+      "start": 2027,
+      "end": 2028,
+      "sites": 2,
+      "setup": 0.15,
+      "annual": 0.1,
+      "targets": [],
+      "locks": [
+        "responsibility",
+        "institutions"
+      ]
+    },
+    {
+      "id": "S1",
+      "ability": "protect",
+      "title": "Palvelujen saavutettavuuden turva",
+      "pilot": "Kaksi erilaista palvelualuetta: avuntarpeen, jonojen ja saavutettavuuden yhteinen seuranta.",
+      "actors": "Hyvinvointialue, kunta, asukasraadit",
+      "funding": "Palvelujen kehittämismääräraha",
+      "metric": "Tarpeeseen nähden toteutunut palvelu; odotusaika ja tavoittamattomat asiakkaat",
+      "guard": "Yhdenvertaisuus, oikeudet ja palvelutarve; ei pelkkää käyntimäärän vähennystä",
+      "evaluation": "Ennakolta valitut verrokkialueet ja tarvevakiointi",
+      "sourceIds": [
+        "thl"
+      ],
+      "depends": [],
+      "start": 2027,
+      "end": 2029,
+      "sites": 2,
+      "setup": 0.2,
+      "annual": 0.25,
+      "targets": [
+        "a11",
+        "a12",
+        "n03"
+      ],
+      "locks": [
+        "health",
+        "responsibility"
+      ]
+    },
+    {
+      "id": "R1",
+      "ability": "restore",
+      "title": "Työkyvyn ja työn yhteinen palvelupolku",
+      "pilot": "Yhteinen työkykykartoitus ja yksilöllinen paluu sopivaan työhön.",
+      "actors": "Työllisyysalue, hyvinvointialue, työnantajat, Kela",
+      "funding": "Sopimus kustannusten ja tehtävien jaosta",
+      "metric": "Palkalliset työpäivät 12 ja 24 kk; työssä pysyminen",
+      "guard": "Työkyky, vapaaehtoisuus, etuusturva ja hoidon jatkuvuus",
+      "evaluation": "Vertailukelpoinen palveluryhmä; satunnaistaminen jos eettisesti ja käytännössä mahdollinen",
+      "sourceIds": [
+        "law",
+        "labour",
+        "oecd"
+      ],
+      "depends": [],
+      "start": 2027,
+      "end": 2029,
+      "sites": 2,
+      "setup": 0.2,
+      "annual": 0.4,
+      "targets": [
+        "a18",
+        "a05"
+      ],
+      "locks": [
+        "health",
+        "responsibility"
+      ]
+    },
+    {
+      "id": "U1",
+      "ability": "renew",
+      "title": "Tila- ja välinepooli",
+      "pilot": "Käyttöastemittaus, varaus, huolto ja vastuullinen yhteiskäyttö.",
+      "actors": "Kunta, kirjastot, yritykset, järjestöt",
+      "funding": "Yhteishankinta, käyttökorvaus, käynnistystuki",
+      "metric": "Lisäiset tilatunnit ja käyttökerrat; vältetty todennettu elinkaarikulu",
+      "guard": "Esteettömyys, vakuutukset, huolto ja syrjäytysvaikutukset",
+      "evaluation": "Ennen–jälkeen ja soveltuvat vertailutilat; ostojen todentaminen",
+      "sourceIds": [
+        "library",
+        "oecd"
+      ],
+      "depends": [],
+      "start": 2027,
+      "end": 2029,
+      "sites": 3,
+      "setup": 0.18,
+      "annual": 0.12,
+      "targets": [
+        "a08",
+        "a09",
+        "n04"
+      ],
+      "locks": [
+        "capital"
+      ]
+    },
+    {
+      "id": "U2",
+      "ability": "renew",
+      "title": "Paikallinen energiapooli",
+      "pilot": "Kulutuksen ja tuotannon tuntikohtainen kohtaanto kiinteistöryhmässä.",
+      "actors": "Kiinteistöjen omistajat, energiayhteisö, verkkoyhtiö",
+      "funding": "Omistajien investointi, käyttökorvaus, mahdollinen tuki",
+      "metric": "Lisäisesti hyödynnetyt kWh; elinkaarikulu ja päästöt erikseen",
+      "guard": "Verkkoehdot, turvallisuus ja jakautuva hyöty",
+      "evaluation": "Mittaridata, sääkorjaus ja vertailukehitys",
+      "sourceIds": [
+        "energy"
+      ],
+      "depends": [],
+      "start": 2027,
+      "end": 2029,
+      "sites": 2,
+      "setup": 0.3,
+      "annual": 0.1,
+      "targets": [
+        "a09"
+      ],
+      "locks": [
+        "capital"
+      ]
+    },
+    {
+      "id": "S2",
+      "ability": "protect",
+      "title": "Yhteisökortteli ja turvallinen arkiapu",
+      "pilot": "Vuokra-asumiseen kytketty vapaaehtoisen arkiavun ja kohtaamisen pilotti olemassa olevissa tiloissa.",
+      "actors": "Kunta, hyvinvointialue, vuokratalotoimija, järjestöt",
+      "funding": "Yhteistoimintasopimus; ei korvaavaa lakisääteistä hoivaa",
+      "metric": "Toimintakyky, yksinäisyys, avuntarve sekä läheisten aika",
+      "guard": "Suostumus, turvallisuus, palvelujen laatu ja kuormitus; ei uusrakentamisen budjettia",
+      "evaluation": "Vastaavat asuinalueet; palvelutarpeen ja osallistujavalikoitumisen seuranta",
+      "sourceIds": [
+        "thl",
+        "library"
+      ],
+      "depends": [
+        "S1",
+        "U1"
+      ],
+      "start": 2030,
+      "end": 2032,
+      "sites": 2,
+      "setup": 0.35,
+      "annual": 0.3,
+      "targets": [
+        "a11",
+        "a18",
+        "n03"
+      ],
+      "locks": [
+        "responsibility"
+      ]
+    },
+    {
+      "id": "S3",
+      "ability": "protect",
+      "title": "Perheiden varhainen tuki",
+      "pilot": "Monialainen palveluohjaus ja matalan kynnyksen tuki perheille.",
+      "actors": "Hyvinvointialue, kunta, koulu, perheet",
+      "funding": "Yhteinen palvelusopimus",
+      "metric": "Tarpeeseen vastattu ajoissa; osallistujien toimintakyky",
+      "guard": "Lapsen etu, palveluoikeus, saavutettavuus; ilmoitusten väheneminen ei yksin ole hyöty",
+      "evaluation": "Vaiheistettu käyttöönotto, tarvevakioitu verrokki",
+      "sourceIds": [
+        "thl"
+      ],
+      "depends": [
+        "S1"
+      ],
+      "start": 2030,
+      "end": 2032,
+      "sites": 2,
+      "setup": 0.15,
+      "annual": 0.3,
+      "targets": [
+        "a12",
+        "n03"
+      ],
+      "locks": [
+        "health"
+      ]
+    },
+    {
+      "id": "R2",
+      "ability": "restore",
+      "title": "Palkallisen työn tehtäväpooli",
+      "pilot": "Työnantajien ja järjestöjen todelliset tehtävät kootaan palkallisiksi työkokonaisuuksiksi.",
+      "actors": "Työllisyysalue, työnantajat, järjestöt, työntekijät",
+      "funding": "Työnantajakorvaus ja rajattu käynnistystuki",
+      "metric": "Lisäiset palkalliset tunnit, ansiot ja 12 kk työsuhteet",
+      "guard": "Työehdot, toimeentulo, ei olemassa olevan palkkatyön korvaamista",
+      "evaluation": "Työnantaja- ja osallistujaverrokit; syrjäytysvaikutuksen arviointi",
+      "sourceIds": [
+        "law",
+        "labour",
+        "koto"
+      ],
+      "depends": [
+        "R1"
+      ],
+      "start": 2030,
+      "end": 2032,
+      "sites": 2,
+      "setup": 0.2,
+      "annual": 0.45,
+      "targets": [
+        "a05",
+        "a17"
+      ],
+      "locks": [
+        "housing",
+        "renewal"
+      ]
+    },
+    {
+      "id": "R3",
+      "ability": "restore",
+      "title": "Osaamisen ja kielen silta",
+      "pilot": "Työhön yhdistyvä täsmäkoulutus, kielituki ja osaamisen tunnistaminen.",
+      "actors": "Oppilaitokset, työllisyysalue, työnantajat",
+      "funding": "Koulutussopimukset, määräaikainen ohjelmarahoitus",
+      "metric": "Koulutuksen jälkeinen työllistyminen, ansiot, pysyvyys",
+      "guard": "Ei pelkkää suoritemäärää; yhdenvertaisuus ja työn laatu",
+      "evaluation": "Ennalta määrätyt verrokit; eri ryhmien tulokset erikseen",
+      "sourceIds": [
+        "oecd",
+        "koto",
+        "law"
+      ],
+      "depends": [
+        "R1"
+      ],
+      "start": 2030,
+      "end": 2032,
+      "sites": 2,
+      "setup": 0.15,
+      "annual": 0.35,
+      "targets": [
+        "a05",
+        "a17",
+        "a16"
+      ],
+      "locks": [
+        "production",
+        "housing",
+        "renewal"
+      ]
+    },
+    {
+      "id": "U3",
+      "ability": "renew",
+      "title": "Uuden tuotannon kokeiluverkko",
+      "pilot": "Yritysten ja oppilaitosten yhteiset T&K-pilotit, testitilat ja markkinakokeet.",
+      "actors": "Yritykset, korkeakoulut, kunta, rahoittajat",
+      "funding": "Yritysrahoitus, kilpailtu T&K-rahoitus jos ehdot täyttyvät",
+      "metric": "Lisäinen arvonlisä, pysyvät työpaikat ja yksityinen jatkorahoitus",
+      "guard": "Ei panosten tai myynnin laskemista nettotuotokseksi; ympäristövaikutukset",
+      "evaluation": "Vertailu hakukelpoisiin hankkeisiin; tuotannon ja työpanoksen erittely",
+      "sourceIds": [
+        "rdi",
+        "oecd"
+      ],
+      "depends": [
+        "U1",
+        "R3"
+      ],
+      "start": 2033,
+      "end": 2035,
+      "sites": 2,
+      "setup": 0.6,
+      "annual": 0.4,
+      "targets": [
+        "a02",
+        "a16",
+        "n01"
+      ],
+      "locks": [
+        "production",
+        "renewal"
+      ]
+    },
+    {
+      "id": "F2",
+      "ability": "finance",
+      "title": "Ehdollinen tulosrahoitus",
+      "pilot": "Testataan yhteinen sopimus, jossa maksu perustuu riippumattomasti varmennettuun lisähyötyyn.",
+      "actors": "VM, kunta, hyvinvointialue, rahoittaja, arvioija",
+      "funding": "Sovittu tulosmaksun enimmäismäärä ja välirahoitus",
+      "metric": "Toteutunut julkinen netto, reaalinen netto ja operaattorin kassavaje",
+      "guard": "Ei etuuksien tai palveluoikeuden rajoittamista; kannustin- ja valikointiriski",
+      "evaluation": "Ennalta määritelty vastemuuttuja, verrokki, kustannusauditointi",
+      "sourceIds": [
+        "koto",
+        "fiscal"
+      ],
+      "depends": [
+        "F1",
+        "R1"
+      ],
+      "start": 2030,
+      "end": 2032,
+      "sites": 2,
+      "setup": 0.15,
+      "annual": 0.15,
+      "targets": [
+        "fb1",
+        "fb2",
+        "a21"
+      ],
+      "locks": [
+        "responsibility",
+        "institutions",
+        "renewal"
+      ]
+    },
+    {
+      "id": "F3",
+      "ability": "finance",
+      "title": "Keskinäisen kuittauksen kokeilu",
+      "pilot": "Rajattu yritysverkosto selvittää sisäisiä saatavia sopimusperusteisesti; ei luotonantoa pilotissa.",
+      "actors": "Yritykset, kirjanpitäjät, oikeudelliset asiantuntijat",
+      "funding": "Osallistujamaksu ja rajattu kehittämistuki",
+      "metric": "Bruttovelvoitteet, nettoselvitys ja maksuhäiriöt",
+      "guard": "Vero- ja kirjanpitokäsittely, ulkoisen rahan tarve, luottoriski",
+      "evaluation": "Kirjanpidollinen täsmäytys ennen–jälkeen; ei väitettä uudesta arvonlisästä",
+      "sourceIds": [
+        "clearing"
+      ],
+      "depends": [
+        "F1"
+      ],
+      "start": 2030,
+      "end": 2032,
+      "sites": 1,
+      "setup": 0.12,
+      "annual": 0.08,
+      "targets": [],
+      "locks": []
+    }
+  ],
+  "abilities": {
+    "protect": "Suojaava",
+    "restore": "Palauttava",
+    "renew": "Uudistava",
+    "finance": "Rahoittava"
+  },
+  "gates": {
+    "baseline": "Lähtötaso, vertailuasetelma ja vastuut sovittu",
+    "rights": "Oikeudet, laatu, turvallisuus ja kuormitus varmistettu",
+    "evidence": "Riippumaton arvio osoittaa lisäisen hyödyn",
+    "resources": "Kokonaisresurssit ja kustannussiirrot arvioitu hyväksyttäviksi",
+    "funding": "Pysyvä rahoitus ja toteuttaja vahvistettu"
+  },
+  "programSources": {
+    "thl": {
+      "name": "THL: valtakunnallinen sote-asiantuntija-arvio 2025",
+      "url": "https://urn.fi/URN:ISBN:978-952-408-600-4",
+      "kind": "Viranomaisen asiantuntija-arvio",
+      "finding": "Palvelutarpeita, saatavuutta, toimintaa ja taloutta seurataan samassa arvioinnissa; lasten ja perheiden palvelut erityisteemana.",
+      "limit": "Ei näyttöä ehdotettujen pilottien vaikutuksesta."
+    },
+    "labour": {
+      "name": "Tilastokeskus: työvoimatutkimus 2025",
+      "url": "https://stat.fi/fi/julkaisu/cmfpdadi40gsg07un1urfrm3q",
+      "kind": "Tilastohavainto 2025",
+      "finding": "15–74-vuotiaiden työttömyysaste 9,7 %; 132 000 osa-aikaista työskenteli osa-aikaisesti kokoaikatyön puutteen vuoksi.",
+      "limit": "Ei suora arvio aktivoitavasta työpanoksesta; eri perusjoukot."
+    },
+    "oecd": {
+      "name": "OECD: Economic Surveys Finland 2025",
+      "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-finland-2025_985d0555-en/full-report/executive-summary_077e1b4e.html",
+      "kind": "Maakatsaus ja politiikkasuositukset",
+      "finding": "Raportti korostaa tuottavuutta, työmarkkinoiden kohtaantoa, osaamista ja investointeja.",
+      "limit": "Suositukset eivät osoita ehdotetun toimenpiteen vaikutusta."
+    },
+    "koto": {
+      "name": "TEM: Koto-SIB-kokeilun vaikutukset 2024",
+      "url": "https://urn.fi/URN:ISBN:978-952-327-604-8",
+      "kind": "Satunnaistettu koe 2016–2019",
+      "finding": "Koeryhmään arvottujen työtulot kasvoivat verrokkeihin nähden keskimäärin 4 500 € kolmessa vuodessa; veroja +1 330 € ja tulonsiirtoja −1 340 €.",
+      "limit": "Rajattu kohderyhmä ja aika; julkinen bruttovaikutus ei ole koko ohjelman nettotuotto."
+    },
+    "energy": {
+      "name": "Motiva: energiatehokkuussopimukset 2017–2025",
+      "url": "https://www.motiva.fi/ajankohtaista/tiedote/energiatehokkuussopimuksilla-ollut-miljardiluokan-saastovaikutukset/",
+      "kind": "Raportoitu toimenpideseuranta",
+      "finding": "Vuotuinen raportoitu energiansäästö 18,6 TWh, investointeja yli 2 mrd €.",
+      "limit": "Ei satunnaistettu kausaaliarvio, eikä paikallisen pilotin ennuste."
+    },
+    "rdi": {
+      "name": "Valtioneuvosto: monivuotinen T&K-rahoituksen suunnitelma 2024",
+      "url": "https://urn.fi/URN:ISBN:978-952-383-858-1",
+      "kind": "Ohjelma-asiakirja",
+      "finding": "Yhteistyö, osaaminen, tutkimus- ja teknologiainfrastruktuurit sekä yritysten T&K keskeisiä linjauksia.",
+      "limit": "Varsinaiset määrärahat päätetään talousarviossa; ei lupaus tälle ohjelmalle."
+    },
+    "law": {
+      "name": "Finlex: laki työvoimapalveluiden järjestämisestä 380/2023",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/2023/380",
+      "kind": "Säädöslähde",
+      "finding": "Kunnilla on julkisten työvoimapalvelujen järjestämisvastuu lain mukaisesti.",
+      "limit": "Pilottien sopimukset, hankinnat ja tehtävien jako arvioitava erikseen."
+    },
+    "fiscal": {
+      "name": "VM: vuoden 2027 talousarvioesitys, julkinen talous",
+      "url": "https://budjetti.vm.fi/sisalto.jsp?lang=fi&maindoc=%2F2027%2Ftae%2FhallituksenEsitys%2FhallituksenEsitys.xml&opennode=0%3A1%3A3%3A7%3A11%3A&year=2027",
+      "kind": "Talousarvioesityksen ennuste",
+      "finding": "Vuodelle 2027 ennustetaan julkisyhteisöjen alijäämää 4,5 % ja velkasuhdetta 91,2 % BKT:sta.",
+      "limit": "Ennuste, ei toteuma tai rahoitusvaltuus."
+    },
+    "library": {
+      "name": "Helsinki: kirjastojen yhteiskäyttöpalvelut",
+      "url": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/kirjastot-helsingissa",
+      "kind": "Palvelukuvaus",
+      "finding": "Kirjastot tarjoavat tilojen ja välineiden yhteiskäyttöä.",
+      "limit": "Ei mitattua vältettyjen hankintojen nettovaikutusta."
+    },
+    "clearing": {
+      "name": "Sardex: obligation-clearing and mutual credit, 2020",
+      "url": "https://www.mdpi.com/1911-8074/13/12/295",
+      "kind": "Verkostoaineiston mallinnus",
+      "finding": "Sisäisten velvoitteiden kuittaus ja vastavuoroinen luotto vähensivät mallissa selvitystarvetta.",
+      "limit": "Ei yleinen säästökerroin; verotus, luottoriski ja ulkoinen maksuvelvollisuus säilyvät."
+    }
+  },
+  "locks": [
+    {
+      "id": "production",
+      "title": "Tuotannon korvautumisvaje",
+      "actions": [
+        "U3",
+        "R3"
+      ]
+    },
+    {
+      "id": "housing",
+      "title": "Asumisen ja työpaikkojen kohtaantolukko",
+      "actions": [
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Ansainta ja palautumiskyky",
+      "actions": [
+        "R1",
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "capital",
+      "title": "Sidotun pääoman ylläpitolukko",
+      "actions": [
+        "U1",
+        "U2"
+      ]
+    },
+    {
+      "id": "responsibility",
+      "title": "Rahoituspaine ja vastuiden siirtyminen",
+      "actions": [
+        "F1",
+        "S1",
+        "S2",
+        "F2",
+        "R1"
+      ]
+    },
+    {
+      "id": "institutions",
+      "title": "Korjauskierrosten ja rahoituksen lukko",
+      "actions": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "id": "renewal",
+      "title": "Uudistavan investoinnin ja ansainnan lukko",
+      "actions": [
+        "U3",
+        "R2",
+        "R3",
+        "F2"
+      ]
+    }
+  ],
+  "strategies": [
+    {
+      "id": "original",
+      "title": "Alkuperäinen järjestys",
+      "description": "Vaiheen 77 toimenpidejärjestys, alkuperäiset aikaisimmat aloitusvuodet."
+    },
+    {
+      "id": "protect",
+      "title": "Suoja ja palautuminen ensin",
+      "description": "Suojaavan ja palauttavan kyvyn ehdokkaat ensin, sitten rahoittavat ja uudistavat. Edellytyksiä ei ohiteta."
+    },
+    {
+      "id": "critical",
+      "title": "Riippuvuusketjut ensin",
+      "description": "Ensin pisimmän jäljellä olevan riippuvuusketjun alku. Tasatilanteessa alkuperäinen järjestys. Ei hyötyoptimointia."
+    }
+  ],
+  "defaults": {
+    "strategy": "original",
+    "sites": {
+      "F1": 2,
+      "S1": 2,
+      "R1": 2,
+      "U1": 3,
+      "U2": 2,
+      "S2": 2,
+      "S3": 2,
+      "R2": 2,
+      "R3": 2,
+      "U3": 2,
+      "F2": 2,
+      "F3": 1
+    },
+    "gates": {
+      "F1": "pass",
+      "S1": "pass",
+      "R1": "pass",
+      "U1": "pass",
+      "U2": "pass",
+      "S2": "pass",
+      "S3": "pass",
+      "R2": "pass",
+      "R3": "pass",
+      "U3": "pass",
+      "F2": "pass",
+      "F3": "pass"
+    },
+    "auto": true,
+    "reviewDelay": 0,
+    "reviewCap": 3,
+    "siteCap": 8,
+    "parallelCap": 4,
+    "costFactor": 100,
+    "reviewCost": 0,
+    "publicShare": 70,
+    "reallocated": 20,
+    "annualLimit": 3,
+    "discount": 3,
+    "expandSites": 0,
+    "expandYears": 5
+  },
+  "stress": [
+    {
+      "id": "base",
+      "title": "Perusskenaario",
+      "changes": {}
+    },
+    {
+      "id": "tight",
+      "title": "Niukka siirtymävara",
+      "changes": {
+        "annualLimit": 1.5,
+        "siteCap": 5,
+        "parallelCap": 2
+      }
+    },
+    {
+      "id": "delay",
+      "title": "Hidas arviointi",
+      "changes": {
+        "reviewDelay": 2,
+        "reviewCap": 1
+      }
+    },
+    {
+      "id": "cost",
+      "title": "Kustannuspaine",
+      "changes": {
+        "costFactor": 130,
+        "reallocated": 0
+      }
+    },
+    {
+      "id": "hold",
+      "title": "Työkykypilotin arvio avoin",
+      "changes": {
+        "gates": {
+          "R1": "hold"
+        }
+      }
+    }
+  ],
+  "horizons": [
+    {
+      "from": 2027,
+      "to": 2029,
+      "title": "Lähtötasot ja ensimmäiset kokeilut",
+      "task": "Sovitaan resurssitili, palvelujen suojarajat, työkykypolku sekä paikalliset tila- ja energiapilotit.",
+      "gate": "Lähtötiedot, vastuut ja rahoitus sitovasti sovittu; pilotin arviointisuunnitelma ennen aloitusta.",
+      "transition": "Lähtötasot, pilotit ja yhteinen arviointikehys ennen laajennusta."
+    },
+    {
+      "from": 2030,
+      "to": 2035,
+      "title": "Kokeilut ja ehdollinen laajentaminen",
+      "task": "Yhteisökortteli, perheiden tuki, palkallinen tehtäväpooli, kieli- ja osaamissilta sekä rahoitus- ja T&K-mallit.",
+      "gate": "Riippumaton lisävaikutus ja kustannustodennus; palvelut eivät heikkene; riippuvuudet täyttyneet.",
+      "transition": "Vain hyväksyttävään näyttöön perustuvat seuraavat pilotit; suojarajat yhä voimassa."
+    },
+    {
+      "from": 2036,
+      "to": 2042,
+      "title": "Vakiinnuttaminen ja alueellinen sovittaminen",
+      "task": "Vain toimiviksi osoittautuneiden mallien sovitus erilaisille alueille; tarvittaessa uusi vertailukoe.",
+      "gate": "Pysyvä rahoitus ja osaaminen, paikallinen vaikutusarvio ja toiminnan lopettamissuunnitelma.",
+      "transition": "Mahdollinen alueellinen sovittaminen, vain rajattu lisälaajennusskenaario."
+    },
+    {
+      "from": 2043,
+      "to": 2050,
+      "title": "Uudelleenarviointi ja uudistuminen",
+      "task": "Seurataan vaikutusten pysyvyyttä, sukupolvien vastuita ja uudistetaan vanhentuvat mallit.",
+      "gate": "Hyödyt säilyvät; kustannuksia ei piiloteta toisille toimijoille tai tulevaisuuteen.",
+      "transition": "Uudelleenarviointi; ei automaattista toimintojen jatkumista."
+    }
+  ],
+  "rules": [
+    {
+      "title": "Taloudellinen toimintavara",
+      "metric": "Julkinen lisärahoitus vuodessa sekä kumulatiivisesti ja bruttomenot",
+      "guard": "Menot varataan koko pilotin sekä arvioinnin ajaksi ennen aloituksen hyväksymistä. Muu ja uudelleenkohdennettu rahoitus eivät ole varmistettuja."
+    },
+    {
+      "title": "Institutionaalinen toimintavara",
+      "metric": "Samanaikaiset toimenpidekokonaisuudet ja arviointivuoden kapasiteetti",
+      "guard": "Riippuvuudet hyväksytään vasta arviointivuoden päätyttyä; avoin tai kielteinen arvio pysäyttää seuraavat pilotit."
+    },
+    {
+      "title": "Inhimillinen toimintavara",
+      "metric": "Samanaikaiset pilotti- ja laajennuskohteet",
+      "guard": "Kohdemäärä on kapasiteetin sijaismittari, ei henkilöstö- tai työaikaestimaatti. Suostumus, palveluoikeudet ja kuormitus on arvioitava erikseen."
+    },
+    {
+      "title": "Vaikutusten pysyvyys",
+      "metric": "Toteutunut lisähyöty, laatu ja kokonaisresurssit",
+      "guard": "Laajennus on vain oletettu määräaikainen lisäjakso; ei automaattista jatkuvuutta, säästöjä eikä valtakunnallista ennustetta."
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/lukkiutumat85.json",
+      "commit": "97b9c836efef3e487645353200cb65111f300078",
+      "sha256": "68599b37cae71b3f6973ff4f59eec6ebeb88955ceb83d97b188830e9d459f6d8"
+    },
+    {
+      "path": "ansaintakyky-uudistusohjelmamalli.js",
+      "commit": "97b9c836efef3e487645353200cb65111f300078",
+      "sha256": "a72ba5fd73abb2dc18a5d563009cb50960286313504799aac5c66e5ab341d788"
+    }
+  ],
+  "limitations": [
+    "Aikataulut, kustannukset, kohteet ja kapasiteettirajat ovat suunnittelu-oletuksia, eivät toteutuneita hankkeita, määrärahoja tai sitovia päätöksiä. Oletusarvioiden hyväksyntä on ehdollinen ajatuskoe.",
+    "Aikaisin aloitusvuosi säilyy vaiheesta 77. Riippuvuudet: seuraava pilotti aikaisintaan edeltäjän hyväksytyn arviointivuoden jälkeen.",
+    "Kustannuksia varataan koko suunnitellun jakson ja arviointivuoden ajaksi. Pilottien käyttökatkoja tai ennenaikaista keskeyttämistä ei mallinneta; ei jälkikäteistä rahallisen hyödyn oletusta.",
+    "Samanaikaiset kohteet ja arvioinnit ovat kuormituksen sijaismittareita. Työvoima, alueiden erot, oikeudet ja rahoituksen tosiasiallinen saatavuus on varmistettava erikseen.",
+    "Vuosikatto koskee oletettua julkista lisärahoitusta, ei brutto- tai reaalikustannuksia. Arviointikulu on käyttäjän oletus, oletusarvo nolla tarkoittaa, ettei lisäkulua ole arvioitu.",
+    "Aikataulutus on deterministinen ahne suunnitteluheuristiikka; se ei takaa optimaalista järjestystä. Vertailu käyttää samoja rajoja ja valintoja.",
+    "Määräaikainen lisälaajennus voidaan varata vasta pilottien jälkeen; ei aiemman pilotin jatkuvuutta, kaikkia kansallisia kustannuksia, pysyviä hyötyjä tai skaalaetuja. Oletuksena pois.",
+    "Ei uutta ulkoista tilastopoimintaa, kausaalista vaikutusarviota, riippumatonta tieteellistä validointia tai tietokantamuutoksia."
+  ]
+}
