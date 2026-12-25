@@ -85,6 +85,7 @@ jobs:
           node observatorio/tests/wealth94.test.cjs
           node observatorio/tests/renewal95.test.cjs
           node observatorio/tests/dependencies96.test.cjs
+          node observatorio/tests/portfolio97.test.cjs
           node suomi-1850-2050/tests/suomi.test.cjs
 
       - name: Generate article share pages

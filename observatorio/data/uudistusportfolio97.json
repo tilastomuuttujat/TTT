@@ -1,0 +1,1180 @@
+{
+  "schema": 1,
+  "phase": 97,
+  "date": "2026-12-25",
+  "title": "Yhteiskunnan uudistusten yhteisvaikutukset ja voimavarojen kohdentaminen 1850–2050",
+  "dimensions": [
+    {
+      "id": "produced",
+      "title": "Tuotannollinen pääoma"
+    },
+    {
+      "id": "human",
+      "title": "Inhimillinen pääoma"
+    },
+    {
+      "id": "natural",
+      "title": "Luontopääoma"
+    },
+    {
+      "id": "social",
+      "title": "Sosiaalinen pääoma"
+    },
+    {
+      "id": "institutional",
+      "title": "Institutionaalinen toimintakyky"
+    }
+  ],
+  "projects": [
+    {
+      "id": "coord",
+      "title": "Yhteinen toimeenpano ja arviointi",
+      "start": 2027,
+      "duration": 2,
+      "annualCost": 10,
+      "annualStaff": 2,
+      "maintenanceCost": 1,
+      "maintenanceStaff": 0.5,
+      "requires": [],
+      "effect": [
+        1,
+        0,
+        0,
+        2,
+        8
+      ],
+      "actors": "Valtio, kunnat, hyvinvointialueet",
+      "mechanism": "Yhteinen tavoite, vastuunjako, palaute ja päätösten vaikutusten seuranta.",
+      "risk": "Kokoukset voivat viedä aikaa ilman palvelumuutosta.",
+      "measure": "Toteutuneet yhteiset tavoitteet, päätösten viiveet, käytetty työaika.",
+      "source": "coordination",
+      "assumption": "Kaikki panos- ja vaikutusluvut ovat tekijän valitsemia havainnollistavia mallioletuksia, eivät lähteen arvioita."
+    },
+    {
+      "id": "skills",
+      "title": "Jatkuva oppiminen ja osaamisen käyttö",
+      "start": 2027,
+      "duration": 3,
+      "annualCost": 15,
+      "annualStaff": 3,
+      "maintenanceCost": 2,
+      "maintenanceStaff": 0.5,
+      "requires": [],
+      "effect": [
+        2,
+        10,
+        0,
+        1,
+        1
+      ],
+      "actors": "Oppilaitokset, työnantajat, kunnat",
+      "mechanism": "Työssä oppiminen ja heikomman lähtöosaamisen vahvistaminen.",
+      "risk": "Koulutusaika syrjäyttää lyhyellä aikavälillä muuta työtä; koulutus ei yksin synnytä työtä.",
+      "measure": "Osaaminen ennen/jälkeen, työhön siirtyminen, jaottelu lähtötason mukaan.",
+      "source": "learning",
+      "assumption": "Kaikki panos- ja vaikutusluvut ovat tekijän valitsemia havainnollistavia mallioletuksia, eivät lähteen arvioita."
+    },
+    {
+      "id": "nature",
+      "title": "Luonnonpohjainen tulvasuoja ja ennallistaminen",
+      "start": 2027,
+      "duration": 4,
+      "annualCost": 16,
+      "annualStaff": 3,
+      "maintenanceCost": 2,
+      "maintenanceStaff": 0.5,
+      "requires": [],
+      "effect": [
+        1,
+        0,
+        12,
+        2,
+        1
+      ],
+      "actors": "Kunnat, maanomistajat, ympäristötoimijat",
+      "mechanism": "Ekosysteemien toiminnan palautuminen ja suojauskyky.",
+      "risk": "Maan vaihtoehtoinen käyttö, ylläpito ja epävarma paikallinen vaikuttavuus.",
+      "measure": "Tulvariski, elinympäristön tila, kustannukset ja ylläpito.",
+      "source": "flood",
+      "assumption": "Kaikki panos- ja vaikutusluvut ovat tekijän valitsemia havainnollistavia mallioletuksia, eivät lähteen arvioita."
+    },
+    {
+      "id": "care",
+      "title": "Hoivan työnjako ja yhteisöllinen arkituki",
+      "start": 2031,
+      "duration": 3,
+      "annualCost": 18,
+      "annualStaff": 3,
+      "maintenanceCost": 3,
+      "maintenanceStaff": 1,
+      "requires": [
+        "coord"
+      ],
+      "effect": [
+        0,
+        6,
+        0,
+        9,
+        3
+      ],
+      "actors": "Hyvinvointialueet, kunnat, järjestöt, läheiset",
+      "mechanism": "Ammattipalvelu ja vapaaehtoinen arkituki sovitetaan yhteen.",
+      "risk": "Vastuun siirtyminen läheisille tai järjestöille voi heikentää jaksamista.",
+      "measure": "Palvelun laatu, läheisten palkaton työ, avun tarve ja työkyky.",
+      "source": "care",
+      "assumption": "Kaikki panos- ja vaikutusluvut ovat tekijän valitsemia havainnollistavia mallioletuksia, eivät lähteen arvioita."
+    },
+    {
+      "id": "energy",
+      "title": "Energiatehokkuus ja paikallinen energiajärjestelmä",
+      "start": 2034,
+      "duration": 3,
+      "annualCost": 22,
+      "annualStaff": 4,
+      "maintenanceCost": 2,
+      "maintenanceStaff": 0.5,
+      "requires": [],
+      "effect": [
+        8,
+        1,
+        5,
+        0,
+        1
+      ],
+      "actors": "Yritykset, kunnat, taloyhtiöt",
+      "mechanism": "Olemassa olevien rakennusten ja verkon energiatehokkuus ja toimitusvarmuus.",
+      "risk": "Materiaalien, maankäytön ja kustannusten siirtyminen; kulutuksen rebound.",
+      "measure": "Energiankulutus, päästöt elinkaaren aikana, kustannus ja toimitusvarmuus.",
+      "source": "energy",
+      "assumption": "Kaikki panos- ja vaikutusluvut ovat tekijän valitsemia havainnollistavia mallioletuksia, eivät lähteen arvioita."
+    },
+    {
+      "id": "digital",
+      "title": "Työtä täydentävä digitalisaatio",
+      "start": 2032,
+      "duration": 3,
+      "annualCost": 20,
+      "annualStaff": 3,
+      "maintenanceCost": 2,
+      "maintenanceStaff": 0.5,
+      "requires": [
+        "coord",
+        "skills"
+      ],
+      "effect": [
+        10,
+        2,
+        -1,
+        -2,
+        2
+      ],
+      "actors": "Työnantajat, palveluorganisaatiot, työntekijät",
+      "mechanism": "Tekoäly avustaa tehtäviä; saavutettavat vaihtoehtoiset kanavat säilytetään.",
+      "risk": "Digisyrjäytyminen, energiankulutus, laadun heikkeneminen ja piilotyö.",
+      "measure": "Tuotos/tunti, laatu, itsenäinen osaaminen, saavutettavuus.",
+      "source": "ai",
+      "assumption": "Kaikki panos- ja vaikutusluvut ovat tekijän valitsemia havainnollistavia mallioletuksia, eivät lähteen arvioita."
+    },
+    {
+      "id": "housing",
+      "title": "Asumisen vakaus ja palveluihin kytketty asuminen",
+      "start": 2035,
+      "duration": 4,
+      "annualCost": 25,
+      "annualStaff": 4,
+      "maintenanceCost": 3,
+      "maintenanceStaff": 1,
+      "requires": [
+        "coord"
+      ],
+      "effect": [
+        5,
+        5,
+        -2,
+        8,
+        2
+      ],
+      "actors": "Kunnat, hyvinvointialueet, asuntotoimijat, järjestöt",
+      "mechanism": "Asunnon sekä tarpeenmukaisen tuen yhteensovittaminen.",
+      "risk": "Rakentamisen päästöt ja pitkäaikaisen tuen rahoitus; omistusoikeus ei yksin ratkaise.",
+      "measure": "Asunnottomuus, asumisen säilyminen, palvelujen käyttö ja elinkaarikustannus.",
+      "source": "housing",
+      "assumption": "Kaikki panos- ja vaikutusluvut ovat tekijän valitsemia havainnollistavia mallioletuksia, eivät lähteen arvioita."
+    },
+    {
+      "id": "production",
+      "title": "Uuden tuotannon kokeilu ja skaalaus",
+      "start": 2036,
+      "duration": 3,
+      "annualCost": 25,
+      "annualStaff": 4,
+      "maintenanceCost": 2,
+      "maintenanceStaff": 0.5,
+      "requires": [
+        "skills"
+      ],
+      "effect": [
+        12,
+        3,
+        -4,
+        1,
+        1
+      ],
+      "actors": "Yritykset, tutkimus, koulutus, julkiset toimijat",
+      "mechanism": "Koulutettu osaaminen ja tutkimustieto kytketään uusiin tuotantoprosesseihin.",
+      "risk": "Pääoma- ja materiaaliriski; työpaikat eivät synny automaattisesti.",
+      "measure": "Uusi arvonlisä, pysyvät työpaikat, investointien lisäisyys ja elinkaaripäästöt.",
+      "source": "learning",
+      "assumption": "Kaikki panos- ja vaikutusluvut ovat tekijän valitsemia havainnollistavia mallioletuksia, eivät lähteen arvioita."
+    }
+  ],
+  "interactions": [
+    {
+      "id": "skills-digital",
+      "pair": [
+        "skills",
+        "digital"
+      ],
+      "effect": [
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      "title": "Oppiminen ja teknologia täydentävät toisiaan",
+      "source": "skill"
+    },
+    {
+      "id": "care-housing",
+      "pair": [
+        "care",
+        "housing"
+      ],
+      "effect": [
+        0,
+        2,
+        0,
+        3,
+        1
+      ],
+      "title": "Arjen tuki ja asumisen vakaus täydentävät toisiaan",
+      "source": "housing"
+    },
+    {
+      "id": "nature-energy",
+      "pair": [
+        "nature",
+        "energy"
+      ],
+      "effect": [
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "title": "Ympäristö- ja energiaratkaisujen yhteensovitus",
+      "source": "energy"
+    },
+    {
+      "id": "digital-production",
+      "pair": [
+        "digital",
+        "production"
+      ],
+      "effect": [
+        2,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      "title": "Tuotannon tehostuminen ja mahdollinen energia- sekä kuormituspaine",
+      "source": "skill"
+    }
+  ],
+  "facts": [
+    {
+      "title": "Suomen pitkäaikaisasunnottomuus 2008–2023",
+      "value": -70,
+      "qualifier": "yli 70 % vähennys",
+      "unit": "%",
+      "source": "housing",
+      "scope": "OECD:n katsaus historiallisesta kehityksestä; ei yksin kokeellinen vaikutusestimaatti."
+    },
+    {
+      "title": "Yksineläviä asunnottomia 15.11.2025",
+      "value": 4579,
+      "unit": "henkilöä",
+      "source": "varke",
+      "scope": "Varken kuntaselvitys, poikkileikkaus. Kasvu 773 henkilöä edellisvuodesta."
+    },
+    {
+      "title": "Yksinelävien asunnottomuuden vuosimuutos 2025",
+      "value": 20,
+      "unit": "%",
+      "source": "varke",
+      "scope": "Vuoteen 2024 verrattuna, pyöristetty osuus. Ei sama ryhmä kuin pitkäaikaisasunnottomat."
+    },
+    {
+      "title": "Tekoälyavun tuottavuusvaikutus tutkituissa asiakaspalvelutehtävissä",
+      "value": 15,
+      "unit": "%",
+      "source": "ai",
+      "scope": "QJE 2025, 5172 työntekijää. Ei koko talouden tuottavuuskasvu."
+    },
+    {
+      "title": "Heikon perusosaamisen aikuiset osallistuvat koulutukseen",
+      "value": 0.5,
+      "unit": "suhde korkeamman osaamistason aikuisiin",
+      "source": "inclusion",
+      "scope": "OECD:n Suomen selvitys 2020; noin puolet yhtä todennäköisesti. Ei nykyvuoden estimaatti."
+    }
+  ],
+  "histories": [
+    {
+      "id": "event-1852",
+      "year": 1852,
+      "title": "Vaivaishoitoasetus",
+      "observation": "Paikallinen avunanto säädeltiin ja avunsaajia luokiteltiin työkyvyn mukaan.",
+      "limit": "Ei universaali sosiaaliturva; omatoimisuus, holhous ja perhevastuu säilyivät.",
+      "source": {
+        "name": "Tampereen yliopisto: työ ja köyhyysturva 1852–2022",
+        "url": "https://projects.tuni.fi/koyhyyskansalaisuus/news/tyonteko-ja-pohjimmainen-koyhyysturva-suomessa/"
+      },
+      "dimensions": [
+        "social",
+        "institutional"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "rail",
+      "year": 1862,
+      "title": "Julkinen infrastruktuuri",
+      "observation": "Säännöllinen liikenne ensimmäisellä rataosuudella alkoi vuonna 1862. Uusi kuljetusyhteys laajensi liikkumisen mahdollisuuksia.",
+      "question": "Kuka hallitsee yhteistä kuljetuskapasiteettia?",
+      "source": {
+        "name": "Kansallisarkisto: Rautatierakennukset",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/rautatierakennukset"
+      },
+      "limit": "Arkistokuvaus; rakentamisen yksityiskohtaista rahoitus- ja työnjakotietoa ei tässä poimittu.",
+      "dimensions": [
+        "produced",
+        "institutional"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-1865",
+      "year": 1865,
+      "title": "Kunnallishallinnon eriytyminen",
+      "observation": "Köyhäinhoidon järjestämisen institutionaalinen vastuu siirtyi kunnille.",
+      "limit": "Ei todennettu menojen määrän väheneminen.",
+      "source": {
+        "name": "Kansallisarkisto: autonomian ajan viranomaiset",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/autonomian-ajan-viranomaiset"
+      },
+      "dimensions": [
+        "institutional",
+        "social"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "pellervo",
+      "year": 1899,
+      "title": "Osuustoiminta",
+      "observation": "Pellervo-Seura syntyi edistämään osuustoimintaa. Käytännön oppaita ja mallisääntöjä valmistettiin yhteistoiminnan tueksi.",
+      "question": "Voiko hajautettu omistus yhdistää tuotannon ja markkinoille pääsyn?",
+      "source": {
+        "name": "Pellervo: Osuustoimintaliikkeen alku 1899–1939",
+        "url": "https://pellervo.fi/tietopankki/digikirjasto/kirjat-eri-aikakausien-mukaan/osuustoimintaliikkeen-alku-lapimurto-ja-rakentuminen-1899-1939/"
+      },
+      "limit": "Liikkeen oma historia; ei estimaattia osuustoiminnan osuudesta talouskasvussa.",
+      "dimensions": [
+        "social",
+        "produced"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-1918",
+      "year": 1918,
+      "title": "Vuokra-alueiden lunastus",
+      "observation": "Lunastus avasi väylän itsenäiseen omistukseen; aiempi vuokrasuhde muuttui.",
+      "limit": "Omaisuusjärjestely, ei euromääräinen nettosäästö tai kaikkien tilojen velkarasite.",
+      "source": {
+        "name": "Finlex: laki vuokra-alueiden lunastamisesta 135-001/1918",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/1918/135-001"
+      },
+      "dimensions": [
+        "produced",
+        "social"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-1937",
+      "year": 1937,
+      "title": "Kansaneläkelaki ja Kela",
+      "observation": "Riskiä jaettiin eläkevakuutuksen kautta; Kela perustettiin vuonna 1937.",
+      "limit": "Ensimmäiset eläkkeet maksettiin myöhemmin; ei oleteta koko toimeentulon siirtyneen.",
+      "source": {
+        "name": "Kelan historia",
+        "url": "https://www.kela.fi/historia"
+      },
+      "dimensions": [
+        "institutional",
+        "human"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-1945",
+      "year": 1945,
+      "title": "Maanhankintalaki",
+      "observation": "Asutustiloja, hallintasopimuksia ja mahdollisuus valtion lainaan.",
+      "limit": "Yhteiskunnallisen hyödyn (omistus ja toimeentulo) sekä verkon myöhempien kustannusten nettonykyarvo avoin.",
+      "source": {
+        "name": "Kansallisarkisto: maanhankintalain toimeenpano",
+        "url": "https://portti.kansallisarkisto.fi/arkistojen-portti/maanhankintalain-toimeenpano"
+      },
+      "dimensions": [
+        "produced",
+        "social"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "sitra",
+      "year": 1967,
+      "title": "Yhteinen kehittämispääoma",
+      "observation": "Eduskunta perusti Sitran 1967. Rahastosta rahoitettiin tutkimusta ja riskipääomaa uuden toiminnan kehittämiseen.",
+      "question": "Kuinka pitkäjänteinen pääoma mahdollistaa kokeiluja?",
+      "source": {
+        "name": "Sitra: Historia",
+        "url": "https://arkisto.sitra.fi/historia/"
+      },
+      "limit": "Rahaston oma historiakuvaus; rahoituksen lisäisyys ja yhteiskunnallinen nettovaikutus avoimia.",
+      "dimensions": [
+        "produced",
+        "institutional",
+        "human"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-1972",
+      "year": 1972,
+      "title": "Kansanterveyslaki",
+      "observation": "Yhteinen lakisääteinen perusterveydenhuollon järjestämisrakenne.",
+      "limit": "Palveluverkko ja palvelutarve muuttuvat eri tahtiin.",
+      "source": {
+        "name": "Finlex: Kansanterveyslaki 66/1972",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1972/66"
+      },
+      "dimensions": [
+        "human",
+        "institutional"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "fi-school",
+      "year": 1972,
+      "title": "Peruskoulu-uudistus",
+      "observation": "Tutkittujen 1960–66 syntyneiden miesten sukupolvien välinen tulojousto laski 0,30:stä 0,23:een. Ei rahamääräinen reformin viivekustannus.",
+      "limit": "Pitkä yhtenäiskouluhistoria ja alueittainen käyttöönotto.",
+      "source": {
+        "name": "Luonnolliseen koeasetelmaan perustuva tutkimus",
+        "url": "https://doi.org/10.1016/j.jpubeco.2009.04.006"
+      },
+      "dimensions": [
+        "human",
+        "institutional"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-2006",
+      "year": 2006,
+      "title": "Omaishoidon tukilaki (2005)",
+      "observation": "Omaishoitajan palkkiosta, vapaista ja hoidon järjestämisestä säädettiin.",
+      "limit": "Palkkio ei ole kokonaisarvo kaikesta hoivatyöstä; hoivatyö ei siirtynyt kokonaan julkiseksi.",
+      "source": {
+        "name": "Finlex: laki omaishoidon tuesta 937/2005",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2005/937"
+      },
+      "dimensions": [
+        "human",
+        "social"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "fi-sote",
+      "year": 2023,
+      "title": "Sote-järjestämisvastuu",
+      "observation": "Arviointi on toimeenpanon jälkeinen tilannekuva, ei uudistuksen nettonykyarvon tai menetettyjen vuosien kausaaliestimaatti.",
+      "limit": "Uudistusperhe 2005–2023; myöhempi rajaus 2019 alkaneeseen toteutuneeseen malliin. Paras-hanke toteutui osittain jo aiemmin.",
+      "source": {
+        "name": "Väliarviointi",
+        "url": "https://julkaisut.valtioneuvosto.fi/items/26bcaa1e-38b4-4111-868e-2e4c092c8ae0"
+      },
+      "dimensions": [
+        "institutional",
+        "human"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "forest-century",
+      "year": 2024,
+      "title": "Metsävarojen pitkän aikavälin muutos",
+      "observation": "VMI13:n mukaan puuston tilavuus oli 1,8-kertainen sadan vuoden takaiseen verrattuna, mutta kasvu oli viime aikoina hidastunut.",
+      "limit": "Puuston tilavuus ei mittaa monimuotoisuutta tai kaikkia ekosysteemipalveluja.",
+      "source": {
+        "title": "Luonnonvarakeskus, VMI13 (2019–2023), 14.11.2024",
+        "url": "https://www.luke.fi/en/news/data-on-forest-resources-the-volume-of-the-growing-stock-continues-to-increase-even-though-the-annual-increment-has-decelerated"
+      },
+      "dimensions": [
+        "natural",
+        "produced"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    },
+    {
+      "id": "event-2025",
+      "year": 2025,
+      "title": "TE-uudistus ja työttömyystukien rahoitus",
+      "observation": "Kuntien osarahoitus laajeni työmarkkinatuen ohella perus- ja ansiopäivärahaan.",
+      "limit": "Vuoden 2025 laskutuksessa viivettä; kustannussiirto ei ole sama kuin työttömyyden muuttuminen.",
+      "source": {
+        "name": "Kela 2025: työttömyystukien rahoitusmuutos",
+        "url": "https://www.kela.fi/ajankohtaista/kela-laskuttaa-kuntia-nykyaan-kaikista-kolmesta-tyottomyystuesta-varmista-etta-maksat-laskut-oikeille-tileille"
+      },
+      "dimensions": [
+        "human",
+        "institutional"
+      ],
+      "interpretation": "Tarkastele pääomalajien yhteiskäyttöä sekä sitä, mitä tehtäviä, kustannuksia tai oikeuksia uudistus siirsi. Ei arvioitu korvausaste."
+    }
+  ],
+  "walkthrough": [
+    {
+      "id": "produced-human",
+      "from": "produced",
+      "to": "human",
+      "type": "partial",
+      "mechanism": "Tekoäly avustaa asiakaspalvelua, mutta työntekijä vastaa tuloksesta.",
+      "source": "ai"
+    },
+    {
+      "id": "human-produced",
+      "from": "human",
+      "to": "produced",
+      "type": "complement",
+      "mechanism": "Osaaminen, koulutus ja organisaation kyky omaksua teknologia mahdollistavat sen käytön.",
+      "source": "skill"
+    },
+    {
+      "id": "natural-produced",
+      "from": "natural",
+      "to": "produced",
+      "type": "complement",
+      "mechanism": "Pölytys tukee maataloustuotantoa; tulvasuoja voi hyödyntää ekosysteemien toimintaa.",
+      "source": "pollination"
+    },
+    {
+      "id": "produced-natural",
+      "from": "produced",
+      "to": "natural",
+      "type": "limit",
+      "mechanism": "Tekniikka voi vähentää kuormitusta tai korvata rajattua ekosysteemipalvelua, muttei automaattisesti ekosysteemiä.",
+      "source": "cwon"
+    },
+    {
+      "id": "social-human",
+      "from": "social",
+      "to": "human",
+      "type": "complement",
+      "mechanism": "Sosiaalinen tuki ja osallistuminen voivat vahvistaa hyvinvointia ja toimintakykyä.",
+      "source": "social"
+    },
+    {
+      "id": "human-social",
+      "from": "human",
+      "to": "social",
+      "type": "burden",
+      "mechanism": "Runsas epävirallinen hoiva voi rajoittaa auttajan työssäkäyntiä ja jaksamista.",
+      "source": "care"
+    },
+    {
+      "id": "institutional-social",
+      "from": "institutional",
+      "to": "social",
+      "type": "burden",
+      "mechanism": "Palvelun tehtäviä voidaan siirtää yhteisöille; vapaaehtoisuus ei takaa jatkuvaa hoivakapasiteettia.",
+      "source": "volunteer"
+    },
+    {
+      "id": "social-institutional",
+      "from": "social",
+      "to": "institutional",
+      "type": "complement",
+      "mechanism": "Osallistuminen ja koettu vaikutusmahdollisuus liittyvät luottamukseen; suunta ei yksin selviä kyselystä.",
+      "source": "trust"
+    },
+    {
+      "id": "institutional-human",
+      "from": "institutional",
+      "to": "human",
+      "type": "complement",
+      "mechanism": "Koulutuksen ja jatkuvan oppimisen järjestelyt tukevat teknologian edellyttämää osaamista.",
+      "source": "skill"
+    },
+    {
+      "id": "human-institutional",
+      "from": "human",
+      "to": "institutional",
+      "type": "limit",
+      "mechanism": "Digitaalinen asiointi edellyttää käyttöosaamista tai saavutettavaa vaihtoehtoa.",
+      "source": "digital"
+    },
+    {
+      "id": "produced-institutional",
+      "from": "produced",
+      "to": "institutional",
+      "type": "partial",
+      "mechanism": "Digitaaliset työvälineet voivat tehostaa hallinnon tehtäviä, mutta eivät itsessään luo legitimiteettiä.",
+      "source": "digital"
+    },
+    {
+      "id": "institutional-produced",
+      "from": "institutional",
+      "to": "produced",
+      "type": "complement",
+      "mechanism": "Koulutus- ja käyttöönottopolitiikka voi tukea teknologian omaksumista.",
+      "source": "skill"
+    },
+    {
+      "id": "natural-human",
+      "from": "natural",
+      "to": "human",
+      "type": "limit",
+      "mechanism": "Luonnon ruokaturvaa ja muita elinehtoja tukevia toimintoja ei voida olettaa täysin korvattaviksi.",
+      "source": "pollination"
+    },
+    {
+      "id": "human-natural",
+      "from": "human",
+      "to": "natural",
+      "type": "complement",
+      "mechanism": "Asiantuntemus auttaa toteuttamaan ja arvioimaan luonnonpohjaisia ratkaisuja.",
+      "source": "flood"
+    },
+    {
+      "id": "natural-institutional",
+      "from": "natural",
+      "to": "institutional",
+      "type": "complement",
+      "mechanism": "Ekosysteemien tulvasuoja voi tukea julkista varautumista osana riskienhallintaa.",
+      "source": "flood"
+    },
+    {
+      "id": "institutional-natural",
+      "from": "institutional",
+      "to": "natural",
+      "type": "complement",
+      "mechanism": "Riskienhallinnan, seurannan ja suunnittelun järjestelmät voivat tukea luonnonpohjaisten toimenpiteiden onnistumista.",
+      "source": "flood"
+    },
+    {
+      "id": "produced-social",
+      "from": "produced",
+      "to": "social",
+      "type": "partial",
+      "mechanism": "Yhteydenpitoväline voi mahdollistaa vuorovaikutusta, mutta ei takaa läheistä suhdetta.",
+      "source": "social"
+    },
+    {
+      "id": "social-produced",
+      "from": "social",
+      "to": "produced",
+      "type": "complement",
+      "mechanism": "Vapaaehtoinen paikallinen toiminta voi tukea aluekehitystä ja palvelujen käyttöä.",
+      "source": "volunteer"
+    },
+    {
+      "id": "natural-social",
+      "from": "natural",
+      "to": "social",
+      "type": "complement",
+      "mechanism": "Paikalliset luonnonpohjaiset ratkaisut voivat tuoda ympäristö- ja yhteisöhyötyjä.",
+      "source": "flood"
+    },
+    {
+      "id": "social-natural",
+      "from": "social",
+      "to": "natural",
+      "type": "complement",
+      "mechanism": "Paikallinen yhteistoiminta voi tukea luonnonhoitoa ja ympäristötoimia.",
+      "source": "volunteer"
+    }
+  ],
+  "baselines": [
+    {
+      "id": "maintenance",
+      "title": "Ylläpito",
+      "params": {
+        "produced": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "erosion",
+      "title": "Hidas rapautuminen",
+      "params": {
+        "produced": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "production",
+      "title": "Tuotanto edellä",
+      "params": {
+        "produced": {
+          "renewal": 6,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 2,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 3,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "balanced",
+      "title": "Kaikkien kykyjen uusintaminen",
+      "params": {
+        "produced": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 0,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "shock",
+      "title": "Kertashokki 2030, pelkkä ylläpito",
+      "params": {
+        "produced": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 20,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 10,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 25,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 4,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        }
+      }
+    },
+    {
+      "id": "recovery",
+      "title": "Kertashokki 2030 ja vahvistettu uusintaminen",
+      "params": {
+        "produced": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 20,
+          "floor": 80
+        },
+        "human": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 10,
+          "floor": 80
+        },
+        "natural": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        },
+        "social": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 25,
+          "floor": 80
+        },
+        "institutional": {
+          "renewal": 5,
+          "loss": 4,
+          "shock": 15,
+          "floor": 80
+        }
+      }
+    }
+  ],
+  "defaults": {
+    "annualBudget": 55,
+    "totalBudget": 650,
+    "staffLimit": 8,
+    "baseline": "erosion"
+  },
+  "packages": [
+    {
+      "id": "none",
+      "title": "Ei uutta ohjelmaa",
+      "selection": []
+    },
+    {
+      "id": "technology",
+      "title": "Tuotanto ja teknologia",
+      "selection": [
+        "coord",
+        "skills",
+        "digital",
+        "production"
+      ]
+    },
+    {
+      "id": "human",
+      "title": "Osaaminen, hoiva ja asuminen",
+      "selection": [
+        "coord",
+        "skills",
+        "care",
+        "housing"
+      ]
+    },
+    {
+      "id": "green",
+      "title": "Luonto ja energia",
+      "selection": [
+        "nature",
+        "energy"
+      ]
+    },
+    {
+      "id": "diverse",
+      "title": "Hajautettu uudistuminen",
+      "selection": [
+        "coord",
+        "skills",
+        "nature",
+        "care",
+        "energy"
+      ]
+    },
+    {
+      "id": "all",
+      "title": "Kaikki hankkeet (testaa toteutettavuus)",
+      "selection": [
+        "coord",
+        "skills",
+        "nature",
+        "care",
+        "energy",
+        "digital",
+        "housing",
+        "production"
+      ]
+    }
+  ],
+  "sources": {
+    "cwon": {
+      "title": "World Bank, The Changing Wealth of Nations 2024: limited substitutability",
+      "url": "https://www.worldbank.org/en/publication/the-changing-wealth-of-nations"
+    },
+    "ai": {
+      "title": "Brynjolfsson, Li & Raymond (2025), Generative AI at Work, QJE 140(2)",
+      "url": "https://doi.org/10.1093/qje/qjae044"
+    },
+    "skill": {
+      "title": "OECD Employment Outlook 2023: Skill needs and policies in the age of AI",
+      "url": "https://www.oecd.org/en/publications/2023/07/oecd-employment-outlook-2023_904bcef3/full-report/skill-needs-and-policies-in-the-age-of-artificial-intelligence_fe530fbf.html"
+    },
+    "digital": {
+      "title": "OECD Health at a Glance 2023: Digital health at a glance",
+      "url": "https://www.oecd.org/en/publications/health-at-a-glance-2023_7a7afb35-en/full-report/digital-health-at-a-glance_86518984.html"
+    },
+    "care": {
+      "title": "OECD Health at a Glance 2023: Informal carers",
+      "url": "https://www.oecd.org/en/publications/health-at-a-glance-2023_7a7afb35-en/full-report/informal-carers_d9627891.html"
+    },
+    "paidcare": {
+      "title": "OECD Health at a Glance 2023: Long-term care workers",
+      "url": "https://www.oecd.org/en/publications/health-at-a-glance-2023_7a7afb35-en/full-report/long-term-care-workers_7a171b49.html"
+    },
+    "volunteer": {
+      "title": "OECD (2024), Unleashing the Potential of Volunteering for Local Development",
+      "url": "https://doi.org/10.1787/deab71bd-en"
+    },
+    "trust": {
+      "title": "OECD Trust Survey 2024: Suomi",
+      "url": "https://www.oecd.org/en/publications/oecd-survey-on-drivers-of-trust-in-public-institutions-2024-results-country-notes_a8004759-en/finland_596ba5da-en.html"
+    },
+    "pollination": {
+      "title": "IPBES (2016), Pollinators Vital to Our Food Supply Under Threat",
+      "url": "https://www.ipbes.net/article/press-release-pollinators-vital-our-food-supply-under-threat"
+    },
+    "flood": {
+      "title": "World Bank (2017), Implementing nature-based flood protection",
+      "url": "https://documents1.worldbank.org/curated/en/099625205272225327/pdf/P166074035c3610460b5450723707f2d04a.pdf"
+    },
+    "social": {
+      "title": "OECD (2025), Social Connections and Loneliness in OECD Countries",
+      "url": "https://doi.org/10.1787/6df2d6a0-en"
+    },
+    "household": {
+      "title": "Tilastokeskus, Ajankäyttö 2020–2021, 8.6.2022",
+      "url": "https://stat.fi/fi/julkaisu/ckto91uso1j1f0b00cvkof626"
+    },
+    "coordination": {
+      "title": "OECD, Effective Public Investment Toolkit: coordination across levels of government",
+      "url": "https://www.oecd.org/en/about/projects/effective-public-investment-toolkit.html"
+    },
+    "coherence": {
+      "title": "OECD (2024), Unleashing Policy Coherence to Achieve the SDGs: implementation",
+      "url": "https://www.oecd.org/en/publications/unleashing-policy-coherence-to-achieve-the-sdgs_a1c8dbf8-en/full-report/component-5.html"
+    },
+    "learning": {
+      "title": "OECD (2020), Continuous Learning in Working Life in Finland",
+      "url": "https://doi.org/10.1787/2ffcffe6-en"
+    },
+    "inclusion": {
+      "title": "OECD (2020), Improving learning participation of adults with low skills",
+      "url": "https://www.oecd.org/en/publications/continuous-learning-in-working-life-in-finland_2ffcffe6-en/full-report/component-8.html"
+    },
+    "housing": {
+      "title": "OECD (2024), Toolkit to Combat Homelessness: strategies, stakeholders and inclusion",
+      "url": "https://www.oecd.org/en/publications/oecd-toolkit-to-combat-homelessness_0fec780e-en/full-report/strategies-stakeholders-and-inclusion_83086184.html"
+    },
+    "varke": {
+      "title": "Varke, Asunnottomuus nousi vuonna 2025 toista vuotta peräkkäin, 28.1.2026",
+      "url": "https://www.varke.fi/fi/ajankohtaista/asunnottomuus-nousi-vuonna-2025-toista-vuotta-perakkain"
+    },
+    "energy": {
+      "title": "IEA (2023), Finland Energy Policy Review",
+      "url": "https://www.iea.org/reports/finland-2023"
+    },
+    "capital": {
+      "dataset": "nama_10_nfa_st",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_nfa_st?lang=en&freq=A&geo=FI&geo=SE&geo=DK&geo=NO&time=1995&time=1996&time=1997&time=1998&time=1999&time=2000&time=2001&time=2002&time=2003&time=2004&time=2005&time=2006&time=2007&time=2008&time=2009&time=2010&time=2011&time=2012&time=2013&time=2014&time=2015&time=2016&time=2017&time=2018&time=2019&time=2020&time=2021&time=2022&time=2023&time=2024&time=2025&nace_r2=TOTAL&nace_r2=A&nace_r2=B-E&nace_r2=F&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=L&nace_r2=M_N&nace_r2=O-Q&nace_r2=R-U&unit=CRC_MEUR&unit=CLV20_MEUR&asset10=N11N",
+      "updated": "2026-12-11T23:00:00+0100",
+      "labels": {
+        "freq": {
+          "A": "Annual"
+        },
+        "unit": {
+          "CLV20_MEUR": "Chain linked volumes (2020), million euro",
+          "CRC_MEUR": "Current replacement costs, million euro"
+        },
+        "nace_r2": {
+          "TOTAL": "Total - all NACE activities",
+          "A": "Agriculture, forestry and fishing",
+          "B-E": "Industry (except construction)",
+          "F": "Construction",
+          "G-I": "Wholesale and retail trade, transport, accommodation and food service activities",
+          "J": "Information and communication",
+          "K": "Financial and insurance activities",
+          "L": "Real estate activities",
+          "M_N": "Professional, scientific and technical activities; administrative and support service activities",
+          "O-Q": "Public administration, defence, education, human health and social work activities",
+          "R-U": "Arts, entertainment and recreation; other service activities; activities of household and extra-territorial organizations and bodies"
+        },
+        "asset10": {
+          "N11N": "Total fixed assets (net)"
+        }
+      }
+    },
+    "gdp": {
+      "dataset": "nama_10_gdp",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&freq=A&geo=FI&geo=SE&geo=DK&geo=NO&time=1995&time=1996&time=1997&time=1998&time=1999&time=2000&time=2001&time=2002&time=2003&time=2004&time=2005&time=2006&time=2007&time=2008&time=2009&time=2010&time=2011&time=2012&time=2013&time=2014&time=2015&time=2016&time=2017&time=2018&time=2019&time=2020&time=2021&time=2022&time=2023&time=2024&time=2025&unit=CP_MEUR&na_item=B1G&na_item=B1GQ&na_item=P51G&na_item=P5G",
+      "updated": "2026-12-23T11:00:00+0100",
+      "labels": {
+        "freq": {
+          "A": "Annual"
+        },
+        "unit": {
+          "CP_MEUR": "Current prices, million euro"
+        },
+        "na_item": {
+          "B1G": "Value added, gross",
+          "B1GQ": "Gross domestic product at market prices",
+          "P5G": "Gross capital formation",
+          "P51G": "Gross fixed capital formation"
+        }
+      }
+    },
+    "dep": {
+      "dataset": "nama_10_a64",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?lang=en&freq=A&geo=FI&geo=SE&geo=DK&geo=NO&time=1995&time=1996&time=1997&time=1998&time=1999&time=2000&time=2001&time=2002&time=2003&time=2004&time=2005&time=2006&time=2007&time=2008&time=2009&time=2010&time=2011&time=2012&time=2013&time=2014&time=2015&time=2016&time=2017&time=2018&time=2019&time=2020&time=2021&time=2022&time=2023&time=2024&time=2025&unit=CP_MEUR&nace_r2=TOTAL&na_item=P51C",
+      "updated": "2026-12-18T11:00:00+0100",
+      "labels": {
+        "freq": {
+          "A": "Annual"
+        },
+        "unit": {
+          "CP_MEUR": "Current prices, million euro"
+        },
+        "nace_r2": {
+          "TOTAL": "Total - all NACE activities"
+        },
+        "na_item": {
+          "P51C": "Consumption of fixed capital"
+        }
+      }
+    }
+  },
+  "sourceFiles": [
+    {
+      "file": "data/korvattavuus96.json",
+      "sha256": "6fd23a6e0e0777081f151ea14e46ba48547e26d21f2488f6d2416229bf8da02d"
+    },
+    {
+      "file": "data/vauraudenuusiutuminen95.json",
+      "sha256": "7a29d1c2d3982a00007c7908c74073ecfc88729b4e8e71306fee8d32cae07218"
+    },
+    {
+      "file": "vauraudenuusiutuminen95-malli.js",
+      "sha256": "d08a7c97b0fe8b44d36d8d30e04ea69f72e5640c97db47d6e5c662eb5fd6ce64"
+    }
+  ],
+  "limitations": [
+    "Historiallinen aineisto jatkuu vaiheista 95–96. Esimerkit eivät ole edustava aikasarja.",
+    "Todennetut havainnot eivät ole hankekustannuksia, synergiakertoimia tai mallin kalibrointiarvoja. Hankkeet ovat kuvitteellisia politiikkapaketteja, eivät valmiita investointisuunnitelmia.",
+    "Rahoitusyksiköt ja työryhmäyksiköt ovat erillisiä abstrakteja resursseja, eivät euroja eikä henkilötyövuosia. Vuositason ja koko jakson rajoitteet ovat oletuksia.",
+    "Kukin valittu hanke käynnistyy annettuna vuonna ja edellyttää valmistuneita edeltäjiään. Toteutuksen aikana maksetaan toteutuspanos, valmistumista seuraavasta vuodesta vuoteen 2050 ylläpitopanos. Malli ei siirrä hankkeita automaattisesti eikä anna osavaikutusta toteuttamiskelvottomalle ohjelmalle.",
+    "Kunkin hankkeen kertavaikutus kirjautuu valmistuessa, parivaikutus kerran molempien valmistuessa. Lisävaranto kuluu samalla suhteellisella kertoimella kuin valittu vaiheen 95 perusura ja altistuu samalle vuoden 2030 shokille, jos vaikutus on jo syntynyt ennen shokkivuoden loppua. Vuoden lopussa valmistuvan hankkeen vaikutus kirjautuu shokin jälkeen. Ei takaisinkytkentöjä, käyttöaste-, hinta- tai rahoitusmallia.",
+    "Hankkeiden ja vuorovaikutusten etumerkit ja suuruudet ovat tutkittavia oletuksia, eivät todettuja nettovaikutuksia. Viittä pääomaa ei summata.",
+    "Pareto-vertailu käy läpi 2^8 valintaa vain annetuilla aloitusvuosilla, budjeteilla ja oletuksilla. Siinä maksimoidaan erikseen viittä loppuvuoden lisävarantoa tai viittä kertynyttä indeksivuotta ja haluttaessa minimoidaan rahoituspanos erillisenä tavoitteena. Ei kaikkien ajoitusten optimointia, yhteistä arvosanaa tai poliittista suositusta."
+  ]
+}
