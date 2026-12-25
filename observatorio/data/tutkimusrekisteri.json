@@ -1,218 +1,4241 @@
 {
-  "schema": 2,
-  "version": "1.0.0",
-  "generatedAt": "2025-12-25",
-  "description": "Tutkimushavaintojen rekisteri",
+  "schema": 3,
+  "version": "2.0.0",
+  "generatedAt": "2026-12-25",
+  "description": "Julkaisuhakemisto ja tutkimusmerkinnät. Luokka kertoo näytön lajin, ei vahvuusjärjestystä. Ankkuri todentaa aiempaan dokumentaatioon kuulumisen, ei riippumatonta tutkimusvalidointia.",
   "fingerprintAlgorithm": "sha256",
+  "classes": {
+    "A": "Tilastohavainto",
+    "B": "Tutkimus- tai viranomaisarvio",
+    "C": "Johdettu laskenta",
+    "D": "Tulkintakehys",
+    "E": "Testattava hypoteesi",
+    "F": "Havainnollistava skenaario",
+    "G": "Toimenpide-ehdotus",
+    "P": "Julkaisukuvaus",
+    "M": "Tarkistamaton vanha merkintä"
+  },
+  "phaseIndex": [
+    {
+      "phase": 2,
+      "title": "Analyysikompassi",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 1,
+        "endLine": 33
+      }
+    },
+    {
+      "phase": 3,
+      "title": "yhteinen tutkimuskonteksti",
+      "startLine": 34,
+      "endLine": 54,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 34,
+        "endLine": 54
+      }
+    },
+    {
+      "phase": 4,
+      "title": "yhteinen sanasto",
+      "startLine": 55,
+      "endLine": 63,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 55,
+        "endLine": 63
+      }
+    },
+    {
+      "phase": 5,
+      "title": "temaattiset tutkimuspolut",
+      "startLine": 64,
+      "endLine": 69,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 64,
+        "endLine": 69
+      }
+    },
+    {
+      "phase": 6,
+      "title": "yhteinen tutkimuspöytä",
+      "startLine": 70,
+      "endLine": 75,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 70,
+        "endLine": 75
+      }
+    },
+    {
+      "phase": 7,
+      "title": "päättelyverkosto",
+      "startLine": 76,
+      "endLine": 81,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 76,
+        "endLine": 81
+      }
+    },
+    {
+      "phase": 8,
+      "title": "Turso ja Neon",
+      "startLine": 82,
+      "endLine": 96,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 82,
+        "endLine": 96
+      }
+    },
+    {
+      "phase": 9,
+      "title": "viiden repon migraatiotarkastus",
+      "startLine": 97,
+      "endLine": 102,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 97,
+        "endLine": 102
+      }
+    },
+    {
+      "phase": 10,
+      "title": "Nordic Data Benchmarkin lukupolku",
+      "startLine": 103,
+      "endLine": 106,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 103,
+        "endLine": 106
+      }
+    },
+    {
+      "phase": 11,
+      "title": "yhteinen indikaattorirekisteri",
+      "startLine": 107,
+      "endLine": 112,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 107,
+        "endLine": 112
+      }
+    },
+    {
+      "phase": 12,
+      "title": "mittarisanasto ja harmonisointi",
+      "startLine": 113,
+      "endLine": 119,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 113,
+        "endLine": 119
+      }
+    },
+    {
+      "phase": 13,
+      "title": "vertailukelpoisuuden todentaminen",
+      "startLine": 120,
+      "endLine": 130,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 120,
+        "endLine": 130
+      }
+    },
+    {
+      "phase": 14,
+      "title": "yhteinen aikasarjavertailu",
+      "startLine": 131,
+      "endLine": 139,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 131,
+        "endLine": 139
+      }
+    },
+    {
+      "phase": 15,
+      "title": "muutosskanneri",
+      "startLine": 140,
+      "endLine": 152,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 140,
+        "endLine": 152
+      }
+    },
+    {
+      "phase": 16,
+      "title": "muutossignaalien selityskerros",
+      "startLine": 153,
+      "endLine": 163,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 153,
+        "endLine": 163
+      }
+    },
+    {
+      "phase": 17,
+      "title": "vaihtoehtoisten selitysten vertailu",
+      "startLine": 164,
+      "endLine": 174,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 164,
+        "endLine": 174
+      }
+    },
+    {
+      "phase": 18,
+      "title": "mekanismien arviointiverkosto",
+      "startLine": 175,
+      "endLine": 185,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 175,
+        "endLine": 185
+      }
+    },
+    {
+      "phase": 19,
+      "title": "yhteiskunnan järjestelmätason tilannekuva",
+      "startLine": 186,
+      "endLine": 196,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 186,
+        "endLine": 196
+      }
+    },
+    {
+      "phase": 20,
+      "title": "rakenteellisen tasapainon aikajana 1850–2050",
+      "startLine": 197,
+      "endLine": 207,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 197,
+        "endLine": 207
+      }
+    },
+    {
+      "phase": 21,
+      "title": "rakenteellisten jännitteiden kartta",
+      "startLine": 208,
+      "endLine": 216,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 208,
+        "endLine": 216
+      }
+    },
+    {
+      "phase": 22,
+      "title": "rakenteellisten palautekytkentöjen kartta",
+      "startLine": 217,
+      "endLine": 227,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 217,
+        "endLine": 227
+      }
+    },
+    {
+      "phase": 23,
+      "title": "Rakenteellisten uudistusten vaikutussimulaattori",
+      "startLine": 228,
+      "endLine": 234,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 228,
+        "endLine": 234
+      }
+    },
+    {
+      "phase": 24,
+      "title": "Uudistusten todentaminen ja ehdollinen kalibrointi",
+      "startLine": 235,
+      "endLine": 243,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 235,
+        "endLine": 243
+      }
+    },
+    {
+      "phase": 25,
+      "title": "Rakenteellisten uudistusten yhteisvaikutukset",
+      "startLine": 244,
+      "endLine": 252,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 244,
+        "endLine": 252
+      }
+    },
+    {
+      "phase": 26,
+      "title": "Uudistusten priorisointi ja rajattu yhdistelmähaku",
+      "startLine": 253,
+      "endLine": 261,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 253,
+        "endLine": 261
+      }
+    },
+    {
+      "phase": 27,
+      "title": "Uudistusohjelmien kestävyystestaus",
+      "startLine": 262,
+      "endLine": 270,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 262,
+        "endLine": 270
+      }
+    },
+    {
+      "phase": 28,
+      "title": "Sopeutuva uudistusohjelma",
+      "startLine": 271,
+      "endLine": 277,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 271,
+        "endLine": 277
+      }
+    },
+    {
+      "phase": 29,
+      "title": "Uudistumisstrategioiden vertailu",
+      "startLine": 278,
+      "endLine": 286,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 278,
+        "endLine": 286
+      }
+    },
+    {
+      "phase": 30,
+      "title": "Yhteiskunnan uudistumiskyvyn tilannekeskus",
+      "startLine": 287,
+      "endLine": 295,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 287,
+        "endLine": 295
+      }
+    },
+    {
+      "phase": 31,
+      "title": "Yhtenäinen kehänavigaatio",
+      "startLine": 296,
+      "endLine": 300,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 296,
+        "endLine": 300
+      }
+    },
+    {
+      "phase": 32,
+      "title": "Rinnakkainen ilmiöanalyysi",
+      "startLine": 301,
+      "endLine": 304,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 301,
+        "endLine": 304
+      }
+    },
+    {
+      "phase": 33,
+      "title": "Ilmiöiden ristiinanalyysi",
+      "startLine": 305,
+      "endLine": 311,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 305,
+        "endLine": 311
+      }
+    },
+    {
+      "phase": 34,
+      "title": "Mekanismien todentamismatriisi",
+      "startLine": 312,
+      "endLine": 317,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 312,
+        "endLine": 317
+      }
+    },
+    {
+      "phase": 35,
+      "title": "Yhteiskunnan vaikutusverkosto",
+      "startLine": 318,
+      "endLine": 323,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 318,
+        "endLine": 323
+      }
+    },
+    {
+      "phase": 36,
+      "title": "Vaikutusverkoston historiallinen muutos",
+      "startLine": 324,
+      "endLine": 329,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 324,
+        "endLine": 329
+      }
+    },
+    {
+      "phase": 37,
+      "title": "Historiallisten käännekohtien analyysi",
+      "startLine": 330,
+      "endLine": 335,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 330,
+        "endLine": 335
+      }
+    },
+    {
+      "phase": 38,
+      "title": "Rakenteellisten pullonkaulojen diagnostiikka",
+      "startLine": 336,
+      "endLine": 343,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 336,
+        "endLine": 343
+      }
+    },
+    {
+      "phase": 39,
+      "title": "Rakenteellisista pullonkauloista ratkaisuihin",
+      "startLine": 344,
+      "endLine": 351,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 344,
+        "endLine": 351
+      }
+    },
+    {
+      "phase": 40,
+      "title": "Yhteiskunnan uudistamisen vipupisteet",
+      "startLine": 352,
+      "endLine": 360,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 352,
+        "endLine": 360
+      }
+    },
+    {
+      "phase": 41,
+      "title": "Yhteiskunnan uudistamispolku 2027–2050",
+      "startLine": 361,
+      "endLine": 367,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 361,
+        "endLine": 367
+      }
+    },
+    {
+      "phase": 42,
+      "title": "Koko maan asuttamisen taloudellinen perintö 1850–2050",
+      "startLine": 368,
+      "endLine": 372,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 368,
+        "endLine": 372
+      }
+    },
+    {
+      "phase": 43,
+      "title": "Tutkimusmoduuli – Työllisyydestä ansaintakykyyn 1990–2050",
+      "startLine": 373,
+      "endLine": 380,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 373,
+        "endLine": 380
+      }
+    },
+    {
+      "phase": 44,
+      "title": "Ansaintakyvyn empiirinen verorekisterikerros",
+      "startLine": 381,
+      "endLine": 386,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 381,
+        "endLine": 386
+      }
+    },
+    {
+      "phase": 45,
+      "title": "Työikäisen väestön taloudellinen ansaintarakenne",
+      "startLine": 387,
+      "endLine": 392,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 387,
+        "endLine": 392
+      }
+    },
+    {
+      "phase": 46,
+      "title": "Ansaintakyvyn eriytyminen 1995–2025",
+      "startLine": 393,
+      "endLine": 398,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 393,
+        "endLine": 398
+      }
+    },
+    {
+      "phase": 47,
+      "title": "Teollisen ansaintakyvyn murros 1995–2024",
+      "startLine": 399,
+      "endLine": 404,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 399,
+        "endLine": 404
+      }
+    },
+    {
+      "phase": 48,
+      "title": "Vientitulojen välittyminen kansantalouteen",
+      "startLine": 405,
+      "endLine": 410,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 405,
+        "endLine": 410
+      }
+    },
+    {
+      "phase": 49,
+      "title": "Kansantalouden tulonmuodostus ja rahoituskyky 1995–2025",
+      "startLine": 411,
+      "endLine": 416,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 411,
+        "endLine": 416
+      }
+    },
+    {
+      "phase": 50,
+      "title": "Hyvinvointivaltion kustannusrakenne 1995–2025",
+      "startLine": 417,
+      "endLine": 422,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 417,
+        "endLine": 422
+      }
+    },
+    {
+      "phase": 51,
+      "title": "Hyvinvointivaltion rahoituspohjan ja kustannusrakenteen eriytyminen 1995–2025",
+      "startLine": 423,
+      "endLine": 428,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 423,
+        "endLine": 428
+      }
+    },
+    {
+      "phase": 52,
+      "title": "Suomen rahoitusepätasapainon korjaussimulaattori 2026–2050",
+      "startLine": 429,
+      "endLine": 434,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 429,
+        "endLine": 434
+      }
+    },
+    {
+      "phase": 53,
+      "title": "Rakenteellisten uudistusten todentaminen ja oletusten kalibrointi",
+      "startLine": 435,
+      "endLine": 444,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 435,
+        "endLine": 444
+      }
+    },
+    {
+      "phase": 54,
+      "title": "Suomen käyttämättömän ansaintakyvyn atlas",
+      "startLine": 445,
+      "endLine": 454,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 445,
+        "endLine": 454
+      }
+    },
+    {
+      "phase": 55,
+      "title": "Työpaikkojen taloudellinen kantokyky",
+      "startLine": 455,
+      "endLine": 460,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 455,
+        "endLine": 460
+      }
+    },
+    {
+      "phase": 56,
+      "title": "Suomen tuottavuuseron rakenteellinen hajotelma",
+      "startLine": 461,
+      "endLine": 466,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 461,
+        "endLine": 466
+      }
+    },
+    {
+      "phase": 57,
+      "title": "Tuottavuuskasvun katoamisen anatomia",
+      "startLine": 467,
+      "endLine": 474,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 467,
+        "endLine": 474
+      }
+    },
+    {
+      "phase": 58,
+      "title": "Uudistumiskyvyn rakenteellinen vaje",
+      "startLine": 475,
+      "endLine": 480,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 475,
+        "endLine": 480
+      }
+    },
+    {
+      "phase": 59,
+      "title": "Uudistumisketju (osaamisesta tuotannoksi)",
+      "startLine": 481,
+      "endLine": 489,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 481,
+        "endLine": 489
+      }
+    },
+    {
+      "phase": 60,
+      "title": "Uudistumisvajeen kansantaloudellinen merkitys 2008–2050",
+      "startLine": 490,
+      "endLine": 500,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 490,
+        "endLine": 500
+      }
+    },
+    {
+      "phase": 61,
+      "title": "Suomen uudistumisen toimialakohtaiset veturit 2027–2050",
+      "startLine": 501,
+      "endLine": 511,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 501,
+        "endLine": 511
+      }
+    },
+    {
+      "phase": 62,
+      "title": "Suomen uudistumisen arvoketjut ja kasvun kerrannaisvaikutukset",
+      "startLine": 512,
+      "endLine": 522,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 512,
+        "endLine": 522
+      }
+    },
+    {
+      "phase": 63,
+      "title": "Kenelle Suomessa syntyvä arvonlisä välittyy?",
+      "startLine": 523,
+      "endLine": 533,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 523,
+        "endLine": 533
+      }
+    },
+    {
+      "phase": 64,
+      "title": "Suomen uudistumisen rahoitus: säästäminen, investoinnit ja pääoman kuluminen 1995–2050",
+      "startLine": 534,
+      "endLine": 543,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 534,
+        "endLine": 543
+      }
+    },
+    {
+      "phase": 65,
+      "title": "Pääoman käyttöarvo ja tuottavuus",
+      "startLine": 544,
+      "endLine": 554,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 544,
+        "endLine": 554
+      }
+    },
+    {
+      "phase": 66,
+      "title": "Pääoman alueellinen kohtaanto 1850–2050",
+      "startLine": 555,
+      "endLine": 565,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 555,
+        "endLine": 565
+      }
+    },
+    {
+      "phase": 67,
+      "title": "Asuttamisen elinkaarikustannukset Pohjoismaissa",
+      "startLine": 566,
+      "endLine": 576,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 566,
+        "endLine": 576
+      }
+    },
+    {
+      "phase": 68,
+      "title": "Asuntovarallisuus, asuntoloukku ja työvoiman liikkuvuus",
+      "startLine": 577,
+      "endLine": 584,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 577,
+        "endLine": 584
+      }
+    },
+    {
+      "phase": 69,
+      "title": "Devalvaatiotalous ja kilpailukyvyn sopeutumismekanismit 1950–2025",
+      "startLine": 585,
+      "endLine": 592,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 585,
+        "endLine": 592
+      }
+    },
+    {
+      "phase": 70,
+      "title": "Kuntapohjaisen palvelurakenteen taloudellinen perintö ja institutionaalinen liikkumavara 1865–2050",
+      "startLine": 593,
+      "endLine": 602,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 593,
+        "endLine": 602
+      }
+    },
+    {
+      "phase": 71,
+      "title": "Korporatismi, konsensus ja yhteiskunnan uudistumiskyky 1850–2050",
+      "startLine": 603,
+      "endLine": 610,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 603,
+        "endLine": 610
+      }
+    },
+    {
+      "phase": 72,
+      "title": "Yhteiskunnallisten uudistusten viiveet ja päätöksenteon vaihtoehtoiskustannukset",
+      "startLine": 611,
+      "endLine": 618,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 611,
+        "endLine": 618
+      }
+    },
+    {
+      "phase": 73,
+      "title": "Uudistusten toteutuneet vaikutukset ja pysyvyys",
+      "startLine": 619,
+      "endLine": 628,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 619,
+        "endLine": 628
+      }
+    },
+    {
+      "phase": 74,
+      "title": "Kustannusten ja vastuun siirtyminen 1850–2050",
+      "startLine": 629,
+      "endLine": 636,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 629,
+        "endLine": 636
+      }
+    },
+    {
+      "phase": 75,
+      "title": "Yhteiskunnan kokonaisrahoituskyky ja vastuiden yhteensovittaminen 1850–2050",
+      "startLine": 637,
+      "endLine": 644,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 637,
+        "endLine": 644
+      }
+    },
+    {
+      "phase": 76,
+      "title": "Käyttämättömien voimavarojen aktivointi ja uudistumisen rahoitus",
+      "startLine": 645,
+      "endLine": 652,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 645,
+        "endLine": 652
+      }
+    },
+    {
+      "phase": 77,
+      "title": "Suomen uudistumisohjelma 2027–2050",
+      "startLine": 653,
+      "endLine": 655,
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 653,
+        "endLine": 655
+      }
+    }
+  ],
+  "documentationGaps": [
+    {
+      "phase": 1,
+      "reason": "Vaiheen 1 otsikkoa ei löytynyt README-otoksesta; ei päätellä sisältöä."
+    }
+  ],
+  "comparisonReviews": [],
   "records": [
     {
-      "id": "ttt:torppari-1800",
-      "type": "havainto",
-      "evidenceLevel": "lähteetodistettu",
-      "confidence": "kohtalainen",
-      "status": "julkaistu",
-      "title": "Torpparijärjestelmän jännite",
-      "sourceId": "murrosatlas:torppari-1800",
-      "description": "Maaseudun väestö ja maan keskittyminen",
+      "id": "vaihe:2",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 2,
+      "title": "Analyysikompassi",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:2",
       "provenance": {
-        "sourceRepo": "TTT",
+        "sourceRepo": "tilastomuuttujat/TTT",
         "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
-        "sourcePath": "murrosatlas.json",
-        "exportRun": 1
+        "sourcePath": "observatorio/README.md",
+        "startLine": 1,
+        "endLine": 33
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:16acdb8f25f7ead7ab4d6a65182bce31cd08abe9fee1f290f5a6d8e5df336041"
+    },
+    {
+      "id": "vaihe:3",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 3,
+      "title": "yhteinen tutkimuskonteksti",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:3",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 34,
+        "endLine": 54
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:b242db3404d8389c512855aeb7863c5ab8cc8557a7f65adb4c695716396454e5"
+    },
+    {
+      "id": "vaihe:4",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 4,
+      "title": "yhteinen sanasto",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:4",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 55,
+        "endLine": 63
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:4ed31bd8c2ea0ac2c4be1a5a4706f3fe0f86079ce460b7180a255d2b8bc0028e"
+    },
+    {
+      "id": "vaihe:5",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 5,
+      "title": "temaattiset tutkimuspolut",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:5",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 64,
+        "endLine": 69
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:9e4bfd60493a7d03f1c67e87cbe66d808af790eea81ddc0201d5a4d9563b3cde"
+    },
+    {
+      "id": "vaihe:6",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 6,
+      "title": "yhteinen tutkimuspöytä",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:6",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 70,
+        "endLine": 75
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:3aae5252f53e1a345781ba32a887749c00096f59dc3617b4bd7e7a5954ca52f5"
+    },
+    {
+      "id": "vaihe:7",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 7,
+      "title": "päättelyverkosto",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:7",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 76,
+        "endLine": 81
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:49add029ed7b88ea173e7a1c0414a0c8ac619a133c1f6ee9f2088f61162f751b"
+    },
+    {
+      "id": "vaihe:8",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 8,
+      "title": "Turso ja Neon",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:8",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 82,
+        "endLine": 96
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:ce03efdf74063efcd8b5c1f7fa039dd95a48f59221249ba2ca077ed1cf5d6a66"
+    },
+    {
+      "id": "vaihe:9",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 9,
+      "title": "viiden repon migraatiotarkastus",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:9",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 97,
+        "endLine": 102
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:1216ed7c6273f676f64572c33d8caeb257249817412e2e9715ed1ea9da9b9a31"
+    },
+    {
+      "id": "vaihe:10",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 10,
+      "title": "Nordic Data Benchmarkin lukupolku",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:10",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 103,
+        "endLine": 106
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:36200ab2527c37d75469c8d2173f407ed6af6432f4a1fc174fc1fc0b005233d0"
+    },
+    {
+      "id": "vaihe:11",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 11,
+      "title": "yhteinen indikaattorirekisteri",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:11",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 107,
+        "endLine": 112
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:cd1e87ebfcffaa8fe2eb4616399208ae66e537b5405047ae1a84f65bdd991b03"
+    },
+    {
+      "id": "vaihe:12",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 12,
+      "title": "mittarisanasto ja harmonisointi",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:12",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 113,
+        "endLine": 119
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:23dbcd44e5c2749fe9ac3f743decb6f63d6a6c927ed034f0b2071230b7e2f965"
+    },
+    {
+      "id": "vaihe:13",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 13,
+      "title": "vertailukelpoisuuden todentaminen",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:13",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 120,
+        "endLine": 130
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:18ffd8fcac4ea4ceb73369f118aba79b48513a04ac661126af1d15be540c3391"
+    },
+    {
+      "id": "vaihe:14",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 14,
+      "title": "yhteinen aikasarjavertailu",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:14",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 131,
+        "endLine": 139
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:ddba6424eb8018744563f327307beb4e44cc0e50bec8a5106c947dedf35fa447"
+    },
+    {
+      "id": "vaihe:15",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 15,
+      "title": "muutosskanneri",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:15",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 140,
+        "endLine": 152
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:baacf06a9f6cb7aa1a99252ed73ea5d8cf280c22e125aaaeb1236d67c527e2ad"
+    },
+    {
+      "id": "vaihe:16",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 16,
+      "title": "muutossignaalien selityskerros",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:16",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 153,
+        "endLine": 163
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:5cc584c0ec8dd78271fa3a1a61ff232b5723dca36f33f46aae05f68b39da1c3d"
+    },
+    {
+      "id": "vaihe:17",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 17,
+      "title": "vaihtoehtoisten selitysten vertailu",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:17",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 164,
+        "endLine": 174
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:f02c7850ecbebb166a64eca6643649da7c32a5887bff2d8fb54215b8cdcbbb9f"
+    },
+    {
+      "id": "vaihe:18",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 18,
+      "title": "mekanismien arviointiverkosto",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:18",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 175,
+        "endLine": 185
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:09f62a5d75e91f01843153492d9780c49ad3be50fb0a1c739ce3ab761a6b274f"
+    },
+    {
+      "id": "vaihe:19",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 19,
+      "title": "yhteiskunnan järjestelmätason tilannekuva",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:19",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 186,
+        "endLine": 196
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:475f3f1b5bf68a6178ce25b5ce427f240dc14f9e6e55b7d88f791be584f21458"
+    },
+    {
+      "id": "vaihe:20",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 20,
+      "title": "rakenteellisen tasapainon aikajana 1850–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:20",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 197,
+        "endLine": 207
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:073fb4cf8d521ddf88c9875e2f2b1ec977dd38b9ab64cc7730e3f40e646346f8"
+    },
+    {
+      "id": "vaihe:21",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 21,
+      "title": "rakenteellisten jännitteiden kartta",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:21",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 208,
+        "endLine": 216
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:de7db07670031c4aedd79a9f415167c74b0b04e7139a3da962c0488c3fa61aeb"
+    },
+    {
+      "id": "vaihe:22",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 22,
+      "title": "rakenteellisten palautekytkentöjen kartta",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:22",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 217,
+        "endLine": 227
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:cc46a172ade2549c440ad4940797e6b12cadfdfbfbee7a28d8168be3bbff1ef3"
+    },
+    {
+      "id": "vaihe:23",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 23,
+      "title": "Rakenteellisten uudistusten vaikutussimulaattori",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:23",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 228,
+        "endLine": 234
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:b05d4278f3246f16d35798918fb959eab867ea4beaf0b252e294293f2c62e67c"
+    },
+    {
+      "id": "vaihe:24",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 24,
+      "title": "Uudistusten todentaminen ja ehdollinen kalibrointi",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:24",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 235,
+        "endLine": 243
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:0a31aefb21f8356d90e8b8d10d336b97e7aa8fc6cf2b9c402f3458105f5c29e6"
+    },
+    {
+      "id": "vaihe:25",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 25,
+      "title": "Rakenteellisten uudistusten yhteisvaikutukset",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:25",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 244,
+        "endLine": 252
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:501d1398c37d43c4006ebc88ce7afac05b851d38d0f33d2255d8d3e842036499"
+    },
+    {
+      "id": "vaihe:26",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 26,
+      "title": "Uudistusten priorisointi ja rajattu yhdistelmähaku",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:26",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 253,
+        "endLine": 261
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:8ec6759e6ef251c08b804e545a60dd5c089582b4cfd4647a28ab5fb228ddafd1"
+    },
+    {
+      "id": "vaihe:27",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 27,
+      "title": "Uudistusohjelmien kestävyystestaus",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:27",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 262,
+        "endLine": 270
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:be46c166f3d5dd3d3b51df00e93303d2bf591768d8c7da2e80caf82334a1cc1b"
+    },
+    {
+      "id": "vaihe:28",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 28,
+      "title": "Sopeutuva uudistusohjelma",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:28",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 271,
+        "endLine": 277
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:90dc299d2906f0de10639968a5e0cb7430f01fc627a418f9dcaf256851190e6b"
+    },
+    {
+      "id": "vaihe:29",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 29,
+      "title": "Uudistumisstrategioiden vertailu",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:29",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 278,
+        "endLine": 286
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:c24b924784934b075acf45dafa3be4f75c4c8e5d69e5fc495e1d4ee3d54dc14e"
+    },
+    {
+      "id": "vaihe:30",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 30,
+      "title": "Yhteiskunnan uudistumiskyvyn tilannekeskus",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:30",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 287,
+        "endLine": 295
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:f0da4b02c09c1610514d06a47bef60ff02901cfbe910d2e2248f490c3ec22496"
+    },
+    {
+      "id": "vaihe:31",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 31,
+      "title": "Yhtenäinen kehänavigaatio",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:31",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 296,
+        "endLine": 300
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:4e9f01ca911dbc708f9fa8c29f7707ba6d12991c48ee222eaef819428cf1708b"
+    },
+    {
+      "id": "vaihe:32",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 32,
+      "title": "Rinnakkainen ilmiöanalyysi",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:32",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 301,
+        "endLine": 304
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:bcaeba56c5cfca0ab5438cdf24629a097bb5ab96d7e0438479d032fe4fff8145"
+    },
+    {
+      "id": "vaihe:33",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 33,
+      "title": "Ilmiöiden ristiinanalyysi",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:33",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 305,
+        "endLine": 311
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:d5feae48446d90a56cedfbf640d8c4c2bce8cf53022c5ae32a6c92678fd9be7e"
+    },
+    {
+      "id": "vaihe:34",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 34,
+      "title": "Mekanismien todentamismatriisi",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:34",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 312,
+        "endLine": 317
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:4fce9270c3d8678e015975eee4d4b14766db49876b3da8186bf6c19f89a52ace"
+    },
+    {
+      "id": "vaihe:35",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 35,
+      "title": "Yhteiskunnan vaikutusverkosto",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:35",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 318,
+        "endLine": 323
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:2501a9bd3f33d2df22101ae92ff5f278e7167de794ba340d31e1cc09bf6ebdb1"
+    },
+    {
+      "id": "vaihe:36",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 36,
+      "title": "Vaikutusverkoston historiallinen muutos",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:36",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 324,
+        "endLine": 329
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:ecf079f6747c2b2acc9e2322dafe27489b6c69ca5697fc4a67423bbbe513659b"
+    },
+    {
+      "id": "vaihe:37",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 37,
+      "title": "Historiallisten käännekohtien analyysi",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:37",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 330,
+        "endLine": 335
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:f213080ae3d74970a2a1fb0519aff1085f68008e468b933aa21a3949f8aa7b9b"
+    },
+    {
+      "id": "vaihe:38",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 38,
+      "title": "Rakenteellisten pullonkaulojen diagnostiikka",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:38",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 336,
+        "endLine": 343
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:4818a315a0cc06d7888fdfe8a1b87c3babecf8587cdf440a54cfdc38750d4a39"
+    },
+    {
+      "id": "vaihe:39",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 39,
+      "title": "Rakenteellisista pullonkauloista ratkaisuihin",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:39",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 344,
+        "endLine": 351
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:023cf8151a42b4a7948eeb59f45efe2e5ee233e32c1236992c37ae485df8dcc9"
+    },
+    {
+      "id": "vaihe:40",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 40,
+      "title": "Yhteiskunnan uudistamisen vipupisteet",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:40",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 352,
+        "endLine": 360
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:cbd8307f1aab9ff4df5c3b916ff98f96635fc10dfdcc19ec3ed7657a4ae3c007"
+    },
+    {
+      "id": "vaihe:41",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 41,
+      "title": "Yhteiskunnan uudistamispolku 2027–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:41",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 361,
+        "endLine": 367
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:f31d7775b5ff87e484cf49fb2506f1aeca88059161f8df1ab06264b5d1fa656e"
+    },
+    {
+      "id": "vaihe:42",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 42,
+      "title": "Koko maan asuttamisen taloudellinen perintö 1850–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:42",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 368,
+        "endLine": 372
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:dd10a4080e4ef970a190914469390f4b07480e7fb9a7a81b462803247b48414d"
+    },
+    {
+      "id": "vaihe:43",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 43,
+      "title": "Tutkimusmoduuli – Työllisyydestä ansaintakykyyn 1990–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:43",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 373,
+        "endLine": 380
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:81c08b73d453152af77176e6ca4dbcaa06df8a732cf5c4c17e09434938742bdf"
+    },
+    {
+      "id": "vaihe:44",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 44,
+      "title": "Ansaintakyvyn empiirinen verorekisterikerros",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:44",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 381,
+        "endLine": 386
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:206089524433e9ad1b8f87241797660045178952b04e81049b382b5f3cd6c924"
+    },
+    {
+      "id": "vaihe:45",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 45,
+      "title": "Työikäisen väestön taloudellinen ansaintarakenne",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:45",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 387,
+        "endLine": 392
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:a5c2b997c4e21a0b8f04552f48bca35e5ce822165d231ae182bc6d8ba4594936"
+    },
+    {
+      "id": "vaihe:46",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 46,
+      "title": "Ansaintakyvyn eriytyminen 1995–2025",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:46",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 393,
+        "endLine": 398
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:aa7e638054119d83bfd5631431c1ab1c1c966d48683c1d112111c342e705981f"
+    },
+    {
+      "id": "vaihe:47",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 47,
+      "title": "Teollisen ansaintakyvyn murros 1995–2024",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:47",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 399,
+        "endLine": 404
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:6fd9b1a66329c43051adef1b12935e3264fb14ae1083029963f67c724510f3d6"
+    },
+    {
+      "id": "vaihe:48",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 48,
+      "title": "Vientitulojen välittyminen kansantalouteen",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:48",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 405,
+        "endLine": 410
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:a1cdf2d6c7f594aa1b1752de07efe2656d1390ae4d37098ef247fad92739e1ef"
+    },
+    {
+      "id": "vaihe:49",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 49,
+      "title": "Kansantalouden tulonmuodostus ja rahoituskyky 1995–2025",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:49",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 411,
+        "endLine": 416
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:ad7a3a7a10d35bad87254c1ddb8e1794f6bfa0e3f4bdd158743cdb9cb46021fb"
+    },
+    {
+      "id": "vaihe:50",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 50,
+      "title": "Hyvinvointivaltion kustannusrakenne 1995–2025",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:50",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 417,
+        "endLine": 422
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:9253ace706cf41befb5fac0b5c19bfc6ab891c3fcc9a81fc665bde1755cc78c1"
+    },
+    {
+      "id": "vaihe:51",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 51,
+      "title": "Hyvinvointivaltion rahoituspohjan ja kustannusrakenteen eriytyminen 1995–2025",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:51",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 423,
+        "endLine": 428
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:508e98aef94d4be72020ac1f26badfaa359b78f1df656f24a913bbdc86709d1a"
+    },
+    {
+      "id": "vaihe:52",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 52,
+      "title": "Suomen rahoitusepätasapainon korjaussimulaattori 2026–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:52",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 429,
+        "endLine": 434
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:f1a00f89440cef773e5daa3b4eb781d0735fd88772c1ee3009d9bbbfd2f9c657"
+    },
+    {
+      "id": "vaihe:53",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 53,
+      "title": "Rakenteellisten uudistusten todentaminen ja oletusten kalibrointi",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:53",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 435,
+        "endLine": 444
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:2dd4adcf54c76524915f22329af55359080847b19df2803a0c3e22f0f02d4224"
+    },
+    {
+      "id": "vaihe:54",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 54,
+      "title": "Suomen käyttämättömän ansaintakyvyn atlas",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:54",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 445,
+        "endLine": 454
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:800f6e78d8c0a61ed8a07d2a484501fb59a204982902763e366b94d6e888b29b"
+    },
+    {
+      "id": "vaihe:55",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 55,
+      "title": "Työpaikkojen taloudellinen kantokyky",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:55",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 455,
+        "endLine": 460
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:2cafeb9e1322b764e83a1a6dbb0495e7c5deaf2d972c800209818156db378931"
+    },
+    {
+      "id": "vaihe:56",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 56,
+      "title": "Suomen tuottavuuseron rakenteellinen hajotelma",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:56",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 461,
+        "endLine": 466
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:a9d7bf8f824044244addf8215281b5df59cec74617bbc0271e2e5d6e65458ce4"
+    },
+    {
+      "id": "vaihe:57",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 57,
+      "title": "Tuottavuuskasvun katoamisen anatomia",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:57",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 467,
+        "endLine": 474
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:07d38c717ac7086e927fcf86ce42ee480d620ff7ff8d911f9596637deeb339c4"
+    },
+    {
+      "id": "vaihe:58",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 58,
+      "title": "Uudistumiskyvyn rakenteellinen vaje",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:58",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 475,
+        "endLine": 480
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:8908036b07397d4b5b9f9ac6881eef3b58b2387e28e66588fffc1a4400d33826"
+    },
+    {
+      "id": "vaihe:59",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 59,
+      "title": "Uudistumisketju (osaamisesta tuotannoksi)",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:59",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 481,
+        "endLine": 489
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:cd15cc0b16ddacd08a2b7d3367612c7d867b34264436bfd7b2a52116ba8fe077"
+    },
+    {
+      "id": "vaihe:60",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 60,
+      "title": "Uudistumisvajeen kansantaloudellinen merkitys 2008–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:60",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 490,
+        "endLine": 500
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:1bc3e6e0456777b29566a5f3d8167c9c40e40c88ed0b7c3dab3da4791408c342"
+    },
+    {
+      "id": "vaihe:61",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 61,
+      "title": "Suomen uudistumisen toimialakohtaiset veturit 2027–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:61",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 501,
+        "endLine": 511
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:fd20433226d5b1209d028717481f8d93039e7cf2e933f68421fb0da93cedc87f"
+    },
+    {
+      "id": "vaihe:62",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 62,
+      "title": "Suomen uudistumisen arvoketjut ja kasvun kerrannaisvaikutukset",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:62",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 512,
+        "endLine": 522
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:9f0b98fdc0b55ee85f2bc111e6a45853d36220cbf1da181070b57204a959e83a"
+    },
+    {
+      "id": "vaihe:63",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 63,
+      "title": "Kenelle Suomessa syntyvä arvonlisä välittyy?",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:63",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 523,
+        "endLine": 533
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:7dece4d93d3c9f602ab8565b46023dec6bdb904a90c618e829281d51cdf3edba"
+    },
+    {
+      "id": "vaihe:64",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 64,
+      "title": "Suomen uudistumisen rahoitus: säästäminen, investoinnit ja pääoman kuluminen 1995–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:64",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 534,
+        "endLine": 543
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:2b3b35d5ba3682e8fd71d55f42f99bb09a66e23d02ef2a235623f40155d651b1"
+    },
+    {
+      "id": "vaihe:65",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 65,
+      "title": "Pääoman käyttöarvo ja tuottavuus",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:65",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 544,
+        "endLine": 554
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:36e7849aa3a93c7baceedc8ba0c2f65e766ec252dc6f35fa018353574d88ae24"
+    },
+    {
+      "id": "vaihe:66",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 66,
+      "title": "Pääoman alueellinen kohtaanto 1850–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:66",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 555,
+        "endLine": 565
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:60f53ca58f1b700083688a1dc30cc5fbf05b5ffbfde9294e9c79857d636f8de9"
+    },
+    {
+      "id": "vaihe:67",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 67,
+      "title": "Asuttamisen elinkaarikustannukset Pohjoismaissa",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:67",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 566,
+        "endLine": 576
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:eb983ae7bba9075a6a82bc360b36e4be74f4ee27712a041390e01dde51c9f88a"
+    },
+    {
+      "id": "vaihe:68",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 68,
+      "title": "Asuntovarallisuus, asuntoloukku ja työvoiman liikkuvuus",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:68",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 577,
+        "endLine": 584
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:b783118fe4d7ce19a2d1db1cb7263697590ead058eafa9023542aaa0fe107c49"
+    },
+    {
+      "id": "vaihe:69",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 69,
+      "title": "Devalvaatiotalous ja kilpailukyvyn sopeutumismekanismit 1950–2025",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:69",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 585,
+        "endLine": 592
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:bbcb137d5fef6d36be180e50f4817fe8e43868bffc78164bd1214ee8a67de34d"
+    },
+    {
+      "id": "vaihe:70",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 70,
+      "title": "Kuntapohjaisen palvelurakenteen taloudellinen perintö ja institutionaalinen liikkumavara 1865–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:70",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 593,
+        "endLine": 602
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:139f98c08dcfc3d9c1bcaa2e821462a27b7148f0ea7c40c69bd83ca4a9946415"
+    },
+    {
+      "id": "vaihe:71",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 71,
+      "title": "Korporatismi, konsensus ja yhteiskunnan uudistumiskyky 1850–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:71",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 603,
+        "endLine": 610
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:08620b23a32262896e8e568651f25306a41f96e274379eea5716bcbb5af2fcde"
+    },
+    {
+      "id": "vaihe:72",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 72,
+      "title": "Yhteiskunnallisten uudistusten viiveet ja päätöksenteon vaihtoehtoiskustannukset",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:72",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 611,
+        "endLine": 618
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:3f6fc060708bc9e425a57581356066512590d4fa81cf7a56a83a93efbebaed2d"
+    },
+    {
+      "id": "vaihe:73",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 73,
+      "title": "Uudistusten toteutuneet vaikutukset ja pysyvyys",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:73",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 619,
+        "endLine": 628
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:37b52f62cf99e27234815ae2ed860e3153e1b48eddc3237cc6cb91b9701d571f"
+    },
+    {
+      "id": "vaihe:74",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 74,
+      "title": "Kustannusten ja vastuun siirtyminen 1850–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:74",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 629,
+        "endLine": 636
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:fd5867b29f49eb3ea92ee17842b2474acbbb4c48d9dfa18ed3864755e7c6ab94"
+    },
+    {
+      "id": "vaihe:75",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 75,
+      "title": "Yhteiskunnan kokonaisrahoituskyky ja vastuiden yhteensovittaminen 1850–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:75",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 637,
+        "endLine": 644
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:a1df7e6e964aab4c45af9c7734af9d8dcbf7846fb8e3d7f32413b803f4a14b8d"
+    },
+    {
+      "id": "vaihe:76",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 76,
+      "title": "Käyttämättömien voimavarojen aktivointi ja uudistumisen rahoitus",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:76",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 645,
+        "endLine": 652
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:1878d9d2f7d770ea0a22c1d24f9adaa24e28f8973e2f32ab13d7c9a07f25d7c2"
+    },
+    {
+      "id": "vaihe:77",
+      "type": "julkaisukuvaus",
+      "evidenceClass": "P",
+      "evidenceLevel": "tarkistettava",
+      "status": "dokumentoitu",
+      "phase": 77,
+      "title": "Suomen uudistumisohjelma 2027–2050",
+      "description": "Moduulin dokumentaatio ja rajaukset; ei itsenäinen tutkimushavainto.",
+      "sourceId": "readme:77",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 653,
+        "endLine": 655
+      },
+      "limit": "Dokumentaatio ei osoita tutkimusväitteen paikkansapitävyyttä.",
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:1ccbcf51a74f059b7b2ebda0748acb6b1f1851af16f34f3b2a5792e62937b1ce"
+    },
+    {
+      "id": "ttt:55:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "A",
+      "evidenceLevel": "mitattu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 55,
+      "title": "Työpaikkojen arvonlisä ja palkkasumma",
+      "description": "Neljä maata, toimialakohtaiset arvonlisän, palkkasumman ja työtuntien lähdeotokset.",
+      "limit": "Keskipalkka ei ole mediaani.",
+      "sourceId": "readme:55",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 455,
+        "endLine": 460
       },
       "revisionHistory": [
         {
-          "date": "2025-12-25T00:00:00.000Z",
-          "author": "tilastomuuttujat",
-          "change": "Rekisterin luonti"
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
         }
       ],
-      "fingerprint": "sha256:placeholder"
+      "fingerprint": "sha256:de03f310d9aca26fd36744067d4223c0e83538fea7b75900bb2ee8329c5ba70d"
+    },
+    {
+      "id": "ttt:56:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "C",
+      "evidenceLevel": "looginen",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 56,
+      "title": "Tuottavuuseron hajotelma",
+      "description": "Samanaikainen tasoero jaetaan toimialan sisäiseen eroon ja työpanososuuksien eroon.",
+      "limit": "Kirjanpidollinen hajotelma, ei kausaalinen kasvutilinpito.",
+      "sourceId": "readme:56",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 461,
+        "endLine": 466
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:76bdfe8fb69e7a457e5c8ba99ef7ccc5de212396c26f60f4c0a20525c79d25c6"
+    },
+    {
+      "id": "ttt:57:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "A",
+      "evidenceLevel": "mitattu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 57,
+      "title": "A64:n puuttuvat havainnot",
+      "description": "Ruotsin 2025 ja Norjan 2024–2025 toimialahavainnot ovat huomattavan vajaita.",
+      "limit": "Puuttuvaa ei korvata nollalla.",
+      "sourceId": "readme:57",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 467,
+        "endLine": 474
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:2112fba9ea2d75058e1be0992634342975d415ba90eecc51063c8a6c8b625fd2"
+    },
+    {
+      "id": "ttt:58:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "C",
+      "evidenceLevel": "looginen",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 58,
+      "title": "Korvautumissuhde",
+      "description": "Positiivisten ja negatiivisten toimialakontribuutioiden suhde kuvaa tuotannon rakenteellista vaihtumista.",
+      "limit": "Ei kausaalinen vaikutus eikä tuntituottavuus.",
+      "sourceId": "readme:58",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 475,
+        "endLine": 480
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:c5559b7f77a3f6a5874ed837d862a718a735b1ba5b7d93fe61e8d15a4e9cbc7b"
+    },
+    {
+      "id": "ttt:59:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "D",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 59,
+      "title": "Osaamisesta tuotannoksi",
+      "description": "Innovaatioindikaattorit ryhmitellään viiteen vaiheeseen ja verrataan toteumiin.",
+      "limit": "Indeksierot eivät ole yritysten muuntumisasteita.",
+      "sourceId": "readme:59",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 481,
+        "endLine": 489
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:24e322e6b41fc49c1c4fd6d30c836c121257108a4b71c1ed2917c27f918faa1d"
+    },
+    {
+      "id": "ttt:60:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "A",
+      "evidenceLevel": "mitattu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 60,
+      "title": "Suomen arvonlisä ja työpanos 2025",
+      "description": "Arvonlisä 246,255 mrd. €, BKT 281,714 mrd. €, 4 224 milj. työtuntia.",
+      "limit": "Eri aineistovintaažit; ei henkilökohtainen ansainta.",
+      "sourceId": "readme:60",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 490,
+        "endLine": 500
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:b76492ab29ae70d7c14ea9452485154e2ab68df72b5593590aef36b6adaf3681"
+    },
+    {
+      "id": "ttt:60:2",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "F",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 60,
+      "title": "Uudistumisvajeen vastinlaskelma",
+      "description": "Verrokin tuottavuuskasvun soveltaminen Suomen toteutumaan havainnollistaa vaihtoehtoista polkua.",
+      "limit": "Ei mitattu menetys eikä ennuste.",
+      "sourceId": "readme:60",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 490,
+        "endLine": 500
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:caf87060d348eacb2bbe576fa4a54abba5a14a841a61df1aadfd0b5e68dce1fa"
+    },
+    {
+      "id": "ttt:61:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "G",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 61,
+      "title": "Toimialaveturien vaihtoehdot",
+      "description": "17 disjunktia NACE-ryhmää muodostavat ehdollisen uudistumissalkun.",
+      "limit": "Painot ovat oletuksia, eivät suositus tai ennuste.",
+      "sourceId": "readme:61",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 501,
+        "endLine": 511
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:3e49a07017974944c49468fa94f216835342804f8efe80e0868ce57b01659035"
+    },
+    {
+      "id": "ttt:66:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "A",
+      "evidenceLevel": "mitattu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 66,
+      "title": "Kuntien väestö ja työpaikat",
+      "description": "308 kunnan väestötiedot 1990–2025; työpaikat 1987–2024.",
+      "limit": "Vuoden 2026 kuntajako; 2025 työpaikkarivi ei ole nolla.",
+      "sourceId": "readme:66",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 555,
+        "endLine": 565
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:a591e99adbba9904b12574ad1b97258f12bc1e8ee2cabd00aa93e609d060c291"
+    },
+    {
+      "id": "ttt:66:2",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "C",
+      "evidenceLevel": "looginen",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 66,
+      "title": "Työpaikkaomavaraisuus",
+      "description": "Työpaikat sijainnin mukaan jaettuna työllisillä asuinpaikan mukaan × 100.",
+      "limit": "Ei työllisyysaste eikä yksittäisen asukkaan työpaikka.",
+      "sourceId": "readme:66",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 555,
+        "endLine": 565
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:09053f3e0dc1e943c62872505153804be25c11baf929c8e4b55386e0d8db3939"
+    },
+    {
+      "id": "ttt:67:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "F",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 67,
+      "title": "Asuttamisen elinkaarikustannus",
+      "description": "Synteettinen tieverkkolaskelma erottaa geometrisen väestömuutoksen ja verkon sopeutumisen.",
+      "limit": "Ei todellista verkon kustannusarviota.",
+      "sourceId": "readme:67",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 566,
+        "endLine": 576
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:abb437fbf6479fea64486f1d5c270eb5858a5af90a41b782202a88b6a23f41b4"
+    },
+    {
+      "id": "ttt:68:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "A",
+      "evidenceLevel": "mitattu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 68,
+      "title": "Asuntojen kaupankäynti",
+      "description": "Vanhojen osakeasuntojen neliöhinnat ja kaupat; aineistomuutos 2020.",
+      "limit": "Neliöhinta ei ole laatuvakioitu hintaindeksi.",
+      "sourceId": "readme:68",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 577,
+        "endLine": 584
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:c879c949b7fdb8925052026195f9e96567f6a5e1883698dba49e112e7ef85cee"
+    },
+    {
+      "id": "ttt:68:2",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "F",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 68,
+      "title": "Asuntoloukun herkkyys",
+      "description": "Myynnin nettovarat ja uuden asunnon omarahoitus erotetaan.",
+      "limit": "Ei todellinen lainalupaus tai arvonmääritys.",
+      "sourceId": "readme:68",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 577,
+        "endLine": 584
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:2f20eced1a35c8038b9fcf473a68bc8de64fcf36d626239fd0c87995fee8810c"
+    },
+    {
+      "id": "ttt:69:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "C",
+      "evidenceLevel": "looginen",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 69,
+      "title": "Valuuttakurssin vertailu",
+      "description": "Markka muunnetaan euroyksiköksi kertoimella 5,94573.",
+      "limit": "Muunnos poistaa rahayksikön katkoksen, ei historiallista kurssimuutosta.",
+      "sourceId": "readme:69",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 585,
+        "endLine": 592
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:10474cfc919a35db609f5e8a63bc029674e05a0e2abd7c3f4fa01b4fbf7c0266"
+    },
+    {
+      "id": "ttt:70:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "A",
+      "evidenceLevel": "mitattu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 70,
+      "title": "Palveluvastuun sektorimuutos",
+      "description": "Sote ja pelastustoimi siirtyivät hyvinvointialueille 2023, Helsinki erillinen.",
+      "limit": "Sektorimuutos ei ole säästö.",
+      "sourceId": "readme:70",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 593,
+        "endLine": 602
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:6f31c7c04b303f1b33d40b8ee4b236b408add50d7109189f56b64905209dae29"
+    },
+    {
+      "id": "ttt:70:2",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "A",
+      "evidenceLevel": "mitattu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 70,
+      "title": "Kuntien ikärakenne",
+      "description": "308 kunnan 2025 ikäryhmittäinen väestöhavainto.",
+      "limit": "2050 jatko ei ole virallinen ennuste.",
+      "sourceId": "readme:70",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 593,
+        "endLine": 602
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:fdf309630c03984817dfdc43e8018fa9aad5c996d6cd12a814f7a9c633205b26"
+    },
+    {
+      "id": "ttt:71:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "B",
+      "evidenceLevel": "lähteetodistettu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 71,
+      "title": "Neuvottelurakenteet ja luottamus",
+      "description": "OECD:n sopimuskattavuus ja luottamuskysely rinnakkaisina lähdeotoksina.",
+      "limit": "Ei osoita sopimusjärjestelmän kausaalista vaikutusta.",
+      "sourceId": "readme:71",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 603,
+        "endLine": 610
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:5412a97785eec09a0965a709bc17f631d1a794fc9edeccbf2b59a4916014b38a"
+    },
+    {
+      "id": "ttt:71:2",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "E",
+      "evidenceLevel": "hypoteesi",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 71,
+      "title": "Instituutioiden uudistumisviive",
+      "description": "Päätösten valmistelu, korjauskierrokset ja toimeenpano voivat vaikuttaa uudistuksen nettohyötyyn.",
+      "limit": "Testattava mekanismi, ei päätelty maaero.",
+      "sourceId": "readme:71",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 603,
+        "endLine": 610
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:7dfb0d43886e4cbbedebeb68554ff87b901471978df4bc2c31ad36e0105be9e5"
+    },
+    {
+      "id": "ttt:72:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "B",
+      "evidenceLevel": "lähteetodistettu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 72,
+      "title": "Uudistusten aikajaksot",
+      "description": "Kymmenen lähteistettyä pohjoismaista tapausta; valmistelu, päätös, toimeenpano ja arviointi erikseen.",
+      "limit": "Ei edustava otos eikä vältettävissä olevan viiveen estimaatti.",
+      "sourceId": "readme:72",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 611,
+        "endLine": 618
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:7f6bd09e1c587bb815547eea7d9dec1904f9d2efd12865b66f9bbdcad641ff77"
+    },
+    {
+      "id": "ttt:72:2",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "F",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 72,
+      "title": "Viiveen vaihtoehtoiskustannus",
+      "description": "Havainnollistava nettonykyarvoero voi olla myös negatiivinen.",
+      "limit": "Ei todellinen kustannusarvio.",
+      "sourceId": "readme:72",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 611,
+        "endLine": 618
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:7a015df135c017aeda9ece55e9b7b497d710df030fd6b04989656ec072d4a456"
+    },
+    {
+      "id": "ttt:73:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "A",
+      "evidenceLevel": "mitattu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 73,
+      "title": "Eläkkeellesiirtymisiän odote",
+      "description": "Suomen tavoite 62,4 vuotta ja toteuma 63,2 vuotta vuonna 2025.",
+      "limit": "25-vuotiaan vakuutetun odote, ei lakisääteinen eläkeikä eikä kausaalivaikutus.",
+      "sourceId": "readme:73",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 619,
+        "endLine": 628
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:0c737ff182380fb1d496d82a0260f07541695c7da8be957017c87dd967257ef8"
+    },
+    {
+      "id": "ttt:73:2",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "B",
+      "evidenceLevel": "lähteetodistettu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 73,
+      "title": "Uudistuksen tavoitteet ja pysyvyys",
+      "description": "15 tavoitekohtaista arviointiriviä kymmenestä tapauksesta.",
+      "limit": "Ei yhteismitallista kokonaisarvosanaa.",
+      "sourceId": "readme:73",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 619,
+        "endLine": 628
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:6b052e321d021789354ffa13e76994d40c4b7c1468eab078685b93fc505e6ba1"
+    },
+    {
+      "id": "ttt:73:3",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "F",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 73,
+      "title": "Julkinen ja yhteiskunnallinen säästö",
+      "description": "Skenaario erottaa bruttomenon, resurssikustannuksen, palkattoman ajan ja laadun.",
+      "limit": "Ei toteutunut uudistusarvio.",
+      "sourceId": "readme:73",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 619,
+        "endLine": 628
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:9759e916ed433bd1fd398dd23527ef7365629fe23b414dbe381efe754c313219"
+    },
+    {
+      "id": "ttt:74:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "B",
+      "evidenceLevel": "lähteetodistettu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 74,
+      "title": "Historiallinen vastuunjako",
+      "description": "13 lähteistettyä päätöstä 1852–2025.",
+      "limit": "Sektorimuutos ei yksin osoita resurssivaikutusta.",
+      "sourceId": "readme:74",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 629,
+        "endLine": 636
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:901723c8dfad1d9d55c095c7b8d7eab270aff21ce081a3b3816caeca345b28f0"
+    },
+    {
+      "id": "ttt:74:2",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "A",
+      "evidenceLevel": "mitattu",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 74,
+      "title": "Kotitaloustuotanto",
+      "description": "StatFin 12qx, 2009–2022, kansantalouden tilinpidon ulkopuolinen tuotanto.",
+      "limit": "Metodimuutos 2022; ei suoraan käytettävissä oleva resurssi.",
+      "sourceId": "readme:74",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 629,
+        "endLine": 636
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:3cdf290f5b6600447e8b949865dc1cc225fc9a050ec1a3062cd17c8220ea3d1d"
+    },
+    {
+      "id": "ttt:74:3",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "C",
+      "evidenceLevel": "looginen",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 74,
+      "title": "Sektorien nettovirrat",
+      "description": "Rahamaksu vähennetään maksajalta ja lisätään saajalle.",
+      "limit": "Rahamaksu ei ole yhteiskunnan resurssikäyttö.",
+      "sourceId": "readme:74",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 629,
+        "endLine": 636
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:73f35d58360b5f886ab1742fff2784ebcbd75e361d86cac115db8c7e5dcd7d71"
+    },
+    {
+      "id": "ttt:74:4",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "F",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 74,
+      "title": "Velan ajallinen jakautuminen",
+      "description": "Tasalyhennykset ja reaalikorko 2026–2050; suhteutus 20–64-vuotiaisiin.",
+      "limit": "Ei sukupolvittainen nettomaksurasite.",
+      "sourceId": "readme:74",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 629,
+        "endLine": 636
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:c8bb60de18ae98fd1fe5828f0a47dcdee234c4b5fb4deec38c1fa7e6915f2e35"
+    },
+    {
+      "id": "ttt:75:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "D",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 75,
+      "title": "Neljän kyvyn kehys",
+      "description": "Suojaava, palauttava, uudistava ja rahoittava kyky.",
+      "limit": "Laadullinen tutkimuskehys, ei kokonaisarvosana.",
+      "sourceId": "readme:75",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 637,
+        "endLine": 644
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:729df9076fa75c989a69cfafddad260065b2c0874ac7552d2eaafa6a4b12a0c4"
+    },
+    {
+      "id": "ttt:75:2",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "F",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 75,
+      "title": "Säästö, siirtymä ja ehkäisy",
+      "description": "Kolme vaihtoehtoista kuvitteellista toimenpidettä suhteessa vertailupolkuun.",
+      "limit": "Ei ennuste, vältettävä kaksoislaskenta.",
+      "sourceId": "readme:75",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 637,
+        "endLine": 644
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:3eed9c2a17f3a65419edbe6076a6b158dfd2aaaeb2ab2a7f4914235f4420623a"
+    },
+    {
+      "id": "ttt:76:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "G",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 76,
+      "title": "Viisi voimavarapoolia",
+      "description": "Energia, tilat, osaaminen ja työ, koneet ja välineet, hoiva ja arkiapu.",
+      "limit": "Pilottiehdotuksia; ei todistettuja hyötyjä.",
+      "sourceId": "readme:76",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 645,
+        "endLine": 652
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:dfa82b7fbc9567654407e1e2641314c2d2b8393409fabbf6147cf51207a7386a"
+    },
+    {
+      "id": "ttt:76:2",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "F",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 76,
+      "title": "Tulosperusteinen rahoitus",
+      "description": "Oletettuun julkiseen bruttohyötyyn sidottu ehdollinen tulosmaksu.",
+      "limit": "Ei rahoitussopimus tai kannattavuusarvio.",
+      "sourceId": "readme:76",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 645,
+        "endLine": 652
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:bf2c18508d3bc0b47a5c239eb2f4c534627966fd907083e0960d7f91d7b6a0ef"
+    },
+    {
+      "id": "ttt:77:1",
+      "type": "tutkimusmerkintä",
+      "evidenceClass": "G",
+      "evidenceLevel": "tarkistettava",
+      "status": "lähdemoduuli dokumentoitu",
+      "phase": 77,
+      "title": "Neljän kyvyn uudistumisohjelma",
+      "description": "12 toimenpidettä neljällä ajanjaksolla, suojarajat, riippuvuudet ja arviointiehdot.",
+      "limit": "Tutkimusehdotus, ei hallitusohjelma eikä säästöennuste.",
+      "sourceId": "readme:77",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
+        "sourcePath": "observatorio/README.md",
+        "startLine": 653,
+        "endLine": 655
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Lähdeankkurointi ja näytön lajittelu",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:3f17944ddf77e1033f088352aa079267e3e79cda9b8ad8e8c5573fdaec26a582"
+    },
+    {
+      "id": "ttt:torppari-1800",
+      "type": "vanha merkintä",
+      "evidenceClass": "M",
+      "evidenceLevel": "tarkistettava",
+      "status": "tarkistettava",
+      "title": "Torpparijärjestelmän jännite",
+      "description": "Maaseudun väestö ja maan keskittyminen",
+      "limit": "Alkuperäinen lähdeviite ja tarkiste eivät olleet varmennettavissa tästä otoksesta. Ei käytetä mekanismin näyttönä.",
+      "sourceId": "legacy:ttt:torppari-1800",
+      "provenance": {
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "0ca0586b1a0123bc9c684c8f4ad703f290a6492f",
+        "sourcePath": "observatorio/data/tutkimusrekisteri.json"
+      },
+      "revisionHistory": [
+        {
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Vanha merkintä erotettu varmennettavista lähteistä",
+          "previousFingerprint": null
+        }
+      ],
+      "fingerprint": "sha256:a8f9443a86338a82b3b94e9bfa78738cda37997fd287b31cdec43ae3cda3feb5"
     },
     {
       "id": "ttt:markka-1860",
-      "type": "havainto",
-      "evidenceLevel": "mitattu",
-      "confidence": "korkea",
-      "status": "julkaistu",
+      "type": "vanha merkintä",
+      "evidenceClass": "M",
+      "evidenceLevel": "tarkistettava",
+      "status": "tarkistettava",
       "title": "Markan käyttöönotto",
-      "sourceId": "murrosatlas:markka-1860",
       "description": "Yhtenäinen rahajärjestelmä",
+      "limit": "Alkuperäinen lähdeviite ja tarkiste eivät olleet varmennettavissa tästä otoksesta. Ei käytetä mekanismin näyttönä.",
+      "sourceId": "legacy:ttt:markka-1860",
       "provenance": {
-        "sourceRepo": "TTT",
-        "sourceCommit": "d1c44f06d7bdc7e1114e195980c2890f9b44b9cd",
-        "sourcePath": "neon-ilmiot.json",
-        "exportRun": 1
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "0ca0586b1a0123bc9c684c8f4ad703f290a6492f",
+        "sourcePath": "observatorio/data/tutkimusrekisteri.json"
       },
       "revisionHistory": [
         {
-          "date": "2025-12-25T00:00:00.000Z",
-          "author": "tilastomuuttujat",
-          "change": "Rekisterin luonti"
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Vanha merkintä erotettu varmennettavista lähteistä",
+          "previousFingerprint": null
         }
       ],
-      "fingerprint": "sha256:placeholder"
+      "fingerprint": "sha256:c9a390a389a51569bedf82a1bbd753f801a86a24f1faa210a01239c2de383e82"
     },
     {
       "id": "ttt:osakeyhtiot-1864",
-      "type": "havainto",
-      "evidenceLevel": "mitattu",
-      "confidence": "korkea",
-      "status": "julkaistu",
+      "type": "vanha merkintä",
+      "evidenceClass": "M",
+      "evidenceLevel": "tarkistettava",
+      "status": "tarkistettava",
       "title": "Osakeyhtiölaki",
-      "sourceId": "murrosatlas:osakeyhtiot-1864",
       "description": "Pääoman kokoamisen mahdollistaminen",
+      "limit": "Alkuperäinen lähdeviite ja tarkiste eivät olleet varmennettavissa tästä otoksesta. Ei käytetä mekanismin näyttönä.",
+      "sourceId": "legacy:ttt:osakeyhtiot-1864",
       "provenance": {
-        "sourceRepo": "TTT",
-        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
-        "sourcePath": "murrosatlas.json",
-        "exportRun": 1
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "0ca0586b1a0123bc9c684c8f4ad703f290a6492f",
+        "sourcePath": "observatorio/data/tutkimusrekisteri.json"
       },
       "revisionHistory": [
         {
-          "date": "2025-12-25T00:00:00.000Z",
-          "author": "tilastomuuttujat",
-          "change": "Rekisterin luonti"
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Vanha merkintä erotettu varmennettavista lähteistä",
+          "previousFingerprint": null
         }
       ],
-      "fingerprint": "sha256:placeholder"
+      "fingerprint": "sha256:8f3ac391bedb74bf05abecd2d78f0f65887d91815eb4c0922f32366ee27b0ac9"
     },
     {
       "id": "ttt:hyvinvointivaltio-1940",
-      "type": "havainto",
-      "evidenceLevel": "lähteetodistettu",
-      "confidence": "kohtalainen",
-      "status": "julkaistu",
+      "type": "vanha merkintä",
+      "evidenceClass": "M",
+      "evidenceLevel": "tarkistettava",
+      "status": "tarkistettava",
       "title": "Hyvinvointivaltion perustaminen",
-      "sourceId": "murrosatlas:hyvinvointivaltio-1940",
       "description": "Sosiaaliturvan laajentuminen",
+      "limit": "Alkuperäinen lähdeviite ja tarkiste eivät olleet varmennettavissa tästä otoksesta. Ei käytetä mekanismin näyttönä.",
+      "sourceId": "legacy:ttt:hyvinvointivaltio-1940",
       "provenance": {
-        "sourceRepo": "TTT",
-        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
-        "sourcePath": "murrosatlas.json",
-        "exportRun": 1
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "0ca0586b1a0123bc9c684c8f4ad703f290a6492f",
+        "sourcePath": "observatorio/data/tutkimusrekisteri.json"
       },
       "revisionHistory": [
         {
-          "date": "2025-12-25T00:00:00.000Z",
-          "author": "tilastomuuttujat",
-          "change": "Rekisterin luonti"
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Vanha merkintä erotettu varmennettavista lähteistä",
+          "previousFingerprint": null
         }
       ],
-      "fingerprint": "sha256:placeholder"
+      "fingerprint": "sha256:1f019c59ca14142da18b78c15223c04a43ceabc7af5bf15876486dbfefd9f8a5"
     },
     {
       "id": "ttt:devalvaatiotalous-1950",
-      "type": "havainto",
-      "evidenceLevel": "mitattu",
-      "confidence": "korkea",
-      "status": "julkaistu",
+      "type": "vanha merkintä",
+      "evidenceClass": "M",
+      "evidenceLevel": "tarkistettava",
+      "status": "tarkistettava",
       "title": "Devalvaatiotalous",
-      "sourceId": "murrosatlas:devalvaatiotalous-1950",
       "description": "Kilpailukyvyn sopeutus",
+      "limit": "Alkuperäinen lähdeviite ja tarkiste eivät olleet varmennettavissa tästä otoksesta. Ei käytetä mekanismin näyttönä.",
+      "sourceId": "legacy:ttt:devalvaatiotalous-1950",
       "provenance": {
-        "sourceRepo": "TTT",
-        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
-        "sourcePath": "murrosatlas.json",
-        "exportRun": 1
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "0ca0586b1a0123bc9c684c8f4ad703f290a6492f",
+        "sourcePath": "observatorio/data/tutkimusrekisteri.json"
       },
       "revisionHistory": [
         {
-          "date": "2025-12-25T00:00:00.000Z",
-          "author": "tilastomuuttujat",
-          "change": "Rekisterin luonti"
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Vanha merkintä erotettu varmennettavista lähteistä",
+          "previousFingerprint": null
         }
       ],
-      "fingerprint": "sha256:placeholder"
+      "fingerprint": "sha256:7931c9867f71e5386690ee7dcec19db3f0059195f6d800018415c705b794f5f3"
     },
     {
       "id": "ttt:eu-jasenys-1995",
-      "type": "havainto",
-      "evidenceLevel": "mitattu",
-      "confidence": "korkea",
-      "status": "julkaistu",
+      "type": "vanha merkintä",
+      "evidenceClass": "M",
+      "evidenceLevel": "tarkistettava",
+      "status": "tarkistettava",
       "title": "EU-jäsenyys",
-      "sourceId": "murrosatlas:eu-jasenys-1995",
       "description": "Taloudellinen sopeutuminen",
+      "limit": "Alkuperäinen lähdeviite ja tarkiste eivät olleet varmennettavissa tästä otoksesta. Ei käytetä mekanismin näyttönä.",
+      "sourceId": "legacy:ttt:eu-jasenys-1995",
       "provenance": {
-        "sourceRepo": "TTT",
-        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
-        "sourcePath": "murrosatlas.json",
-        "exportRun": 1
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "0ca0586b1a0123bc9c684c8f4ad703f290a6492f",
+        "sourcePath": "observatorio/data/tutkimusrekisteri.json"
       },
       "revisionHistory": [
         {
-          "date": "2025-12-25T00:00:00.000Z",
-          "author": "tilastomuuttujat",
-          "change": "Rekisterin luonti"
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Vanha merkintä erotettu varmennettavista lähteistä",
+          "previousFingerprint": null
         }
       ],
-      "fingerprint": "sha256:placeholder"
+      "fingerprint": "sha256:5faf348db94d7246408b424ddd7631e26eaea06ff13b0f40c08245f0eb69ae20"
     },
     {
       "id": "ttt:uudistusviive-1990",
-      "type": "hypoteesi",
-      "evidenceLevel": "hypoteesi",
-      "confidence": "tarkistettava",
+      "type": "vanha merkintä",
+      "evidenceClass": "M",
+      "evidenceLevel": "tarkistettava",
       "status": "tarkistettava",
       "title": "Uudistusviive ja vaihtoehtoiskustannukset",
-      "sourceId": "murrosatlas:uudistusviive-1990",
       "description": "Pohjoismaiset viiveet",
+      "limit": "Alkuperäinen lähdeviite ja tarkiste eivät olleet varmennettavissa tästä otoksesta. Ei käytetä mekanismin näyttönä.",
+      "sourceId": "legacy:ttt:uudistusviive-1990",
       "provenance": {
-        "sourceRepo": "TTT",
-        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
-        "sourcePath": "murrosatlas.json",
-        "exportRun": 1
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "0ca0586b1a0123bc9c684c8f4ad703f290a6492f",
+        "sourcePath": "observatorio/data/tutkimusrekisteri.json"
       },
       "revisionHistory": [
         {
-          "date": "2025-12-25T00:00:00.000Z",
-          "author": "tilastomuuttujat",
-          "change": "Rekisterin luonti"
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Vanha merkintä erotettu varmennettavista lähteistä",
+          "previousFingerprint": null
         }
       ],
-      "fingerprint": "sha256:placeholder"
+      "fingerprint": "sha256:c2ce5a54c1174e259f5e849725340d539a2a9e7bb693376adcfeaa8a94dce79e"
     },
     {
       "id": "ttt:neljan-kyvyn-ohjelma-2027",
-      "type": "paatelma",
-      "evidenceLevel": "looginen",
-      "confidence": "tarkistettava",
+      "type": "vanha merkintä",
+      "evidenceClass": "M",
+      "evidenceLevel": "tarkistettava",
       "status": "tarkistettava",
       "title": "Neljän kyvyn uudistumisohjelma",
-      "sourceId": "murrosatlas:neljan-kyvyn-ohjelma-2027",
       "description": "Rahoitus-, sopeutumis-, luovuus- ja yhteisökyky",
+      "limit": "Alkuperäinen lähdeviite ja tarkiste eivät olleet varmennettavissa tästä otoksesta. Ei käytetä mekanismin näyttönä.",
+      "sourceId": "legacy:ttt:neljan-kyvyn-ohjelma-2027",
       "provenance": {
-        "sourceRepo": "TTT",
-        "sourceCommit": "cabe59c96d3505de88a86fea1d06003a03199ae1",
-        "sourcePath": "murrosatlas.json",
-        "exportRun": 1
+        "sourceRepo": "tilastomuuttujat/TTT",
+        "sourceCommit": "0ca0586b1a0123bc9c684c8f4ad703f290a6492f",
+        "sourcePath": "observatorio/data/tutkimusrekisteri.json"
       },
       "revisionHistory": [
         {
-          "date": "2025-12-25T00:00:00.000Z",
-          "author": "tilastomuuttujat",
-          "change": "Rekisterin luonti"
+          "date": "2026-12-25",
+          "author": "TTT",
+          "change": "Vanha merkintä erotettu varmennettavista lähteistä",
+          "previousFingerprint": null
         }
       ],
-      "fingerprint": "sha256:placeholder"
+      "fingerprint": "sha256:b710d84d2012b4d65415a621759cd6143893bc158a365a54a96b57966252c9c0"
     }
-  ],
-  "statistics": {
-    "totalRecords": 8,
-    "byType": {
-      "havainto": 6,
-      "hypoteesi": 1,
-      "paatelma": 1,
-      "lahde": 0,
-      "julkaisu": 0
-    },
-    "byEvidenceLevel": {
-      "mitattu": 4,
-      "lahteetodistettu": 2,
-      "looginen": 1,
-      "hypoteesi": 1,
-      "tarkistettava": 0
-    }
-  }
+  ]
 }

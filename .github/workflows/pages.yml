@@ -67,6 +67,9 @@ jobs:
           node observatorio/tests/roadmap.test.cjs
           node observatorio/tests/settlement.test.cjs
           node observatorio/tests/earnings.test.cjs
+          node observatorio/tests/luokittelu.test.cjs
+          node observatorio/tests/mekanismitietomalli.test.cjs
+          node observatorio/tests/research-synthesis.test.cjs
 
       - name: Generate article share pages
         run: node tools/generate-article-share-pages.mjs

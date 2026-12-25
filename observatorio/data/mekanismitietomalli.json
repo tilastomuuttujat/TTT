@@ -1,185 +1,399 @@
 {
-  "schema": 1,
-  "version": "1.0.0",
-  "generatedAt": "2025-12-25T00:00:00.000Z",
-  "mechanismTypes": [
-    {
-      "id": "rakenteellinen",
-      "title": "Rakenteellinen mekanismi"
-    },
-    {
-      "id": "kausaalinen",
-      "title": "Kausaalinen vaikutus"
-    },
-    {
-      "id": "epäsymmetria",
-      "title": "Epäsymmetria"
-    },
-    {
-      "id": "feedback",
-      "title": "Takaisinkytkentä"
-    },
-    {
-      "id": "siirtymä",
-      "title": "Siirtymä / murros"
-    }
-  ],
+  "schema": 2,
+  "version": "2.0.0",
+  "generatedAt": "2026-12-25",
+  "description": "Käsitteellinen tutkimusverkosto. Riippuvuudet eivät ole kausaalitodisteita; mahdolliset palautekytkennät tutkitaan erikseen.",
   "mechanisms": [
     {
       "id": "mek-001",
-      "type": "rakenteellinen",
-      "title": "Maahan perustuva hyvinvointijärjestelmä",
       "theme": "asuminen",
-      "timeframe": {
-        "from": 1860,
-        "to": 2050
-      },
-      "currentPhase": "murros",
-      "longEffect": "Asumisen hintapaineet ja jakautuminen",
-      "feedbackLoop": true,
-      "confidence": "kohtalainen",
-      "sources": [
-        "ttt:markka-1860"
-      ],
+      "title": "Asuntovarallisuus ja liikkuvuus",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Asuntovarallisuuden heikko realisoitavuus voi rajoittaa muuttoa työpaikan perässä.",
       "dependencies": [],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:68:1",
+        "ttt:68:2"
+      ],
       "measurableIndicators": [
-        "alueellinen-talous: housing_price_index"
-      ]
+        "Asuntojen kauppamäärä",
+        "Kuntien välinen muuttoliike"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
     },
     {
       "id": "mek-002",
-      "type": "rakenteellinen",
-      "title": "Palvelurakenteen kuntapohjaisuus",
       "theme": "palvelut",
-      "timeframe": {
-        "from": 1865,
-        "to": 2050
-      },
-      "currentPhase": "murros",
-      "longEffect": "Palvelujen saavutettavuus",
-      "feedbackLoop": true,
-      "confidence": "kohtalainen",
+      "title": "Palveluverkon ja väestön eritahtisuus",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Väestön muuttuessa kiinteä palveluverkko voi lisätä kustannusta tai siirtää työtä läheisille.",
+      "dependencies": [],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
       "sources": [
-        "ttt:hyvinvointivaltion-perustaminen-1940"
-      ],
-      "dependencies": [
-        "mek-001"
+        "ttt:66:1",
+        "ttt:66:2",
+        "ttt:70:1",
+        "ttt:70:2",
+        "ttt:74:1",
+        "ttt:74:2",
+        "ttt:74:3",
+        "ttt:74:4"
       ],
       "measurableIndicators": [
-        "alueellinen-vaesto: service_access_index"
-      ]
+        "Väestö",
+        "Ikäjakauma",
+        "Palkaton työ"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
     },
     {
       "id": "mek-003",
-      "type": "epäsymmetria",
-      "title": "Arvoketjun epätasainen jakaantuminen",
       "theme": "talous",
-      "timeframe": {
-        "from": 1950,
-        "to": 2050
-      },
-      "currentPhase": "vakautuminen",
-      "longEffect": "Pääomien keskittyminen",
-      "feedbackLoop": false,
-      "confidence": "kohtalainen",
+      "title": "Arvoketjun ja ansaintakyvyn eriytyminen",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Tuotannon kasvu ei välttämättä muutu riittäviksi työtuloiksi ja julkiseksi rahoituspohjaksi.",
+      "dependencies": [],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
       "sources": [
-        "ttt:devalvaatiotalous-1950"
-      ],
-      "dependencies": [
-        "mek-001",
-        "mek-002"
+        "ttt:55:1",
+        "ttt:56:1",
+        "ttt:60:1",
+        "ttt:60:2"
       ],
       "measurableIndicators": [
-        "alueellinen-talous: gini_coefficient"
-      ]
+        "Arvonlisä",
+        "Palkkasumma",
+        "Työtunnit"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
     },
     {
       "id": "mek-004",
-      "type": "kausaalinen",
-      "title": "Uudistusviive ja vaihtoehtoiskustannukset",
       "theme": "hallinto",
-      "timeframe": {
-        "from": 1990,
-        "to": 2025
-      },
-      "currentPhase": "tutkimusvaihe",
-      "longEffect": "Uudistuksen viive kasvattaa kustannuksia",
-      "feedbackLoop": false,
-      "confidence": "heikko",
+      "title": "Uudistusviive ja vaihtoehtoiskustannus",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Toimeenpanon lykkääminen voi vähentää tai lisätä nettonykyarvoa.",
+      "dependencies": [],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
       "sources": [
-        "ttt:nkolap-probistiikki-1990-luvulla"
+        "ttt:72:1",
+        "ttt:72:2",
+        "ttt:73:1",
+        "ttt:73:2",
+        "ttt:73:3"
       ],
-      "dependencies": [
-        "mek-002"
+      "measurableIndicators": [
+        "Päätös- ja toteutusvuosi",
+        "Vaikutusten pysyvyys"
       ],
-      "measurableIndicators": []
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
     },
     {
       "id": "mek-005",
-      "type": "feedback",
-      "title": "Korporatismi-konsensus-silmukka",
-      "theme": "yhteiskunta",
-      "timeframe": {
-        "from": 1850,
-        "to": 2050
-      },
-      "currentPhase": "vakautuminen",
-      "longEffect": "Uudistumiskyvyn vaihtelu",
-      "feedbackLoop": true,
-      "confidence": "kohtalainen",
-      "sources": [
-        "ttt:hyvinvointivaltion-perustaminen-1940"
-      ],
+      "theme": "hallinto",
+      "title": "Instituutiot ja uudistumiskyky",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Neuvottelurakenteet voivat tukea koordinaatiota tai hidastaa muutoksia.",
       "dependencies": [
-        "mek-002"
+        "mek-004"
+      ],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:71:1",
+        "ttt:71:2",
+        "ttt:72:1",
+        "ttt:72:2"
       ],
       "measurableIndicators": [
-        "alueellinen-vaesto: civic_participation_rate"
-      ]
+        "Sopimuskattavuus",
+        "Valmistelun kesto"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
     },
     {
       "id": "mek-006",
-      "type": "siirtymä",
-      "title": "Neljän kyvyn murros 2027–2050",
       "theme": "uudistus",
-      "timeframe": {
-        "from": 2027,
-        "to": 2050
-      },
-      "currentPhase": "ehdotus",
-      "longEffect": "Rahoitus-, sopeutumis-, luovuus- ja yhteisökyky",
-      "feedbackLoop": true,
+      "title": "Neljän kyvyn yhteensovitus",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
       "confidence": "tarkistettava",
-      "sources": [
-        "ttt:neljan-kyvyn-ohjelma-2027"
-      ],
+      "longEffect": "Suojaavan, palauttavan, uudistavan ja rahoittavan kyvyn epätasapaino voi heikentää tulevaa toimintavaraa.",
       "dependencies": [
-        "mek-001",
         "mek-002",
         "mek-003",
-        "mek-004",
         "mek-005"
       ],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:75:1",
+        "ttt:75:2",
+        "ttt:77:1"
+      ],
       "measurableIndicators": [
-        "alueellinen-talous: wellbeing_tech_export"
-      ]
+        "Eri kykyjen omat mittarit"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
+    },
+    {
+      "id": "mek-007",
+      "theme": "talous",
+      "title": "Työn tuottavuus ja työpanos",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Tuottavuuden ja työtuntien erilainen kehitys vaikuttaa tuotannon kasvuun.",
+      "dependencies": [],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:56:1",
+        "ttt:57:1",
+        "ttt:60:1",
+        "ttt:60:2"
+      ],
+      "measurableIndicators": [
+        "Reaalinen arvonlisä/tunti",
+        "Työtunnit"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
+    },
+    {
+      "id": "mek-008",
+      "theme": "uudistus",
+      "title": "Osaamisen kaupallistaminen",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Osaamisen hyödyntämisen esteet voivat rajoittaa kotimaista tuotantoa.",
+      "dependencies": [
+        "mek-007"
+      ],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:58:1",
+        "ttt:59:1",
+        "ttt:61:1"
+      ],
+      "measurableIndicators": [
+        "T&K",
+        "Uusi arvonlisä"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
+    },
+    {
+      "id": "mek-009",
+      "theme": "talous",
+      "title": "Kustannusten siirtyminen",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Yhden budjetin säästö voi kasvattaa yhteiskunnan resurssikuluja.",
+      "dependencies": [
+        "mek-002"
+      ],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:73:1",
+        "ttt:73:2",
+        "ttt:73:3",
+        "ttt:74:1",
+        "ttt:74:2",
+        "ttt:74:3",
+        "ttt:74:4",
+        "ttt:75:1",
+        "ttt:75:2"
+      ],
+      "measurableIndicators": [
+        "Julkinen netto",
+        "Kotitalouksien aika",
+        "Laatu"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
+    },
+    {
+      "id": "mek-010",
+      "theme": "uudistus",
+      "title": "Vajaat voimavarat",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Jakamis- ja kohtaantomalli voi aktivoida vajaita resursseja, jos lisäisyys toteutuu.",
+      "dependencies": [
+        "mek-009"
+      ],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:75:1",
+        "ttt:75:2",
+        "ttt:76:1",
+        "ttt:76:2"
+      ],
+      "measurableIndicators": [
+        "Lisäisyys",
+        "Käyttöaste",
+        "Koordinointikulut"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
+    },
+    {
+      "id": "mek-011",
+      "theme": "alueet",
+      "title": "Työpaikkojen ja väestön kohtaanto",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Työpaikkojen ja väestön eri sijainnit voivat lisätä liikkuvuus- tai asumistarvetta.",
+      "dependencies": [
+        "mek-001"
+      ],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:66:1",
+        "ttt:66:2",
+        "ttt:68:1",
+        "ttt:68:2"
+      ],
+      "measurableIndicators": [
+        "Työpaikkaomavaraisuus",
+        "Väestönmuutos"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
+    },
+    {
+      "id": "mek-012",
+      "theme": "talous",
+      "title": "Sopeutumismekanismin muutos",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Valuuttakurssijärjestelmä voi muuttaa kustannusten ja kilpailukyvyn sopeutumistapaa.",
+      "dependencies": [],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:69:1"
+      ],
+      "measurableIndicators": [
+        "REER",
+        "Yksikkötyökustannus",
+        "Työllisyys"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
+    },
+    {
+      "id": "mek-013",
+      "theme": "hallinto",
+      "title": "Tavoitteen ja kokonaisvaikutuksen ero",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Tavoitteen saavuttaminen ei yksin osoita yhteiskunnan nettovaikutusta.",
+      "dependencies": [
+        "mek-004",
+        "mek-009"
+      ],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:73:1",
+        "ttt:73:2",
+        "ttt:73:3",
+        "ttt:74:1",
+        "ttt:74:2",
+        "ttt:74:3",
+        "ttt:74:4"
+      ],
+      "measurableIndicators": [
+        "Tavoite–toteuma",
+        "Kokonaisresurssit"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
+    },
+    {
+      "id": "mek-014",
+      "theme": "uudistus",
+      "title": "Pilotista laajennukseen",
+      "type": "rakenteellinen",
+      "evidenceClass": "E",
+      "confidence": "tarkistettava",
+      "longEffect": "Todennettu lisäisyys ja kustannusten siirtymättömyys voivat rajata laajentamista.",
+      "dependencies": [
+        "mek-006",
+        "mek-010",
+        "mek-013"
+      ],
+      "dependencyMeaning": "Käsitteellinen tutkimuskytkös, ei osoitettu kausaalinen suunta.",
+      "sources": [
+        "ttt:76:1",
+        "ttt:76:2",
+        "ttt:77:1"
+      ],
+      "measurableIndicators": [
+        "Arviointiehdot",
+        "Suojarajat"
+      ],
+      "alternativeExplanation": "Myös väestö-, suhdanne-, toimiala- ja instituutioerot voivat selittää havaittua muutosta.",
+      "limit": "Tutkimushypoteesi; testattava erikseen, ei vaikutuskerrointa."
     }
   ],
   "dependencyGraph": {
     "mek-001": [
-      "mek-002",
-      "mek-003"
+      "mek-011"
     ],
     "mek-002": [
-      "mek-003",
-      "mek-004",
-      "mek-005"
+      "mek-006",
+      "mek-009"
     ],
-    "mek-003": [],
-    "mek-004": [],
+    "mek-003": [
+      "mek-006"
+    ],
+    "mek-004": [
+      "mek-005",
+      "mek-013"
+    ],
     "mek-005": [
       "mek-006"
     ],
-    "mek-006": []
+    "mek-006": [
+      "mek-014"
+    ],
+    "mek-007": [
+      "mek-008"
+    ],
+    "mek-008": [],
+    "mek-009": [
+      "mek-010",
+      "mek-013"
+    ],
+    "mek-010": [
+      "mek-014"
+    ],
+    "mek-011": [],
+    "mek-012": [],
+    "mek-013": [
+      "mek-014"
+    ],
+    "mek-014": []
   }
 }

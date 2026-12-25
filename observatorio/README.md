@@ -653,3 +653,19 @@ Tiedostot: ansaintakyky-voimavaramalli.js, ansaintakyky-voimavaranakyma.js. JSON
 ### Vaihe 77 – Suomen uudistumisohjelma 2027–2050
 
 [Uudistusohjelma](ansaintakyky.html#uudistusohjelma) on tutkimusehdotus, ei hallitusohjelma. 12 toimenpidettä ja neljä kykyä; neljä ajanjaksoa, kymmenen lähdeankkuria, toimijaehdotukset, riippuvuudet, mittarit, suojarajat ja arviointiasetelmat. Kohdemäärät ja yksikkökustannukset ovat havainnollistavia. Laskuri erottaa valitun pilottisalkun suunnitellut menot, ehdollisen lisälaajennuksen, julkisen rahoituksen, uudelleenkohdennuksen, muun rahoituksen ja lisärahoituksen vuosikaton ylityksen. Arviointiehdot ovat oletuksia, eivät todennettua näyttöä; laajennus ei käynnisty ennen pilotin päättymistä, riippuvuuksien ja kaikkien ehtojen täyttymistä. Laskuri ei ennusta säästöjä eikä kopioi vaiheen 76 hypoteettisia hyötyjä valtakunnalliseen mittakaavaan. Pilottien jälkeinen toiminta ei sisälly ilman erillistä laajennusoletusta. JSON-skeema 35 lisää renewalProgram-osion. Ei uusia tietokanta- tai ulkoisia palveluriippuvuuksia. Testit: `node observatorio/tests/earnings.test.cjs`.
+
+### Vaihe 78 – Alueelliset uudistumispolut
+
+[Tutkimussynteesi](tutkimussynteesi.html#alueet): 12 harkinnanvaraista kuntaprofiilia vaiheiden 66/70 StatFin-lähdeotoksista. Väestö 1990/2015/2025, työpaikat ja työlliset 2024, ikäryhmät 2025; pilotit ovat ehdotuksia, lähtötasot kerättävä. Ei edustava otos eikä vaikutusarvio.
+
+### Vaihe 79 – Yhteinen tutkimusrekisteri
+
+[Tutkimusrekisteri](tutkimussynteesi.html#rekisteri): dokumentoidut vaiheet 2–77 (vaihe 43 päätelty dokumentaation järjestyksestä), erilliset tutkimusmerkinnät ja vanhat tarkistamattomat merkinnät. Lähdeankkurit vaiheeseen 77, tarkiste kanonisoidusta tietueesta. Vaihe 1 jää avoimeksi. Ei riippumatonta tutkimusvalidointia.
+
+### Vaihe 80 – Näytön laji ja yhteismitallisuus
+
+Luokat A–G, P, M erottavat tilastohavainnon, tutkimusarvion, laskennan, tulkinnan, hypoteesin, skenaarion, ehdotuksen, julkaisukuvauksen ja tarkistamattoman merkinnän. Eri tietueiden automaattista yhteismitallisuutta tai numeerista kokonaisnäyttöarvosanaa ei muodosteta. SHA-256 tarkistaa version eheyden, ei näytön totuutta.
+
+### Vaihe 81 – Rakenteelliset mekanismit
+
+[Mekanismit](tutkimussynteesi.html#mekanismit): 14 hypoteesia, lähderekisterin viitteet ja käsitteelliset riippuvuudet. Ei osoitettu kausaaliverkko. Staattinen käyttö ja JSON-vienti erillään ansaintakyky-skeemasta 35. Generointi ja tarkistus: `node observatorio/tools/build-research-synthesis.cjs --check`. Ei tietokantamuutoksia.
