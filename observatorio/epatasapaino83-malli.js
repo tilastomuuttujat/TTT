@@ -1,0 +1,25 @@
+'use strict';
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.ATLAS_IMBALANCE83=factory();})(typeof globalThis!=='undefined'?globalThis:this,()=>{
+const ok=Number.isFinite,sub=(a,b)=>ok(a)&&ok(b)?a-b:null,sum=a=>a.every(ok)?a.reduce((x,y)=>x+y,0):null,log=(a,b)=>ok(a)&&ok(b)&&a>0&&b>0?100*Math.log(b/a):null;
+function validate(d){const errors=[],unique=(xs,k)=>{const a=new Set(xs.map(x=>x[k]));if(a.size!==xs.length)errors.push('duplicate '+k);return a;};const nodes=unique(d.nodes,'id'),edges=unique(d.edges,'id'),tracks=unique(d.tracks,'id'),evidence=unique(d.evidence,'id'),theses=unique(d.theses,'id'),epochs=unique(d.historical,'id'),roles=new Set(['origin','mechanism','symptom']);
+for(const n of d.nodes)if(!tracks.has(n.track)||!roles.has(n.role)||n.indicators.some(x=>!d.series[x])||!n.description)errors.push('node '+n.id);
+for(const t of d.tracks)if(t.theses.some(x=>!theses.has(x))||t.epochs.some(x=>!epochs.has(x))||t.metrics.some(x=>!d.series[x]))errors.push('track '+t.id);
+for(const e of d.edges)if(!nodes.has(e.from)||!nodes.has(e.to)||e.from===e.to||!['hypothesis','feedback'].includes(e.kind)||!e.evidence.length||e.evidence.some(x=>!evidence.has(x.id)||!x.role)||!e.claim||!e.rival||!e.test||!e.falsify)errors.push('edge '+e.id);
+const ordinary=d.edges.filter(e=>e.kind==='hypothesis'),map=new Map(d.nodes.map(x=>[x.id,x]));if(ordinary.some(e=>(map.get(e.from)?.role==='symptom'&&map.get(e.to)?.role!=='symptom')||map.get(e.to)?.role==='origin'))errors.push('Role order');
+let seen=new Set(),active=new Set();function visit(id){if(active.has(id)){errors.push('ordinary cycle '+id);return;}if(seen.has(id))return;active.add(id);for(const e of ordinary.filter(e=>e.from===id))visit(e.to);active.delete(id);seen.add(id);}for(const n of d.nodes)visit(n.id);
+const keys=new Set();for(const r of d.rows){const key=r.country+':'+r.year;if(keys.has(key)||!d.countries.includes(r.country)||r.year<1995||r.year>2025)errors.push('row '+key);keys.add(key);for(const k of Object.keys(d.series))if(r[k]!==null&&!ok(r[k]))errors.push('invalid metric '+key+' '+k);}if(keys.size!==d.countries.length*31)errors.push('Incomplete country-period matrix');return errors;}
+function trace(d,focus,track='',includeFeedback=false){const nodeMap=new Map(d.nodes.map(x=>[x.id,x])),ordinary=d.edges.filter(x=>x.kind==='hypothesis'),subset=track?d.nodes.filter(n=>n.track===track):d.nodes;let ids=new Set(subset.map(n=>n.id)),selected=new Set();
+if(focus){if(!nodeMap.has(focus))return {nodes:[],edges:[]};ids=new Set([focus]);const reach=(id,reverse,visited)=>{if(visited.has(id))return;visited.add(id);for(const e of ordinary.filter(e=>reverse?e.to===id:e.from===id)){selected.add(e.id);const other=reverse?e.from:e.to;ids.add(other);reach(other,reverse,visited);}};reach(focus,false,new Set());reach(focus,true,new Set());}else for(const e of ordinary)if(ids.has(e.from)&&ids.has(e.to))selected.add(e.id);
+if(includeFeedback)for(const e of d.edges.filter(x=>x.kind==='feedback'))if(ids.has(e.from)&&ids.has(e.to))selected.add(e.id);
+return {nodes:d.nodes.filter(n=>ids.has(n.id)),edges:d.edges.filter(e=>selected.has(e.id))};}
+function row(d,c,y){return d.rows.find(x=>x.country===c&&x.year===y)||null;}
+function compare(d,peer,from,to){if(!d.countries.includes(peer)||peer==='FI'||!Number.isInteger(from)||!Number.isInteger(to)||from<1995||to>2025||from>=to)throw Error('Valitse verrokkimaa ja kasvava havaintojakso 1995–2025.');
+const a=row(d,'FI',from),b=row(d,'FI',to),p=row(d,peer,from),q=row(d,peer,to);if(!a||!b||!p||!q)throw Error('Havaintorivi puuttuu.');
+const g=k=>sub(log(p[k],q[k]),log(a[k],b[k]));const output=g('output'),hours=g('hours'),productivity=g('productivity');
+const finance={gap:sub(sub(q.balance,p.balance),sub(b.balance,a.balance)),tax:sub(sub(q.tax,p.tax),sub(b.tax,a.tax)),other:sub(sub(q.other,p.other),sub(b.other,a.other)),expense:sub(sub(p.primaryExpense,q.primaryExpense),sub(a.primaryExpense,b.primaryExpense)),interest:sub(sub(p.interest,q.interest),sub(a.interest,b.interest)),residual:sub(sub(q.residual,p.residual),sub(b.residual,a.residual))};
+finance.check=sub(finance.gap,sum([finance.tax,finance.other,finance.expense,finance.interest,finance.residual]));
+const changes=Object.keys(d.series).map(k=>{const indexed=d.series[k].unit==='2008 = 100',broken=k==='wage'&&from<2010&&to>=2010,calc=(x,y)=>!ok(x)||!ok(y)?null:indexed?(x>0?100*(y/x-1):null):y-x,fi=broken?null:calc(a[k],b[k]),other=calc(p[k],q[k]);return {id:k,fi,peer:other,gap:sub(other,fi),unit:indexed?'%':'prosenttiyks.',broken};});
+return {peer,from,to,production:{output,hours,productivity,check:sub(output,sum([hours,productivity]))},finance,changes};}
+function points(d,metric,from,to){if(!d.series[metric]||from<1995||to>2025||from>=to)throw Error('Virheellinen mittari tai jakso');return d.countries.map(country=>({country,points:d.rows.filter(x=>x.country===country&&x.year>=from&&x.year<=to).map(r=>({year:r.year,value:r[metric],break:metric==='wage'&&r.wageBreak}))}));}
+return {validate,trace,compare,points};
+});

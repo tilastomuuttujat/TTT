@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),vm=require('node:vm');
+const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),d=require('../data/epatasapaino83.json'),m=require('../epatasapaino83-malli.js');
+cp.execFileSync(process.execPath,[path.join(root,'tools/build-imbalance83.cjs'),'--check'],{stdio:'inherit'});
+assert.deepEqual(m.validate(d),[]);assert.equal(d.phase,83);assert.equal(d.tracks.length,5);assert.equal(d.nodes.length,20);assert.equal(d.edges.length,23);assert.equal(d.evidence.length,39);assert.equal(d.rows.length,124);assert.equal(Object.keys(d.series).length,15);
+assert.deepEqual(d.nodes.reduce((a,n)=>(a[n.role]=(a[n.role]||0)+1,a),{}),{origin:5,mechanism:9,symptom:6});
+assert.equal(d.edges.filter(e=>e.kind==='feedback').length,2);assert.equal(d.historical.filter(e=>e.scenario).length,1);
+for(const s of d.sources)assert.equal(crypto.createHash('sha256').update(read(s.path)).digest('hex'),s.sha256);
+assert.equal(m.trace(d,'','',false).edges.length,21);assert.equal(m.trace(d,'','',true).edges.length,23);assert.equal(m.trace(d,'nonexistent').nodes.length,0);
+for(const n of d.nodes){const t=m.trace(d,n.id,'',true);assert.ok(t.nodes.some(x=>x.id===n.id));assert.ok(t.edges.every(e=>t.nodes.some(x=>x.id===e.from)&&t.nodes.some(x=>x.id===e.to)));}
+for(const c of ['SE','DK','NO'])for(const [a,b] of [[1995,2008],[2008,2025],[2010,2025],[1995,2025]]){const r=m.compare(d,c,a,b);for(const x of [r.production.check,r.finance.check])if(x!==null)assert.ok(Math.abs(x)<1e-8);}
+const r=m.compare(d,'SE',2008,2025);assert.ok(Math.abs(r.production.output-13.8918)<.001);assert.ok(Math.abs(r.finance.gap-4.601)<.001);assert.equal(r.changes.find(x=>x.id==='wage').fi,null);assert.ok(m.points(d,'wage',2008,2025).find(x=>x.country==='FI').points.find(x=>x.year===2010).break);
+assert.throws(()=>m.compare(d,'FI',2008,2025));assert.throws(()=>m.compare(d,'SE',2025,2008));
+const bad=structuredClone(d);bad.edges[0].evidence[0].id='missing';assert.ok(m.validate(bad).some(x=>x.startsWith('edge')));
+for(const f of ['index.html','ansaintakyky.html','tutkimuspoyta.html','tutkimussynteesi.html','synteesi82.html'])assert.ok(read(f).includes('epatasapaino83.html'));
+const html=read('epatasapaino83.html');
+class Element{constructor(tag){this.tagName=tag;this.children=[];this.value='';this.listeners={};this.textContent='';this.style={};this.dataset={};}append(...ns){this.children.push(...ns);}replaceChildren(...ns){this.children=ns;}addEventListener(k,f){this.listeners[k]=f;}setAttribute(k,v){this[k]=v;}scrollIntoView(){}click(){}}
+const nodes=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(x=>[x[1],new Element('div')]));
+const presets=[...html.matchAll(/data-period="([^"]+)"/g)].map(x=>{const el=new Element('button');el.dataset.period=x[1];return el;});
+const ctx={ATLAS_IMBALANCE83:m,document:{getElementById:id=>nodes[id],createElement:t=>new Element(t),createElementNS:(ns,t)=>new Element(t),createTextNode:t=>t,querySelectorAll:()=>presets},fetch:async()=>({ok:true,json:async()=>d}),URL,Blob,setTimeout,console};
+(async()=>{await vm.runInNewContext(read('epatasapaino83.js'),ctx);assert.match(nodes.status.textContent,/Lukittu lähtöaineisto/);assert.equal(nodes.edges.children.length,21);assert.equal(nodes.tracks.children.length,5);assert.equal(nodes.eras.children.length,7);assert.equal(nodes.bridges.children.length,2);assert.ok(nodes.chart.children.length>=4);nodes.feedback.value='yes';nodes.feedback.listeners.change();assert.equal(nodes.edges.children.length,23);nodes.focus.value=d.nodes[0].id;nodes.focus.listeners.change();assert.equal(nodes.edges.children.length,m.trace(d,d.nodes[0].id,'',true).edges.length);nodes.reset.listeners.click();assert.equal(nodes.edges.children.length,21);nodes.from.value='2025';nodes.apply.listeners.click();assert.equal(nodes.bridges.children.length,0);presets[0].listeners.click();assert.equal(nodes.bridges.children.length,2);assert.ok(nodes.export.listeners.click);console.log('PASS: phase 83 deterministic replay, source fingerprints, directed hypotheses, feedback isolation, Nordic identities, series break, navigation and UI smoke');})().catch(e=>{console.error(e);process.exitCode=1;});
