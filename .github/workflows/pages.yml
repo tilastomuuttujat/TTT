@@ -88,6 +88,7 @@ jobs:
           node observatorio/tests/portfolio97.test.cjs
           node observatorio/tests/pilots98.test.cjs
           node observatorio/tests/regions99.test.cjs
+          node observatorio/tests/final100.test.cjs
           node suomi-1850-2050/tests/suomi.test.cjs
 
       - name: Generate article share pages
@@ -136,3 +137,29 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+
+  release-research-v1:
+    # One-time release after a successful phase-100 deployment. Never overwrite an existing tag.
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Vaihe 100: TTT 1.0.0 tutkimuksen paatossynteesi'
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Publish TTT 1.0.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(cat VERSION)" = "1.0.0"
+          if sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.0.0" --jq .sha 2>/dev/null); then
+            test "$sha" = "$GITHUB_SHA"
+          fi
+          if ! gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "TTT 1.0.0 – Vaihe 100" --notes-file RELEASE-1.0.0.md
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.0.0" --jq .sha)" = "$GITHUB_SHA"
