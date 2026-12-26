@@ -27,3 +27,7 @@ Viiden arviointiportin muistilista yhdistää oikeudet, vastuut, tavoitteet, kok
 - [Yhteinen JSON-aineisto](aineisto.json) käyttää itsenäistä TTT II -skeemaa 1. Ei muutoksia lukittuun 1.0.0-synteesiin, tietokantoihin tai vanhaan tilastovientiin.
 - Kuntatilastoja ei kopioida tai päivitetä tässä; käytetään vaiheessa 99 lukittua lähdeaineistoa.
 - Lähteiden linkit ja rajaukset ovat JSON-aineistossa. Ei riippumatonta vaikutusarviota, uutta ruutuaineiston laskentaa, kattavaa tilastohakua tai toimeenpanopäätöksiä.
+
+## Vaihe 103 – Liikennemaantiede ja tuotannon kilpailuedellytykset
+
+[Interaktiivinen moduuli](vaihe103.html) · [Tutkimusmuistio](vaihe103.md) · [Erillinen aineisto](vaihe103.json). Vaiheen 101–102 yhteinen aineisto yllä säilyy muuttumattomana.
