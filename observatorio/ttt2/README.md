@@ -31,3 +31,7 @@ Viiden arviointiportin muistilista yhdistää oikeudet, vastuut, tavoitteet, kok
 ## Vaihe 103 – Liikennemaantiede ja tuotannon kilpailuedellytykset
 
 [Interaktiivinen moduuli](vaihe103.html) · [Tutkimusmuistio](vaihe103.md) · [Erillinen aineisto](vaihe103.json). Vaiheen 101–102 yhteinen aineisto yllä säilyy muuttumattomana.
+
+## Vaihe 104 – Alueellisen arvonmuodostuksen maantiede
+
+[Interaktiivinen moduuli](vaihe104.html) · [Tutkimusmuistio](vaihe104.md) · [Aineisto ja toistettavat StatFin-poiminnat](vaihe104.json). Vaiheen 99 aineisto sekä 12bf, 13ww ja 13x2; erillinen TTT II -skeema 1.
