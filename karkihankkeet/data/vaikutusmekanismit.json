@@ -20,30 +20,60 @@
       ],
       "history": [
         [
-          "1870–1914",
-          "Saha- ja metsäteollisuus sekä satamat kasvattavat rannikon tuotantoa."
+          "1743",
+          "Turun rauhassa valtakunnan raja siirtyy Kymijoelle, ja Hamina jää Venäjän puolelle linnoituskaupungiksi. Raja määrittää aluetta pitkään."
         ],
         [
-          "1945–1980",
-          "Teollinen työ, asuntorakentaminen ja palvelut kytkeytyvät alueen kasvuun."
+          "1789–1790",
+          "Ruotsinsalmen meritaistelut käydään nykyisen Kotkan edustalla."
         ],
         [
-          "1990–2026",
-          "Teollisuuden rakennemuutos, idänkaupan supistuminen ja uusi datatalous muuttavat työn kysyntää."
+          "1870-luku",
+          "Kymijoen suulle rakennetaan höyrysahoja, ja Kotka kasvaa saha- ja satamakaupungiksi. Kymijoen varressa kasvaa paperiteollisuus."
+        ],
+        [
+          "1930-luku",
+          "Sunilan sellutehdas ja Karhulan teollisuus laajentavat tehdastyötä. Teollisuuspaikkakunnan malli on yksi suuri työnantaja ja sen ympärille rakentuva yhdyskunta."
+        ],
+        [
+          "1945–1990",
+          "Idänkauppa ja kauttakulku ylläpitävät satamia ja teollisuutta. Työmarkkina on vahva mutta kapea, ja työ on usein miesvaltaista tehdastyötä."
+        ],
+        [
+          "1991–1994",
+          "Idänkaupan romahdus ja lama. Työttömyysaste nousee maakunnassa 21 prosenttiin vuonna 1994."
+        ],
+        [
+          "2008–2011",
+          "Summan paperitehdas suljetaan, ja Google ostaa tehdasalueen datakeskukseksi. Kotkan ja Haminan satamat yhdistyvät HaminaKotka Satamaksi."
+        ],
+        [
+          "2022–2026",
+          "Venäjän hyökkäys Ukrainaan ja itärajan sulkeminen katkaisevat rajaliikenteen ja -kaupan. Alueen talouden painopisteen on siirryttävä länteen ja uusille aloille."
         ]
       ],
-      "assets": "HaminaKotkan satama- ja teollisuusalueet, entisen paperitehtaan datakeskus, Xamkin Kotkan kampus, olemassa oleva asuntokanta ja pääkaupunkiseudun saavutettavuus."
+      "assets": "HaminaKotkan satama- ja teollisuusalueet, entisen paperitehtaan datakeskus, Xamkin Kotkan kampus, olemassa oleva asuntokanta ja pääkaupunkiseudun saavutettavuus.",
+      "historyStatus": "preliminary-unverified",
+      "lead": {
+        "problem": "Kymenlaakson väkiluku on pienentynyt 16 % vuodesta 1990, kun koko Suomen väkiluku on kasvanut 13 %. Alle 15-vuotiaita on 44 % vähemmän, koko maassa 16 % vähemmän.",
+        "test": "Kokeillaan, pitävätkö kahden uran palvelu, vuorohoito, asumisen tuki ja elämänaloitusvähennys nuoria aikuisia ja perheitä alueella paremmin kuin pelkkä yritystuki.",
+        "evidence": "Kun hakijoita on enemmän kuin paikkoja, osa tuista jaetaan arvalla. Näin tuen saaneita voi verrata samanlaisiin hakijoihin. Väliarviossa 2031 päätetään, jatketaanko, muutetaanko vai lopetetaanko."
+      },
+      "selection": {
+        "rationale": "Viidestä alueesta Kymenlaaksossa asukasta kohden laskettu BKT on pudonnut EU-vertailussa eniten (125 → 90, 2000–2024), ja työttömyysaste on korkein (15 %, kun koko maan taso on noin 11,7 %). Alueella on silti satama, datakeskus ja kampus. Tutkittava kysymys on, miksi nämä voimavarat eivät pidä perheitä alueella.",
+        "counterEvidence": "Maakuntaluvuissa on mukana Kouvola. Etelä-Kymenlaakson oma tilanne voi olla erilainen, ja kuntatason tiedot täydennetään."
+      }
     },
     {
       "id": "etela-savo",
       "status": "hypothesis",
-      "diagnosis": "Ikääntyminen ja väestöpohjan supistuminen voivat kasvattaa palvelupaineita samalla, kun rakennuskanta ja puuraaka-aineen jalostusmahdollisuudet ovat vajaakäytössä. Testataan asumisen ja paikallisen jalostuksen yhteyttä.",
+      "diagnosis": "Ikääntyminen ja väestön väheneminen voivat lisätä palvelujen tarvetta. Hypoteesina on, että esteellinen ja kaukana palveluista oleva asuminen aikaistaa hoivan tarvetta. Toinen, erillinen hypoteesi on, että paikallinen puurakentaminen voi tuottaa tarvittavat asunnot kannattavasti. Hypoteeseja testataan erikseen, eikä niiden yhteyttä oleteta etukäteen.",
       "chain": [
-        "Väestö vähenee ja ikääntyy",
-        "Asunnot ja tilat eivät vastaa tarpeita",
-        "Arkiapu ja hoivatarve kasvavat",
-        "Resurssit sitoutuvat korjaaviin menoihin",
-        "Uudistamisen toimintavara vähenee"
+        "Väestö ikääntyy ja harvenee",
+        "Moni asuu esteellisessä tai kaukana palveluista olevassa asunnossa",
+        "Kotihoito ja palveluasuminen tarvitaan aiemmin (hypoteesi)",
+        "Hoivamenot kasvavat ja läheisten kuorma kasvaa",
+        "Varat sitoutuvat korjaaviin menoihin"
       ],
       "strategies": [
         "Paikallinen teollinen puunjalostus, korjausrakentaminen ja vientikelpoiset ratkaisut.",
@@ -51,19 +81,41 @@
       ],
       "history": [
         [
-          "1850–1945",
-          "Metsä- ja vesistöperustainen tuotanto sekä paikallinen asuminen."
+          "1475",
+          "Olavinlinna perustetaan. Savo on pitkään rajamaakunta, jossa elinkeinoina ovat kaskiviljely, kalastus ja metsä."
         ],
         [
-          "1945–1980",
-          "Jälleenrakentaminen ja palveluverkoston laajeneminen."
+          "1856",
+          "Saimaan kanava avataan, ja järvireitit yhdistyvät Suomenlahteen. Höyrylaivat ja uitto kytkevät metsät vientiin."
         ],
         [
-          "1980–2026",
-          "Keskittyminen ja ikääntyminen muuttavat asuntokannan sekä työvoiman käyttöä."
+          "1918 ja 1939–1944",
+          "Päämaja toimii Mikkelissä. Sodan jälkeen alueelle asutetaan Karjalan siirtoväkeä."
+        ],
+        [
+          "1945–1965",
+          "Jälleenrakennus ja pienviljelytilat kasvattavat maaseudun väestöä vielä hetken."
+        ],
+        [
+          "1965–1975",
+          "Suuri muutto: maatalous koneellistuu, ja nuoret muuttavat etelään ja Ruotsiin. Väestön ikääntyminen alkaa jo tuolloin."
+        ],
+        [
+          "1990–2025",
+          "Väkiluku pienenee 22 % ja lasten määrä 51 %. Monet asunnot on rakennettu 1960–1980-luvuilla perheille eivätkä ne ole esteettömiä."
         ]
       ],
-      "assets": "Metsävarat, puualan osaaminen, olemassa oleva asuntokanta, vesistöt, paikalliset yritykset ja asumis- sekä hoivapalvelujen osaaminen."
+      "assets": "Metsävarat, puualan osaaminen, olemassa oleva asuntokanta, vesistöt, paikalliset yritykset ja asumis- sekä hoivapalvelujen osaaminen.",
+      "historyStatus": "preliminary-unverified",
+      "lead": {
+        "problem": "Etelä-Savossa 65 vuotta täyttäneiden osuus on 34,6 %, mikä on Suomen maakunnista suurin (koko maa 23,8 %). Alle 15-vuotiaita on 51 % vähemmän kuin vuonna 1990.",
+        "test": "Kokeillaan kahta asiaa erikseen: voiko esteetön yhteisöasuminen siirtää hoivan tarvetta myöhemmäksi ja voiko paikallinen puurakentaminen tuottaa sen kannattavasti.",
+        "evidence": "Kokeilukortteleiden asukkaita verrataan samanlaisiin asukkaisiin muualla. Uudisrakentamista ei laajenneta, jos sen elinkaarikustannus on verrokkeja suurempi."
+      },
+      "selection": {
+        "rationale": "Etelä-Savossa on Suomen maakunnista suurin ikääntyneiden osuus (34,6 %), lasten määrä on puolittunut, ja puuta on runsaasti. Yhdistelmä tekee alueesta luontevan paikan kokeilla asumisen ja paikallisen puunjalostuksen yhteyttä.",
+        "counterEvidence": "Kainuu (31,8 %) ja Kymenlaakso (31,1 %) ikääntyvät lähes yhtä nopeasti. Aluevalinta perustuu siis puun ja asumisen yhdistelmään, ei pelkkään ikärakenteeseen."
+      }
     },
     {
       "id": "kainuu",
@@ -82,19 +134,49 @@
       ],
       "history": [
         [
-          "1850–1945",
-          "Metsä- ja luonnonvaratalous sekä pitkät etäisyydet."
+          "1651",
+          "Kajaani saa kaupunkioikeudet. Kajaanin linna vartioi vesireittiä Pohjanlahdelta itään."
         ],
         [
-          "1945–1980",
-          "Teollisuus, infrastruktuuri ja koulutus laajentavat työmahdollisuuksia."
+          "1800-luku",
+          "Tervanpoltto on Kainuun päätulonlähde. Terva viedään veneillä Oulujokea pitkin Ouluun ja sieltä maailmalle."
         ],
         [
-          "1990–2026",
-          "Palveluiden keskittyminen ja digitaalinen tuotanto muuttavat sijainnin merkitystä."
+          "1866–1868",
+          "Nälkävuodet koettelevat Pohjois- ja Itä-Suomea erityisen ankarasti."
+        ],
+        [
+          "1900–1960",
+          "Kajaanin puu- ja paperiteollisuus, Oulujoen voimalaitokset ja Otanmäen kaivos tuovat palkkatyötä."
+        ],
+        [
+          "1965–1975",
+          "Suuri muutto vie nuoria Etelä-Suomeen ja Ruotsiin."
+        ],
+        [
+          "2005–2012",
+          "Kainuun hallintokokeilu kokoaa maakunnan palvelut yhteen."
+        ],
+        [
+          "2008",
+          "UPM sulkee Kajaanin paperitehtaan. Samana vuonna Talvivaaran kaivos aloittaa toimintansa. Talvivaara päätyy konkurssiin 2014, ja toimintaa jatkaa Terrafame."
+        ],
+        [
+          "2012–2022",
+          "Entiselle paperitehdasalueelle rakennetaan CSC:n datakeskus ja LUMI-supertietokone. Sijainnin merkitys digitaalisessa työssä muuttuu."
         ]
       ],
-      "assets": "Kajaanin koulutus- ja teknologiatoimijat, digitaalinen infrastruktuuri, paikalliset yritykset, luonnonvaraosaaminen ja olemassa olevat tilat."
+      "assets": "Kajaanin koulutus- ja teknologiatoimijat, digitaalinen infrastruktuuri, paikalliset yritykset, luonnonvaraosaaminen ja olemassa olevat tilat.",
+      "historyStatus": "preliminary-unverified",
+      "lead": {
+        "problem": "Kainuun väkiluku on pienentynyt 25 % ja alle 15-vuotiaiden määrä 55 % vuodesta 1990. Työpaikkoja on 27 030, mikä on viidestä hankealueesta vähiten.",
+        "test": "Kokeillaan, voiko alueen ulkopuolelle myytävä digitaalinen työ luoda pysyviä paikallisia työuria. Kajaanissa on jo datakeskusinfrastruktuuria.",
+        "evidence": "Mitataan alueen ulkopuolelle myytyä palvelua ja valmistuneiden työuria. Jos ulkoista kysyntää ei synny, tiloja ja tukia ei laajenneta."
+      },
+      "selection": {
+        "rationale": "Kainuussa on viidestä alueesta pienin työmarkkina (27 030 työpaikkaa) ja suurin väestön väheneminen (−25 %). Kajaanin datakeskusinfrastruktuurin ansiosta digitaalisen työn kokeilu on realistisempi kuin useimmilla pienillä alueilla.",
+        "counterEvidence": "Työttömyysaste (12,2 %) on nyt lähes koko maan tasolla, ja BKT-indeksi on noussut 80:stä 82:een. Perustelu nojaa siis työmarkkinan kokoon ja muuttoliikkeeseen, ei työttömyyteen."
+      }
     },
     {
       "id": "satakunta",
@@ -113,19 +195,45 @@
       ],
       "history": [
         [
-          "1850–1945",
-          "Satamat ja tuotannolliset keskittymät rakentuvat."
+          "1558",
+          "Pori perustetaan Kokemäenjoen suulle. Rauma on jo keskiajalta lähtien merenkulun ja kaupan kaupunki."
         ],
         [
-          "1945–1980",
-          "Teollinen kapasiteetti, koulutus ja vientiverkot vahvistuvat."
+          "1800-luku",
+          "Rauma on yksi Suomen suurimmista purjelaivakaupungeista. Porin sahat ja konepajat kasvavat."
         ],
         [
-          "1980–2026",
-          "Automaatio, kansainväliset arvoketjut ja energiasiirtymä muuttavat tuotantoa."
+          "1940-luku",
+          "Outokumpu aloittaa kuparin sulatuksen Harjavallassa, missä kehitetään myös maailmalle levinnyt liekkisulatusmenetelmä."
+        ],
+        [
+          "1950–1980",
+          "Telakat, metalli- ja paperiteollisuus kasvavat. Satakunnasta tulee Suomen teollisimpia maakuntia."
+        ],
+        [
+          "1979–1982",
+          "Olkiluodon ydinvoimalaitokset 1 ja 2 käynnistyvät. Olkiluoto 3 aloittaa säännöllisen tuotannon 2023."
+        ],
+        [
+          "1991–1994",
+          "Lama. Työttömyysaste nousee maakunnassa 22 prosenttiin vuonna 1994."
+        ],
+        [
+          "2000–2026",
+          "Automaatio ja kansainväliset arvoketjut lisäävät tuottavuutta, mutta työpaikkoja on vähemmän. Energia- ja akkumateriaalihankkeet tuovat uusia mahdollisuuksia."
         ]
       ],
-      "assets": "Teolliset yritysverkostot, satamat, energia- ja tuotantoinfrastruktuuri, tekninen osaaminen sekä oppilaitokset."
+      "assets": "Teolliset yritysverkostot, satamat, energia- ja tuotantoinfrastruktuuri, tekninen osaaminen sekä oppilaitokset.",
+      "historyStatus": "preliminary-unverified",
+      "lead": {
+        "problem": "Satakunnassa teollisuuden osuus työllisistä on 21,9 % (koko maa 14 %), mutta työpaikkoja on 19 % vähemmän kuin vuonna 1990. Asukasta kohden laskettu BKT on pudonnut EU-vertailussa 107:stä 96:een.",
+        "test": "Kokeillaan, saadaanko teollisuuden uudistuminen näkymään pk-yritysten tilauksina ja työntekijöiden siirtymisenä uuteen työhön.",
+        "evidence": "Mitataan pk-yritysten arvonlisää ja siirtymistä työstä toiseen. Jos julkinen raha korvaa jo suunniteltuja investointeja, mallia ei laajenneta."
+      },
+      "selection": {
+        "rationale": "Satakunnassa teollisuuden osuus työllisistä on viidestä alueesta suurin (21,9 %), mutta työpaikkoja on 19 % vähemmän kuin vuonna 1990, ja BKT-indeksi on laskenut 107:stä 96:een. Alueella voi siis tutkia, miksi tuottava teollisuus ei näy työpaikkojen määrässä.",
+        "counterEvidence": "Työttömyysaste (11,8 %) on koko maan tasolla, joten kyse ei ole työttömyyshankkeesta."
+      }
     },
     {
       "id": "kemi-tornio",
@@ -144,19 +252,45 @@
       ],
       "history": [
         [
-          "1850–1945",
-          "Metsä- ja satamatalous kytkeytyvät ulkomaankauppaan."
+          "1621",
+          "Tornio saa kaupunkioikeudet ja kasvaa Perämeren kaupan keskukseksi."
         ],
         [
-          "1945–1980",
-          "Jalostava suurteollisuus kasvaa, myös valtion panoksella."
+          "1809",
+          "Haminan rauhassa raja vedetään Tornionjokeen, ja Torniosta tulee rajakaupunki."
         ],
         [
-          "1980–2026",
-          "Kansainvälinen omistus, teknologia ja suuret investoinnit muuttavat arvovirtoja."
+          "1869–1900",
+          "Kemi perustetaan. Kemijoen uitto ja sahat kytkevät Lapin metsät vientiin."
+        ],
+        [
+          "1944–1945",
+          "Lapin sota alkaa Tornion maihinnousulla, ja suuri osa Lapista poltetaan."
+        ],
+        [
+          "1950–1976",
+          "Kemijoen voimalaitokset, Veitsiluodon tehtaat, Kemin kromikaivos ja Outokummun Tornion terästehdas rakentuvat. Suuri osa jalostavasta teollisuudesta syntyy valtion panoksella."
+        ],
+        [
+          "1991–1994",
+          "Lama. Lapin työttömyysaste nousee 27 prosenttiin vuonna 1994."
+        ],
+        [
+          "2020–2023",
+          "Veitsiluodon paperitehdas suljetaan, ja Metsä Fibren biotuotetehdas käynnistyy Kemissä. Suuret investoinnit jatkuvat, mutta niiden paikallinen vaikutus on avoin kysymys."
         ]
       ],
-      "assets": "Metsä- ja metalliteollisuuden tuotantoketjut, satamat, energia, teollinen osaaminen ja yhteydet Pohjois-Ruotsiin."
+      "assets": "Metsä- ja metalliteollisuuden tuotantoketjut, satamat, energia, teollinen osaaminen ja yhteydet Pohjois-Ruotsiin.",
+      "historyStatus": "preliminary-unverified",
+      "lead": {
+        "problem": "Lapin maakuntaluvut ovat monelta osin koko maan tasoa: työttömyysaste on 10,2 %, kun se koko maassa on noin 11,7 %. Kemi–Tornion kysymys ei siis ole hätä vaan se, kuinka suuri osa suurteollisuuden tuottamasta arvosta jää alueelle ja Suomeen.",
+        "test": "Kokeillaan arvovirtojen tilinpitoa ja paikallisten toimittajien ohjelmaa, joissa palkat, hankinnat, voitot ja verot tehdään näkyviksi.",
+        "evidence": "Ensin selvitetään, saadaanko luottamukselliset toimipaikkatiedot käyttöön. Jos niitä ei saada, hanke muutetaan ennen pilotteja."
+      },
+      "selection": {
+        "rationale": "Valinnan perusteena ei ole alueen ahdinko. Kemi–Tornion seudulla on väestöön nähden poikkeuksellisen suuria teollisia arvovirtoja: Tornion terästehdas ja Kemin biotuotetehdas. Siksi seudulla voi tutkia, kuinka suuri osa arvosta jää alueelle.",
+        "counterEvidence": "Lapin työttömyysaste on laskenut (10,7 % → 10,2 %) ja on nyt alle koko maan tason. BKT-indeksi (98) on lähellä koko maan tasoa. Maakuntaluvut kuvaavat koko Lappia eivätkä seutua, ja seudun kuntatiedot puuttuvat vielä."
+      }
     }
   ]
 }

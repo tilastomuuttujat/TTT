@@ -52,7 +52,17 @@
           "mechanism": "Vaikutus suhteessa verrokkeihin"
         }
       ],
-      "actors": "Valtio, Etelä-Kymenlaakson työllisyysalue, kunnat, Cursor, Xamk, yritykset, järjestöt ja hyvinvointialue (sote-palvelut)."
+      "actors": "Valtio, Etelä-Kymenlaakson työllisyysalue, kunnat, Cursor, Xamk, yritykset, järjestöt ja hyvinvointialue (sote-palvelut).",
+      "perCapitaEur": 64,
+      "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
+      "whoPays": "Valtio rahoittaa vähennyksen ja kokeilut. Kunnat maksavat vuorohoidon omavastuuosuuden, ja työnantajat sitoutuvat kahden uran rekrytointeihin.",
+      "whoBenefits": "Nuoret aikuiset ja perheet, joissa molemmat haluavat tehdä työtä, sekä työnantajat, jotka saavat osaajia. Kunnat hyötyvät, jos verotulot kasvavat.",
+      "risk": "Tuki voi houkutella muuttajia naapurikunnista. Silloin kyse on muuttoliikkeen siirtymisestä, ei kansantalouden nettohyödystä.",
+      "calculatorScenarios": {
+        "none": 0,
+        "cautious": 50,
+        "target": 200
+      }
     },
     {
       "id": "etela-savo",
@@ -97,7 +107,17 @@
           "mechanism": "Pysyvä kokonaisvaikutus"
         }
       ],
-      "actors": "Valtio, maakuntaliitto, kunnat, hyvinvointialue, puutuote- ja rakennusyritykset, oppilaitokset, asukkaat ja tutkimuslaitokset."
+      "actors": "Valtio, maakuntaliitto, kunnat, hyvinvointialue, puutuote- ja rakennusyritykset, oppilaitokset, asukkaat ja tutkimuslaitokset.",
+      "perCapitaEur": 78,
+      "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
+      "whoPays": "Valtio rahoittaa kokeilun, hyvinvointialue palvelukokeilun ja rakentajat oman osuutensa.",
+      "whoBenefits": "Ikääntyvät asukkaat, läheiset ja omaishoitajat sekä puualan yritykset.",
+      "risk": "Jos hoivan kuorma siirtyy julkiselta sektorilta läheisille, kustannus ei vähene vaan vaihtaa maksajaa.",
+      "calculatorScenarios": {
+        "none": 0,
+        "cautious": 50,
+        "target": 200
+      }
     },
     {
       "id": "kainuu",
@@ -142,7 +162,17 @@
           "mechanism": "Lisäarvo suhteessa vertailuun"
         }
       ],
-      "actors": "Valtio, maakuntaliitto, kunnat ja työllisyysalueet, oppilaitokset, yritykset ja yhteysoperaattorit."
+      "actors": "Valtio, maakuntaliitto, kunnat ja työllisyysalueet, oppilaitokset, yritykset ja yhteysoperaattorit.",
+      "perCapitaEur": 145,
+      "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
+      "whoPays": "Valtio rahoittaa kokeilun. Kunnat tarjoavat tilat, ja yritykset rahoittavat oman osuutensa.",
+      "whoBenefits": "Valmistuneet nuoret, digitaalisia palveluja myyvät yritykset ja kunnat.",
+      "risk": "Jos työ tehdään etänä alueen ulkopuolisille työnantajille, arvonlisä voi kirjautua muualle.",
+      "calculatorScenarios": {
+        "none": 0,
+        "cautious": 50,
+        "target": 200
+      }
     },
     {
       "id": "satakunta",
@@ -187,7 +217,17 @@
           "mechanism": "Nettovaikutus"
         }
       ],
-      "actors": "Valtio, maakuntaliitto, kunnat, teollisuusyritykset, pk-yritykset, oppilaitokset ja työntekijöiden edustajat."
+      "actors": "Valtio, maakuntaliitto, kunnat, teollisuusyritykset, pk-yritykset, oppilaitokset ja työntekijöiden edustajat.",
+      "perCapitaEur": 48,
+      "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
+      "whoPays": "Valtio rahoittaa kokeilun. Teollisuusyritykset osallistuvat demonstraatioiden rahoitukseen, ja työntekijät kantavat työn vaihtamisen riskin.",
+      "whoBenefits": "Pk-yritykset, uuteen työhön siirtyvät työntekijät ja teollisuuden arvoketjut.",
+      "risk": "Julkinen raha voi korvata investointeja, jotka olisi tehty ilmankin.",
+      "calculatorScenarios": {
+        "none": 0,
+        "cautious": 50,
+        "target": 200
+      }
     },
     {
       "id": "kemi-tornio",
@@ -232,7 +272,17 @@
           "mechanism": "Kansantaloudellinen lisäarvo"
         }
       ],
-      "actors": "Valtio, maakuntaliitto, kunnat, satamat, teollisuus, pk-yritykset, oppilaitokset ja rahoittajat."
+      "actors": "Valtio, maakuntaliitto, kunnat, satamat, teollisuus, pk-yritykset, oppilaitokset ja rahoittajat.",
+      "perCapitaEur": 57,
+      "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
+      "whoPays": "Valtio ja kunnat rahoittavat kokeilun. Yritykset maksavat tietojen avaamisen ja toimittajaohjelmaan osallistumisen.",
+      "whoBenefits": "Paikalliset toimittajat, työntekijät ja kunnat, jos hankinnat ja palkat jäävät alueelle.",
+      "risk": "Jos tuet päätyvät omistajien voitoiksi eivätkä näy paikallisena arvona, alue ei hyödy niistä.",
+      "calculatorScenarios": {
+        "none": 0,
+        "cautious": 50,
+        "target": 200
+      }
     }
   ]
 }
