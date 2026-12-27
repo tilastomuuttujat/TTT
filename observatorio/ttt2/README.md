@@ -35,3 +35,7 @@ Viiden arviointiportin muistilista yhdistää oikeudet, vastuut, tavoitteet, kok
 ## Vaihe 104 – Alueellisen arvonmuodostuksen maantiede
 
 [Interaktiivinen moduuli](vaihe104.html) · [Tutkimusmuistio](vaihe104.md) · [Aineisto ja toistettavat StatFin-poiminnat](vaihe104.json). Vaiheen 99 aineisto sekä 12bf, 13ww ja 13x2; erillinen TTT II -skeema 1.
+
+## Vaihe 106 – Suomen vesistöverkosto tuotannollisena voimavarana
+
+[Interaktiivinen moduuli](vaihe106.html) · [Tutkimusmuistio](vaihe106.md) · [StatFin 12iq ja 15f4, lähteet ja aineisto](vaihe106.json). Vaiheen 105 pohjoismainen karttavertailu on erillinen aihe.

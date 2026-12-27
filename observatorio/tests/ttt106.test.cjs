@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.join(__dirname,'..','ttt2'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),d=JSON.parse(read('vaihe106.json')),m=require('../ttt2/vaihe106-malli.js'),w=m.waterRows(d),r=m.roadRows(d);
+assert.equal(m.validate(d),d);assert.equal(w.length,46);assert.equal(r.length,15);assert.equal(w[0].ship,null);assert.equal(w[0].total,null);assert.equal(w[0].float,7550000);assert.equal(w.at(-1).total,1405501);assert.equal(w.at(-1).totalTkm,389797313);assert.equal(r.at(-1).tons,199830000);assert.equal(r.at(-1).tkm,24051000000);assert.equal(m.roadRows(d,'0').at(-1).tons,145414000);
+const bad=structuredClone(d);bad.areas[0].sources=['unknown'];assert.throws(()=>m.validate(bad));
+const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' != '+b);
+const z=m.simulate(m.defaults);assert.equal(z.roadTkm,250000000);assert.equal(z.loadedKm,6250000);assert.equal(z.baseline,30);assert.equal(z.alternative,22);approx(z.socialNPV,74.4788861476681);approx(z.privateNPV+z.publicNPV+z.externalNPV,z.socialNPV);
+assert.equal(m.simulate({...m.defaults,discount:0}).factor,25);assert.equal(m.simulate({...m.defaults,tons:0}).breakEvenMargin,null);assert.ok(m.simulate({...m.defaults,feedKm:400}).roadTkm<0);assert.ok(m.simulate({...m.defaults,publicCap:1000}).socialNPV<0);
+const a=m.simulate({...m.defaults,taxLoss:2,roadRate:.10});assert.ok(a.publicNPV<z.publicNPV);assert.throws(()=>m.simulate({...m.defaults,load:0}));assert.throws(()=>m.simulate({...m.defaults,years:1.5}));assert.throws(()=>m.simulate({...m.defaults,tons:NaN}));
+for(const f of ['index.html','vaihe101.html','vaihe102.html','vaihe103.html','vaihe104.html'])assert.match(read(f),/vaihe106.html/);
+class Element{constructor(t){this.tagName=t;this.children=[];this.value='';this.listeners={};this.textContent='';this.style={};}append(...ns){this.children.push(...ns);}replaceChildren(...ns){this.children=ns;}addEventListener(k,f){this.listeners[k]=f;}setAttribute(k,v){this[k]=v;}}
+(async()=>{const nodes={};for(const [,id] of read('vaihe106.html').matchAll(/id="([^"]+)"/g))nodes[id]=new Element('div');
+await vm.runInNewContext(read('vaihe106.js'),{TTT106:m,document:{getElementById:id=>nodes[id],createElement:t=>new Element(t)},fetch:async()=>({ok:true,json:async()=>d})});
+assert.match(nodes.status.textContent,/46 vesiliikenteen havaintovuotta/);assert.equal(nodes['history-table'].children.length,46);assert.equal(nodes['area-list'].children.length,3);assert.equal(nodes.financial.children.length,4);assert.equal(nodes.hypotheses.children.length,4);nodes.large.listeners.click();assert.match(nodes.scale.textContent,/16,36/);nodes.pilot.listeners.click();assert.match(nodes.scale.textContent,/0,07/);nodes.reset.listeners.click();assert.match(nodes.scale.textContent,/0,71/);
+const inputs=nodes.inputs.children.flatMap(fs=>fs.children[1].children.map(l=>l.children[0]));const tons=inputs.find(e=>e.id==='v-tons');tons.value='';tons.listeners.input();assert.equal(nodes.financial.children.length,0);nodes.reset.listeners.click();assert.equal(nodes.financial.children.length,4);
+console.log('PASS: phase 106 official series, source validation, road shift, NPV reconciliation, nulls, invalid input and UI interactions');})().catch(e=>{console.error(e);process.exitCode=1;});

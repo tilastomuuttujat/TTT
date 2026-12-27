@@ -1,0 +1,1047 @@
+{
+  "phase": 106,
+  "schema": 1,
+  "baseVersion": "1.0.0",
+  "asOf": "2026-12-27",
+  "sources": [
+    {
+      "id": "water",
+      "title": "Tilastokeskus · StatFin 12iq, 1980–2025",
+      "url": "https://statfin.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__kvliik/12iq.px/",
+      "limit": "Kotimaan kuljetukset; ei Saimaan kanavan kansainvälistä rahtia. Puuttuva havainto ei ole nolla."
+    },
+    {
+      "id": "road",
+      "title": "Tilastokeskus · StatFin 15f4, 2011–2025",
+      "url": "https://statfin.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__kttav/15f4.px/",
+      "limit": "Kotimaan kuorma-autoliikenteen otostilasto. Tonni, tonnikilometri ja ajoneuvokilometri ovat erillisiä."
+    },
+    {
+      "id": "trafi",
+      "title": "Traficom · kotimaan vesiliikenteen tilannekuva",
+      "url": "https://tieto.traficom.fi/fi/tilastot/kotimaan-vesiliikenteen-tilannekuva",
+      "limit": "Uitto soveltuu etenkin suuriin ja pitkiin puukuljetuksiin; kausirajoitteet."
+    },
+    {
+      "id": "network",
+      "title": "Traficom · vesiväylät ja vesiliikenne, 2026",
+      "url": "https://www.traficom.fi/fi/tilastot-analyysit-ja-aineistot/liikenneverkot-ja-infrastruktuuri/vesivaylat-ja-vesiliikenne",
+      "limit": "Saimaan kanavan tavaraliikenne vuonna 2025 nolla. Vesiväylien kokonaiskuva ei ole reittikapasiteettiselvitys."
+    },
+    {
+      "id": "energy",
+      "title": "Traficom · vesiliikenteen ympäristövaikutukset ja energiasiirtymä",
+      "url": "https://www.traficom.fi/fi/tilastot-analyysit-ja-aineistot/ymparisto-ja-kayttovoimat/vesiliikenteen-ymparistovaikutukset-ja-energiasiirtyma",
+      "limit": "Valtion sisävesiväyliä hieman alle 8 000 km; verkko ei kokonaisuudessaan ole raskaan rahtiliikenteen käytettävissä."
+    },
+    {
+      "id": "classes",
+      "title": "Väylävirasto · väylänhoidon palvelukuvaus 18/2019",
+      "url": "https://aineistot.vayla.fi/api/file/ava/Julkaisut/Vaylavirasto/vo_2019-18_vaylanhoidon_palvelukuvaus_web.pdf",
+      "limit": "Väyläluokituksen periaate; reittien nykyiset tekniset tiedot varmistettava erikseen."
+    },
+    {
+      "id": "shift",
+      "title": "Väylävirasto · kulkumuotosiirtymät ja kapasiteetti, 68/2021",
+      "url": "https://www.doria.fi/bitstream/handle/10024/182509/vj_2021-68_978-952-317-918-9.pdf",
+      "limit": "Kustannusesimerkki perustui kanavan kehittämiseen ja kansainväliseen yhteyteen; ei sellaisenaan käyttökelpoinen nykytilanteessa."
+    },
+    {
+      "id": "wood",
+      "title": "Liikennevirasto · rataverkon raakapuun terminaalit 31/2011",
+      "url": "https://www.hameenlinna.fi/wp-content/uploads/2019/03/lts_2011-31_rataverkon_raakapuun_web.pdf",
+      "limit": "Vanha raakapuun laskuesimerkki; 40 km autoliitynnällä uiton rajakohta noin 130 km, ei nykyinen yleisraja."
+    },
+    {
+      "id": "parl",
+      "title": "Eduskunta · LiVM 3/2026 vp, kohdat 42–43",
+      "url": "https://www.eduskunta.fi/asiat-ja-aanestykset/valtiopaivaasiat/asiakirjat/edktunnus/EDK-2026-AK-17624",
+      "limit": "Valiokunnan kehittämiskannanotto ei osoita siirrettävää määrää tai kannattavuutta."
+    },
+    {
+      "id": "history",
+      "title": "Kiskoilta asfaltille – liikenteen historiallinen kehitys",
+      "url": "https://www.doria.fi/bitstream/handle/10024/139471/4685tie.pdf",
+      "limit": "Autokuljetusten kasvu 1950–1970-luvuilla; kausaalinen vaikutus alueiden tuotantoon ei selviä."
+    },
+    {
+      "id": "hintsanen",
+      "title": "Vaihe 103 · kommentissa ilmoitettu 23 Mt/v skenaario",
+      "url": "vaihe103.html",
+      "limit": "Sidosryhmän ehdollinen tavoite; ei riippumattomasti varmennettu toteutettavuus."
+    }
+  ],
+  "water": {
+    "endpoint": "https://statfin.stat.fi/PxWeb/api/v1/fi/StatFin/kvliik/12iq.px",
+    "query": {
+      "query": [
+        {
+          "code": "timeperiod_y",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "contentscode",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "tons",
+              "uitt",
+              "tkms",
+              "uikm"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "response": {
+      "version": "2.0",
+      "class": "dataset",
+      "label": "Kotimaan vesiliikenteen tavaramäärä ja kuljetussuorite muuttujina Vuosi ja Tiedot",
+      "source": "Tilastokeskus, kotimaan vesiliikenne",
+      "updated": "2026-06-11T05:00:00Z",
+      "note": [
+        "<A HREF='https://stat.fi/tilasto/dokumentaatio/kvliik' TARGET=_blank>Tilaston dokumentaatio</A>",
+        "12iq -- Kotimaan vesiliikenteen tavaramäärä ja kuljetussuorite, 1980-2025, Kotimaan vesiliikenne, Tilastokeskus"
+      ],
+      "role": {
+        "time": [
+          "timeperiod_y"
+        ],
+        "metric": [
+          "contentscode"
+        ]
+      },
+      "id": [
+        "timeperiod_y",
+        "contentscode"
+      ],
+      "size": [
+        46,
+        4
+      ],
+      "dimension": {
+        "timeperiod_y": {
+          "label": "Vuosi",
+          "category": {
+            "index": {
+              "1980": 0,
+              "1981": 1,
+              "1982": 2,
+              "1983": 3,
+              "1984": 4,
+              "1985": 5,
+              "1986": 6,
+              "1987": 7,
+              "1988": 8,
+              "1989": 9,
+              "1990": 10,
+              "1991": 11,
+              "1992": 12,
+              "1993": 13,
+              "1994": 14,
+              "1995": 15,
+              "1996": 16,
+              "1997": 17,
+              "1998": 18,
+              "1999": 19,
+              "2000": 20,
+              "2001": 21,
+              "2002": 22,
+              "2003": 23,
+              "2004": 24,
+              "2005": 25,
+              "2006": 26,
+              "2007": 27,
+              "2008": 28,
+              "2009": 29,
+              "2010": 30,
+              "2011": 31,
+              "2012": 32,
+              "2013": 33,
+              "2014": 34,
+              "2015": 35,
+              "2016": 36,
+              "2017": 37,
+              "2018": 38,
+              "2019": 39,
+              "2020": 40,
+              "2021": 41,
+              "2022": 42,
+              "2023": 43,
+              "2024": 44,
+              "2025": 45
+            },
+            "label": {
+              "1980": "1980",
+              "1981": "1981",
+              "1982": "1982",
+              "1983": "1983",
+              "1984": "1984",
+              "1985": "1985",
+              "1986": "1986",
+              "1987": "1987",
+              "1988": "1988",
+              "1989": "1989",
+              "1990": "1990",
+              "1991": "1991",
+              "1992": "1992",
+              "1993": "1993",
+              "1994": "1994",
+              "1995": "1995",
+              "1996": "1996",
+              "1997": "1997",
+              "1998": "1998",
+              "1999": "1999",
+              "2000": "2000",
+              "2001": "2001",
+              "2002": "2002",
+              "2003": "2003",
+              "2004": "2004",
+              "2005": "2005",
+              "2006": "2006",
+              "2007": "2007",
+              "2008": "2008",
+              "2009": "2009",
+              "2010": "2010",
+              "2011": "2011",
+              "2012": "2012",
+              "2013": "2013",
+              "2014": "2014",
+              "2015": "2015",
+              "2016": "2016",
+              "2017": "2017",
+              "2018": "2018",
+              "2019": "2019",
+              "2020": "2020",
+              "2021": "2021",
+              "2022": "2022",
+              "2023": "2023",
+              "2024": "2024",
+              "2025": "2025"
+            }
+          },
+          "extension": {
+            "elimination": false,
+            "show": "value"
+          }
+        },
+        "contentscode": {
+          "label": "Tiedot",
+          "category": {
+            "index": {
+              "tons": 0,
+              "uitt": 1,
+              "tkms": 2,
+              "uikm": 3
+            },
+            "label": {
+              "tons": "Alusliikenteen kuljetusmäärä sisävesillä",
+              "uitt": "Uiton kuljetusmäärä",
+              "tkms": "Alusliikenteen kuljetussuorite sisävesillä",
+              "uikm": "Uiton kuljetussuorite"
+            },
+            "unit": {
+              "tons": {
+                "base": "tonnia",
+                "decimals": 0
+              },
+              "uitt": {
+                "base": "tonnia",
+                "decimals": 0
+              },
+              "tkms": {
+                "base": "tonnikilometriä",
+                "decimals": 0
+              },
+              "uikm": {
+                "base": "tonnikilometriä",
+                "decimals": 0
+              }
+            }
+          },
+          "extension": {
+            "elimination": false,
+            "show": "value"
+          }
+        }
+      },
+      "extension": {
+        "px": {
+          "tableid": "12iq",
+          "decimals": 0,
+          "official-statistics": true,
+          "aggregallowed": true,
+          "language": "fi",
+          "contents": "Kotimaan vesiliikenteen tavaramäärä ja kuljetussuorite",
+          "description": "12iq -- Kotimaan vesiliikenteen tavaramäärä ja kuljetussuorite, 1980-2025",
+          "descriptiondefault": false,
+          "heading": [
+            "contentscode"
+          ],
+          "stub": [
+            "timeperiod_y"
+          ],
+          "matrix": "12iq",
+          "subject-code": "KVLIIK",
+          "subject-area": "Kotimaan vesiliikenne"
+        },
+        "contact": [
+          {
+            "raw": "<A HREF='https://stat.fi/tilasto/kvliik' TARGET=_blank>Tilaston kotisivu</A>"
+          }
+        ]
+      },
+      "value": [
+        null,
+        7550000,
+        0,
+        1790000000,
+        null,
+        7700000,
+        0,
+        1840000000,
+        null,
+        7340000,
+        0,
+        1720000000,
+        20000,
+        7180000,
+        10000000,
+        1680000000,
+        20000,
+        7110000,
+        10000000,
+        1550000000,
+        30000,
+        6740000,
+        10000000,
+        1480000000,
+        10000,
+        6960000,
+        10000000,
+        1520000000,
+        210000,
+        5710000,
+        50000000,
+        1290000000,
+        110000,
+        5340000,
+        30000000,
+        1320000000,
+        150000,
+        4840000,
+        40000000,
+        1150000000,
+        280000,
+        4320000,
+        70000000,
+        1050000000,
+        290000,
+        3410000,
+        70000000,
+        830000000,
+        180000,
+        2100000,
+        40000000,
+        500000000,
+        270000,
+        1570000,
+        70000000,
+        350000000,
+        320000,
+        1290000,
+        80000000,
+        300000000,
+        320000,
+        1570000,
+        80000000,
+        370000000,
+        490000,
+        1160000,
+        120000000,
+        280000000,
+        480000,
+        1410000,
+        120000000,
+        380000000,
+        490000,
+        1160000,
+        120000000,
+        290000000,
+        500000,
+        990000,
+        120000000,
+        280000000,
+        540000,
+        1050000,
+        120000000,
+        260000000,
+        440000,
+        1160000,
+        100000000,
+        310000000,
+        470000,
+        1030000,
+        110000000,
+        280000000,
+        490000,
+        960000,
+        110000000,
+        270000000,
+        490000,
+        710000,
+        120000000,
+        210000000,
+        330000,
+        830000,
+        80000000,
+        230000000,
+        310000,
+        860000,
+        70000000,
+        250000000,
+        470000,
+        480000,
+        100000000,
+        140000000,
+        340000,
+        680000,
+        80000000,
+        200000000,
+        250000,
+        850000,
+        60000000,
+        250000000,
+        300000,
+        510000,
+        80000000,
+        170000000,
+        340000,
+        570000,
+        90000000,
+        170000000,
+        470000,
+        570000,
+        120000000,
+        170000000,
+        480000,
+        580000,
+        120000000,
+        170000000,
+        510000,
+        580000,
+        140000000,
+        160000000,
+        500000,
+        430000,
+        130000000,
+        120000000,
+        411731,
+        260000,
+        100000000,
+        63000000,
+        533617,
+        250000,
+        120000000,
+        60000000,
+        581933,
+        330000,
+        120000000,
+        90000000,
+        527063,
+        372011,
+        121814301,
+        100442970,
+        512205,
+        363221,
+        127047984,
+        104570450,
+        579238,
+        387773,
+        148441539,
+        112172659,
+        721125,
+        500872,
+        193889850,
+        136738056,
+        825875,
+        568949,
+        221058892,
+        165238386,
+        792527,
+        483416,
+        204830882,
+        143228190,
+        771512,
+        633989,
+        216718316,
+        173078997
+      ],
+      "status": {
+        "0": ".",
+        "4": ".",
+        "8": "."
+      }
+    }
+  },
+  "road": {
+    "endpoint": "https://statfin.stat.fi/PxWeb/api/v1/fi/StatFin/kttav/15f4.px",
+    "query": {
+      "query": [
+        {
+          "code": "ajon_kaytto_1_20180801",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "SSS"
+            ]
+          }
+        },
+        {
+          "code": "tavaralaji_4_20180102",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "SSS",
+              "0",
+              "1"
+            ]
+          }
+        },
+        {
+          "code": "timeperiod_y",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "contentscode",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "response": {
+      "version": "2.0",
+      "class": "dataset",
+      "label": "Kotimaan tieliikenteen tavaramäärä, liikennesuorite ja kuljetussuorite muuttujina Ajoneuvon käyttö, Maa-aineskuljetus, Vuosi ja Tiedot",
+      "source": "Tilastokeskus, tieliikenteen tavarankuljetukset",
+      "updated": "2026-04-17T05:00:00Z",
+      "note": [
+        "<A HREF='https://stat.fi/tilasto/dokumentaatio/kttav' TARGET=_blank>Tilaston dokumentaatio</A>",
+        "Kotimaan tieliikenteen tavarankuljetustilasto kuvaa Suomessa sekä yksityiseen että luvanvaraiseen liikenteeseen rekisteröityjen kuorma-autojen kotimaan kuljetustoimintaa."
+      ],
+      "role": {
+        "time": [
+          "timeperiod_y"
+        ],
+        "metric": [
+          "contentscode"
+        ]
+      },
+      "id": [
+        "ajon_kaytto_1_20180801",
+        "tavaralaji_4_20180102",
+        "timeperiod_y",
+        "contentscode"
+      ],
+      "size": [
+        1,
+        3,
+        15,
+        3
+      ],
+      "dimension": {
+        "ajon_kaytto_1_20180801": {
+          "label": "Ajoneuvon käyttö",
+          "note": [
+            "Ajoneuvon käyttö (yksityinen/ammattimainen)"
+          ],
+          "category": {
+            "index": {
+              "SSS": 0
+            },
+            "label": {
+              "SSS": "Yhteensä"
+            }
+          },
+          "extension": {
+            "elimination": true,
+            "eliminationValueCode": "SSS",
+            "show": "value"
+          },
+          "link": {
+            "describedby": [
+              {
+                "extension": {
+                  "ajon_kaytto_1_20180801": "SCALE-TYPE=nominal"
+                }
+              }
+            ]
+          }
+        },
+        "tavaralaji_4_20180102": {
+          "label": "Maa-aineskuljetus",
+          "note": [
+            "Luokitus kuvaa, onko kyseessä maa-aineskuljetus vai ei"
+          ],
+          "category": {
+            "index": {
+              "SSS": 0,
+              "0": 1,
+              "1": 2
+            },
+            "label": {
+              "SSS": "Kaikki kuljetukset",
+              "0": "Muut kuin maa-aineskuljetukset",
+              "1": "Maa-aineskuljetukset"
+            }
+          },
+          "extension": {
+            "elimination": true,
+            "eliminationValueCode": "SSS",
+            "show": "value"
+          },
+          "link": {
+            "describedby": [
+              {
+                "extension": {
+                  "tavaralaji_4_20180102": "SCALE-TYPE=nominal"
+                }
+              }
+            ]
+          }
+        },
+        "timeperiod_y": {
+          "label": "Vuosi",
+          "category": {
+            "index": {
+              "2011": 0,
+              "2012": 1,
+              "2013": 2,
+              "2014": 3,
+              "2015": 4,
+              "2016": 5,
+              "2017": 6,
+              "2018": 7,
+              "2019": 8,
+              "2020": 9,
+              "2021": 10,
+              "2022": 11,
+              "2023": 12,
+              "2024": 13,
+              "2025": 14
+            },
+            "label": {
+              "2011": "2011",
+              "2012": "2012",
+              "2013": "2013",
+              "2014": "2014",
+              "2015": "2015",
+              "2016": "2016",
+              "2017": "2017",
+              "2018": "2018",
+              "2019": "2019",
+              "2020": "2020",
+              "2021": "2021",
+              "2022": "2022",
+              "2023": "2023",
+              "2024": "2024",
+              "2025": "2025"
+            }
+          },
+          "extension": {
+            "elimination": false,
+            "show": "value"
+          },
+          "link": {
+            "describedby": [
+              {
+                "extension": {
+                  "timeperiod_y": "SCALE-TYPE=None"
+                }
+              }
+            ]
+          }
+        },
+        "contentscode": {
+          "label": "Tiedot",
+          "category": {
+            "index": {
+              "kttav_maara": 0,
+              "kttav_liik": 1,
+              "kttav_kulj": 2
+            },
+            "label": {
+              "kttav_maara": "Tavaramäärä, 1000 t",
+              "kttav_liik": "Liikennesuorite, milj. km",
+              "kttav_kulj": "Kuljetussuorite, milj. tkm"
+            },
+            "note": {
+              "kttav_maara": [
+                "Tavaramäärä kuvaa kuljetetun tavaran määrää kilogrammoina"
+              ],
+              "kttav_liik": [
+                "Liikennesuorite kuvaa tavarankuljetuksessa ajettujen kilometrien määrää"
+              ],
+              "kttav_kulj": [
+                "Kuljetussuorite (tonnikilometri) kuvaa kuljetustyön määrää, joka saadaan kuljetetun tavaramäärän (tonnia) ja kuljetusmatkan pituuden (kilometriä) tulona."
+              ]
+            },
+            "unit": {
+              "kttav_maara": {
+                "base": "tuhatta tonnia",
+                "decimals": 0
+              },
+              "kttav_liik": {
+                "base": "miljoonaa kilometriä",
+                "decimals": 0
+              },
+              "kttav_kulj": {
+                "base": "miljoonaa tonnikilometriä",
+                "decimals": 0
+              }
+            }
+          },
+          "extension": {
+            "elimination": false,
+            "show": "value"
+          }
+        }
+      },
+      "extension": {
+        "px": {
+          "tableid": "15f4",
+          "decimals": 0,
+          "official-statistics": true,
+          "aggregallowed": true,
+          "language": "fi",
+          "contents": "Kotimaan tieliikenteen tavaramäärä, liikennesuorite ja kuljetussuorite",
+          "description": "15f4 -- Kotimaan tieliikenteen tavaramäärä, liikennesuorite ja kuljetussuorite vuosittain, 2011-2025",
+          "descriptiondefault": false,
+          "heading": [
+            "timeperiod_y",
+            "contentscode"
+          ],
+          "stub": [
+            "ajon_kaytto_1_20180801",
+            "tavaralaji_4_20180102"
+          ],
+          "matrix": "15f4",
+          "subject-code": "kttav",
+          "subject-area": "Tieliikenteen tavarankuljetukset"
+        },
+        "contact": [
+          {
+            "raw": "liikenne.matkailu@stat.fi"
+          },
+          {
+            "raw": "<A HREF='https://stat.fi/tilasto/kttav' TARGET=_blank>Tilaston kotisivu</A>"
+          }
+        ]
+      },
+      "value": [
+        312921,
+        2284,
+        23770,
+        293592,
+        1916,
+        21927,
+        269450,
+        1936,
+        20967,
+        273879,
+        1791,
+        20297,
+        267465,
+        1611,
+        21433,
+        274541,
+        1876,
+        24586,
+        277867,
+        1958,
+        26329,
+        270739,
+        1890,
+        25969,
+        265951,
+        1896,
+        26710,
+        259056,
+        1824,
+        27861,
+        254671,
+        1854,
+        27651,
+        241270,
+        1896,
+        29004,
+        232409,
+        1729,
+        26457,
+        229684,
+        1781,
+        25884,
+        199830,
+        1526,
+        24051,
+        186761,
+        2177,
+        21360,
+        181355,
+        1818,
+        19607,
+        162780,
+        1850,
+        18950,
+        161789,
+        1695,
+        18118,
+        168584,
+        1520,
+        19382,
+        184681,
+        1801,
+        22751,
+        180004,
+        1876,
+        24040,
+        173819,
+        1807,
+        23812,
+        175816,
+        1752,
+        23529,
+        169405,
+        1725,
+        25327,
+        173545,
+        1759,
+        25128,
+        178515,
+        1827,
+        27151,
+        165975,
+        1651,
+        24448,
+        165110,
+        1681,
+        23660,
+        145414,
+        1455,
+        22001,
+        126160,
+        107,
+        2410,
+        112237,
+        98,
+        2319,
+        106670,
+        86,
+        2017,
+        112090,
+        96,
+        2179,
+        98881,
+        91,
+        2051,
+        89860,
+        75,
+        1835,
+        97863,
+        82,
+        2289,
+        96920,
+        83,
+        2157,
+        90135,
+        144,
+        3182,
+        89651,
+        100,
+        2535,
+        81126,
+        95,
+        2523,
+        62755,
+        69,
+        1853,
+        66434,
+        77,
+        2009,
+        64575,
+        100,
+        2224,
+        54416,
+        71,
+        2050
+      ]
+    }
+  },
+  "timeline": [
+    {
+      "year": "1850–1945",
+      "title": "Vesistöihin tukeutuva tuotantorakenne",
+      "description": "Historiallinen lähtöhypoteesi: vesiyhteydet, raaka-aineet ja sijainti. Ennen vuotta 1980 ei tässä ole määrällistä yhteismitallista sarjaa.",
+      "sources": [
+        "history"
+      ]
+    },
+    {
+      "year": "1950–1970",
+      "title": "Autokuljetusten voimistuminen",
+      "description": "Maantiekuljetusten nousu alkoi ennen 1980-lukua; kanavan uudelleenavaaminen vahvisti vesiliikennettä 1970-luvun alussa.",
+      "sources": [
+        "history"
+      ]
+    },
+    {
+      "year": "1980–2025",
+      "title": "Uiton määrän muutos",
+      "description": "Tilastollinen havainto; ei identifioi liikennepoliittisen valinnan vaikutusta.",
+      "sources": [
+        "water"
+      ]
+    },
+    {
+      "year": "2022–2026",
+      "title": "Kanavariippuvuuden realisoituminen",
+      "description": "Kansainvälinen liikenne käytännössä pysähtyi; vuonna 2025 ei tavaraliikennettä. Sisäiset kotimaan vesireitit eri asia.",
+      "sources": [
+        "network"
+      ]
+    },
+    {
+      "year": "2027–2030",
+      "title": "Ehdollinen pilotti",
+      "description": "Varmennettu kotimainen reitti ja tilaajien volyymisitoumukset; vertaile myös raidetta.",
+      "sources": [
+        "parl"
+      ]
+    },
+    {
+      "year": "2030–2050",
+      "title": "Ehdollinen laajentaminen",
+      "description": "Vain mitatun kustannus- ja ympäristösuorituskyvyn perusteella.",
+      "sources": [
+        "parl",
+        "shift"
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "name": "Vuoksen vesistö / Saimaa",
+      "status": "Ensisijainen seulonta",
+      "potential": "Raakapuu, uitto ja kotimainen alusliikenne; tehtaiden väliset virrat mahdollisia.",
+      "constraints": "Olemassa olevat uittopaikat, syväväylät ja vastaanottokyky; talvi, vedenkorkeus, varastointi. Ei Saimaan kanavan avaamista oletuksena.",
+      "sources": [
+        "trafi",
+        "classes",
+        "network"
+      ]
+    },
+    {
+      "name": "Kymijoen vesistö / Päijänne",
+      "status": "Tietotarve",
+      "potential": "Mahdolliset vesistön sisäiset irtotavara- ja teollisuusvirrat.",
+      "constraints": "Ei oletettua nykyistä rahtikelpoista yhteyttä mereen tai Vuoksen vesistöön. Selvitä kulkusyvyys, sulut, sillat, satamat ja tilaajat.",
+      "sources": [
+        "energy",
+        "classes"
+      ]
+    },
+    {
+      "name": "Kokemäenjoen vesistö / Näsijärvi–Pyhäjärvi",
+      "status": "Tietotarve",
+      "potential": "Mahdolliset vesistön sisäiset raaka-aine- ja materiaalivirrat.",
+      "constraints": "Ei väitettä yhtenäisestä rahtireitistä. Tarvitaan väyläkohtainen tekninen ja ympäristöarvio.",
+      "sources": [
+        "classes"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "title": "Pitkät, säännölliset suurvolyymivirrat",
+      "test": "Tarjousvertailu kolmelle vaihtoehdolle samalla tavaralla ja palvelutasolla; €/t koko ketjulta.",
+      "reject": "Kausi-, lastaus- ja varastointikulut ylittävät runkokuljetuksen säästön.",
+      "sources": [
+        "wood",
+        "shift"
+      ]
+    },
+    {
+      "title": "Vähenevä tiekuormitus",
+      "test": "Lähtö–määränpäävirrat, kuormatut ja tyhjät ajoneuvokilometrit, akselimassat ja tien kunto ennen/jälkeen; verrokkitie.",
+      "reject": "Syöttökuljetukset tai korvaava liikenne kumoavat vähennyksen; kunnossapidon säästöä ei todeta.",
+      "sources": [
+        "road"
+      ]
+    },
+    {
+      "title": "Kansantalouden nettosäästö",
+      "test": "Elinkaaren resurssikustannukset, julkinen rahoitus, siirtomaksut ja ulkoisvaikutukset; vaihtoehtoinen tie ja raide.",
+      "reject": "Nettovaikutus jää negatiiviseksi tai vaihtoehtoinen investointi parempi.",
+      "sources": [
+        "shift"
+      ]
+    },
+    {
+      "title": "Huoltovarmuus ja uudistumiskyky",
+      "test": "Toimiva varareitti, toimitusvarmuus, kausikatkokset ja palautumisaika häiriötilanteessa.",
+      "reject": "Uusi reitti ei tuo tosiasiallista korvattavuutta tai riippuvuus vain vaihtaa paikkaa.",
+      "sources": [
+        "network"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "period": "2027–2030",
+      "action": "Seulonta ja pilotti",
+      "criteria": "Nykyinen vesireitti, luvat, tilaajat, ympäristöarvio, vertailutarjoukset sekä talvikauden varajärjestely."
+    },
+    {
+      "period": "2030–2035",
+      "action": "Todennettu laajennus",
+      "criteria": "Todelliset volyymit, €/t ja palvelutaso; tie- ja vesivaikutukset suhteessa verrokkiin."
+    },
+    {
+      "period": "2035–2040",
+      "action": "Terminaalit ja solmukohdat",
+      "criteria": "Positiivinen elinkaarivertailu suhteessa tie- ja raidevaihtoehtoihin; ei oletettua kysyntää."
+    },
+    {
+      "period": "2040–2050",
+      "action": "Mahdolliset uudet yhteydet",
+      "criteria": "Erillinen tekninen, luonto-, lupa-, rahoitus- ja huoltovarmuusarvio; ei automaattista jatkoa."
+    }
+  ],
+  "limits": [
+    "23 miljoonaa tonnia/v on Hintsasen ilmoittama skenaario, ei todettu kapasiteetti. Vertailu nykyiseen liikenteeseen on mittakaava, ei sama tavarajoukko.",
+    "Laskenta ei mallinna akselipainoja, tyhjiä ajoja, korjausvelan muutosta, väyläkohtaisia päästöjä tai liikenneverkon todellista kapasiteettia.",
+    "Nykyisten väylien, kaluston ja satamien käyttöedellytykset on tarkistettava reiteittäin. Vaihtoehdot arvioidaan samalla tavaralla ja toimituspalvelulla.",
+    "Uitto ja alusliikenne ovat erillisiä. Puuttuvia havaintoja ei imputoida. Kotimaan tilasto ei kata kansainvälistä kuljetusta.",
+    "TTT 1.0 ja vaiheiden 101–104 aineistot säilyvät. Vaihe 105 on erillinen pohjoismaisen karttavertailun aihe eikä tämän moduulin edellytys."
+  ]
+}
