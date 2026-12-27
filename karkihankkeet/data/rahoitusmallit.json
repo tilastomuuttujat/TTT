@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "status": "preliminary",
+  "updated": "2026-12-27",
+  "projects": [
+    {
+      "id": "etela-kymenlaakso",
+      "status": "illustrative",
+      "currency": "EUR million",
+      "publicCostCeiling": 10,
+      "actions": [
+        {
+          "title": "Elämänaloitusvähennys",
+          "implementation": "500 × enintään 100 €/kk × 36 kk; tulosidonnainen ja alueella asuville, ei syntymäpaikkaan tai lapsiin sidottu.",
+          "cost": 1.8,
+          "mechanism": "Nuorten käytettävissä olevat tulot ja pysyvyys"
+        },
+        {
+          "title": "Rekrytointikannustin",
+          "implementation": "300 × enintään 6 000 €; aito lisärekrytointi, ei korvaavaa työvoimaa.",
+          "cost": 1.8,
+          "mechanism": "Pysyvä lisätyöllisyys"
+        },
+        {
+          "title": "Yritystoiminnan ohjelma",
+          "implementation": "30 vaiheittain rahoitettavaa kehittämiskokeilua todellisen kysynnän pohjalta.",
+          "cost": 3,
+          "mechanism": "Uusien yritysten myynti ja jatkuvuus"
+        },
+        {
+          "title": "Kahden uran palvelu",
+          "implementation": "Työllisyysalue ja työnantajat sovittavat yhteen molempien urat.",
+          "cost": 1.2,
+          "mechanism": "Kahden työllisen kotitaloudet"
+        },
+        {
+          "title": "Perheen arjen palvelut",
+          "implementation": "Kuntien vuorohoito ja muuttopalvelu; hyvinvointialueen neuvolayhteistyö.",
+          "cost": 0.8,
+          "mechanism": "Palvelujen toimivuus"
+        },
+        {
+          "title": "Asuminen ja yhteisöllisyys",
+          "implementation": "Vajaakäyttöisten asuntojen ja tilojen hyödyntäminen, kohtaamispaikat.",
+          "cost": 0.6,
+          "mechanism": "Asumisrasite ja käyttöaste"
+        },
+        {
+          "title": "Arviointi",
+          "implementation": "Vertailuasetelma, ennakkorekisteröinti ja jälkiseuranta.",
+          "cost": 0.8,
+          "mechanism": "Vaikutus suhteessa verrokkeihin"
+        }
+      ],
+      "actors": "Valtio, Etelä-Kymenlaakson työllisyysalue, kunnat, Cursor, Xamk, yritykset, järjestöt ja hyvinvointialue (sote-palvelut)."
+    },
+    {
+      "id": "etela-savo",
+      "status": "illustrative",
+      "currency": "EUR million",
+      "publicCostCeiling": 10,
+      "actions": [
+        {
+          "title": "Kysyntä- ja elinkaariselvitys",
+          "implementation": "Inventoi tyhjät rakennukset ja asuntojen todellinen kysyntä ennen uudisrakennuksia.",
+          "cost": 0.8,
+          "mechanism": "Käyttöaste ja investointitarve"
+        },
+        {
+          "title": "Puurakentamisen tuotantopilotti",
+          "implementation": "Prototyypit, elementti- ja korjausratkaisut, design, metsäluonto ja hiilivaikutus.",
+          "cost": 3,
+          "mechanism": "Paikallinen arvonlisä ja elinkaarikustannus"
+        },
+        {
+          "title": "Yhteisökorttelin demonstraatio",
+          "implementation": "Ensisijaisesti olemassa olevan rakennuksen muunto; nuoret, perheet ja ikäihmiset, vapaaehtoisuus.",
+          "cost": 3,
+          "mechanism": "Asumiskustannus ja toimintakyky"
+        },
+        {
+          "title": "Logistiikka ja vientikonsepti",
+          "implementation": "Vertaa vesitie-, raide- ja maantiekuljetuksia yhteismitallisesti; kysyntätesti vientimarkkinoilla.",
+          "cost": 1.2,
+          "mechanism": "Kuljetusten kokonaiskustannus"
+        },
+        {
+          "title": "Palvelujen ja yhteisön kokeilu",
+          "implementation": "Arkituen yhteensovitus ilman vastuun siirtoa palkattomille läheisille.",
+          "cost": 1,
+          "mechanism": "Hoivatarve ja läheisten ajankäyttö"
+        },
+        {
+          "title": "Arviointi",
+          "implementation": "Vertailukohteet ja pitkä seuranta.",
+          "cost": 1,
+          "mechanism": "Pysyvä kokonaisvaikutus"
+        }
+      ],
+      "actors": "Valtio, maakuntaliitto, kunnat, hyvinvointialue, puutuote- ja rakennusyritykset, oppilaitokset, asukkaat ja tutkimuslaitokset."
+    },
+    {
+      "id": "kainuu",
+      "status": "illustrative",
+      "currency": "EUR million",
+      "publicCostCeiling": 10,
+      "actions": [
+        {
+          "title": "Työ- ja yhteysdiagnostiikka",
+          "implementation": "Kartoitus todellisesta kysynnästä, yhteyksistä ja osaamistarpeista.",
+          "cost": 0.8,
+          "mechanism": "Markkinakysyntä ja yhteyksien laatu"
+        },
+        {
+          "title": "Digitaaliset palvelukokeilut",
+          "implementation": "Yritysten ja oppilaitosten maksavien asiakkaiden pilotit.",
+          "cost": 3,
+          "mechanism": "Alueelle tuleva ulkoinen myynti"
+        },
+        {
+          "title": "Hajautetun työn verkosto",
+          "implementation": "Käytä olemassa olevia tiloja, yhteyksiä ja yhteisiä palveluja.",
+          "cost": 1.5,
+          "mechanism": "Työtilojen käyttö ja työpaikat"
+        },
+        {
+          "title": "Osaajapolut",
+          "implementation": "Palkalliset työelämäprojektit, rekrytointi ja kahden uran palvelu.",
+          "cost": 2.2,
+          "mechanism": "Työllistyminen ja pysyvyys"
+        },
+        {
+          "title": "Yritysten yhteiset resurssit",
+          "implementation": "Jaettu laite-, osaamis- ja myyntiresurssi.",
+          "cost": 1.5,
+          "mechanism": "Uudet yritykset ja kannattavuus"
+        },
+        {
+          "title": "Arviointi",
+          "implementation": "Seuranta, verrokit ja alueiden välinen siirtymä.",
+          "cost": 1,
+          "mechanism": "Lisäarvo suhteessa vertailuun"
+        }
+      ],
+      "actors": "Valtio, maakuntaliitto, kunnat ja työllisyysalueet, oppilaitokset, yritykset ja yhteysoperaattorit."
+    },
+    {
+      "id": "satakunta",
+      "status": "illustrative",
+      "currency": "EUR million",
+      "publicCostCeiling": 10,
+      "actions": [
+        {
+          "title": "Arvoketjukartoitus",
+          "implementation": "Tunnista tuontiriippuvuus, sivuvirrat, investointitarpeet ja maksava kysyntä.",
+          "cost": 0.8,
+          "mechanism": "Hankintojen ja jalostuksen rakenne"
+        },
+        {
+          "title": "Demonstraatiot",
+          "implementation": "Yhteiset testaus- ja tuotantopilotit, energian ja materiaalien säästö.",
+          "cost": 3.2,
+          "mechanism": "Tuottavuus ja elinkaarivaikutus"
+        },
+        {
+          "title": "Pk-yritysten kehittäminen",
+          "implementation": "Tilaajayritysten kanssa avoimet kehityshaasteet ja vientivalmiudet.",
+          "cost": 2.5,
+          "mechanism": "Uusi myynti ja arvonlisä"
+        },
+        {
+          "title": "Työuran siirtymä",
+          "implementation": "Palkallinen työssäoppiminen ja uudelleenkouluttautuminen.",
+          "cost": 2,
+          "mechanism": "Työntekijöiden pysyvät urat"
+        },
+        {
+          "title": "Yhteiset resurssit",
+          "implementation": "Olemassa olevat koneet, tilat ja osaaminen yhteiskäyttöön.",
+          "cost": 0.5,
+          "mechanism": "Kapasiteetin käyttöaste"
+        },
+        {
+          "title": "Arviointi",
+          "implementation": "Vastemuuttujat, lisäisyys ja vaihtoehtoinen investointi.",
+          "cost": 1,
+          "mechanism": "Nettovaikutus"
+        }
+      ],
+      "actors": "Valtio, maakuntaliitto, kunnat, teollisuusyritykset, pk-yritykset, oppilaitokset ja työntekijöiden edustajat."
+    },
+    {
+      "id": "kemi-tornio",
+      "status": "illustrative",
+      "currency": "EUR million",
+      "publicCostCeiling": 10,
+      "actions": [
+        {
+          "title": "Arvovirtojen tilinpito",
+          "implementation": "Erota liikevaihto, arvonlisä, palkat, verot ja omistustulot; vältä kaksinkertaista laskentaa.",
+          "cost": 1,
+          "mechanism": "Paikallinen ja kansallinen arvonlisä"
+        },
+        {
+          "title": "Jalostus- ja sivuvirtapilotit",
+          "implementation": "Kysyntään perustuvat jatkojalostuksen demonstraatiot.",
+          "cost": 3.5,
+          "mechanism": "Uusi myynti ja teollinen arvonlisä"
+        },
+        {
+          "title": "Pk-toimittajat",
+          "implementation": "Avoimet kehityshaasteet ja rajat ylittävä myynti ilman paikallisuuspakkoa.",
+          "cost": 2,
+          "mechanism": "Uudet pysyvät toimittajasuhteet"
+        },
+        {
+          "title": "Osaaminen ja työurat",
+          "implementation": "Koulutus, työntekijöiden siirtymät ja kahden uran palvelut.",
+          "cost": 1.5,
+          "mechanism": "Työ ja toimeentulo"
+        },
+        {
+          "title": "Rahoituksen toteutettavuus",
+          "implementation": "Selvitä takaukset, lainat ja ehdollinen omistus; julkiselle riskille asianmukainen vastine.",
+          "cost": 1,
+          "mechanism": "Riskikorjattu julkinen nettovaikutus"
+        },
+        {
+          "title": "Arviointi",
+          "implementation": "Vertailu, omistuksen ja arvovirtojen seuranta.",
+          "cost": 1,
+          "mechanism": "Kansantaloudellinen lisäarvo"
+        }
+      ],
+      "actors": "Valtio, maakuntaliitto, kunnat, satamat, teollisuus, pk-yritykset, oppilaitokset ja rahoittajat."
+    }
+  ]
+}

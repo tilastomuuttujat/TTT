@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "status": "preliminary",
+  "updated": "2026-12-27",
+  "projects": [
+    {
+      "id": "etela-kymenlaakso",
+      "region": "Etelä-Kymenlaakso",
+      "mk": "MK08",
+      "province": "Kymenlaakso",
+      "scope": "Kotka, Hamina, Pyhtää, Virolahti ja Miehikkälä. Maakuntatilasto sisältää myös Kouvolan.",
+      "stats": [
+        {
+          "label": "Väkiluku",
+          "key": "fi.regional.population_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 186030,
+          "end": 156198,
+          "national": 5652881,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/vaerak/11re.px"
+        },
+        {
+          "label": "0–14-vuotiaat",
+          "key": "fi.regional.children_count_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 32602,
+          "end": 18109,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/vaerak/11re.px/"
+        },
+        {
+          "label": "15–64-vuotiaat",
+          "key": "fi.regional.working_age_count_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 125269,
+          "end": 89564,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/vaerak/11re.px/"
+        },
+        {
+          "label": "65 vuotta täyttäneet (%)",
+          "key": "fi.regional.elderly_share_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 15.136806,
+          "end": 31.066339,
+          "national": 23.837296,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/vaerak/11re.px"
+        },
+        {
+          "label": "Työpaikat",
+          "key": "fi.regional.jobs_total_observed_a2026",
+          "file": "alueellinen-tyo.json",
+          "y0": 1990,
+          "y1": 2024,
+          "start": 81535,
+          "end": 58589,
+          "national": 2423433,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/tyokay/115j.px"
+        },
+        {
+          "label": "Työttömyysaste 18–64 (%)",
+          "key": "fi.regional.statfin115x_unemployment_rate_18_64",
+          "file": "alueellinen-tyo.json",
+          "y0": 1990,
+          "y1": 2024,
+          "start": 7.5,
+          "end": 15,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/tyokay/115x.px/"
+        },
+        {
+          "label": "BKT asukasta kohden, PPS (EU27=100)",
+          "key": "fi.regional.estat_nama_10r_3gdp_pps_eu27",
+          "file": "alueellinen-talous.json",
+          "y0": 2000,
+          "y1": 2024,
+          "start": 125,
+          "end": 90,
+          "national": 102,
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table?lang=en"
+        }
+      ],
+      "sectors": [
+        {
+          "label": "Teollisuus (pl. rakentaminen)",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s2",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 14.213709677419354,
+          "national": 13.986856516977001
+        },
+        {
+          "label": "Informaatio ja viestintä",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s7",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 1.1952764976958525,
+          "national": 4.585615188024826
+        },
+        {
+          "label": "Ammatillinen, tieteellinen ja tekninen toiminta; hallinto- ja tukipalvelut",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s11",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 10.023041474654377,
+          "national": 13.800657174151151
+        },
+        {
+          "label": "Julkinen hallinto, maanpuolustus, koulutus, terveys- ja sosiaalipalvelut",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s13",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 39.026497695852534,
+          "national": 30.697334793720334
+        }
+      ],
+      "local": "Marraskuussa 2026 Kotkan–Haminan seudulla 5 180 työtöntä työnhakijaa; Kotka 15,9 %, koko maa 12,1 % (työnvälitystilasto). Nämä eivät ole sama mittari kuin maakunnan vuosittainen työssäkäyntitilasto."
+    },
+    {
+      "id": "etela-savo",
+      "region": "Etelä-Savo",
+      "mk": "MK10",
+      "province": "Etelä-Savo",
+      "scope": "Etelä-Savon maakunta; tarkat pilottikunnat valitaan kysynnän ja tuotantoketjun perusteella.",
+      "stats": [
+        {
+          "label": "Väkiluku",
+          "key": "fi.regional.population_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 163462,
+          "end": 128144,
+          "national": 5652881,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/vaerak/11re.px"
+        },
+        {
+          "label": "0–14-vuotiaat",
+          "key": "fi.regional.children_count_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 29802,
+          "end": 14463,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/vaerak/11re.px/"
+        },
+        {
+          "label": "15–64-vuotiaat",
+          "key": "fi.regional.working_age_count_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 108372,
+          "end": 69399,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/vaerak/11re.px/"
+        },
+        {
+          "label": "65 vuotta täyttäneet (%)",
+          "key": "fi.regional.elderly_share_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 15.470262,
+          "end": 34.556437,
+          "national": 23.837296,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/vaerak/11re.px"
+        },
+        {
+          "label": "Työpaikat",
+          "key": "fi.regional.jobs_total_observed_a2026",
+          "file": "alueellinen-tyo.json",
+          "y0": 1990,
+          "y1": 2024,
+          "start": 68419,
+          "end": 48464,
+          "national": 2423433,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/tyokay/115j.px"
+        },
+        {
+          "label": "Työttömyysaste 18–64 (%)",
+          "key": "fi.regional.statfin115x_unemployment_rate_18_64",
+          "file": "alueellinen-tyo.json",
+          "y0": 1990,
+          "y1": 2024,
+          "start": 8.1,
+          "end": 13.1,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/tyokay/115x.px/"
+        },
+        {
+          "label": "BKT asukasta kohden, PPS (EU27=100)",
+          "key": "fi.regional.estat_nama_10r_3gdp_pps_eu27",
+          "file": "alueellinen-talous.json",
+          "y0": 2000,
+          "y1": 2024,
+          "start": 81,
+          "end": 80,
+          "national": 102,
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table?lang=en"
+        }
+      ],
+      "sectors": [
+        {
+          "label": "Teollisuus (pl. rakentaminen)",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s2",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 15.296679368535656,
+          "national": 13.986856516977001
+        },
+        {
+          "label": "Informaatio ja viestintä",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s7",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 1.1250226819089093,
+          "national": 4.585615188024826
+        },
+        {
+          "label": "Ammatillinen, tieteellinen ja tekninen toiminta; hallinto- ja tukipalvelut",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s11",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 7.6392669207040464,
+          "national": 13.800657174151151
+        },
+        {
+          "label": "Julkinen hallinto, maanpuolustus, koulutus, terveys- ja sosiaalipalvelut",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s13",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 37.28905824714208,
+          "national": 30.697334793720334
+        }
+      ],
+      "local": null
+    },
+    {
+      "id": "kainuu",
+      "region": "Kainuu",
+      "mk": "MK18",
+      "province": "Kainuu",
+      "scope": "Kainuun maakunta; tarkempi kokeilualue valitaan yhteyksien ja työmarkkinan perusteella.",
+      "stats": [
+        {
+          "label": "Väkiluku",
+          "key": "fi.regional.population_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 92459,
+          "end": 69193,
+          "national": 5652881,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/vaerak/11re.px"
+        },
+        {
+          "label": "0–14-vuotiaat",
+          "key": "fi.regional.children_count_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 19344,
+          "end": 8628,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/vaerak/11re.px/"
+        },
+        {
+          "label": "15–64-vuotiaat",
+          "key": "fi.regional.working_age_count_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 62039,
+          "end": 38578,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/vaerak/11re.px/"
+        },
+        {
+          "label": "65 vuotta täyttäneet (%)",
+          "key": "fi.regional.elderly_share_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 11.979364,
+          "end": 31.776336,
+          "national": 23.837296,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/vaerak/11re.px"
+        },
+        {
+          "label": "Työpaikat",
+          "key": "fi.regional.jobs_total_observed_a2026",
+          "file": "alueellinen-tyo.json",
+          "y0": 1990,
+          "y1": 2024,
+          "start": 36431,
+          "end": 27030,
+          "national": 2423433,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/tyokay/115j.px"
+        },
+        {
+          "label": "Työttömyysaste 18–64 (%)",
+          "key": "fi.regional.statfin115x_unemployment_rate_18_64",
+          "file": "alueellinen-tyo.json",
+          "y0": 1990,
+          "y1": 2024,
+          "start": 11.1,
+          "end": 12.2,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/tyokay/115x.px/"
+        },
+        {
+          "label": "BKT asukasta kohden, PPS (EU27=100)",
+          "key": "fi.regional.estat_nama_10r_3gdp_pps_eu27",
+          "file": "alueellinen-talous.json",
+          "y0": 2000,
+          "y1": 2024,
+          "start": 80,
+          "end": 82,
+          "national": 102,
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table?lang=en"
+        }
+      ],
+      "sectors": [
+        {
+          "label": "Teollisuus (pl. rakentaminen)",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s2",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 11.403771325950315,
+          "national": 13.986856516977001
+        },
+        {
+          "label": "Informaatio ja viestintä",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s7",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 1.8557318168213113,
+          "national": 4.585615188024826
+        },
+        {
+          "label": "Ammatillinen, tieteellinen ja tekninen toiminta; hallinto- ja tukipalvelut",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s11",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 9.667764142472315,
+          "national": 13.800657174151151
+        },
+        {
+          "label": "Julkinen hallinto, maanpuolustus, koulutus, terveys- ja sosiaalipalvelut",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s13",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 42.65190062855433,
+          "national": 30.697334793720334
+        }
+      ],
+      "local": null
+    },
+    {
+      "id": "satakunta",
+      "region": "Satakunta",
+      "mk": "MK04",
+      "province": "Satakunta",
+      "scope": "Satakunnan maakunta; tarkemmat tuotantokokonaisuudet valitaan yritysverkoston perusteella.",
+      "stats": [
+        {
+          "label": "Väkiluku",
+          "key": "fi.regional.population_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 240777,
+          "end": 210112,
+          "national": 5652881,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/vaerak/11re.px"
+        },
+        {
+          "label": "0–14-vuotiaat",
+          "key": "fi.regional.children_count_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 45018,
+          "end": 27538,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/vaerak/11re.px/"
+        },
+        {
+          "label": "15–64-vuotiaat",
+          "key": "fi.regional.working_age_count_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 160732,
+          "end": 121130,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/vaerak/11re.px/"
+        },
+        {
+          "label": "65 vuotta täyttäneet (%)",
+          "key": "fi.regional.elderly_share_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 14.547486,
+          "end": 29.243451,
+          "national": 23.837296,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/vaerak/11re.px"
+        },
+        {
+          "label": "Työpaikat",
+          "key": "fi.regional.jobs_total_observed_a2026",
+          "file": "alueellinen-tyo.json",
+          "y0": 1990,
+          "y1": 2024,
+          "start": 105752,
+          "end": 85277,
+          "national": 2423433,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/tyokay/115j.px"
+        },
+        {
+          "label": "Työttömyysaste 18–64 (%)",
+          "key": "fi.regional.statfin115x_unemployment_rate_18_64",
+          "file": "alueellinen-tyo.json",
+          "y0": 1990,
+          "y1": 2024,
+          "start": 7.4,
+          "end": 11.8,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/tyokay/115x.px/"
+        },
+        {
+          "label": "BKT asukasta kohden, PPS (EU27=100)",
+          "key": "fi.regional.estat_nama_10r_3gdp_pps_eu27",
+          "file": "alueellinen-talous.json",
+          "y0": 2000,
+          "y1": 2024,
+          "start": 107,
+          "end": 96,
+          "national": 102,
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table?lang=en"
+        }
+      ],
+      "sectors": [
+        {
+          "label": "Teollisuus (pl. rakentaminen)",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s2",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 21.883003790595225,
+          "national": 13.986856516977001
+        },
+        {
+          "label": "Informaatio ja viestintä",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s7",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 1.1269337158078068,
+          "national": 4.585615188024826
+        },
+        {
+          "label": "Ammatillinen, tieteellinen ja tekninen toiminta; hallinto- ja tukipalvelut",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s11",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 9.855547587337362,
+          "national": 13.800657174151151
+        },
+        {
+          "label": "Julkinen hallinto, maanpuolustus, koulutus, terveys- ja sosiaalipalvelut",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s13",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 32.61960864665506,
+          "national": 30.697334793720334
+        }
+      ],
+      "local": null
+    },
+    {
+      "id": "kemi-tornio",
+      "region": "Kemi–Tornion seutu",
+      "mk": "MK19",
+      "province": "Lappi",
+      "scope": "Kemin ja Tornion työssäkäyntialue; tarkka kuntarajaus vahvistetaan. Lapin maakuntatiedot eivät kuvaa pelkkää seutua.",
+      "stats": [
+        {
+          "label": "Väkiluku",
+          "key": "fi.regional.population_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 200674,
+          "end": 176215,
+          "national": 5652881,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/vaerak/11re.px"
+        },
+        {
+          "label": "0–14-vuotiaat",
+          "key": "fi.regional.children_count_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 42601,
+          "end": 23848,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/vaerak/11re.px/"
+        },
+        {
+          "label": "15–64-vuotiaat",
+          "key": "fi.regional.working_age_count_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 135483,
+          "end": 102893,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/vaerak/11re.px/"
+        },
+        {
+          "label": "65 vuotta täyttäneet (%)",
+          "key": "fi.regional.elderly_share_observed_a2026",
+          "file": "alueellinen-vaesto.json",
+          "y0": 1990,
+          "y1": 2025,
+          "start": 11.257064,
+          "end": 28.07593,
+          "national": 23.837296,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/vaerak/11re.px"
+        },
+        {
+          "label": "Työpaikat",
+          "key": "fi.regional.jobs_total_observed_a2026",
+          "file": "alueellinen-tyo.json",
+          "y0": 1990,
+          "y1": 2024,
+          "start": 85083,
+          "end": 74760,
+          "national": 2423433,
+          "source": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/tyokay/115j.px"
+        },
+        {
+          "label": "Työttömyysaste 18–64 (%)",
+          "key": "fi.regional.statfin115x_unemployment_rate_18_64",
+          "file": "alueellinen-tyo.json",
+          "y0": 1990,
+          "y1": 2024,
+          "start": 10.7,
+          "end": 10.2,
+          "national": null,
+          "source": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/tyokay/115x.px/"
+        },
+        {
+          "label": "BKT asukasta kohden, PPS (EU27=100)",
+          "key": "fi.regional.estat_nama_10r_3gdp_pps_eu27",
+          "file": "alueellinen-talous.json",
+          "y0": 2000,
+          "y1": 2024,
+          "start": 102,
+          "end": 98,
+          "national": 102,
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table?lang=en"
+        }
+      ],
+      "sectors": [
+        {
+          "label": "Teollisuus (pl. rakentaminen)",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s2",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 12.974004292869068,
+          "national": 13.986856516977001
+        },
+        {
+          "label": "Informaatio ja viestintä",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s7",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 0.90627235869306,
+          "national": 4.585615188024826
+        },
+        {
+          "label": "Ammatillinen, tieteellinen ja tekninen toiminta; hallinto- ja tukipalvelut",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s11",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 11.280705938468879,
+          "national": 13.800657174151151
+        },
+        {
+          "label": "Julkinen hallinto, maanpuolustus, koulutus, terveys- ja sosiaalipalvelut",
+          "key": "fi.regional.estat_nama_10r_3empers_employed_s13",
+          "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en",
+          "local": 36.322442165513955,
+          "national": 30.697334793720334
+        }
+      ],
+      "local": null
+    }
+  ]
+}
