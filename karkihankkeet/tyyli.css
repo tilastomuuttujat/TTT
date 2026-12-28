@@ -470,3 +470,48 @@ footer a{color:var(--ink-2)}
 .deep-divider{display:flex;align-items:center;gap:14px;margin:56px 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#5d6b65)}
 .deep-divider::before,.deep-divider::after{content:"";flex:1;height:1px;background:var(--line,#d8d4c8)}
 @media(max-width:960px){.hero-grid>.hero-map{order:2}}
+
+/* ---------- Lukijaäänestys ---------- */
+.voice.vote{align-items:start}
+.vote-note{font-size:.85rem!important;color:var(--muted)!important}
+.vote-status{font-size:.85rem;color:var(--tgt);font-weight:600;margin:6px 0 0}
+.vote-status:empty{display:none}
+.vote-list{margin:0;padding:0;list-style:none;display:grid;gap:12px;position:relative;z-index:1}
+.voice .vote-list li,.voice .vote-hub-list li{padding:0;background:none}
+.voice .vote-list li::before,.voice .vote-hub-list li::before{display:none}
+.voice .vote-list .vote-item{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-s);padding:16px 18px}
+.vote-q{margin:0 0 8px!important;font-weight:650;color:var(--ink)!important;line-height:1.4;font-size:.98rem}
+.vote-ctx{margin:0 0 10px!important;font-size:.83rem;color:var(--muted)!important;line-height:1.45}
+.vote-btns{display:none;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.vote-ready .vote-btns{display:flex}
+.vote-btns button{font:inherit;font-size:.9rem;font-weight:650;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.vote-btns button:hover{border-color:var(--accent)}
+.vote-btns button:active{transform:scale(.97)}
+.vote-btns button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.vote-btns button[data-v=yes][aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.vote-btns button[data-v=no][aria-pressed=true]{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+.vote-btns button[aria-pressed=true]::before{content:"✓ "}
+.vote-item.busy .vote-btns{opacity:.7;pointer-events:none}
+.vote-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--line);margin:0 0 6px}
+.vote-bar i{display:block;height:100%;width:0;transition:width .5s ease}
+.vote-bar .y{background:var(--accent)}
+.vote-bar .n{background:color-mix(in srgb,var(--ink-2) 55%,var(--line))}
+.vote-item.empty .vote-bar{opacity:.5}
+.vote-count{margin:0!important;font-size:.82rem;color:var(--muted)!important;font-variant-numeric:tabular-nums}
+.vote-teaser{flex-basis:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;padding:10px 16px;border-radius:var(--r-s);background:color-mix(in srgb,var(--accent) 9%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:600;line-height:1.4}
+.vote-teaser:hover{background:color-mix(in srgb,var(--accent) 15%,var(--card))}
+.vote-teaser-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--accent)}
+.vote-teaser-text{flex:1;min-width:14ch}
+.voice.vote-hub{grid-template-columns:1fr}
+.vote-hub-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:1}
+.vote-hub-card{border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;height:100%;background:var(--paper);border-radius:var(--r-s);padding:16px 18px;text-decoration:none;color:var(--ink);border-top:4px solid var(--accent);transition:background .15s}
+.vote-hub-card:hover,.vote-hub-card.hl{background:var(--paper-2)}
+.vote-hub-card>b{display:flex;align-items:center;gap:6px}
+.vote-hub-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.voice .vote-hub-card li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:.86rem;color:var(--ink-2);background:none;padding:0}
+.vote-mini-bar{grid-column:1/-1;grid-row:2;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.vote-mini-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s ease}
+.vote-hub-card output{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vote-hub-cta{margin-top:auto;font-weight:700;color:var(--accent);font-size:.9rem}
+@media(max-width:860px){.vote-hub-list{grid-template-columns:1fr}}
+@media print{.vote-teaser{display:none!important}}

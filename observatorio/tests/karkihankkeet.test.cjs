@@ -84,3 +84,19 @@ assert.ok(read("uudistumisstrategia.html").includes("etela-savo.html#kanavakayta
 console.log("Kanavakäytävä: vaihtoehdot, lähteet, rahoitusrajaus ja mittakaavalaskuri OK");
 
 assert.ok(ek.includes("etela-savo.html#kanavakaytava"));assert.ok(read("facebook-johdanto.txt").includes("etela-savo.html#kanavakaytava"));
+
+// Lukijaäänestys: yhdeksän hyväksyntäkysymystä, kaksi vastausvaihtoehtoa, sivujen merkintä ja laskenta.
+const vote=require(path.join(dir,"aanestys.js"));
+assert.match(vote.ENDPOINT,/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/);
+const qids=Object.keys(vote.QUESTIONS);assert.equal(qids.length,9);
+for(const id of ids){const h=read(id+".html"),mine=qids.filter(q=>vote.QUESTIONS[q].project===id);assert.equal(mine.length,3);
+  assert.ok(h.includes('id="aanesta"'));assert.ok(h.includes('data-vote-summary="'+id+'"'));assert.ok(h.includes("aanestys.js"));assert.ok(h.includes("ei edustava kysely"));
+  for(const q of mine){assert.ok(h.includes('data-vote="'+q+'"'),q);}
+  assert.ok(!/En osaa sanoa/i.test(h));assert.equal((h.match(/data-v="yes"/g)||[]).length,3);assert.equal((h.match(/data-v="no"/g)||[]).length,3);}
+assert.ok(es.includes("Kanava ei kuulu tämän hankkeen ehdotukseen"));
+const vix=read("index.html");for(const q of qids)assert.ok(vix.includes('data-vote-mini="'+q+'"'),q);
+assert.deepEqual(vote.share({yes:3,no:1}),{total:4,yes:75,no:25});assert.deepEqual(vote.share({yes:0,no:0}),{total:0,yes:0,no:0});
+let r={"js-kanava":{yes:2,no:1}};r=vote.applyVote(r,"js-kanava","yes","no");assert.deepEqual(r["js-kanava"],{yes:1,no:2});r=vote.applyVote(r,"js-tehdasalueet","","yes");assert.deepEqual(r["js-tehdasalueet"],{yes:1,no:0});
+assert.ok(vote.teaserText({},"etela-savo").includes("Ota kantaa 3 kysymykseen"));
+assert.ok(vote.teaserText({"js-kanava":{yes:3,no:1}},"etela-savo").includes("Mäntyharjun kanava 75"));
+console.log("Lukijaäänestys: 9 kysymystä, sivumerkinnät, kanavarajaus ja laskenta OK");
