@@ -35,3 +35,17 @@ const {payback}=require(path.join(dir,"tavoitteet.js"));assert.deepEqual(payback
 assert.equal(goals.structural2050.length,7);assert.equal(goals.capabilities.length,4);assert.ok(goals.demographic2035.every(d=>d.metric&&d.target));assert.ok(!goals.demographic2035.some(d=>/syntyneiden lasten määrä/i.test(d.metric)));
 const ix=read("index.html");for(const t of ['id="tavoitteet"','data-goal-calc','Syntyvyydelle ei aseteta tulostavoitetta','eivät ennusteita','itsenäisesti toimivia teollisia keskittymiä','Toteutunut','tavoitteet.js'])assert.ok(ix.includes(t),t);
 console.log("Tavoitteet 2035/2050: summat, oletukset, hankesivut ja laskuri OK");
+
+
+ // Maakuntakartat: 19 maakuntaa, saman geometrian käyttö valintaväreissä, ei tummia taustamaakuntia.
+ const mapSelections={"etela-kymenlaakso.html":["08"],"etela-savo.html":["10"],"kemi-tornio.html":["17","19"],"index.html":["08","10","17","19"],"kartta.svg":["08","10","17","19"]};
+ for(const [f,wanted] of Object.entries(mapSelections)){
+   const raw=read(f),svg=f==="kartta.svg"?raw:raw.match(/<figure class="hero-map[^"]*">([\s\S]*?)<\/figure>/)[1];
+   const base=svg.match(/<g class="fi-base">([\s\S]*?)<\/g>/);
+   assert.ok(base,f);const rx=/<path data-mk="(\d{2})" d="([^"]+)" fill="([^"]+)"/g;
+   const byCode=new Map([...base[1].matchAll(rx)].map(m=>{assert.equal(m[3],"#e9eee9");return [m[1],m[2]]}));assert.equal(byCode.size,19,f);
+   const overlays=[...svg.slice(base.index+base[0].length).matchAll(rx)];assert.deepEqual(overlays.map(m=>m[1]).sort(),wanted.slice().sort(),f);
+   for(const m of overlays)assert.equal(m[2],byCode.get(m[1]),f+" maakunta "+m[1]);
+ }
+ assert.ok(read("tyyli.css").includes(".fi-map .fi-base path{fill:#e9eee9;"));
+ console.log("Maakuntakartat: 19 vaaleaa viitemaakuntaa, valinnat ja yhtenevät rajat OK");
