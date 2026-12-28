@@ -120,7 +120,8 @@
           "national": 30.697334793720334
         }
       ],
-      "local": "Marraskuussa 2026 Kotkan–Haminan seudulla 5 180 työtöntä työnhakijaa; Kotka 15,9 %, koko maa 12,1 % (työnvälitystilasto). Nämä eivät ole sama mittari kuin maakunnan vuosittainen työssäkäyntitilasto."
+      "local": "Marraskuussa 2026 Kotkan–Haminan seudulla 5 180 työtöntä työnhakijaa; Kotka 15,9 %, koko maa 12,1 % (työnvälitystilasto). Nämä eivät ole sama mittari kuin maakunnan vuosittainen työssäkäyntitilasto.",
+      "portfolioRole": "flagship"
     },
     {
       "id": "etela-savo",
@@ -239,7 +240,8 @@
           "national": 30.697334793720334
         }
       ],
-      "local": null
+      "local": null,
+      "portfolioRole": "flagship"
     },
     {
       "id": "kainuu",
@@ -358,7 +360,8 @@
           "national": 30.697334793720334
         }
       ],
-      "local": null
+      "local": null,
+      "portfolioRole": "shared-centre-historical-pilot"
     },
     {
       "id": "satakunta",
@@ -477,7 +480,8 @@
           "national": 30.697334793720334
         }
       ],
-      "local": null
+      "local": null,
+      "portfolioRole": "shared-centre-historical-pilot"
     },
     {
       "id": "kemi-tornio",
@@ -596,7 +600,18 @@
           "national": 30.697334793720334
         }
       ],
-      "local": null
+      "local": null,
+      "portfolioRole": "flagship"
     }
+  ],
+  "portfolio": "karkiohjelma.json",
+  "activeProjectIds": [
+    "etela-kymenlaakso",
+    "etela-savo",
+    "kemi-tornio"
+  ],
+  "sharedCompetenceCentreIds": [
+    "kainuu",
+    "satakunta"
   ]
 }

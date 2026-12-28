@@ -12,3 +12,6 @@ Päivitys 28.12.2026: kärkihanke 2 laajennettu Järvi-Suomen puurakentamisen ke
 
 
 Päivitys 28.12.2026: kärkihanke 1:n teollisen strategian täsmennys energia- ja datakeskusteknologian verkostoksi 2027–2050. Perhepolitiikan ja kahden uran kokeilu säilyy. Lähteistetyt lähtökohdat ja päätösportit erillisessä JSONissa; 3 M€ yritysohjelma sisältyy edelleen 10 M€ pilottikehykseen. Ei päätettyjä kumppanuuksia eikä reaktori- tai tehdasinvestointia pilotissa.
+
+## Nykyinen ohjelmarakenne 28.12.2026
+Kolme aktiivista kärkihanketta (3 × 10 M€ = 30 M€ havainnollistava kehys). Kajaani ja Satakunta ovat yhteisiä osaamiskeskuksia; niiden aiemmat 10 M€ laskelmat ovat historiallisia skenaarioita, eivät nykyistä budjettia. Kaikki URL- ja alueavaimet säilyvät. Ohjelman vastuut, lähteet ja päätösportit: data/karkiohjelma.json. Tehdasinvestoinnit ja hyödyt avoimia. Ei rahoitus- tai kumppanuuspäätöksiä.

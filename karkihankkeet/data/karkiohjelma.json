@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "status": "preliminary",
+  "updated": "2026-12-28",
+  "period": "2027–2050",
+  "publicPilotMillionEur": 30,
+  "commercialInvestmentMillionEur": null,
+  "benefitsEstimate": null,
+  "partnersCommitted": false,
+  "projects": [
+    {
+      "id": "etela-kymenlaakso",
+      "title": "Kaakkois-Suomen energia- ja datakeskusteknologian verkosto",
+      "region": "Kaakkois-Suomi",
+      "publicPilotMillionEur": 10
+    },
+    {
+      "id": "etela-savo",
+      "title": "Järvi-Suomen puurakentamisen keidas 2027–2050",
+      "region": "Järvi-Suomi · Etelä-Savo",
+      "publicPilotMillionEur": 10
+    },
+    {
+      "id": "kemi-tornio",
+      "title": "Oulu–Kemi: ympäristö- ja infrastruktuuriteknologian keskus",
+      "region": "Oulu–Kemi",
+      "publicPilotMillionEur": 10
+    }
+  ],
+  "sharedCompetenceCentres": [
+    {
+      "id": "kainuu",
+      "title": "Kajaani – tekoäly, mittausteknologia ja vesienhallinta",
+      "additionalBudgetMillionEur": null,
+      "funding": "Hankekohtainen työpaketti, ei erillistä 10 M€ pilottia; ei kaksinkertaista laskentaa."
+    },
+    {
+      "id": "satakunta",
+      "title": "Satakunta – tuotantoautomaatio ja materiaalikierto",
+      "additionalBudgetMillionEur": null,
+      "funding": "Hankekohtainen työpaketti, ei erillistä 10 M€ pilottia; ei kaksinkertaista laskentaa."
+    }
+  ],
+  "publicRoles": [
+    {
+      "actor": "TEM ja valtioneuvosto",
+      "role": "Yhteinen ohjelma, avoimet haut ja riippumaton arviointi. Ei automaattista rahoitussitoumusta."
+    },
+    {
+      "actor": "Business Finland, VTT ja korkeakoulut",
+      "role": "Tutkimus, testialustat, prototyypit ja kansainväliset konsortiot."
+    },
+    {
+      "actor": "Tesi, Finnvera, NIB ja yksityiset rahoittajat",
+      "role": "Markkinaehtoinen pääoma, lainat ja takaukset hankekohtaisen arvioinnin perusteella; julkisen riskin vastine ja enimmäismäärä."
+    },
+    {
+      "actor": "Kunnat, maakuntaliitot ja työllisyysalueet",
+      "role": "Kaavoitus, tilat, infra, lupa-asioiden yhteensovitus, osaamis- ja kahden uran palvelut."
+    },
+    {
+      "actor": "Hyvinvointialueet ja julkiset hankintayksiköt",
+      "role": "Todellisiin palvelutarpeisiin perustuvat avoimet pilotit ja kilpailutetut hankinnat, ei tuotteen ostovelvoitetta."
+    },
+    {
+      "actor": "Ulkoministeriö, EU, NDF ja kehitysrahoittajat",
+      "role": "Kohdemaan tarpeista lähtevien kehityshankkeiden rahoitus, paikallinen kumppanuus ja elinkaarivastuu; ei lähtökohtaisesti Suomen tehtaan rahoittamista."
+    },
+    {
+      "actor": "Yritykset ja alueiden asukkaat",
+      "role": "Yritykset vastaavat kaupallisesta riskistä ja työpaikoista; asukkaat osallistuvat asumis- ja palveluratkaisujen suunnitteluun."
+    }
+  ],
+  "gates": [
+    {
+      "year": 2027,
+      "decision": "Kysyntä, tekninen ja oikeudellinen toteutettavuus, kustannukset, verrokit ja kumppanit."
+    },
+    {
+      "year": 2028,
+      "decision": "Rajattu asiakaspilotti; vaiheittainen rahoitus."
+    },
+    {
+      "year": 2031,
+      "decision": "Riippumaton arvio: jatka, muuta tai lopeta; investointipäätös erikseen."
+    },
+    {
+      "year": 2050,
+      "decision": "Pitkän aikavälin vaikutukset ja pysyvyys."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kemin kaupunki: Veitsiluoto",
+      "url": "https://www.kemi.fi/tyo-ja-yrittaminen/yrittajille-ja-sijoittajille/tontit-ja-yritysalueet/veitsiluoto/"
+    },
+    {
+      "title": "Kemin kaupunki: omistajanvaihdos 1.12.2026",
+      "url": "https://www.kemi.fi/tiedotteet/aalto-development-oy-on-ostanut-veitsiluodon-tehdasalueen-stora-ensolta/"
+    },
+    {
+      "title": "Oulun yliopisto: teollisuusvesien tutkimus",
+      "url": "https://www.oulu.fi/en/research-groups/industrial-water-research-group"
+    },
+    {
+      "title": "Oulun yliopisto: teollinen mittaustekniikka",
+      "url": "https://www.oulu.fi/en/research-groups/industrial-measurements"
+    },
+    {
+      "title": "CEMIS: kaivannaisteollisuus",
+      "url": "https://cemis.fi/tutkimus-ja-palvelut/tutkimusalueet/kaivannaisteollisuus/"
+    },
+    {
+      "title": "SAMK: akkumateriaalit ja teknologiametallit",
+      "url": "https://www.samk.fi/en/research-field/battery-materials-and-technology-metals/"
+    },
+    {
+      "title": "EU: Global Gateway",
+      "url": "https://international-partnerships.ec.europa.eu/policies/global-gateway_en"
+    },
+    {
+      "title": "Nordic Development Fund: rahoitus",
+      "url": "https://www.ndf.int/what-we-finance/our-financing.html"
+    },
+    {
+      "title": "Ulkoministeriö: PIF",
+      "url": "https://um.fi/investointituki-kehittyville-maille"
+    },
+    {
+      "title": "NIB: teolliset investoinnit",
+      "url": "https://www.nib.int/financing/industry-real-estate"
+    },
+    {
+      "title": "Nefco: pk-yritysten kansainvälistyminen",
+      "url": "https://www.nefco.int/financing/companies/growth-financing-for-nordic-smes/"
+    },
+    {
+      "title": "Tesi: sijoitusperiaatteet",
+      "url": "https://tesi.fi/tietoa-tesista/"
+    },
+    {
+      "title": "Business Finland: innovatiiviset julkiset hankinnat",
+      "url": "https://www.businessfinland.fi/tietoa-meista/miten-autamme-julkisia-toimijoita/rahoituspalvelut-julkisille-toimijoille/"
+    },
+    {
+      "title": "EU: CISAF-valtiontukikehys 2025–2030",
+      "url": "https://competition-policy.ec.europa.eu/about/contribution-clean-just-and-competitive-transition/clean-industrial-deal-state-aid-framework-cisaf_en"
+    }
+  ]
+}

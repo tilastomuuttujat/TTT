@@ -32,7 +32,8 @@
           2035
         ]
       },
-      "randomization": "Arvonta, kun hakijoita on enemmän kuin paikkoja (elämänaloitusvähennys, rekrytointikannustin)."
+      "randomization": "Arvonta, kun hakijoita on enemmän kuin paikkoja (elämänaloitusvähennys, rekrytointikannustin).",
+      "portfolioRole": "flagship"
     },
     {
       "id": "etela-savo",
@@ -59,7 +60,8 @@
           2032,
           2035
         ]
-      }
+      },
+      "portfolioRole": "flagship"
     },
     {
       "id": "kainuu",
@@ -85,7 +87,8 @@
           2032,
           2035
         ]
-      }
+      },
+      "portfolioRole": "shared-centre-historical-pilot"
     },
     {
       "id": "satakunta",
@@ -111,7 +114,8 @@
           2032,
           2035
         ]
-      }
+      },
+      "portfolioRole": "shared-centre-historical-pilot"
     },
     {
       "id": "kemi-tornio",
@@ -121,7 +125,10 @@
         "Alueelliset palkat ja hankinnat",
         "Uusi vienti ja omistustulot",
         "Työpaikkojen pysyvyys",
-        "Julkinen riski ja tuotto"
+        "Julkinen riski ja tuotto",
+        "Asiakaspilotit ja maksavat tilaukset",
+        "Tuotteen elinkaarikustannus ja veden laatu",
+        "Huollon saatavuus ja kohdemaiden kehitysvaikutus"
       ],
       "gaps": "Toimipaikka- ja omistustiedot, liikesalaisuudet, tulovirrat, rajat ylittävä hankinta ja luonnonvarojen ympäristövaikutukset. Toimipaikkatason tiedot ovat luottamuksellisia. Vuonna 2027 selvitetään, saadaanko ne Tilastokeskuksen etäkäyttöpalvelun (FIONA) ja yritysten vapaaehtoisen tiedonannon kautta. Jos tietoja ei saada, arvovirtojen tilinpito suunnitellaan uudelleen ennen pilotteja.",
       "failure": "Jos lisäarvo ei kasva tai kustannukset siirtyvät muille alueille tai ympäristöön, jatkorahoitusta ei perustella pelkällä liikevaihdolla.",
@@ -137,7 +144,18 @@
           2032,
           2035
         ]
-      }
+      },
+      "portfolioRole": "flagship"
     }
+  ],
+  "portfolio": "karkiohjelma.json",
+  "activeProjectIds": [
+    "etela-kymenlaakso",
+    "etela-savo",
+    "kemi-tornio"
+  ],
+  "sharedCompetenceCentreIds": [
+    "kainuu",
+    "satakunta"
   ]
 }

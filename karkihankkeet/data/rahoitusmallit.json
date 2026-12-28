@@ -54,7 +54,7 @@
       ],
       "actors": "Valtio, Etelä-Kymenlaakson työllisyysalue, kunnat, Cursor, Xamk, yritykset, järjestöt ja hyvinvointialue (sote-palvelut). Mahdollisina teknologiakumppaneina LUT, LAB, energiayhtiöt ja datakeskustoimijat; osallistumista ei ole sovittu.",
       "perCapitaEur": 64,
-      "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
+      "frameRationale": "Kolmen aktiivisen hankkeen vertailuskenaario 10 M€ per hanke; todellinen mitoitus avoin.",
       "whoPays": "Valtio rahoittaa vähennyksen ja kokeilut. Kunnat maksavat vuorohoidon omavastuuosuuden, ja työnantajat sitoutuvat kahden uran rekrytointeihin.",
       "whoBenefits": "Nuoret aikuiset ja perheet, joissa molemmat haluavat tehdä työtä, sekä työnantajat, jotka saavat osaajia. Kunnat hyötyvät, jos verotulot kasvavat.",
       "risk": "Tuki voi siirtää työpaikkoja naapurikunnista. Teknologiakysyntä voi jäädä odotettua pienemmäksi, sähköverkon kapasiteetti rajalliseksi tai paikallinen arvonlisä vähäiseksi. Vältetään julkisen riskin kasautuminen ja tuet ilman lisävaikutusta.",
@@ -62,7 +62,8 @@
         "none": 0,
         "cautious": 50,
         "target": 200
-      }
+      },
+      "portfolioRole": "flagship"
     },
     {
       "id": "etela-savo",
@@ -109,7 +110,7 @@
       ],
       "actors": "Valtio, maakuntaliitto, kunnat, hyvinvointialue, puutuote- ja rakennusyritykset, oppilaitokset, asukkaat ja tutkimuslaitokset.",
       "perCapitaEur": 78,
-      "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
+      "frameRationale": "Kolmen aktiivisen hankkeen vertailuskenaario 10 M€ per hanke; todellinen mitoitus avoin.",
       "whoPays": "Valtio rahoittaa kokeilun, hyvinvointialue palvelukokeilun ja rakentajat oman osuutensa.",
       "whoBenefits": "Ikääntyvät asukkaat, läheiset ja omaishoitajat sekä puualan yritykset.",
       "risk": "Tehdas- ja reittivalinnan elinkaarikustannukset, vientikysyntä ja hoivan kuorman siirtyminen läheisille; ei sitoumuksia ennen näyttöä.",
@@ -117,7 +118,8 @@
         "none": 0,
         "cautious": 50,
         "target": 200
-      }
+      },
+      "portfolioRole": "flagship"
     },
     {
       "id": "kainuu",
@@ -164,7 +166,7 @@
       ],
       "actors": "Valtio, maakuntaliitto, kunnat ja työllisyysalueet, oppilaitokset, yritykset ja yhteysoperaattorit.",
       "perCapitaEur": 145,
-      "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
+      "frameRationale": "Aiemman viiden hankkeen vertailuskenaario; ei osa nykyistä 30 M€ kehystä.",
       "whoPays": "Valtio rahoittaa kokeilun. Kunnat tarjoavat tilat, ja yritykset rahoittavat oman osuutensa.",
       "whoBenefits": "Valmistuneet nuoret, digitaalisia palveluja myyvät yritykset ja kunnat.",
       "risk": "Jos työ tehdään etänä alueen ulkopuolisille työnantajille, arvonlisä voi kirjautua muualle.",
@@ -172,7 +174,8 @@
         "none": 0,
         "cautious": 50,
         "target": 200
-      }
+      },
+      "portfolioRole": "shared-centre-historical-pilot"
     },
     {
       "id": "satakunta",
@@ -219,7 +222,7 @@
       ],
       "actors": "Valtio, maakuntaliitto, kunnat, teollisuusyritykset, pk-yritykset, oppilaitokset ja työntekijöiden edustajat.",
       "perCapitaEur": 48,
-      "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
+      "frameRationale": "Aiemman viiden hankkeen vertailuskenaario; ei osa nykyistä 30 M€ kehystä.",
       "whoPays": "Valtio rahoittaa kokeilun. Teollisuusyritykset osallistuvat demonstraatioiden rahoitukseen, ja työntekijät kantavat työn vaihtamisen riskin.",
       "whoBenefits": "Pk-yritykset, uuteen työhön siirtyvät työntekijät ja teollisuuden arvoketjut.",
       "risk": "Julkinen raha voi korvata investointeja, jotka olisi tehty ilmankin.",
@@ -227,7 +230,8 @@
         "none": 0,
         "cautious": 50,
         "target": 200
-      }
+      },
+      "portfolioRole": "shared-centre-historical-pilot"
     },
     {
       "id": "kemi-tornio",
@@ -236,53 +240,64 @@
       "publicCostCeiling": 10,
       "actions": [
         {
-          "title": "Arvovirtojen tilinpito",
-          "implementation": "Erota liikevaihto, arvonlisä, palkat, verot ja omistustulot; vältä kaksinkertaista laskentaa.",
+          "title": "Tarve- ja arvovirtaselvitys",
+          "implementation": "Asiakkaiden tarve, kilpailijat, Veitsiluodon kunto ja vaihtoehdot; lähtötaso arvonlisälle.",
           "cost": 1,
-          "mechanism": "Paikallinen ja kansallinen arvonlisä"
+          "mechanism": "Kysyntä ja lisäarvo"
         },
         {
-          "title": "Jalostus- ja sivuvirtapilotit",
-          "implementation": "Kysyntään perustuvat jatkojalostuksen demonstraatiot.",
+          "title": "Laite- ja sivuvirtapilotit",
+          "implementation": "Vedenpuhdistus, mittaus, materiaalien erotus ja modulaariset prototyypit; todellisen asiakkaan testi.",
           "cost": 3.5,
-          "mechanism": "Uusi myynti ja teollinen arvonlisä"
+          "mechanism": "Toimivuus, uusi myynti"
         },
         {
           "title": "Pk-toimittajat",
-          "implementation": "Avoimet kehityshaasteet ja rajat ylittävä myynti ilman paikallisuuspakkoa.",
+          "implementation": "Avoimet kehityshaasteet ja yhteiset rajapinnat; ei paikallisuuspakkoa.",
           "cost": 2,
-          "mechanism": "Uudet pysyvät toimittajasuhteet"
+          "mechanism": "Toimittajaverkosto"
         },
         {
           "title": "Osaaminen ja työurat",
-          "implementation": "Koulutus, työntekijöiden siirtymät ja kahden uran palvelut.",
+          "implementation": "Ammatillinen koulutus, nuorten työuran alku, kahden uran palvelut.",
           "cost": 1.5,
-          "mechanism": "Työ ja toimeentulo"
+          "mechanism": "Pysyvät nettotyöpaikat"
         },
         {
           "title": "Rahoituksen toteutettavuus",
-          "implementation": "Selvitä takaukset, lainat ja ehdollinen omistus; julkiselle riskille asianmukainen vastine.",
+          "implementation": "Tehdasrahoitus erikseen; kohdemaiden pilotit ja hankinnat erikseen, elinkaarikulut ja riskit.",
           "cost": 1,
-          "mechanism": "Riskikorjattu julkinen nettovaikutus"
+          "mechanism": "Riskikorjattu nettovaikutus"
         },
         {
           "title": "Arviointi",
-          "implementation": "Vertailu, omistuksen ja arvovirtojen seuranta.",
+          "implementation": "Riippumaton vertailu, veden laatu, käyttöaste, kustannukset, vienti ja arvovirrat.",
           "cost": 1,
           "mechanism": "Kansantaloudellinen lisäarvo"
         }
       ],
-      "actors": "Valtio, maakuntaliitto, kunnat, satamat, teollisuus, pk-yritykset, oppilaitokset ja rahoittajat.",
+      "actors": "Yritykset ja alueiden asukkaat; Oulun yliopisto, Kemi, mahdolliset yritykset ja rahoittajat.",
       "perCapitaEur": 57,
-      "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
-      "whoPays": "Valtio ja kunnat rahoittavat kokeilun. Yritykset maksavat tietojen avaamisen ja toimittajaohjelmaan osallistumisen.",
+      "frameRationale": "Kolmen aktiivisen hankkeen vertailuskenaario 10 M€ per hanke; todellinen mitoitus avoin.",
+      "whoPays": "Ehdollinen pilottirahoitus; kaupallinen tehdas ja kohdemaainvestoinnit erikseen.",
       "whoBenefits": "Paikalliset toimittajat, työntekijät ja kunnat, jos hankinnat ja palkat jäävät alueelle.",
       "risk": "Jos tuet päätyvät omistajien voitoiksi eivätkä näy paikallisena arvona, alue ei hyödy niistä.",
       "calculatorScenarios": {
         "none": 0,
         "cautious": 50,
         "target": 200
-      }
+      },
+      "portfolioRole": "flagship"
     }
+  ],
+  "portfolio": "karkiohjelma.json",
+  "activeProjectIds": [
+    "etela-kymenlaakso",
+    "etela-savo",
+    "kemi-tornio"
+  ],
+  "sharedCompetenceCentreIds": [
+    "kainuu",
+    "satakunta"
   ]
 }

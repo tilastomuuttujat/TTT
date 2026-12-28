@@ -63,7 +63,8 @@
         "rationale": "Viidestä alueesta Kymenlaaksossa asukasta kohden laskettu BKT on pudonnut EU-vertailussa eniten (125 → 90, 2000–2024), ja työttömyysaste on korkein (15 %, kun koko maan taso on noin 11,7 %). Alueella on silti satama, datakeskus ja kampus. Tutkittava kysymys on, miksi nämä voimavarat eivät pidä perheitä alueella.",
         "counterEvidence": "Maakuntaluvuissa on mukana Kouvola. Etelä-Kymenlaakson oma tilanne voi olla erilainen, ja kuntatason tiedot täydennetään."
       },
-      "technologyNetwork": "energia-datakeskus-verkosto.json"
+      "technologyNetwork": "energia-datakeskus-verkosto.json",
+      "portfolioRole": "flagship"
     },
     {
       "id": "etela-savo",
@@ -116,7 +117,8 @@
       "selection": {
         "rationale": "Etelä-Savossa on Suomen maakunnista suurin ikääntyneiden osuus (34,6 %), lasten määrä on puolittunut, ja puuta on runsaasti. Yhdistelmä tekee alueesta luontevan paikan kokeilla asumisen ja paikallisen puunjalostuksen yhteyttä. Etelä-Savo on asumisen koealue, ei ainoa tuotantopaikka.",
         "counterEvidence": "Kainuu (31,8 %) ja Kymenlaakso (31,1 %) ikääntyvät lähes yhtä nopeasti. Aluevalinta perustuu siis puun ja asumisen yhdistelmään, ei pelkkään ikärakenteeseen."
-      }
+      },
+      "portfolioRole": "flagship"
     },
     {
       "id": "kainuu",
@@ -177,7 +179,8 @@
       "selection": {
         "rationale": "Kainuussa on viidestä alueesta pienin työmarkkina (27 030 työpaikkaa) ja suurin väestön väheneminen (−25 %). Kajaanin datakeskusinfrastruktuurin ansiosta digitaalisen työn kokeilu on realistisempi kuin useimmilla pienillä alueilla.",
         "counterEvidence": "Työttömyysaste (12,2 %) on nyt lähes koko maan tasolla, ja BKT-indeksi on noussut 80:stä 82:een. Perustelu nojaa siis työmarkkinan kokoon ja muuttoliikkeeseen, ei työttömyyteen."
-      }
+      },
+      "portfolioRole": "shared-centre-historical-pilot"
     },
     {
       "id": "satakunta",
@@ -234,7 +237,8 @@
       "selection": {
         "rationale": "Satakunnassa teollisuuden osuus työllisistä on viidestä alueesta suurin (21,9 %), mutta työpaikkoja on 19 % vähemmän kuin vuonna 1990, ja BKT-indeksi on laskenut 107:stä 96:een. Alueella voi siis tutkia, miksi tuottava teollisuus ei näy työpaikkojen määrässä.",
         "counterEvidence": "Työttömyysaste (11,8 %) on koko maan tasolla, joten kyse ei ole työttömyyshankkeesta."
-      }
+      },
+      "portfolioRole": "shared-centre-historical-pilot"
     },
     {
       "id": "kemi-tornio",
@@ -291,7 +295,26 @@
       "selection": {
         "rationale": "Valinnan perusteena ei ole alueen ahdinko. Kemi–Tornion seudulla on väestöön nähden poikkeuksellisen suuria teollisia arvovirtoja: Tornion terästehdas ja Kemin biotuotetehdas. Siksi seudulla voi tutkia, kuinka suuri osa arvosta jää alueelle.",
         "counterEvidence": "Lapin työttömyysaste on laskenut (10,7 % → 10,2 %) ja on nyt alle koko maan tason. BKT-indeksi (98) on lähellä koko maan tasoa. Maakuntaluvut kuvaavat koko Lappia eivätkä seutua, ja seudun kuntatiedot puuttuvat vielä."
-      }
+      },
+      "portfolioRole": "flagship",
+      "programmeHypothesis": "Oulun tutkimus ja Kemin teolliset tilat voivat synnyttää vientikelpoista modulaarista ympäristöteknologiaa; tämä edellyttää maksavaa kysyntää, kustannuskilpailukykyä ja paikallista lisäarvoa.",
+      "programmeChain": [
+        "Asiakastarve",
+        "Yhteinen tutkimus ja prototyyppi",
+        "Asiakaspilotti",
+        "Erillinen valmistusinvestointi",
+        "Vienti ja paikallinen arvonlisä"
+      ]
     }
+  ],
+  "portfolio": "karkiohjelma.json",
+  "activeProjectIds": [
+    "etela-kymenlaakso",
+    "etela-savo",
+    "kemi-tornio"
+  ],
+  "sharedCompetenceCentreIds": [
+    "kainuu",
+    "satakunta"
   ]
 }
