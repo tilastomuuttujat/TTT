@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "status": "preliminary",
+  "updated": "2026-12-28",
+  "project": "etela-savo",
+  "title": "Järvi-Suomen puurakentamisen keidas 2027–2050",
+  "scope": "Etelä-Savon maakunta on asumisen koealue; tuotanto- ja logistiikkaverkoston vaihtoehdot ulottuvat Järvi-Suomeen ja rannikon vientisatamiin. Pilottikunnat ja tehtaat valitaan selvitysten perusteella.",
+  "candidates": [
+    {
+      "site": "Savonlinna – Schauman",
+      "role": "Vuoksen vesistö: prototyypit ja mahdollinen kokoonpano",
+      "fact": "Entinen kuitulevytehdas, 13 000 m², 4,4 ha; tuli myyntiin 2025 konkurssin jälkeen. Nykyinen omistus ja kunto tarkistettava.",
+      "source": "https://yle.fi/a/74-20152570"
+    },
+    {
+      "site": "Kitee – Puhos",
+      "role": "Vuoksen vesistö: elementit ja logistiikka",
+      "fact": "Entinen lastulevytehdas; alueella satama, rautatie ja bioterminaalin kehitystä. Tehdastilojen saatavuus ja kunto tarkistettava.",
+      "source": "https://www.kiteenpuhos.fi/documents/562873/0/Kiinteist%C3%B6%2BOy%2BPuhoksen%2BLastu%2B.pdf/0c26760b-f3e0-fb91-0adf-5d932383a6f5"
+    },
+    {
+      "site": "Jyväskylä – Säynätsalo",
+      "role": "Kymijoen vesistö: rakennuskomponentit",
+      "fact": "Vanerintuotanto päättyi 2020; alueella tarjotaan tuotanto- ja varastotiloja. Soveltuvuus ja lastausmahdollisuus tarkistettava.",
+      "source": "https://www.redeve.fi/jyvaskylan-yritysalue/"
+    },
+    {
+      "site": "Kouvola – Voikkaa",
+      "role": "Kymijoen alue: moduulit ja talotekniikka",
+      "fact": "Entinen paperitehdas, yritysalue; joulukuussa 2026 suunniteltu datakeskushanke peruttiin. Tilat ja omistustilanne tarkistettava.",
+      "source": "https://yle.fi/a/74-20261144"
+    },
+    {
+      "site": "Kotka – Sunila",
+      "role": "Rannikko: mahdollinen vientikokoonpano",
+      "fact": "Selluntuotanto päättyi 2023; kehitteillä uusi teollisuusalue, 82 000 m² rakennuskantaa. Ei oleteta vapaiksi tiloiksi.",
+      "source": "https://sunila.fi/"
+    },
+    {
+      "site": "Jämsä – Kaipola / Kouvola – Myllykoski",
+      "role": "Vertailukohteet, ei oleteta käytettäviksi",
+      "fact": "Alueille on suunniteltu merkittäviä datakeskushankkeita; muun tuotannon tilamahdollisuudet tarkistettava.",
+      "source": "https://jamsa.fi/ajankohtaista/tiedotteet/jamsan-kaipolaan-suunnitteilla-10-miljardin-euron-tekoalykampus/"
+    }
+  ],
+  "routes": [
+    {
+      "area": "Vuoksen vesistö (Saimaa)",
+      "role": "Puun ja komponenttien sisäiset siirrot; Savonlinna, Kitee, Varkaus, Ristiina.",
+      "limit": "Nykyisin kotimaan vesikuljetukset mahdollisia soveltuvilla väylillä. Saimaan kanavan rahtiliikenne oli 2025 nolla; vienti alkuun tie-/raideyhteyksillä rannikkosatamiin."
+    },
+    {
+      "area": "Kymijoen vesistö (Päijänne)",
+      "role": "Mahdolliset komponenttivirrat Keski-Suomesta ja Päijänteen alueelta.",
+      "limit": "Vesistö ei ole nykyisellään yhtenäinen rahtireitti merelle. Mäntyharjun ja Kymijoen kanavat ovat suunnitelmia."
+    },
+    {
+      "area": "Kokemäenjoen vesistö",
+      "role": "Pirkanmaan teknologia-, talotekniikka- ja puutuotetoimijat; länsirannikon vientisatamat.",
+      "limit": "Vesivoimarakenteet katkaisevat suoran yhteyden; arvioidaan paikallisvesikuljetuksia ja tie-/raideketjuja Poriin ja Raumalle."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Suomen Sisävesiliitto, Veikko Hintsanen: sisävesiväylien ja matalasyväyksisen kaluston kehittämisnäkemys (lausunto 23.6.2026)",
+      "url": "https://www.lausuntopalvelu.fi/FI/Proposal/ShowAllProposalAnswers?proposalId=1b8498d1-162c-47a7-9ff5-4c0b50c1e0f8&proposalLanguage=9ff64fe9-04da-4471-9f0c-3f2016e71b4f"
+    },
+    {
+      "label": "Tilastokeskus: kotimaan vesiliikenne 2025 ja Saimaan kanavan tavaraliikenne",
+      "url": "https://stat.fi/fi/julkaisu/cmg0z8yrd13ul07w7l5osj4rv"
+    },
+    {
+      "label": "Päijät-Hämeen liitto: Mäntyharjun kanavan kustannus- ja ajantasaisuustarkastelu 2025",
+      "url": "https://paijat-hame.fi/mantyharjun-kanavasta-valmistunut-paivitetty-ajantasaisuus-ja-kustannustarkastelu/"
+    },
+    {
+      "label": "Vesi.fi: Kokemäenjoen vesistöalueen säännöstely ja voimalaitokset",
+      "url": "https://www.vesi.fi/teemasivu/vesistojen-saannostely/kokemaenjoen-vesistoalueen-saannostely/"
+    },
+    {
+      "label": "Savonlinnan kaupunki: Vuohisaaren syväsatama",
+      "url": "https://www.savonlinna.fi/asukas/kadut-ja-liikenne/satamat/syvasatama/"
+    },
+    {
+      "label": "Kiteen kaupunki: Puhoksen teollisuus- ja logistiikka-alue",
+      "url": "https://www.kitee.fi/fi/-/teollisuustontteja-myynnissa-puhoksen-logistiikka-ja-teollisuusalueella"
+    },
+    {
+      "label": "Redeve: Myllykosken ja Voikkaan sekä Säynätsalon yritysalueet",
+      "url": "https://www.redeve.fi/yritys/"
+    }
+  ],
+  "principle": "Olemassa olevat tilat ja väylät selvitetään ensin. Kohteet, roolit ja reitit ovat tutkimusehdotuksia, eivät varauksia, sopimuksia tai osoitettuja kannattavia yhteyksiä.",
+  "publicPilotMillionEur": 10,
+  "commercialInvestmentMillionEur": null,
+  "benefitsEstimate": null
+}

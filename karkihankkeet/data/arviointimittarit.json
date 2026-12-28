@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "preliminary",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "projects": [
     {
       "id": "etela-kymenlaakso",
@@ -35,14 +35,15 @@
       "id": "etela-savo",
       "status": "proposal",
       "metrics": [
-        "Rakennusten käyttöaste",
-        "Paikallinen arvonlisä ja vientitilaukset",
-        "Asumismenot ja esteettömyys",
-        "Kotihoidon tarve ja läheisten työ",
-        "Elinkaaripäästöt ja logistiikan kustannus"
+        "Uudelleenkäytetty teollisuus- ja asuintila (m²) sekä elinkaarikustannus (€/m²)",
+        "Paikallinen nettolisäarvonlisä, pysyvät nettolisätyöpaikat ja toteutuneet vientitilaukset",
+        "Kuljetusten kokonaiskustannus (€/toimitettu asuinneliö), päästöt ja toimitusvarmuus",
+        "Asumismenot, esteettömyys, käyttöaste ja kotitalouksien toimintavara",
+        "Toimintakyky, yksinäisyys, kotihoidon ja raskaan hoivan tarve sekä läheisten palkaton työ",
+        "Elinkaaripäästöt, luonnon monimuotoisuus ja julkisen sekä yhteiskunnan kokonaiskustannukset"
       ],
-      "gaps": "Asuntokysyntä, korjauskelpoisuus, puun hankintaketju, hoivapalvelujen vertailuaineisto, vesireittien toteutettavuus ja luonnon monimuotoisuus.",
-      "failure": "Jos elinkaarikustannus tai käyttöaste jää verrokkeja heikommaksi, uudisrakentamista ei laajenneta. Hoivavaikutus osoitetaan ilman läheisten kuorman siirtämistä.",
+      "gaps": "Tehdasalueiden nykyinen omistus, vapaat tilat, rakenne- ja maaperäkunto, hallikorkeus, laiturit ja raiteet; asuntokysyntä, korjauskelpoisuus, vientiasiakkaat, puun kestävä hankinta, reittien mitoitus ja talviliikenne, hoivapalvelujen vertailuaineisto ja luonnon monimuotoisuus.",
+      "failure": "Ei laajenneta, jos kysyntä, elinkaarikustannus tai toimitusvarmuus ei pärjää vaihtoehdoille. Hoivavaikutus osoitetaan ilman läheisten kuorman siirtämistä; kanavainvestoinneille tarvitaan erillinen yhteiskuntataloudellinen arviointi.",
       "baseline": "täydennettävä aluekohtaisesti",
       "timeline": {
         "preparation": 2027,

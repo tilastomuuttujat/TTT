@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "preliminary",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "projects": [
     {
       "id": "etela-kymenlaakso",
@@ -67,7 +67,7 @@
     {
       "id": "etela-savo",
       "status": "hypothesis",
-      "diagnosis": "Ikääntyminen ja väestön väheneminen voivat lisätä palvelujen tarvetta. Hypoteesina on, että esteellinen ja kaukana palveluista oleva asuminen aikaistaa hoivan tarvetta. Toinen, erillinen hypoteesi on, että paikallinen puurakentaminen voi tuottaa tarvittavat asunnot kannattavasti. Hypoteeseja testataan erikseen, eikä niiden yhteyttä oleteta etukäteen.",
+      "diagnosis": "Ikääntyminen ja väestön väheneminen voivat lisätä palvelujen tarvetta. Hypoteesi 1: esteetön, kohtuuhintainen yhteisöasuminen voi ylläpitää toimintakykyä ja myöhentää raskaan hoivan tarvetta. Hypoteesi 2: entisten tehdasalueiden, puunjalostusosaamisen ja eri kuljetusmuotojen yhteiskäyttö voi mahdollistaa kilpailukykyisen puurakentamisen ja uuden viennin. Molemmat testataan erikseen ja yhdessä; kannattavuutta tai hoivasäästöä ei oleteta.",
       "chain": [
         "Väestö ikääntyy ja harvenee",
         "Moni asuu esteellisessä tai kaukana palveluista olevassa asunnossa",
@@ -76,8 +76,8 @@
         "Varat sitoutuvat korjaaviin menoihin"
       ],
       "strategies": [
-        "Paikallinen teollinen puunjalostus, korjausrakentaminen ja vientikelpoiset ratkaisut.",
-        "Monisukupolvinen yhteisöasuminen, esteettömyys, kohtuuhintaisuus ja ennaltaehkäisy."
+        "Puurakentamisen tuotanto- ja vientiverkosto: entiset tehdasalueet, paikallinen jalostus, rakennuskomponentit ja yhdistetyt vesi-, raide- ja maantiekuljetukset.",
+        "Etelä-Savon monisukupolviset yhteisökorttelit: esteettömät vuokra-asunnot, yhteiset tilat, vapaaehtoisuus, palvelujen yhteensovitus ja todellinen hoivan ehkäisy."
       ],
       "history": [
         [
@@ -105,15 +105,15 @@
           "Väkiluku pienenee 22 % ja lasten määrä 51 %. Monet asunnot on rakennettu 1960–1980-luvuilla perheille eivätkä ne ole esteettömiä."
         ]
       ],
-      "assets": "Metsävarat, puualan osaaminen, olemassa oleva asuntokanta, vesistöt, paikalliset yritykset ja asumis- sekä hoivapalvelujen osaaminen.",
+      "assets": "Metsävarat, puualan osaaminen, olemassa oleva asuntokanta, entiset teollisuusalueet, satamat ja vesistöt, paikalliset yritykset ja asumis- sekä hoivapalvelujen osaaminen.",
       "historyStatus": "preliminary-unverified",
       "lead": {
         "problem": "Etelä-Savossa 65 vuotta täyttäneiden osuus on 34,6 %, mikä on Suomen maakunnista suurin (koko maa 23,8 %). Alle 15-vuotiaita on 51 % vähemmän kuin vuonna 1990.",
-        "test": "Kokeillaan kahta asiaa erikseen: voiko esteetön yhteisöasuminen siirtää hoivan tarvetta myöhemmäksi ja voiko paikallinen puurakentaminen tuottaa sen kannattavasti.",
-        "evidence": "Kokeilukortteleiden asukkaita verrataan samanlaisiin asukkaisiin muualla. Uudisrakentamista ei laajenneta, jos sen elinkaarikustannus on verrokkeja suurempi."
+        "test": "Järvi-Suomen entiset tehdasalueet ja vesistölogistiikka voisivat palvella uutta puurakentamisen vientiteollisuutta. Etelä-Savo olisi yhteisöasumisen koe- ja referenssialue. Teollisuuden kannattavuus ja hoivavaikutukset testataan erikseen.",
+        "evidence": "Tuotantoa verrataan vaihtoehtoisiin toimitusketjuihin ja yhteisökortteleita vastaaviin asukkaisiin muualla; kumpaakaan ei laajenneta ilman näyttöä."
       },
       "selection": {
-        "rationale": "Etelä-Savossa on Suomen maakunnista suurin ikääntyneiden osuus (34,6 %), lasten määrä on puolittunut, ja puuta on runsaasti. Yhdistelmä tekee alueesta luontevan paikan kokeilla asumisen ja paikallisen puunjalostuksen yhteyttä.",
+        "rationale": "Etelä-Savossa on Suomen maakunnista suurin ikääntyneiden osuus (34,6 %), lasten määrä on puolittunut, ja puuta on runsaasti. Yhdistelmä tekee alueesta luontevan paikan kokeilla asumisen ja paikallisen puunjalostuksen yhteyttä. Etelä-Savo on asumisen koealue, ei ainoa tuotantopaikka.",
         "counterEvidence": "Kainuu (31,8 %) ja Kymenlaakso (31,1 %) ikääntyvät lähes yhtä nopeasti. Aluevalinta perustuu siis puun ja asumisen yhdistelmään, ei pelkkään ikärakenteeseen."
       }
     },

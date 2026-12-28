@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "preliminary",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "projects": [
     {
       "id": "etela-kymenlaakso",
@@ -72,37 +72,37 @@
       "actions": [
         {
           "title": "Kysyntä- ja elinkaariselvitys",
-          "implementation": "Inventoi tyhjät rakennukset ja asuntojen todellinen kysyntä ennen uudisrakennuksia.",
+          "implementation": "Inventoi tyhjät tehdas- ja asuinrakennukset, omistus, kunto, ympäristövastuut ja kysyntä; vertaa uudisrakennukseen elinkaarikustannuksin.",
           "cost": 0.8,
           "mechanism": "Käyttöaste ja investointitarve"
         },
         {
           "title": "Puurakentamisen tuotantopilotti",
-          "implementation": "Prototyypit, elementti- ja korjausratkaisut, design, metsäluonto ja hiilivaikutus.",
+          "implementation": "Pilotointi olemassa olevassa teollisuustilassa: puuelementit, tilamoduulit, design ja vientikelpoiset rakennusjärjestelmät; metsäluonto ja hiilivaikutus.",
           "cost": 3,
           "mechanism": "Paikallinen arvonlisä ja elinkaarikustannus"
         },
         {
           "title": "Yhteisökorttelin demonstraatio",
-          "implementation": "Ensisijaisesti olemassa olevan rakennuksen muunto; nuoret, perheet ja ikäihmiset, vapaaehtoisuus.",
+          "implementation": "Ensisijaisesti olemassa olevan rakennuksen muunto tai perustellusti puukortteli: esteettömät vuokra-asunnot, nuoret, perheet ja ikäihmiset, yhteiset tilat ja vapaaehtoisuus.",
           "cost": 3,
           "mechanism": "Asumiskustannus ja toimintakyky"
         },
         {
           "title": "Logistiikka ja vientikonsepti",
-          "implementation": "Vertaa vesitie-, raide- ja maantiekuljetuksia yhteismitallisesti; kysyntätesti vientimarkkinoilla.",
+          "implementation": "Selvitä Vuoksen, Kymijoen ja Kokemäenjoen alueiden tavaravirrat; vertaa vesi-, raide- ja maantieketjuja per toimitettu asuinneliö ja testaa vientikysyntää. Ei uusia kanavia pilotin edellytyksenä.",
           "cost": 1.2,
           "mechanism": "Kuljetusten kokonaiskustannus"
         },
         {
           "title": "Palvelujen ja yhteisön kokeilu",
-          "implementation": "Arkituen yhteensovitus ilman vastuun siirtoa palkattomille läheisille.",
+          "implementation": "Arkituen yhteensovitus, kohtaamiset ja palvelut ilman vastuun siirtoa palkattomille läheisille; seurataan kohtuuhintaisuutta ja kotitalouksien toimintavaraa.",
           "cost": 1,
           "mechanism": "Hoivatarve ja läheisten ajankäyttö"
         },
         {
           "title": "Arviointi",
-          "implementation": "Vertailukohteet ja pitkä seuranta.",
+          "implementation": "Erilliset tuotannon ja asumisen verrokit, yhteisvaikutus, nettolisätyö, kustannusten siirtyminen ja pitkä seuranta.",
           "cost": 1,
           "mechanism": "Pysyvä kokonaisvaikutus"
         }
@@ -112,7 +112,7 @@
       "frameRationale": "Sama 10 milj. €:n kehys kaikille viidelle on tarkoituksellinen, jotta hankkeita voi verrata samalla mittapuulla. Todellinen mitoitus tehdään 2027 väestön, toimien ja kysynnän perusteella.",
       "whoPays": "Valtio rahoittaa kokeilun, hyvinvointialue palvelukokeilun ja rakentajat oman osuutensa.",
       "whoBenefits": "Ikääntyvät asukkaat, läheiset ja omaishoitajat sekä puualan yritykset.",
-      "risk": "Jos hoivan kuorma siirtyy julkiselta sektorilta läheisille, kustannus ei vähene vaan vaihtaa maksajaa.",
+      "risk": "Tehdas- ja reittivalinnan elinkaarikustannukset, vientikysyntä ja hoivan kuorman siirtyminen läheisille; ei sitoumuksia ennen näyttöä.",
       "calculatorScenarios": {
         "none": 0,
         "cautious": 50,
