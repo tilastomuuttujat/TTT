@@ -454,3 +454,6 @@ footer a{color:var(--ink-2)}
 .hero-map figcaption .key{display:inline-block;width:11px;height:9px;border-radius:2px;margin:0 3px 0 6px;vertical-align:baseline;background:#cfdcd6}
 .hero-map figcaption .key.ref{background:rgba(207,220,214,.3);outline:1px dashed #cfdcd6;outline-offset:-1px}
 @media(max-width:680px){.hero-map{max-width:170px}.hub-map{max-width:210px}}
+
+/* Järvi-Suomen kartan kaksitasoinen selite */
+.hero-map figcaption .map-key{display:flex;align-items:flex-start;gap:6px;text-align:left;margin:5px 0;line-height:1.35}.hero-map figcaption .map-key i{width:12px;height:12px;flex:0 0 12px;border:1px solid rgba(255,255,255,.55);border-radius:2px;margin-top:2px}.hero-map figcaption .map-source{display:block;margin-top:8px;font-size:.69rem;text-align:left}

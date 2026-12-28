@@ -38,7 +38,7 @@ console.log("Tavoitteet 2035/2050: summat, oletukset, hankesivut ja laskuri OK")
 
 
  // Maakuntakartat: 19 maakuntaa, saman geometrian käyttö valintaväreissä, ei tummia taustamaakuntia.
- const mapSelections={"etela-kymenlaakso.html":["08"],"etela-savo.html":["10"],"oulu-kemi.html":["17","19"],"index.html":["08","10","17","19"],"kartta.svg":["08","10","17","19"]};
+ const mapSelections={"etela-kymenlaakso.html":["08"],"etela-savo.html":["04","06","08","10","11","12","13"],"oulu-kemi.html":["17","19"],"index.html":["04","06","08","10","11","12","13","17","19"],"kartta.svg":["04","06","08","10","11","12","13","17","19"]};
  for(const [f,wanted] of Object.entries(mapSelections)){
    const raw=read(f),svg=f==="kartta.svg"?raw:raw.match(/<figure class="hero-map[^"]*">([\s\S]*?)<\/figure>/)[1];
    const base=svg.match(/<g class="fi-base">([\s\S]*?)<\/g>/);
@@ -51,3 +51,6 @@ console.log("Tavoitteet 2035/2050: summat, oletukset, hankesivut ja laskuri OK")
  console.log("Maakuntakartat: 19 vaaleaa viitemaakuntaa, valinnat ja yhtenevät rajat OK");
 
 for(const f of [...fs.readdirSync(dir).filter(f=>/\.(html|svg|txt|md)$/.test(f)),...fs.readdirSync(path.join(dir,"data")).map(f=>"data/"+f)])assert.ok(!/tornio/i.test(read(f)),`Vanhentunut alueviittaus: ${f}`);console.log("Oulu–Kemi: kartat, tekstit ja aineistot yhtenäistetty");
+
+for(const f of ["index.html","kartta.svg","etela-savo.html"]){const raw=read(f);const after=raw.split('<g class="fi-base">')[1].split('</g>')[1]+raw.split('<g class="fi-base">')[1].split('</g>').slice(2).join('</g>');const colors=new Map([...after.matchAll(/<path data-mk="(\d{2})" d="[^"]+" fill="([^"]+)"/g)].map(m=>[m[1],m[2]]));assert.equal(colors.get("10"),"#397952",f);for(const mk of ["04","06","11","12","13"])assert.equal(colors.get(mk),"#b9dcb6",f);assert.equal(colors.get("08"),f==="etela-savo.html"?"#b9dcb6":"url(#kh12-shared)",f);}
+console.log("Järvi-Suomen kartat: koealue, verkosto ja Kymenlaakson päällekkäisyys OK");
