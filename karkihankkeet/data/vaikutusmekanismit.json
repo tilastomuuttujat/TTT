@@ -121,7 +121,7 @@
       "portfolioRole": "flagship"
     },
     {
-      "id": "kemi-tornio",
+      "id": "oulu-kemi",
       "status": "hypothesis",
       "diagnosis": "Suurteollisuuden tuotannon arvo ei yksin kerro, kuinka palkat, hankinnat, voitot ja verot välittyvät alueelle tai Suomeen. Tutkitaan paikallisen arvonluonnin lisäisyyttä.",
       "chain": [
@@ -137,24 +137,16 @@
       ],
       "history": [
         [
-          "1621",
-          "Tornio saa kaupunkioikeudet ja kasvaa Perämeren kaupan keskukseksi."
-        ],
-        [
-          "1809",
-          "Haminan rauhassa raja vedetään Tornionjokeen, ja Torniosta tulee rajakaupunki."
-        ],
-        [
           "1869–1900",
           "Kemi perustetaan. Kemijoen uitto ja sahat kytkevät Lapin metsät vientiin."
         ],
         [
           "1944–1945",
-          "Lapin sota alkaa Tornion maihinnousulla, ja suuri osa Lapista poltetaan."
+          "Sotavuosien jälkeen Lapin asutusta, infrastruktuuria ja teollista toimintaa rakennetaan uudelleen."
         ],
         [
           "1950–1976",
-          "Kemijoen voimalaitokset, Veitsiluodon tehtaat, Kemin kromikaivos ja Outokummun Tornion terästehdas rakentuvat. Suuri osa jalostavasta teollisuudesta syntyy valtion panoksella."
+          "Kemijoen voimalaitoksia ja Kemin seudun teollisuutta rakennetaan ja laajennetaan. Suuri osa jalostavasta teollisuudesta syntyy valtion panoksella."
         ],
         [
           "1991–1994",
@@ -168,12 +160,12 @@
       "assets": "Metsä- ja metalliteollisuuden tuotantoketjut, satamat, energia, teollinen osaaminen ja yhteydet Pohjois-Ruotsiin.",
       "historyStatus": "preliminary-unverified",
       "lead": {
-        "problem": "Lapin maakuntaluvut ovat monelta osin koko maan tasoa: työttömyysaste on 10,2 %, kun se koko maassa on noin 11,7 %. Kemi–Tornion kysymys ei siis ole hätä vaan se, kuinka suuri osa suurteollisuuden tuottamasta arvosta jää alueelle ja Suomeen.",
+        "problem": "Lapin maakuntaluvut ovat monelta osin koko maan tasoa: työttömyysaste on 10,2 %, kun se koko maassa on noin 11,7 %. Hankkeen kysymys ei siis ole hätä vaan se, kuinka suuri osa suurteollisuuden tuottamasta arvosta jää alueelle ja Suomeen.",
         "test": "Kokeillaan arvovirtojen tilinpitoa ja paikallisten toimittajien ohjelmaa, joissa palkat, hankinnat, voitot ja verot tehdään näkyviksi.",
         "evidence": "Ensin selvitetään, saadaanko luottamukselliset toimipaikkatiedot käyttöön. Jos niitä ei saada, hanke muutetaan ennen pilotteja."
       },
       "selection": {
-        "rationale": "Valinnan perusteena ei ole alueen ahdinko. Kemi–Tornion seudulla on väestöön nähden poikkeuksellisen suuria teollisia arvovirtoja: Tornion terästehdas ja Kemin biotuotetehdas. Siksi seudulla voi tutkia, kuinka suuri osa arvosta jää alueelle.",
+        "rationale": "Valinnan perusteena ei ole alueen ahdinko. Kemin biotuotetehdas ja Oulun tutkimus- ja teknologiatoiminta tarjoavat erilaisia lähtökohtia uuden arvonlisän synnyttämiseen. Hankkeessa tutkitaan, kuinka suuri osa arvosta jää alueelle ja kuinka paljon uutta vientikelpoista tuotantoa voidaan synnyttää.",
         "counterEvidence": "Lapin työttömyysaste on laskenut (10,7 % → 10,2 %) ja on nyt alle koko maan tason. BKT-indeksi (98) on lähellä koko maan tasoa. Maakuntaluvut kuvaavat koko Lappia eivätkä seutua, ja seudun kuntatiedot puuttuvat vielä."
       },
       "portfolioRole": "flagship",
@@ -191,6 +183,6 @@
   "activeProjectIds": [
     "etela-kymenlaakso",
     "etela-savo",
-    "kemi-tornio"
+    "oulu-kemi"
   ]
 }
