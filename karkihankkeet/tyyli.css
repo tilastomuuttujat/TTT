@@ -460,3 +460,13 @@ footer a{color:var(--ink-2)}
 
 /* Kanavakäytävä: selkeä periaatekaavio ja skenaariot */
 .corridor-nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0}.corridor-nodes>div{display:flex;flex-direction:column;justify-content:center;position:relative;gap:4px;padding:12px 10px;border:1px solid var(--rule,#dce5dc);border-radius:8px;background:#edf3ed;color:#193e2a}.corridor-nodes>div:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:43%;color:#526e5d;z-index:1}.corridor-nodes span{font-size:.77rem;line-height:1.5}.corridor-nodes .corridor-proposed{border:2px dashed #56886b;background:#f7faf6}.canal-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.canal-results>div{border:1px solid var(--rule,#dce5dc);padding:12px;border-radius:8px;display:flex;flex-direction:column;gap:6px}.canal-results span{font-size:.8rem;color:var(--muted,#526e5d)}.canal-results strong{font-size:clamp(1rem,2.4vw,1.35rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.canal-results [data-negative="true"]{color:#a34838}@media(max-width:720px){.corridor-nodes{grid-template-columns:1fr;gap:16px}.corridor-nodes>div:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-17px}.canal-results{grid-template-columns:1fr 1fr}}@media(max-width:400px){.canal-results{grid-template-columns:1fr}}
+
+/* 28.12.2026 viestinnällinen viimeistely */
+.hero .maltti{font-size:1rem;color:#ecdcb8;max-width:52ch;margin-top:4px}
+.hero .maltti strong{color:#fff}
+.arki-card{background:var(--paper,#fffdf6);border:1px solid var(--line-2,#e3e0d6);border-left:6px solid var(--accent,#2f6b4f);border-radius:18px;padding:clamp(18px,3vw,30px);max-width:72ch;box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
+.arki-card p:first-child{font-family:var(--serif);font-size:clamp(1.08rem,1.6vw,1.3rem);line-height:1.55;margin:0}
+.arki-card .arki-note{font-size:.86rem;opacity:.75;margin:14px 0 0}
+.deep-divider{display:flex;align-items:center;gap:14px;margin:56px 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#5d6b65)}
+.deep-divider::before,.deep-divider::after{content:"";flex:1;height:1px;background:var(--line,#d8d4c8)}
+@media(max-width:960px){.hero-grid>.hero-map{order:2}}
