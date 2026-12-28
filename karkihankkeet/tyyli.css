@@ -396,3 +396,49 @@ footer a{color:var(--ink-2)}
 .role-note{border-left:5px solid var(--accent)}
 .lede em{font-style:normal;font-weight:700}
 .hero h1.long{font-size:clamp(2rem,4.2vw,3.35rem);line-height:1.06;max-width:18ch}
+
+/* 28.12.2026: tavoitteet 2035 ja 2050 (tavoite / skenaario / toteutunut erotettu) */
+:root{--tgt:#7b2d43;--tgt-bg:#f4e2e6}
+.target{background:var(--tgt-bg);color:var(--tgt)}.target::before{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.goals{margin:84px 0}
+.goal-lede{font-family:var(--serif);font-size:clamp(1.12rem,1.6vw,1.32rem);line-height:1.55;max-width:62ch;color:var(--ink-2)}
+.goal-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 8px}
+.goal-status>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:12px 14px}
+.goal-status p{margin:6px 0 0;font-size:.88rem;color:var(--ink-2);line-height:1.45}
+.goal-block{margin:40px 0 0}
+.goal-block h3{display:flex;align-items:center;gap:12px;font-size:1.32rem;margin:0 0 16px}
+.gnum{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--tgt);color:#fff;font:800 .9rem/1 var(--sans)}
+.goal-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.goal-tile{background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--tgt) 6%,var(--card)));border:1px solid var(--line);border-top:4px solid var(--tgt);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.goal-tile small{display:block;color:var(--muted);font-size:.8rem;font-weight:650;letter-spacing:.02em}
+.goal-tile strong{display:block;font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:4px}
+.small{font-size:.86rem}.muted{color:var(--muted)}
+.goal-block>.muted.small{margin-top:12px;max-width:90ch}
+.gchart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gproj{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);transition:box-shadow .2s}
+.gproj.hl{box-shadow:var(--shadow-lift)}
+.gproj h4{margin:0 0 12px;font-size:1rem}.gproj h4 a{color:var(--ink);text-decoration:none}.gproj h4 a:hover{text-decoration:underline}
+.gbar{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:8px;margin:7px 0;font-size:.82rem}
+.gbar span{color:var(--muted)}.gbar b{text-align:right;font-variant-numeric:tabular-nums}
+.gbar i{display:block;height:12px;border-radius:99px;background:var(--c);transform-origin:0 50%}
+.gbar.e i{background:color-mix(in srgb,var(--c) 62%,#fff)}.gbar.v i{background:color-mix(in srgb,var(--c) 35%,#fff);outline:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.js .gbar i{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}.js .rv.in .gbar i,.js .rv.is-in .gbar i,.js .rv.visible .gbar i{transform:none}
+.gjobs{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:.88rem;color:var(--ink-2)}.gjobs b{font-family:var(--serif);font-size:1.3rem;color:var(--ink)}
+.gkey{display:flex;gap:18px;margin:12px 2px 0;font-size:.8rem;color:var(--muted)}
+.gkey span::before{content:"";display:inline-block;width:14px;height:8px;border-radius:9px;margin-right:6px;vertical-align:1px;background:var(--ink-2)}
+.gkey .e::before{background:color-mix(in srgb,var(--ink-2) 55%,#fff)}.gkey .v::before{background:color-mix(in srgb,var(--ink-2) 25%,#fff)}
+.cond{border-left:4px solid var(--tgt);padding:4px 0 4px 14px;margin:18px 0 0;color:var(--ink-2);max-width:80ch}
+.goal-table td:first-child{font-weight:650}.goal-table td:last-child{white-space:nowrap;color:var(--muted);font-size:.88rem}
+.goal-table.s2050 td:last-child{white-space:normal;color:var(--ink);font-size:inherit}.goal-table .garrow{display:inline;color:var(--tgt);font-weight:800;margin-right:4px}
+.principle{margin:16px 0 0;padding:14px 18px;background:var(--hyp-bg);border-radius:var(--r-s);color:var(--ink-2);max-width:80ch}
+.goal-calc{margin-top:0}.goal-calc h4{color:#fff;font-size:1.3rem;margin:0 0 6px;position:relative}
+.goal-calc .kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.goal-2050{font-family:var(--serif);font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.5;max-width:58ch}.goal-2050 em{font-style:normal;background:linear-gradient(transparent 62%,var(--tgt-bg) 62%)}
+.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.cap{border-top:4px solid var(--tgt);padding:18px}.cap h4{margin:0 0 4px;font-size:1.05rem}.cap p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.goal-quote{margin:26px 0 8px;padding:22px 26px;border-radius:var(--r);background:var(--night);color:#eef4f1;font-family:var(--serif);font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.5}
+.split2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.split2 h3{font-size:1.15rem}.split2 ul{padding-left:1.1em;margin:.4em 0}.split2 .own{font-size:1rem}
+.g2050{border-left:5px solid var(--tgt)}
+.goals-link{border-left:5px solid var(--tgt)}
+@media(max-width:860px){.goal-tiles,.caps{grid-template-columns:1fr 1fr}.gchart,.goal-status,.split2{grid-template-columns:1fr}}
+@media(max-width:420px){.goal-tiles{grid-template-columns:1fr 1fr;gap:8px}.goal-tile{padding:12px}.goal-tile strong{font-size:1.5rem}.caps{grid-template-columns:1fr}.goal-table td:last-child{white-space:normal}}
+@media print{.goal-tile,.gproj,.cap{box-shadow:none;break-inside:avoid}.js .gbar i{transform:none}.goal-quote{background:none;color:#000;border:1px solid #999}}

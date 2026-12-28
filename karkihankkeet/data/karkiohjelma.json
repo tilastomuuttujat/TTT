@@ -27,20 +27,6 @@
       "publicPilotMillionEur": 10
     }
   ],
-  "sharedCompetenceCentres": [
-    {
-      "id": "kainuu",
-      "title": "Kajaani – tekoäly, mittausteknologia ja vesienhallinta",
-      "additionalBudgetMillionEur": null,
-      "funding": "Hankekohtainen työpaketti, ei erillistä 10 M€ pilottia; ei kaksinkertaista laskentaa."
-    },
-    {
-      "id": "satakunta",
-      "title": "Satakunta – tuotantoautomaatio ja materiaalikierto",
-      "additionalBudgetMillionEur": null,
-      "funding": "Hankekohtainen työpaketti, ei erillistä 10 M€ pilottia; ei kaksinkertaista laskentaa."
-    }
-  ],
   "publicRoles": [
     {
       "actor": "TEM ja valtioneuvosto",
@@ -107,14 +93,6 @@
       "url": "https://www.oulu.fi/en/research-groups/industrial-measurements"
     },
     {
-      "title": "CEMIS: kaivannaisteollisuus",
-      "url": "https://cemis.fi/tutkimus-ja-palvelut/tutkimusalueet/kaivannaisteollisuus/"
-    },
-    {
-      "title": "SAMK: akkumateriaalit ja teknologiametallit",
-      "url": "https://www.samk.fi/en/research-field/battery-materials-and-technology-metals/"
-    },
-    {
       "title": "EU: Global Gateway",
       "url": "https://international-partnerships.ec.europa.eu/policies/global-gateway_en"
     },
@@ -146,5 +124,6 @@
       "title": "EU: CISAF-valtiontukikehys 2025–2030",
       "url": "https://competition-policy.ec.europa.eu/about/contribution-clean-just-and-competitive-transition/clean-industrial-deal-state-aid-framework-cisaf_en"
     }
-  ]
+  ],
+  "targets": "tavoitteet.json"
 }

@@ -64,60 +64,6 @@
       "portfolioRole": "flagship"
     },
     {
-      "id": "kainuu",
-      "status": "proposal",
-      "metrics": [
-        "Digitaalisten palvelujen myynti alueen ulkopuolelle",
-        "Valmistuneiden työurat",
-        "Työtilojen käyttö",
-        "25–34-vuotiaiden nettomuutto",
-        "Yritysten jatkuvuus"
-      ],
-      "gaps": "Laajakaistan todellinen palvelutaso, yritysten tilauskanta, etätyön käyttöaste, työ- ja ammattirakenne kuntatasolla.",
-      "failure": "Jos ulkoinen asiakaskysyntä tai pysyvä työ ei synny, yhteisiä tiloja ja subventioita ei laajenneta.",
-      "baseline": "täydennettävä aluekohtaisesti",
-      "timeline": {
-        "preparation": 2027,
-        "pilot": [
-          2028,
-          2030
-        ],
-        "review": 2031,
-        "followup": [
-          2032,
-          2035
-        ]
-      },
-      "portfolioRole": "shared-centre-historical-pilot"
-    },
-    {
-      "id": "satakunta",
-      "status": "proposal",
-      "metrics": [
-        "Teollisuuden ja pk-yritysten arvonlisä",
-        "Uusien tuotteiden myynti",
-        "Työstä työhön siirtyminen",
-        "Materiaalitehokkuus",
-        "Yksityiset jatkoinvestoinnit"
-      ],
-      "gaps": "Toimipaikkatason jalostusarvo, hankintojen alkuperä, koulutustarve, investointien lisäisyys ja ympäristövaikutukset.",
-      "failure": "Jos julkinen rahoitus korvaa jo suunniteltuja investointeja tai vain siirtää työtä muualta, mallia ei skaalata.",
-      "baseline": "täydennettävä aluekohtaisesti",
-      "timeline": {
-        "preparation": 2027,
-        "pilot": [
-          2028,
-          2030
-        ],
-        "review": 2031,
-        "followup": [
-          2032,
-          2035
-        ]
-      },
-      "portfolioRole": "shared-centre-historical-pilot"
-    },
-    {
       "id": "kemi-tornio",
       "status": "proposal",
       "metrics": [
@@ -153,9 +99,5 @@
     "etela-kymenlaakso",
     "etela-savo",
     "kemi-tornio"
-  ],
-  "sharedCompetenceCentreIds": [
-    "kainuu",
-    "satakunta"
   ]
 }

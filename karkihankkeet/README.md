@@ -1,6 +1,6 @@
 # Ratkaisukartasto – alustava
 
-Itsenäiset HTML-sivut: kolme kärkihanketta (etela-kymenlaakso, etela-savo, kemi-tornio), kaksi yhteistä osaamiskeskusta (kainuu, satakunta), yhteinen johdanto, strategia, JSON-aineistot, maakuntakartta ja laskuri. Ei palvelin- tai tietokantariippuvuutta. Kaikki 10 M€ kehykset ovat vertailuskenaarioita, eivät rahoituspäätöksiä. Maakuntaluvut luettu TTT:n alueaineistosta, lähde- ja sarja-avaimet mukana. Etelä-Kymenlaakson ja Kemi–Tornion tarkat kuntatiedot sekä kaikki aluevalinnat täydennetään. Historiaketjut ovat alustavia tulkintoja. Ei Facebook-julkaisua.
+Itsenäiset HTML-sivut: kolme kärkihanketta (etela-kymenlaakso, etela-savo, kemi-tornio), yhteinen johdanto, strategia, JSON-aineistot, maakuntakartta ja laskuri. Ei palvelin- tai tietokantariippuvuutta. Kaikki 10 M€ kehykset ovat vertailuskenaarioita, eivät rahoituspäätöksiä. Maakuntaluvut luettu TTT:n alueaineistosta, lähde- ja sarja-avaimet mukana. Etelä-Kymenlaakson ja Kemi–Tornion tarkat kuntatiedot sekä kaikki aluevalinnat täydennetään. Historiaketjut ovat alustavia tulkintoja. Ei Facebook-julkaisua.
 
 Testi: node observatorio/tests/karkihankkeet.test.cjs
 
@@ -14,6 +14,12 @@ Päivitys 28.12.2026: kärkihanke 2 laajennettu Järvi-Suomen puurakentamisen ke
 Päivitys 28.12.2026: kärkihanke 1:n teollisen strategian täsmennys energia- ja datakeskusteknologian verkostoksi 2027–2050. Perhepolitiikan ja kahden uran kokeilu säilyy. Lähteistetyt lähtökohdat ja päätösportit erillisessä JSONissa; 3 M€ yritysohjelma sisältyy edelleen 10 M€ pilottikehykseen. Ei päätettyjä kumppanuuksia eikä reaktori- tai tehdasinvestointia pilotissa.
 
 ## Nykyinen ohjelmarakenne 28.12.2026
-Kolme aktiivista kärkihanketta (3 × 10 M€ = 30 M€ havainnollistava kehys). Kajaani ja Satakunta ovat yhteisiä osaamiskeskuksia; niiden aiemmat 10 M€ laskelmat ovat historiallisia skenaarioita, eivät nykyistä budjettia. Kaikki URL- ja alueavaimet säilyvät. Ohjelman vastuut, lähteet ja päätösportit: data/karkiohjelma.json. Tehdasinvestoinnit ja hyödyt avoimia. Ei rahoitus- tai kumppanuuspäätöksiä.
+Kolme aktiivista kärkihanketta (3 × 10 M€ = 30 M€ havainnollistava kehys). Kajaani ja Satakunta on karsittu ohjelmasta (ks. alla). Ohjelman vastuut, lähteet ja päätösportit: data/karkiohjelma.json. Tehdasinvestoinnit ja hyödyt avoimia. Ei rahoitus- tai kumppanuuspäätöksiä.
 
 Päivitys 28.12.2026 (esitys kolmen hankkeen rakenteeseen): etusivun kortit kolmessa sarakkeessa ja kärkihanke 1 nimetty yhtenäisesti (Kaakkois-Suomen energia- ja datakeskusteknologian verkosto). Vertailutaulukko on jaettu kärkihankkeisiin ja osaamiskeskuksiin. Kajaanin ja Satakunnan sivuilla on osaamiskeskuksen otsikko, aiempi alueanalyysi alaotsikkona sekä omat palautekysymykset ja navigointi. Kaikilla sivuilla on yhtenäinen alanavigointi (1–3, K, S). Facebook-jakokuvat og/*.png ja og-metatiedot on päivitetty, ja testin vertailuotsikko vastaa uutta rakennetta. Luvut ja laskelmat ovat ennallaan.
+
+## Päivitys 28.12.2026: Kajaani ja Satakunta karsittu, tavoitteet lisätty
+- Kajaanin (kainuu.html) ja Satakunnan (satakunta.html) sivut, jakokuvat ja aineistorivit poistettu; ohjelmassa on vain kolme kärkihanketta. Navigointi, kartta, vertailu ja Facebook-teksti päivitetty. Oulu–Kemin osaamispaneeli muutettu avoimeksi kumppanuushauksi.
+- Uusi `data/tavoitteet.json` ja etusivun osio `#tavoitteet`: kansantaloudelliset tavoitteet 2035 (300 M€ liikevaihto, 180 M€ vienti, 1 000 suoraa työpaikkaa, 90 M€ jalostusarvo), tavoitteet hankkeittain, väestölliset tavoitteet, julkisen talouden skenaariolaskuri (`tavoitteet.js`), rakennetavoitteet 2050 ja yhteys neljään kykyyn. Jokaisella hankesivulla oma tavoiteosio.
+- Toteutunut, tavoite ja skenaario on merkitty erikseen. Tavoitteet ovat laskennallisia, eivät ennusteita. 350 M€ kokonaisrahoitus ja 70 M€ julkinen panos ovat skenaarion oletuksia, eivät päätöksiä.
+- Hankekohtaiset työpaikat johdettu liikevaihdosta (300 000 €/työntekijä) ja pyöristetty kymmeniin: 330 / 300 / 370.

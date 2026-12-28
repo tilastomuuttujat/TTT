@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "status": "target-scenario",
+  "updated": "2026-12-28",
+  "principle": "Laskennallisia tavoitelukuja, eivät ennusteita eivätkä toteutuneita tuloksia. Toteutuneet vaikutukset, asetetut tavoitteet ja laskennalliset skenaariot pidetään erillään.",
+  "realised": null,
+  "assumptions": {
+    "totalFundingMillionEur": 350,
+    "publicInputMillionEur": 70,
+    "exportShare": 0.6,
+    "valueAddedShare": 0.3,
+    "turnoverPerEmployeeEur": 300000
+  },
+  "fundingNote": "350 M€ kokonaisrahoitus (julkinen ja yksityinen) ja 70 M€ julkinen panos ovat skenaarion lähtöoletuksia, eivät päätöksiä. 30 M€ pilottikehys kattaa vain kokeiluvaiheen 2028–2030.",
+  "economic2035": {
+    "turnoverMillionEur": 300,
+    "exportMillionEur": 180.0,
+    "directJobs": 1000,
+    "valueAddedMillionEur": 90.0
+  },
+  "projects": [
+    {
+      "id": "etela-kymenlaakso",
+      "name": "Kaakkois-Suomi",
+      "turnoverMillionEur": 100,
+      "exportMillionEur": 60.0,
+      "directJobs": 330,
+      "valueAddedMillionEur": 30.0
+    },
+    {
+      "id": "etela-savo",
+      "name": "Järvi-Suomi",
+      "turnoverMillionEur": 90,
+      "exportMillionEur": 54.0,
+      "directJobs": 300,
+      "valueAddedMillionEur": 27.0
+    },
+    {
+      "id": "kemi-tornio",
+      "name": "Oulu–Kemi",
+      "turnoverMillionEur": 110,
+      "exportMillionEur": 66.0,
+      "directJobs": 370,
+      "valueAddedMillionEur": 33.0
+    }
+  ],
+  "conditions": "Tavoitteiden toteutuminen edellyttäisi riittävää tilauskantaa, kannattavaa tuotantoa ja sitä, että merkittävä osa arvonlisästä jää Suomeen.",
+  "demographic2035": [
+    {
+      "metric": "25–39-vuotiaiden nettomuutto",
+      "target": "Negatiivisen kehityksen taittuminen koealueilla",
+      "scope": "kaikki"
+    },
+    {
+      "metric": "Alueelle jäävät valmistuneet",
+      "target": "Pysyvyyden paraneminen 5 prosenttiyksikköä",
+      "scope": "kaikki"
+    },
+    {
+      "metric": "Kahden työuran kotitaloudet",
+      "target": "200 kotitaloutta työllistymiskokeilujen piiriin",
+      "scope": "etela-kymenlaakso"
+    },
+    {
+      "metric": "Kohtuuhintainen asuminen",
+      "target": "120–200 asuntoa Etelä-Savon koealueella",
+      "scope": "etela-savo"
+    },
+    {
+      "metric": "Nuorten siirtyminen työelämään",
+      "target": "Työttömyysjaksojen lyheneminen",
+      "scope": "kaikki"
+    },
+    {
+      "metric": "Perheellistymisen edellytykset",
+      "target": "Taloudellisen epävarmuuden ja asumisrasitteen väheneminen",
+      "scope": "kaikki"
+    },
+    {
+      "metric": "Ikääntyneiden toimintakyky",
+      "target": "Raskaampien hoivapalvelujen tarpeen lykkääntyminen",
+      "scope": "kaikki"
+    }
+  ],
+  "birthsPrinciple": "Syntyvyyden kehitystä seurataan, mutta syntyneiden lasten määrälle ei aseteta tulostavoitetta. Politiikan tehtävä on poistaa perheellistymisen esteitä, ei ohjata ihmisten henkilökohtaisia valintoja.",
+  "publicFinance": {
+    "netJobsFinland": 600,
+    "netEffectPerJobEur": 15000,
+    "annualNetEffectMillionEur": 9,
+    "publicInputMillionEur": 70,
+    "simplePaybackYears": 7.8,
+    "caveat": "Havainnollistava laskelma täyden työllisyysvaikutuksen saavuttamisen jälkeen. Ei huomioi viivettä, diskonttausta, rahoituskuluja tai muita julkisia kustannuksia ja hyötyjä."
+  },
+  "netJobsNote": "Syntyvät työpaikat eivät ole sama asia kuin kansantalouden nettolisätyöpaikat. Toiselta paikkakunnalta siirtyvä työpaikka ei sellaisenaan vahvista Suomen julkisen talouden rahoituspohjaa.",
+  "goal2050": "Kärkihankkeet eivät enää olisi julkisesti tuettuja kärkihankkeita vaan itsenäisesti toimivia teollisia keskittymiä.",
+  "structural2050": [
+    {
+      "problem": "Kapea vientipohja",
+      "change": "Kolme uutta tai vahvistunutta vientiteollisuuden keskittymää"
+    },
+    {
+      "problem": "Alueellinen eriytyminen",
+      "change": "Useampia elinkelpoisia työmarkkina-alueita"
+    },
+    {
+      "problem": "Käyttämätön infrastruktuuri",
+      "change": "Vanhojen tehdasalueiden tuottava käyttö"
+    },
+    {
+      "problem": "Luonnonvarojen matala jalostusaste",
+      "change": "Arvokkaampia lopputuotteita"
+    },
+    {
+      "problem": "Väestön ikääntyminen",
+      "change": "Taloudellisesti ja sosiaalisesti kestävämpi asumisrakenne"
+    },
+    {
+      "problem": "Perheellistymisen vaikeutuminen",
+      "change": "Vahvemmat elämänaloituksen edellytykset"
+    },
+    {
+      "problem": "Julkisen talouden rahoitusvaje",
+      "change": "Pysyvämpi tuotanto- ja veropohja"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "Rahoituskyky",
+      "contribution": "Vienti, jalostusarvo ja veropohja."
+    },
+    {
+      "name": "Sopeutumiskyky",
+      "contribution": "Vanhojen rakenteiden uudelleenkäyttö."
+    },
+    {
+      "name": "Luovuus",
+      "contribution": "Tutkimuksesta uusia tuotteita ja yrityksiä."
+    },
+    {
+      "name": "Yhteisökyky",
+      "contribution": "Perheet, asuminen ja alueellinen elinvoima."
+    }
+  ]
+}

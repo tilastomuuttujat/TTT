@@ -122,118 +122,6 @@
       "portfolioRole": "flagship"
     },
     {
-      "id": "kainuu",
-      "status": "illustrative",
-      "currency": "EUR million",
-      "publicCostCeiling": 10,
-      "actions": [
-        {
-          "title": "Työ- ja yhteysdiagnostiikka",
-          "implementation": "Kartoitus todellisesta kysynnästä, yhteyksistä ja osaamistarpeista.",
-          "cost": 0.8,
-          "mechanism": "Markkinakysyntä ja yhteyksien laatu"
-        },
-        {
-          "title": "Digitaaliset palvelukokeilut",
-          "implementation": "Yritysten ja oppilaitosten maksavien asiakkaiden pilotit.",
-          "cost": 3,
-          "mechanism": "Alueelle tuleva ulkoinen myynti"
-        },
-        {
-          "title": "Hajautetun työn verkosto",
-          "implementation": "Käytä olemassa olevia tiloja, yhteyksiä ja yhteisiä palveluja.",
-          "cost": 1.5,
-          "mechanism": "Työtilojen käyttö ja työpaikat"
-        },
-        {
-          "title": "Osaajapolut",
-          "implementation": "Palkalliset työelämäprojektit, rekrytointi ja kahden uran palvelu.",
-          "cost": 2.2,
-          "mechanism": "Työllistyminen ja pysyvyys"
-        },
-        {
-          "title": "Yritysten yhteiset resurssit",
-          "implementation": "Jaettu laite-, osaamis- ja myyntiresurssi.",
-          "cost": 1.5,
-          "mechanism": "Uudet yritykset ja kannattavuus"
-        },
-        {
-          "title": "Arviointi",
-          "implementation": "Seuranta, verrokit ja alueiden välinen siirtymä.",
-          "cost": 1,
-          "mechanism": "Lisäarvo suhteessa vertailuun"
-        }
-      ],
-      "actors": "Valtio, maakuntaliitto, kunnat ja työllisyysalueet, oppilaitokset, yritykset ja yhteysoperaattorit.",
-      "perCapitaEur": 145,
-      "frameRationale": "Aiemman viiden hankkeen vertailuskenaario; ei osa nykyistä 30 M€ kehystä.",
-      "whoPays": "Valtio rahoittaa kokeilun. Kunnat tarjoavat tilat, ja yritykset rahoittavat oman osuutensa.",
-      "whoBenefits": "Valmistuneet nuoret, digitaalisia palveluja myyvät yritykset ja kunnat.",
-      "risk": "Jos työ tehdään etänä alueen ulkopuolisille työnantajille, arvonlisä voi kirjautua muualle.",
-      "calculatorScenarios": {
-        "none": 0,
-        "cautious": 50,
-        "target": 200
-      },
-      "portfolioRole": "shared-centre-historical-pilot"
-    },
-    {
-      "id": "satakunta",
-      "status": "illustrative",
-      "currency": "EUR million",
-      "publicCostCeiling": 10,
-      "actions": [
-        {
-          "title": "Arvoketjukartoitus",
-          "implementation": "Tunnista tuontiriippuvuus, sivuvirrat, investointitarpeet ja maksava kysyntä.",
-          "cost": 0.8,
-          "mechanism": "Hankintojen ja jalostuksen rakenne"
-        },
-        {
-          "title": "Demonstraatiot",
-          "implementation": "Yhteiset testaus- ja tuotantopilotit, energian ja materiaalien säästö.",
-          "cost": 3.2,
-          "mechanism": "Tuottavuus ja elinkaarivaikutus"
-        },
-        {
-          "title": "Pk-yritysten kehittäminen",
-          "implementation": "Tilaajayritysten kanssa avoimet kehityshaasteet ja vientivalmiudet.",
-          "cost": 2.5,
-          "mechanism": "Uusi myynti ja arvonlisä"
-        },
-        {
-          "title": "Työuran siirtymä",
-          "implementation": "Palkallinen työssäoppiminen ja uudelleenkouluttautuminen.",
-          "cost": 2,
-          "mechanism": "Työntekijöiden pysyvät urat"
-        },
-        {
-          "title": "Yhteiset resurssit",
-          "implementation": "Olemassa olevat koneet, tilat ja osaaminen yhteiskäyttöön.",
-          "cost": 0.5,
-          "mechanism": "Kapasiteetin käyttöaste"
-        },
-        {
-          "title": "Arviointi",
-          "implementation": "Vastemuuttujat, lisäisyys ja vaihtoehtoinen investointi.",
-          "cost": 1,
-          "mechanism": "Nettovaikutus"
-        }
-      ],
-      "actors": "Valtio, maakuntaliitto, kunnat, teollisuusyritykset, pk-yritykset, oppilaitokset ja työntekijöiden edustajat.",
-      "perCapitaEur": 48,
-      "frameRationale": "Aiemman viiden hankkeen vertailuskenaario; ei osa nykyistä 30 M€ kehystä.",
-      "whoPays": "Valtio rahoittaa kokeilun. Teollisuusyritykset osallistuvat demonstraatioiden rahoitukseen, ja työntekijät kantavat työn vaihtamisen riskin.",
-      "whoBenefits": "Pk-yritykset, uuteen työhön siirtyvät työntekijät ja teollisuuden arvoketjut.",
-      "risk": "Julkinen raha voi korvata investointeja, jotka olisi tehty ilmankin.",
-      "calculatorScenarios": {
-        "none": 0,
-        "cautious": 50,
-        "target": 200
-      },
-      "portfolioRole": "shared-centre-historical-pilot"
-    },
-    {
       "id": "kemi-tornio",
       "status": "illustrative",
       "currency": "EUR million",
@@ -295,9 +183,5 @@
     "etela-kymenlaakso",
     "etela-savo",
     "kemi-tornio"
-  ],
-  "sharedCompetenceCentreIds": [
-    "kainuu",
-    "satakunta"
   ]
 }
