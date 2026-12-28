@@ -59,3 +59,28 @@ for(const f of ["index.html","oulu-kemi.html","uudistumisstrategia.html","kartta
 
 // Etusivun linkkien lukumäärä ja nimet tulevat ohjelmasta, eivät HTML:n vanhasta luettelosta.
 (async()=>{const {projectChoices,mountProjects}=await import("../../js/karkihankkeet-etusivu.mjs");const active=json("karkiohjelma");const choices=projectChoices(active);assert.equal(choices.projects.length,3);assert.equal(choices.heading,"3 alueellista kärkihanketta · 2027–2050");assert.deepEqual(choices.projects.map(p=>p.id),active.projects.map(p=>p.id));for(const p of choices.projects)assert.ok(fs.existsSync(path.join(root,p.href)));const single=projectChoices({...active,projects:active.projects.slice(0,1)});assert.equal(single.projects.length,1);assert.ok(single.heading.startsWith("1 alueellinen kärkihanke"));assert.throws(()=>projectChoices({...active,projects:[...active.projects,active.projects[0]]}));assert.throws(()=>projectChoices({...active,projects:[{id:"../../foo",title:"foo",region:"foo"}]}));const index=fs.readFileSync(path.join(root,"index.html"),"utf8");assert.ok(!index.includes("Viisi alueellista kärkihanketta"));assert.ok(index.includes("id=\"home-projects-grid\"")&&index.includes("import('./js/karkihankkeet-etusivu.mjs')"));const mkNode=()=>({children:[],style:{setProperty(){}},append(...nodes){this.children.push(...nodes)},replaceChildren(fragment){this.children=fragment.children.slice()},setAttribute(){}});const heading=mkNode(),grid=mkNode(),panel={isConnected:true,ownerDocument:{createElement:mkNode,createDocumentFragment:mkNode},querySelector:id=>id==="#home-projects-grid"?grid:heading};assert.equal(await mountProjects(panel,async()=>({ok:false})),false);assert.equal(grid.children.length,0);let fetched=0;assert.equal(await mountProjects(panel,async url=>{fetched++;assert.ok(url.pathname.endsWith("/karkihankkeet/data/karkiohjelma.json"));return {ok:true,json:async()=>active}}),true);assert.equal(heading.textContent,choices.heading);assert.deepEqual(grid.children.map(el=>el.href),choices.projects.map(p=>p.href));assert.deepEqual(grid.children.map(el=>el.children[0].children[1].textContent),active.projects.map(p=>p.title));assert.equal(await mountProjects(panel,()=>{throw new Error("Välimuistin tulisi toimia")}),true);assert.equal(fetched,1);assert.equal(grid.children.length,3);panel.isConnected=false;assert.equal(await mountProjects(panel),false);console.log("Etusivu: aktiivinen hankeohjelma, dynaaminen määrä ja linkit OK")})().catch(error=>{console.error(error);process.exitCode=1});
+
+ 
+// Kanavakäytävä: erillinen tutkimusvaihtoehto, ei pilotin investointipäätös.
+const canal=json("kanavakaytava"), {calculateCanalScenario}=require(path.join(dir,"kanavalaskuri.js"));
+assert.equal(canal.project,"etela-savo");assert.equal(canal.relatedProject,"etela-kymenlaakso");
+assert.equal(canal.publicPilotMillionEur,fund.projects[1].publicCostCeiling);
+assert.equal(canal.logisticsWithinPilotMillionEur,fund.projects[1].actions.find(a=>a.title==="Logistiikka ja vientikonsepti").cost);
+assert.deepEqual(canal.alternatives.map(a=>a.id),["A","B","C"]);
+assert.equal(canal.canalConstructionInPilot,false);assert.equal(canal.partnersCommitted,false);
+for(const key of ["canalPairCostEstimateMillionEur","canalPairBenefitEstimateMillionEur","verifiedCargoTonnes"])assert.equal(canal[key],null);
+assert.deepEqual(canal.canals.map(c=>c.priceYear),[2025,2000]);assert.equal(canal.canals[1].updatedCostMillionEur,null);
+assert.ok(canal.sources.every(s=>s.url.startsWith("https://")));assert.equal(canal.scenario.status,"illustrative-not-estimate");
+const ca=calculateCanalScenario(canal.scenario);assert.ok(Math.abs(ca.annual-118.2)<0.1);
+assert.equal(ca.wood,2);assert.equal(ca.total,22);assert.ok(Math.abs(ca.threshold-5.91)<0.01);assert.ok(Math.abs(ca.balance+96.2)<0.1);
+assert.equal(calculateCanalScenario({...canal.scenario,ratePct:0}).annual,72.5);
+assert.equal(calculateCanalScenario({...canal.scenario,netSavingEurPerTonne:0}).threshold,null);
+assert.equal(calculateCanalScenario({...canal.scenario,years:0}),null);
+assert.equal(calculateCanalScenario({...canal.scenario,investmentMillionEur:-1}),null);
+for(const token of ['id="kanavakaytava"','kanavalaskuri.js','data-canal-calculator','data/kanavakaytava.json','href="#kanavakaytava"'])assert.ok(es.includes(token),token);
+for(const token of ['annual','wood','total','threshold','coverage','balance'])assert.ok(es.includes('data-canal-out="'+token+'"'));
+assert.ok(read("index.html").includes("etela-savo.html#kanavakaytava"));
+assert.ok(read("uudistumisstrategia.html").includes("etela-savo.html#kanavakaytava"));
+console.log("Kanavakäytävä: vaihtoehdot, lähteet, rahoitusrajaus ja mittakaavalaskuri OK");
+
+assert.ok(ek.includes("etela-savo.html#kanavakaytava"));assert.ok(read("facebook-johdanto.txt").includes("etela-savo.html#kanavakaytava"));

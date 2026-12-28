@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "status": "research-proposal",
+  "updated": "2026-12-28",
+  "project": "etela-savo",
+  "relatedProject": "etela-kymenlaakso",
+  "title": "Järvi-Suomen ja Kaakkois-Suomen tuotanto- ja logistiikkakäytävä 2027–2050",
+  "principle": "Tuotanto ja asuminen voivat alkaa nykyisellä infrastruktuurilla. Kanavapari on erillinen pitkän aikavälin tutkimusvaihtoehto, ei pilotin ehto.",
+  "canalConstructionInPilot": false,
+  "partnersCommitted": false,
+  "publicPilotMillionEur": 10,
+  "logisticsWithinPilotMillionEur": 1.2,
+  "canalPairCostEstimateMillionEur": null,
+  "canalPairBenefitEstimateMillionEur": null,
+  "verifiedCargoTonnes": null,
+  "alternatives": [
+    {
+      "id": "A",
+      "label": "Nykyinen verkko",
+      "description": "Nykyiset tie-, raide-, rannikko- ja mahdolliset kotimaan vesikuljetukset; ei uusia merikanavia."
+    },
+    {
+      "id": "B",
+      "label": "Vesireittien vaiheittainen parantaminen",
+      "description": "Nykyisten väylien, satamien ja kaluston todennetut pullonkaulat; erilliset kustannukset ja hyödyt."
+    },
+    {
+      "id": "C",
+      "label": "Mäntyharjun ja Kymijoen kanavapari",
+      "description": "Saimaa–Konnivesi–Suomenlahti; Päijänteen yhteys edellyttää myös Heinolan ja Kalkkisten väylä- ja siltamuutoksia. Ei rakennuspäätöstä."
+    }
+  ],
+  "canals": [
+    {
+      "name": "Mäntyharjun kanava",
+      "route": "Saimaa (Yövesi) – Mäntyharju – Konnivesi",
+      "routeKm": 95,
+      "excavatedKm": 17,
+      "locks": 5,
+      "costLowMillionEur": 453,
+      "costHighMillionEur": 537,
+      "priceYear": 2025,
+      "source": "https://paijat-hame.fi/mantyharjun-kanavasta-valmistunut-paivitetty-ajantasaisuus-ja-kustannustarkastelu/",
+      "technicalSource": "https://www.esavo.fi/resources/public/Kehittaminen/Maakuntakaava/vaihekaava3/SELVITYS_M%C3%A4ntyharjun%20kanava_30042025.pdf"
+    },
+    {
+      "name": "Kymijoen kanava",
+      "route": "Suomenlahti – Kymijoki – Konnivesi – Päijänne (vuoden 2000 koko suunnitelma)",
+      "routeKmOver": 145,
+      "excavatedKm": 36,
+      "locks": 9,
+      "costHistoricalMillionFIM": 6250,
+      "costHistoricalMillionEur": 1051.184,
+      "priceYear": 2000,
+      "updatedCostMillionEur": null,
+      "source": "https://doria.fi/bitstream/handle/10024/140833/mkl2001.pdf"
+    }
+  ],
+  "cargoCategories": [
+    "Puurakentamisen elementit, komponentit ja soveltuvat tilamoduulit",
+    "Raakapuu ja muu metsäteollisuuden tavara",
+    "Kierrätys- ja sivuvirrat sekä muut soveltuvat teolliset tavarat"
+  ],
+  "comparison": "Koko toimitusketjun kustannus ja toimitusvarmuus vasten realistista tie-/raide-/vesiyhdistelmää. Uusi liikenne arvioidaan lisäisyyden avulla; liikevaihto tai jalostusarvo eivät sellaisenaan ole kanavan hyötyjä.",
+  "scenario": {
+    "status": "illustrative-not-estimate",
+    "investmentMillionEur": 2500,
+    "years": 40,
+    "ratePct": 3,
+    "maintenanceMillionEurPerYear": 10,
+    "woodThousandTonnes": 100,
+    "otherThousandTonnes": 1000,
+    "netSavingEurPerTonne": 20,
+    "notes": "Täysin laskennallisia oletuksia, eivät kanavaparin kustannusarvio eivätkä liikenne-ennuste. Vuosikustannus lasketaan annuiteettina, mukaan lisäylläpito. Ei rakentamisajan kustannusjaksotusta, jäännösarvoa tai muita yhteiskuntataloudellisia vaikutuksia."
+  },
+  "gates": [
+    {
+      "period": "2027",
+      "decision": "Selvitä aidot tavaravirrat lähtö- ja määräpisteineen, kalusto, satamat, reittivaihtoehdot ja käyttäjätarpeet."
+    },
+    {
+      "period": "2028–2030",
+      "decision": "Pilotoi nykyiset kuljetusketjut ja vientitilaukset; älä rakenna uusia merikanavia."
+    },
+    {
+      "period": "2031",
+      "decision": "Riippumaton arvio toteutuneista kuljetuskustannuksista ja lisäarvosta; jatka, muuta tai lopeta."
+    },
+    {
+      "period": "2032–2050",
+      "decision": "Mahdollinen erillinen väylähankearviointi, ympäristö- ja lupaselvitykset sekä rahoitus- ja investointipäätökset vain riittävällä näytöllä."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Päijät-Hämeen liitto ja Etelä-Savo, vuoden 2025 kustannusselvitys",
+      "url": "https://paijat-hame.fi/mantyharjun-kanavasta-valmistunut-paivitetty-ajantasaisuus-ja-kustannustarkastelu/"
+    },
+    {
+      "label": "FCG, Mäntyharjun kanavan ajantasaisuus- ja kustannustarkastelu (2025)",
+      "url": "https://www.esavo.fi/resources/public/Kehittaminen/Maakuntakaava/vaihekaava3/SELVITYS_M%C3%A4ntyharjun%20kanava_30042025.pdf"
+    },
+    {
+      "label": "Merenkulkulaitos, Kymijoen kanava, alustava yleissuunnitelma (2000)",
+      "url": "https://doria.fi/bitstream/handle/10024/140833/mkl2001.pdf"
+    },
+    {
+      "label": "Tilastokeskus, kotimaan vesiliikenne 2025",
+      "url": "https://stat.fi/fi/julkaisu/cmg0z8yrd13ul07w7l5osj4rv"
+    },
+    {
+      "label": "Suomen Sisävesiliitto, Veikko Hintsanen, lausunto 23.6.2026",
+      "url": "https://www.lausuntopalvelu.fi/FI/Proposal/ShowAllProposalAnswers?proposalId=1b8498d1-162c-47a7-9ff5-4c0b50c1e0f8"
+    }
+  ]
+}
