@@ -387,3 +387,12 @@ footer a{color:var(--ink-2)}
   .split{display:block}.js .rv{opacity:1;transform:none}.js .bar i,.js .quick-bar i{transform:none}
   .quick-grid{grid-template-columns:1fr 1fr}
 }
+
+/* 28.12.2026: kolme kärkihanketta + kaksi osaamiskeskusta */
+@media(min-width:861px){.hub-projects .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-projects .cards>.card,.hub-projects .cards>.card:nth-child(-n+2),.hub-projects .cards>.card:nth-child(n+3){grid-column:auto}.hub-projects .cards>.card h3,.hub-projects .cards>.card:nth-child(n+3) h3{font-size:1.32rem;max-width:none}.hub-projects .card{padding:24px}}
+.card.cc{border-top:4px solid var(--c)}.card.cc .eyebrow{color:var(--c);filter:brightness(.7);margin:0 0 4px}
+.compare tr.group th{background:transparent;text-align:left;font:800 .7rem/1 var(--sans,system-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#667);padding:18px 12px 8px;border-bottom:1px solid var(--line,#ddd)}
+.jump.bottom .swatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:1px}
+.role-note{border-left:5px solid var(--accent)}
+.lede em{font-style:normal;font-weight:700}
+.hero h1.long{font-size:clamp(2rem,4.2vw,3.35rem);line-height:1.06;max-width:18ch}
