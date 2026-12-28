@@ -4,3 +4,20 @@ for(const p of fund.projects){const h=read(p.id+".html");const start=h.indexOf('
 
 // Etelä-Savon laajennus säilyttää pilotin vertailtavuuden ja erottaa hypoteesit investointipäätöksistä.
 const network=json("puurakentamisen-verkosto");assert.equal(network.status,"preliminary");assert.equal(network.project,"etela-savo");assert.equal(network.publicPilotMillionEur,10);assert.equal(network.commercialInvestmentMillionEur,null);assert.equal(network.benefitsEstimate,null);assert.equal(network.routes.length,3);assert.ok(network.candidates.length>=5);for(const c of network.candidates)assert.ok(c.site&&c.fact&&c.source.startsWith("https://"));const es=read("etela-savo.html");for(const token of ["id=\"verkosto\"","Järvi-Suomen puurakentamisen keidas","Pilotti ei edellytä uutta merikanavaa","data/puurakentamisen-verkosto.json","€/toimitettu asuinneliö","Etelä-Savon asumisen kokeilu"])assert.ok(es.includes(token),token);assert.ok(read("index.html").includes(network.title));assert.ok(read("facebook-johdanto.txt").includes(network.title));for(const p of fund.projects)assert.equal(p.publicCostCeiling,10);assert.equal(fund.projects.reduce((a,p)=>a+p.publicCostCeiling,0),50);console.log("Etelä-Savon puurakentamisverkosto: lähtötiedot, rajaukset ja budjetit OK");
+
+// Kärkihanke 1: uusi teknologia täydentää perhepolitiikkaa muuttamatta kustannuskehystä.
+const energy=json("energia-datakeskus-verkosto"), ek=read("etela-kymenlaakso.html");
+assert.equal(energy.project,"etela-kymenlaakso");
+assert.equal(energy.status,"preliminary");
+assert.equal(energy.publicPilotMillionEur,10);
+assert.equal(energy.businessProgrammeWithinPilotMillionEur,fund.projects[0].actions.find(a=>a.title==="Yritystoiminnan ohjelma").cost);
+assert.equal(energy.commercialInvestmentMillionEur,null);
+assert.equal(energy.benefitsEstimate,null);
+assert.equal(energy.noReactorConstructionInPilot,true);
+assert.equal(energy.partnersCommitted,false);
+for(const c of energy.candidates){assert.ok(c.site&&c.fact&&c.sources.every(s=>s.startsWith("https://")));}
+for(const token of ['id="teknologia"',energy.title,'50 MW lämpöä, ei sähköä','Kahden uran palvelu','data/energia-datakeskus-verkosto.json'])assert.ok(ek.includes(token),token);
+for(const m of energy.metrics){assert.ok(metrics.projects[0].metrics.includes(m));assert.ok(ek.includes(m));}
+assert.ok(read("index.html").includes("Energia- ja datakeskusteknologia"));
+assert.ok(read("facebook-johdanto.txt").includes("Energia- ja datakeskusteknologian"));
+console.log("Etelä-Kymenlaakson teknologiaverkosto: lähteet, rajaukset, mittarit ja budjetti OK");

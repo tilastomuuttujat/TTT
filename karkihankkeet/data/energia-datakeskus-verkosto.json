@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "preliminary",
+  "updated": "2026-12-28",
+  "project": "etela-kymenlaakso",
+  "title": "Kaakkois-Suomen energia- ja datakeskusteknologian verkosto 2027–2050",
+  "scope": "Etelä-Kymenlaakso on työ- ja perhepolitiikan koealue; laajempi Kaakkois-Suomi on ehdotettu teknologiaverkosto.",
+  "candidates": [
+    {
+      "site": "Lappeenranta – LUT",
+      "role": "Tutkimus, testaus ja osaajien koulutus",
+      "fact": "LUT ilmoitti rakentavansa 2025–2026 kaksi pienreaktoriturvallisuuden koejärjestelyä. EASI-SMR on eurooppalainen tutkimushanke; koejärjestely ei ole kaupallinen ydinvoimala.",
+      "sources": [
+        "https://www.lut.fi/en/news/lut-university-perform-safety-testing-small-nuclear-reactors",
+        "https://www.lut.fi/index.php/en/projects/ensuring-assessment-safety-innovation-smr-easi-smr"
+      ]
+    },
+    {
+      "site": "Hamina – datakeskus ja lämpöverkko",
+      "role": "Mahdollinen testiasiakas, lämpöpumput ja jäähdytys",
+      "fact": "Google käyttää Haminassa merivettä jäähdytykseen ja ilmoittaa toimipaikan ulkopuolisen lämmöntalteenottolaitoksen olevan käytössä. Haminan Energia arvioi aiemmin 40 GWh/v tuotantopotentiaalin (noin 80 % silloisesta kaukolämmön tarpeesta); toteutunut vuosituotanto tarkistettava. Syyskuussa 2026 Google hankki lisämaata mahdollista laajennusta varten.",
+      "sources": [
+        "https://datacenters.google/intl/fi/locations/hamina-finland/",
+        "https://haminanenergia.fi/googlen-datakeskuksen-lampoa-alkaa-virrata-haminan-kaukolampoverkossa-vuoden-2025-aikana/",
+        "https://www.hamina.fi/google-ja-haminan-kaupunki-ovat-allekirjoittaneet-merkittavan-maakaupan/"
+      ]
+    },
+    {
+      "site": "Kotka – Sunila",
+      "role": "Ehdokas komponentti- ja moduulituotantoon",
+      "fact": "Entisen sellutehdasalueen kehittäjän tavoitteena on uusi teollinen keskittymä; ilmoitettu rakennuskanta 82 000 m². Ei tarkoita vapaata tai käyttövalmista tuotantotilaa.",
+      "sources": [
+        "https://sunila.fi/"
+      ]
+    },
+    {
+      "site": "Kansainvälinen kysyntä",
+      "role": "Mahdollinen vientimarkkina",
+      "fact": "Google ilmoitti 2025 Kairos Powerin ja TVA:n Yhdysvaltain hankkeesta: 50 MW sähkötehoa verkkoon, tavoite 2030. Ei Suomen hankepäätös eikä tilaus suomalaisille yrityksille.",
+      "sources": [
+        "https://blog.google/company-news/outreach-and-initiatives/sustainability/google-first-advanced-nuclear-reactor-project-with-kairos-power-and-tennessee-valley-authority/"
+      ]
+    }
+  ],
+  "sources": {
+    "lut": "https://www.lut.fi/en/news/lut-university-perform-safety-testing-small-nuclear-reactors",
+    "easi": "https://www.lut.fi/index.php/en/projects/ensuring-assessment-safety-innovation-smr-easi-smr",
+    "ldr": "https://www.steadyenergy.com/ldr-50",
+    "google": "https://blog.google/company-news/outreach-and-initiatives/sustainability/google-first-advanced-nuclear-reactor-project-with-kairos-power-and-tennessee-valley-authority/",
+    "hamina": "https://datacenters.google/intl/fi/locations/hamina-finland/",
+    "heat": "https://haminanenergia.fi/googlen-datakeskuksen-lampoa-alkaa-virrata-haminan-kaukolampoverkossa-vuoden-2025-aikana/",
+    "land": "https://www.hamina.fi/google-ja-haminan-kaupunki-ovat-allekirjoittaneet-merkittavan-maakaupan/",
+    "sunila": "https://sunila.fi/"
+  },
+  "publicPilotMillionEur": 10,
+  "businessProgrammeWithinPilotMillionEur": 3,
+  "commercialInvestmentMillionEur": null,
+  "benefitsEstimate": null,
+  "noReactorConstructionInPilot": true,
+  "partnersCommitted": false,
+  "technologyDistinction": "LDR-50: 50 MW lämpöä, ei sähköä. Sähköä tuottavat SMR:t yksi vaihtoehto; hukkalämpö arvioidaan ennen uutta lämpökapasiteettia.",
+  "metrics": [
+    "Kotimainen ja alueellinen nettolisäarvonlisä sekä toteutuneet vientitilaukset",
+    "Pysyvät nettolisätyöpaikat ammattiryhmittäin; rakennusvaiheen työ erikseen",
+    "Todellinen sähkön ja lämmön käyttö, lämmön talteenotto, elinkaaripäästöt ja verkkokustannukset"
+  ],
+  "gates": {
+    "2027": "Kysyntä, tilat, verkko, lämpökuormat ja lähtötaso",
+    "2028–2030": "Asiakaspilotit ja prototyypit yritysohjelman sisällä",
+    "2031": "Riippumaton arvio ja jatkopäätös, asiakkaat ja rahoitus",
+    "2032–2050": "Mahdollinen kaupallinen skaalaus erillispäätöksin"
+  }
+}

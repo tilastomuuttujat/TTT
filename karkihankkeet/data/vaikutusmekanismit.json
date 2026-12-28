@@ -6,7 +6,7 @@
     {
       "id": "etela-kymenlaakso",
       "status": "hypothesis",
-      "diagnosis": "Teollisuuden rinnalla tarvitaan monipuolisempia uravaihtoehtoja. Tutkittava pullonkaula on se, muuttuuko tuotannollinen menestys kotitalouksien pysyväksi toimeentuloksi.",
+      "diagnosis": "Teollisuuden rinnalle tarvitaan monipuolisempia uravaihtoehtoja. Tutkitaan, voiko energia- ja datakeskusteknologian kotimainen tuotanto ja vienti vahvistaa kotitalouksien pysyvää toimeentuloa.",
       "chain": [
         "Kapea ammattirakenne",
         "Puolison työmahdollisuudet rajalliset",
@@ -15,7 +15,7 @@
         "Työmarkkina kapenee"
       ],
       "strategies": [
-        "Teollisuuden ympärille ohjelmisto-, muotoilu-, automaatio- ja vientipalveluja.",
+        "Energia- ja datakeskusteknologian tuotanto, testaus ja vienti sekä sen ympärille ohjelmisto-, muotoilu-, automaatio- ja muut asiantuntijapalvelut.",
         "Elämänaloittamisen, kahden uran, asumisen ja perheen arjen edellytykset."
       ],
       "history": [
@@ -52,17 +52,18 @@
           "Venäjän hyökkäys Ukrainaan ja itärajan sulkeminen katkaisevat rajaliikenteen ja -kaupan. Alueen talouden painopisteen on siirryttävä länteen ja uusille aloille."
         ]
       ],
-      "assets": "HaminaKotkan satama- ja teollisuusalueet, entisen paperitehtaan datakeskus, Xamkin Kotkan kampus, olemassa oleva asuntokanta ja pääkaupunkiseudun saavutettavuus.",
+      "assets": "HaminaKotkan satama- ja teollisuusalueet, Haminan datakeskus ja lämmöntalteenotto, Sunilan entinen sellutehdasalue, Xamkin Kotkan kampus, olemassa oleva asuntokanta ja pääkaupunkiseudun saavutettavuus. LUT Lappeenrannassa, LAB ja Loviisan ydinenergiaosaaminen ovat mahdollisia alueen ulkopuolisia kumppaneita.",
       "historyStatus": "preliminary-unverified",
       "lead": {
         "problem": "Kymenlaakson väkiluku on pienentynyt 16 % vuodesta 1990, kun koko Suomen väkiluku on kasvanut 13 %. Alle 15-vuotiaita on 44 % vähemmän, koko maassa 16 % vähemmän.",
-        "test": "Kokeillaan, pitävätkö kahden uran palvelu, vuorohoito, asumisen tuki ja elämänaloitusvähennys nuoria aikuisia ja perheitä alueella paremmin kuin pelkkä yritystuki.",
+        "test": "Kokeillaan, synnyttääkö kysyntälähtöinen teknologia- ja yritysohjelma monipuolisia työpaikkoja ja vahvistavatko kahden uran palvelu, vuorohoito, asumisen tuki ja elämänaloitusvähennys nuorten aikuisten mahdollisuuksia jäädä alueelle.",
         "evidence": "Kun hakijoita on enemmän kuin paikkoja, osa tuista jaetaan arvalla. Näin tuen saaneita voi verrata samanlaisiin hakijoihin. Väliarviossa 2031 päätetään, jatketaanko, muutetaanko vai lopetetaanko."
       },
       "selection": {
         "rationale": "Viidestä alueesta Kymenlaaksossa asukasta kohden laskettu BKT on pudonnut EU-vertailussa eniten (125 → 90, 2000–2024), ja työttömyysaste on korkein (15 %, kun koko maan taso on noin 11,7 %). Alueella on silti satama, datakeskus ja kampus. Tutkittava kysymys on, miksi nämä voimavarat eivät pidä perheitä alueella.",
         "counterEvidence": "Maakuntaluvuissa on mukana Kouvola. Etelä-Kymenlaakson oma tilanne voi olla erilainen, ja kuntatason tiedot täydennetään."
-      }
+      },
+      "technologyNetwork": "energia-datakeskus-verkosto.json"
     },
     {
       "id": "etela-savo",
