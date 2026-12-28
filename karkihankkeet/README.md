@@ -29,3 +29,5 @@ Päivitys 28.12.2026 (kartat): kaikki karttanäkymät (etusivu, hankesivut, kart
 Päivitys 28.12.2026: hankkeen 3 rajaus Ouluun ja Kemiin. Maakuntakartassa korostetaan Lappia ja Pohjois-Pohjanmaata; tilastojen Lapin viitemaakunta ei kata Oulua. Vanha sivuosoite ohjaa nykyiseen hankesivuun.
 
 Päivitys 28.12.2026: Järvi-Suomen kartalla Etelä-Savo on asumisen koealue (tummanvihreä). Pohjois-Savo, Pohjois-Karjala, Keski-Suomi, Pirkanmaa, Kymenlaakso ja Satakunta ovat alustavia tuotanto- ja logistiikkaverkoston tarkastelualueita (vaaleanvihreä). Yleiskartalla Kymenlaakso on raidallinen, koska sillä on myös kärkihanke 1. Kartta ei merkitse investointipäätöksiä.
+
+Päivitys 28.12.2026: kärkihankkeen 3 uusi nimi on Pohjois-Suomen ympäristö- ja infrastruktuuriteknologian keskus 2027–2050. Oulu ja Kemi säilyvät keskeisinä tutkimus- ja tuotantokeskittyminä; kumppanuudet ovat avoimia. Lapin viitemaakunnan tilastot, maakuntaväritys, talous- ja väestötavoitteet sekä olemassa olevat sivuosoitteet säilyvät ennallaan.
