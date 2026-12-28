@@ -442,3 +442,15 @@ footer a{color:var(--ink-2)}
 @media(max-width:860px){.goal-tiles,.caps{grid-template-columns:1fr 1fr}.gchart,.goal-status,.split2{grid-template-columns:1fr}}
 @media(max-width:420px){.goal-tiles{grid-template-columns:1fr 1fr;gap:8px}.goal-tile{padding:12px}.goal-tile strong{font-size:1.5rem}.caps{grid-template-columns:1fr}.goal-table td:last-child{white-space:normal}}
 @media print{.goal-tile,.gproj,.cap{box-shadow:none;break-inside:avoid}.js .gbar i{transform:none}.goal-quote{background:none;color:#000;border:1px solid #999}}
+
+/* Kartat 2026: viralliset maakunta- ja kuntarajat, ydinalue + viitemaakunta */
+.fi-map .fi-base path{fill:rgba(255,255,255,.085);stroke:rgba(255,255,255,.3);stroke-width:.8;stroke-linejoin:round}
+.fi-map .city circle{fill:#fff;stroke:#0d201e;stroke-width:2}
+.fi-map .city text{font-family:var(--sans);font-weight:700;fill:#fff;paint-order:stroke;stroke:#0d201e;stroke-width:5px;stroke-linejoin:round}
+.fi-map .map-legend text{font:600 15px var(--sans);fill:#dfe8e4}
+.hub-map .pin line{stroke:#fff;stroke-width:1.5}
+.hub-map a path{transition:filter .2s,fill-opacity .2s}.hub-map a:hover path,.hub-map a:focus path{filter:brightness(1.18)}
+.hub-map a:focus{outline:none}.hub-map a:focus-visible path{stroke:#ecdcb8;stroke-width:2.4}
+.hero-map figcaption .key{display:inline-block;width:11px;height:9px;border-radius:2px;margin:0 3px 0 6px;vertical-align:baseline;background:#cfdcd6}
+.hero-map figcaption .key.ref{background:rgba(207,220,214,.3);outline:1px dashed #cfdcd6;outline-offset:-1px}
+@media(max-width:680px){.hero-map{max-width:170px}.hub-map{max-width:210px}}
