@@ -7,8 +7,8 @@ var ENDPOINT="https://script.google.com/macros/s/AKfycbxScgFoofnn6Z_Xo_97IMwaVV9
 var QUESTIONS={
   "ks-pienreaktori":{project:"etela-kymenlaakso",label:"Pienreaktoritutkimus Lappeenrannassa"},
   "ks-datakeskuslaitteet":{project:"etela-kymenlaakso",label:"Datakeskuslaitteiden valmistus"},
-  "ks-elamanaloitus":{project:"etela-kymenlaakso",label:"Elämänaloitusvähennys"},
-  "js-kanava":{project:"etela-savo",label:"Mäntyharjun kanava"},
+  "ks-elamanaloitus":{project:"etela-kymenlaakso",label:"Kotiseutuvähennys"},
+  "js-kanava":{project:"etela-savo",label:"Mäntyharjun ja Kymijoen kanavapari"},
   "js-tehdasalueet":{project:"etela-savo",label:"Tehdasalueet puurakentamiseen"},
   "js-yhteisokorttelit":{project:"etela-savo",label:"Yhteisökorttelit Etelä-Savoon"},
   "ps-veitsiluoto":{project:"oulu-kemi",label:"Veitsiluodon tehdasalue"},

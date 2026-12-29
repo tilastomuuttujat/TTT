@@ -93,10 +93,19 @@ for(const id of ids){const h=read(id+".html"),mine=qids.filter(q=>vote.QUESTIONS
   assert.ok(h.includes('id="aanesta"'));assert.ok(h.includes('data-vote-summary="'+id+'"'));assert.ok(h.includes("aanestys.js"));assert.ok(h.includes("ei edustava kysely"));
   for(const q of mine){assert.ok(h.includes('data-vote="'+q+'"'),q);}
   assert.ok(!/En osaa sanoa/i.test(h));assert.equal((h.match(/data-v="yes"/g)||[]).length,3);assert.equal((h.match(/data-v="no"/g)||[]).length,3);}
-assert.ok(es.includes("Kanava ei kuulu tämän hankkeen ehdotukseen"));
+assert.ok(es.includes("Kanavapari on hankkeen pitkän aikavälin tutkimusvaihtoehto"));
 const vix=read("index.html");for(const q of qids)assert.ok(vix.includes('data-vote-mini="'+q+'"'),q);
 assert.deepEqual(vote.share({yes:3,no:1}),{total:4,yes:75,no:25});assert.deepEqual(vote.share({yes:0,no:0}),{total:0,yes:0,no:0});
 let r={"js-kanava":{yes:2,no:1}};r=vote.applyVote(r,"js-kanava","yes","no");assert.deepEqual(r["js-kanava"],{yes:1,no:2});r=vote.applyVote(r,"js-tehdasalueet","","yes");assert.deepEqual(r["js-tehdasalueet"],{yes:1,no:0});
 assert.ok(vote.teaserText({},"etela-savo").includes("Ota kantaa 3 kysymykseen"));
-assert.ok(vote.teaserText({"js-kanava":{yes:3,no:1}},"etela-savo").includes("Mäntyharjun kanava 75"));
+assert.ok(vote.teaserText({"js-kanava":{yes:3,no:1}},"etela-savo").includes("Mäntyharjun ja Kymijoen kanavapari 75"));
 console.log("Lukijaäänestys: 9 kysymystä, sivumerkinnät, kanavarajaus ja laskenta OK");
+
+assert.equal(vote.QUESTIONS["ks-elamanaloitus"].label,"Kotiseutuvähennys");
+assert.equal(vote.QUESTIONS["js-kanava"].label,"Mäntyharjun ja Kymijoen kanavapari");
+assert.ok(vix.includes('data-vote-mini="js-kanava"><span>Mäntyharjun ja Kymijoen kanavapari</span>'));
+assert.equal((es.match(/Tulisiko valtion investoida Mäntyharjun ja Kymijoen kanavapariin\?/g)||[]).length,2);
+assert.equal((ek.match(/Tulisiko alueelle muuttaville ja siellä asuville nuorille aikuisille myöntää kotiseutuvähennys\?/g)||[]).length,2);
+assert.equal(fund.projects[0].actions.find(a=>a.title==="Kotiseutuvähennys").cost,1.8);
+for(const f of ["etela-kymenlaakso.html","index.html","aanestys.js","data/rahoitusmallit.json","data/arviointimittarit.json","data/vaikutusmekanismit.json"])assert.ok(!/elämänaloitusvähenn/i.test(read(f)),f);
+console.log("Kotiseutuvähennys ja kanavaparin äänestyskysymys: nimitykset, budjetti ja tunnisteet OK");
