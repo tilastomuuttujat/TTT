@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "preliminary",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "period": "2027–2050",
   "publicPilotMillionEur": 30,
   "commercialInvestmentMillionEur": null,
@@ -70,7 +70,7 @@
     },
     {
       "year": 2031,
-      "decision": "Riippumaton arvio: jatka, muuta tai lopeta; investointipäätös erikseen."
+      "decision": "Riippumaton arvio: erota hankkeen puutteet, toimintaympäristön mahdolliset kilpailuhaitat ja niiden yhteisvaikutus; jatka, muuta tai lopeta; investointipäätös erikseen."
     },
     {
       "year": 2050,
@@ -127,5 +127,21 @@
       "url": "https://competition-policy.ec.europa.eu/about/contribution-clean-just-and-competitive-transition/clean-industrial-deal-state-aid-framework-cisaf_en"
     }
   ],
-  "targets": "tavoitteet.json"
+  "targets": "tavoitteet.json",
+  "strategies": [
+    {
+      "id": 1,
+      "title": "Tuotantokyvyn vahvistaminen"
+    },
+    {
+      "id": 2,
+      "title": "Perheellistymisen edellytysten vahvistaminen"
+    },
+    {
+      "id": 3,
+      "title": "Kansallisen toimintaympäristön rakenteellinen uudistaminen",
+      "scope": "cross-cutting",
+      "data": "toimintaymparisto.json"
+    }
+  ]
 }

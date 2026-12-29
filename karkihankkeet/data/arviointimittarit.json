@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "preliminary",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "projects": [
     {
       "id": "etela-kymenlaakso",
@@ -33,7 +33,12 @@
         ]
       },
       "randomization": "Arvonta, kun hakijoita on enemmän kuin paikkoja (kotiseutuvähennys, rekrytointikannustin).",
-      "portfolioRole": "flagship"
+      "portfolioRole": "flagship",
+      "structuralMetrics": [
+        "Liittymisen ja lupaprosessien kesto ja kustannus",
+        "Työllistymisen ja etuuksien yhteisvaikutus verrokkeihin nähden"
+      ],
+      "structuralQuestion": "Heikentävätkö verkkoon liittymisen ehdot, lupaprosessit tai koulutus- ja työllisyyspalvelujen työnjako uuden tuotannon ja kahden työuran mahdollisuuksia?"
     },
     {
       "id": "etela-savo",
@@ -62,7 +67,12 @@
           2035
         ]
       },
-      "portfolioRole": "flagship"
+      "portfolioRole": "flagship",
+      "structuralMetrics": [
+        "Vertailukelpoisen toimitusketjun kustannus, aika ja toimitusvarmuus",
+        "Asumisen ja hoivan kokonaiskustannus sekä kustannusten siirtyminen"
+      ],
+      "structuralQuestion": "Rajoittavatko kuljetusvaihtoehtojen arviointi, väyläinvestointien kohdentaminen tai asumisen ja hoivan erilliset rahoitusjärjestelmät elinkelpoista tuotantoa ja asumista?"
     },
     {
       "id": "oulu-kemi",
@@ -92,7 +102,12 @@
           2035
         ]
       },
-      "portfolioRole": "flagship"
+      "portfolioRole": "flagship",
+      "structuralMetrics": [
+        "Prototyypistä maksavaan tilaukseen kulunut aika",
+        "Hankinta- ja rahoitusehtojen dokumentoidut esteet sekä vaihtoehtoisten ratkaisujen vaikutukset"
+      ],
+      "structuralQuestion": "Vaikeuttavatko hankintojen ehdot, tutkimuksen kaupallistamisen rahoitus tai vientiin ja kehitysyhteistyöhön liittyvät toimintatavat muuten elinkelpoisten tuotteiden markkinoille pääsyä?"
     }
   ],
   "portfolio": "karkiohjelma.json",
@@ -100,5 +115,6 @@
     "etela-kymenlaakso",
     "etela-savo",
     "oulu-kemi"
-  ]
+  ],
+  "structuralReview": "toimintaymparisto.json"
 }

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "status": "preliminary",
+  "updated": "2026-12-29",
+  "strategyId": 3,
+  "scope": "cross-cutting",
+  "publicPilotMillionEur": 30,
+  "additionalFundingMillionEur": null,
+  "partnersCommitted": false,
+  "projects": [
+    {
+      "id": "etela-kymenlaakso",
+      "title": "Energia, työurat ja luvat",
+      "question": "Heikentävätkö verkkoon liittymisen ehdot, lupaprosessit tai koulutus- ja työllisyyspalvelujen työnjako uuden tuotannon ja kahden työuran mahdollisuuksia?",
+      "method": "Vertaillaan liittymisen kustannuksia ja kestoa, sähkö- ja lämpöratkaisujen kokonaiskustannuksia, hakijoiden työllistymistä sekä etuuksien ja kotiseutuvähennyksen yhteisvaikutuksia. Erotetaan kysyntä ja yrityksen oma kannattavuus ulkoisista ehdoista.",
+      "metrics": [
+        "Liittymisen ja lupaprosessien kesto ja kustannus",
+        "Työllistymisen ja etuuksien yhteisvaikutus verrokkeihin nähden"
+      ]
+    },
+    {
+      "id": "etela-savo",
+      "title": "Logistiikka, rakentaminen ja hoiva",
+      "question": "Rajoittavatko kuljetusvaihtoehtojen arviointi, väyläinvestointien kohdentaminen tai asumisen ja hoivan erilliset rahoitusjärjestelmät elinkelpoista tuotantoa ja asumista?",
+      "method": "Vertaillaan samaa puutuotetta ja määränpäätä nykyisillä reiteillä, parannetuilla reiteillä ja mahdollisella kanavaparilla. Mitataan koko toimitusketjun kustannukset, ympäristövaikutukset, talvitoimivuus ja toimitusvarmuus. Asumisen ja hoivan kustannukset arvioidaan yhteiskunnan kokonaisuutena.",
+      "metrics": [
+        "Vertailukelpoisen toimitusketjun kustannus, aika ja toimitusvarmuus",
+        "Asumisen ja hoivan kokonaiskustannus sekä kustannusten siirtyminen"
+      ]
+    },
+    {
+      "id": "oulu-kemi",
+      "title": "Kaupallistaminen ja hankintaympäristö",
+      "question": "Vaikeuttavatko hankintojen ehdot, tutkimuksen kaupallistamisen rahoitus tai vientiin ja kehitysyhteistyöhön liittyvät toimintatavat muuten elinkelpoisten tuotteiden markkinoille pääsyä?",
+      "method": "Seurataan prototyypin etenemistä maksavaksi tilaukseksi, hankintojen kelpoisuusehtoja ja rahoituksen saatavuutta sekä kohdemaan todellista kysyntää. Arvioidaan elinkaarikustannukset, huolto ja paikalliset hyödyt erikseen.",
+      "metrics": [
+        "Prototyypistä maksavaan tilaukseen kulunut aika",
+        "Hankinta- ja rahoitusehtojen dokumentoidut esteet sekä vaihtoehtoisten ratkaisujen vaikutukset"
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "title": "Liikenne ja infrastruktuuri",
+      "question": "Ovatko eri liikennemuodot mukana jo hankkeiden valmistelussa?",
+      "method": "Sama tavaravirta, toimitusketju ja palvelutaso; kustannukset, päästöt ja huoltovarmuus."
+    },
+    {
+      "title": "Julkisten investointien arviointi",
+      "question": "Jääkö vaihtoehtoja pois ennen vaikutusarviointia?",
+      "method": "Dokumentoidaan vaihtoehtojen muodostaminen, hylkäysperusteet ja yhteismitalliset elinkaarivaikutukset."
+    },
+    {
+      "title": "Lainsäädäntö ja hallinto",
+      "question": "Ovatko menettelyjen kustannukset perusteltuja suhteessa hyötyihin?",
+      "method": "Vertaillaan käsittelyaikaa, kustannusta, turvallisuutta ja ympäristövaikutuksia; oikeusturva säilytetään."
+    },
+    {
+      "title": "Verotus ja kannustimet",
+      "question": "Tukevatko kannustimet pysyvää työtä vai toiminnan siirtymistä?",
+      "method": "Kokeillaan rajatusti, seurataan nettotyöpaikkoja ja julkisen talouden kokonaisvaikutusta."
+    },
+    {
+      "title": "Koulutus ja innovaatiot",
+      "question": "Kohtaavatko osaaminen ja uusi tuotanto?",
+      "method": "Seurataan työllistymistä, yritysyhteistyötä ja maksavia tilauksia; vertaillaan vaihtoehtoja."
+    },
+    {
+      "title": "Hallinnonalojen vastuunjako",
+      "question": "Säästääkö yksi toimija siirtämällä kustannuksen toiselle?",
+      "method": "Mittaa valtion, kuntien, hyvinvointialueiden, yritysten ja kotitalouksien resurssivaikutukset."
+    }
+  ],
+  "review": {
+    "year": 2031,
+    "independent": true,
+    "causalAttributionRequired": true,
+    "decisions": [
+      "continue",
+      "modify",
+      "stop"
+    ],
+    "cases": [
+      {
+        "cause": "Kysyntä tai hinnoittelu",
+        "evidence": "Tilauskanta, asiakaspalaute ja hinta suhteessa verrokkeihin",
+        "action": "Muuta liiketoimintamallia tai lopeta."
+      },
+      {
+        "cause": "Tuotannon tekniikka ja kustannukset",
+        "evidence": "Testitulokset, laatu, tuottavuus ja elinkaarikustannus",
+        "action": "Muuta teknologiaa tai lopeta."
+      },
+      {
+        "cause": "Logistiikka tai muu ulkoinen palvelu",
+        "evidence": "Sama tuote ja määränpää vaihtoehtoisilla palveluilla; osoitettu vaikutusero",
+        "action": "Arvioi vaihtoehtoinen järjestely erikseen."
+      },
+      {
+        "cause": "Hallinnolliset tai rahoitukselliset ehdot",
+        "evidence": "Dokumentoidut ehdot, viiveet, verrokit ja niiden perustelut",
+        "action": "Selvitä oikeasuhtainen uudistus, jos haitta osoitetaan."
+      },
+      {
+        "cause": "Useita syitä tai näyttö riittämätön",
+        "evidence": "Epävarmuus ja kilpailevat selitykset dokumentoidaan",
+        "action": "Täydennä rajatusti aineistoa; ei automaattista jatkoa."
+      },
+      {
+        "cause": "Tavoite saavutettu",
+        "evidence": "Lisäisyys, pysyvyys, kokonaiskustannus ja siirrettävyys",
+        "action": "Harkitse laajentamista erillisellä päätöksellä."
+      }
+    ]
+  },
+  "jarvi2050": {
+    "status": "proposal-not-agreed",
+    "proposedBy": "Veikko Hintsanen, Suomen Sisävesiliitto",
+    "date": "2026-12-29",
+    "tttExistingLogisticsMillionEur": 1.2,
+    "jarviProposedMillionEur": 0.83,
+    "jointBudgetMillionEur": null,
+    "verifiedSavingsMillionEur": null,
+    "canalConstructionInPilot": false,
+    "partnersCommitted": false
+  }
+}
