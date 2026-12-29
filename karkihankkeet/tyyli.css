@@ -515,3 +515,37 @@ footer a{color:var(--ink-2)}
 .vote-hub-cta{margin-top:auto;font-weight:700;color:var(--accent);font-size:.9rem}
 @media(max-width:860px){.vote-hub-list{grid-template-columns:1fr}}
 @media print{.vote-teaser{display:none!important}}
+
+/* ---------- Lukijakeskustelu (Osallistu-kehyksen vasen sarake) ---------- */
+.voice.vote{grid-template-rows:auto 1fr}
+.voice.vote>.vote-list{grid-column:2;grid-row:1/span 2}
+.vote-thread{grid-column:1;grid-row:2;position:relative;z-index:1;min-width:0}
+.vote-thread[hidden]{display:none}
+.vote-thread-h{font-size:1.15rem;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+.vote-thread-h span{font-size:.82rem;font-weight:600;color:var(--muted)}
+.vote-form{display:grid;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-s);padding:14px 16px}
+.vote-form label{font-size:.8rem;font-weight:700;color:var(--ink-2)}
+.vote-form input,.vote-form textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;box-sizing:border-box}
+.vote-form textarea{resize:vertical;min-height:84px;line-height:1.45}
+.vote-form input:focus,.vote-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.vote-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.vote-form-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.vote-form-row small{font-size:.78rem;color:var(--muted)}
+.vote-form button{font:inherit;font-size:.9rem;font-weight:700;padding:8px 20px;border-radius:999px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.vote-form button:disabled{opacity:.6;cursor:wait}
+.vote-form button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.vote-form-msg{margin:0!important;font-size:.85rem;color:var(--ink-2)!important}
+.vote-form-msg:empty{display:none}
+.vote-thread-note{font-size:.8rem!important;color:var(--muted)!important;margin:8px 0 14px!important}
+.vote-thread-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.voice .vote-thread-list li{padding:0;background:none;font-size:inherit}
+.voice .vote-thread-list li::before{display:none}
+.voice .vote-thread-list .vote-msg{border-left:3px solid color-mix(in srgb,var(--accent) 45%,var(--line));padding:2px 0 2px 14px}
+.vote-msg-head{display:flex;align-items:baseline;gap:10px;margin:0 0 2px!important;font-size:.9rem}
+.vote-msg-head b{color:var(--ink)}
+.vote-msg-head time{font-size:.78rem;color:var(--muted)}
+.vote-msg-stance{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;padding:1px 9px;margin:0 0 4px}
+.vote-msg-text{margin:0!important;white-space:pre-line;overflow-wrap:anywhere;font-size:.93rem;line-height:1.5}
+.voice .vote-thread-list .vote-msg-empty{font-size:.9rem;color:var(--muted)}
+.vote-thread-more{margin-top:12px;font:inherit;font-size:.88rem;font-weight:700;color:var(--accent);background:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
+@media(max-width:960px){.voice.vote{grid-template-rows:none}.voice.vote>.vote-list,.vote-thread{grid-column:auto;grid-row:auto}}

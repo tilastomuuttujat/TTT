@@ -109,3 +109,13 @@ assert.equal((ek.match(/Tulisiko alueelle muuttaville ja siellä asuville nuoril
 assert.equal(fund.projects[0].actions.find(a=>a.title==="Kotiseutuvähennys").cost,1.8);
 for(const f of ["etela-kymenlaakso.html","index.html","aanestys.js","data/rahoitusmallit.json","data/arviointimittarit.json","data/vaikutusmekanismit.json"])assert.ok(!/elämänaloitusvähenn/i.test(read(f)),f);
 console.log("Kotiseutuvähennys ja kanavaparin äänestyskysymys: nimitykset, budjetti ja tunnisteet OK");
+
+// Lukijakeskustelu: hankekohtainen ketju Osallistu-kehyksessä, nimimerkki, roskapostiansa ja kannan merkintä.
+for(const id of ids){const h=read(id+".html"),sec=h.slice(h.indexOf('id="aanesta"'),h.indexOf("</section>",h.indexOf('id="aanesta"')));
+  assert.equal((h.match(/data-thread="/g)||[]).length,1);assert.ok(sec.includes('data-thread="'+id+'" hidden'),id);
+  for(const t of ['name="nimi"','maxlength="40"','name="teksti"','maxlength="600"','name="www"','data-thread-list','Viestit näkyvät heti nimimerkilläsi'])assert.ok(sec.includes(t),id+" "+t);}
+assert.equal(vote.stance({"js-kanava":"yes","js-tehdasalueet":"no","ps-veitsiluoto":"yes"},"etela-savo"),"1/2");assert.equal(vote.stance({},"oulu-kemi"),"");
+assert.equal(vote.stanceText("2/3"),"Hyväksyi 2/3 toimista");assert.equal(vote.stanceText("3/3"),"Hyväksyi kaikki toimet");assert.equal(vote.stanceText("0/2"),"Ei hyväksynyt toimia");assert.equal(vote.stanceText("x"),"");
+assert.equal(vote.ago(new Date(Date.now()-10*60000).toISOString()),"10 min sitten");assert.equal(vote.msgsText(1),"1 viesti");
+assert.ok(!/innerHTML/.test(read("aanestys.js")),"viestit lisätään textContentilla");
+console.log("Lukijakeskustelu: 3 hankeketjua, lomake, kannan merkintä ja turvallinen näyttö OK");
