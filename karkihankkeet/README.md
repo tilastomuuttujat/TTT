@@ -1,3 +1,5 @@
+> **30.12.2026:** Kärkihankkeiden jatkovalmistelun ensisijainen ylläpitopaikka on [SUOMI 2050](https://suomi2050.fi/karkihankkeet/). Tämä TTT-kokonaisuus säilyy julkaistussa osoitteessaan tutkimus- ja lähtöaineistona. Lukijaäänestys ja keskustelut säilyvät tässä repossa; niitä ei kopioida eri verkkotunnukselle. Kaikki toteutus- ja rahoituspäätökset ovat erillisiä.
+
 # Ratkaisukartasto – alustava
 
 Itsenäiset HTML-sivut: kolme kärkihanketta (etela-kymenlaakso, etela-savo, oulu-kemi), yhteinen johdanto, strategia, JSON-aineistot, maakuntakartta ja laskuri. Ainoa ulkoinen riippuvuus on lukijaäänestyksen Google Sheets / Apps Script -taustapalvelu (aanestys.js); muuten ei palvelin- tai tietokantariippuvuutta. Kaikki 10 M€ kehykset ovat vertailuskenaarioita, eivät rahoituspäätöksiä. Maakuntaluvut luettu TTT:n alueaineistosta, lähde- ja sarja-avaimet mukana. Etelä-Kymenlaakson ja Oulu–Kemin tarkat kuntatiedot sekä kaikki aluevalinnat täydennetään. Historiaketjut ovat alustavia tulkintoja. Ei Facebook-julkaisua.
