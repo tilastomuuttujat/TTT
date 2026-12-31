@@ -2407,23 +2407,6 @@ canvas {width:100%;display:block}
   #rpanel { width: 100vw; }
 }
 
-/* Etusivun kärkihankkeet: aktiivinen ohjelma luetaan yhteisestä JSON-aineistosta. */
-.home-projects { margin: 1.65rem auto 0; padding: 1.1rem 0 0; border-top: 1px solid var(--rule); }
-.home-projects-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.3rem 1rem; margin-bottom:.75rem; }
-.home-projects-head h2 { font-family:var(--font-serif); color:var(--ink); font-size:clamp(1rem,2.4vw,1.22rem); margin:0; line-height:1.45; }
-.home-projects-overview { color:var(--a); font-size:.79rem; text-decoration:none; font-weight:600; }
-.home-projects-overview:hover { text-decoration:underline; }
-.home-projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 210px),1fr)); gap:.65rem; }
-.home-project-link { display:flex; align-items:center; gap:.65rem; min-width:0; color:var(--ink); text-decoration:none; border:1px solid var(--rule); border-left:4px solid var(--project-accent,var(--a)); background:var(--surface); padding:.85rem 1rem; border-radius:8px; line-height:1.4; transition:background .16s ease, box-shadow .16s ease, transform .16s ease; }
-.home-project-link:hover { background:var(--a-tint); box-shadow:0 3px 12px rgba(24,40,58,.07); transform:translateY(-2px); }
-.home-project-link:focus-visible, .home-projects-overview:focus-visible { outline:2px solid var(--a); outline-offset:3px; }
-.home-project-copy { display:flex; flex:1; min-width:0; flex-direction:column; gap:.25rem; }
-.home-project-region { color:var(--ink-3); font-size:.7rem; font-weight:600; }
-.home-project-title { font-size:.85rem; font-weight:600; overflow-wrap:anywhere; }
-.home-project-arrow { color:var(--a); font-size:1.1rem; flex-shrink:0; }
-@media(max-width:680px) { .home-projects { margin-top:1rem; } .home-projects-grid { grid-template-columns:1fr; } }
-@media(prefers-reduced-motion:reduce) { .home-project-link { transition:none; } .home-project-link:hover { transform:none; } }
-
 /* ── Hero-kansi integraatio ── */
 .hero-kansi .hero-inner { padding: clamp(3rem,8vh,5rem) 0 0; }
 .hero-kansi-grid {
@@ -4464,14 +4447,6 @@ const renderTOC = () => {
         </div>
       </div>
 
-      <section class="home-projects wrap" aria-labelledby="home-projects-heading" id="home-projects">
-        <div class="home-projects-head">
-          <h2 id="home-projects-heading">Alueelliset kärkihankkeet</h2>
-          <a class="home-projects-overview" href="karkihankkeet/index.html">Ratkaisukartasto →</a>
-        </div>
-        <div class="home-projects-grid" id="home-projects-grid"></div>
-      </section>
-
       <!-- Osalohkot -->
       <div class="hero-parts wrap">
         <div class="hero-part">
@@ -4602,10 +4577,6 @@ const renderTOC = () => {
   </div>`;
 
   document.getElementById('app').innerHTML = html;
-  const projectPanel = document.getElementById('home-projects');
-  if (projectPanel) {
-    import('./js/karkihankkeet-etusivu.mjs').then(({ mountProjects }) => mountProjects(projectPanel)).catch(() => {});
-  }
   initReveal();
   teaserInit();
   setTimeout(() => {
